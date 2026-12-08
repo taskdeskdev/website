@@ -331,7 +331,7 @@ footer.foot .logo { color: var(--dk-ink); }
 .helpbot { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: grid; justify-items: end; gap: 12px; font-size: var(--fs-small); }
 .hb-dot { width: 60px; height: 60px; border-radius: 50%; border: 1px solid #2b2622; background: #141210; display: grid; place-items: center; cursor: pointer; box-shadow: 0 14px 34px -12px rgb(0 0 0 / .55); transition: transform .25s var(--ease); position: relative; }
 .hb-dot:hover { transform: translateY(-2px) scale(1.04); }
-.hb-dot .hb-face { width: 46px; height: 46px; }
+.hb-dot .hb-face { width: 54px; height: 54px; margin: 0 0 -2px 2px; }
 .hb-face { display: block; } .hb-face svg { width: 100%; height: 100%; display: block; }
 .helpbot::before { content: "Need any help?"; position: absolute; right: 72px; bottom: 14px; white-space: nowrap; padding: 8px 12px; border-radius: 12px 12px 4px 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); color: var(--ink); font-weight: 500; opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
 .helpbot.nudge::before, .helpbot:not(.open):has(.hb-dot:hover)::before { opacity: 1; transform: none; }
@@ -348,3 +348,5 @@ footer.foot .logo { color: var(--dk-ink); }
 .hb-link { display: block; margin-top: 10px; text-align: center; color: var(--muted); font-size: 12.5px; }
 @media (max-width: 640px) { .helpbot { right: 14px; bottom: 14px; } .hb-dot { width: 54px; height: 54px; } .hb-card { width: calc(100vw - 28px); } }
 @media print { .helpbot { display: none; } }
+/* Small faces: the mouth is a thin line at 200 px; give it weight so it reads at 40–80 px. */
+.hb-face svg > path.sk, [data-face] svg > path.sk, .crewwall svg > path.sk, .crew svg > path.sk { stroke-width: 7.5; }
