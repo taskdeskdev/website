@@ -217,7 +217,8 @@
 .ftxt h3 { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.04em; line-height: 1.08; }
 .ftxt p { margin-top: 14px; color: var(--muted); font-size: var(--fs-lede); max-width: 30em; }
 .ftxt ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); }
-.ftxt li::before { content: "✓"; color: var(--live); font-weight: 600; margin-right: 10px; }
+.ftxt li { position: relative; padding-left: 24px; }
+.ftxt li::before { content: "✓"; color: var(--live); font-weight: 600; position: absolute; left: 0; }
 .dl { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .dlc { border: 1px solid var(--dk-line); border-radius: 18px; padding: 24px; background: var(--dk-s); display: flex; flex-direction: column; }
 .dlc .os { width: 36px; height: 36px; fill: var(--dk-ink); }
@@ -359,3 +360,12 @@
 .dl.has-mine .dlc.mine { border-color: #57534e; }
 @media (max-width: 900px) { .dl.has-mine { grid-template-columns: 1fr; } }
 .dlbox > .dl-phones:first-child { margin-top: 0; }
+
+/* Phones: the hero and closing buttons stack at one width; small labels stay on one line. */
+@media (max-width: 640px) {
+  .phero .cta, .endcta .cta { flex-direction: column; align-items: stretch; max-width: 340px; }
+  .phero.center .cta, .endcta .cta { margin-left: auto; margin-right: auto; }
+  .phero .cta .btn, .endcta .cta .btn { justify-content: center; }
+  .pill { white-space: nowrap; }
+  .phero .stores { flex-direction: column; align-items: stretch; max-width: 260px; margin-left: auto; margin-right: auto; }
+}

@@ -64,7 +64,7 @@
     '</div>' +
     '<button type="button" class="hb-dot" aria-label="Need help?" aria-expanded="false"><span class="hb-face bot">' + FACE + '</span></button>';
   document.body.appendChild(wrap);
-  var hero = document.getElementById('hero');
+  var hero = document.getElementById('hero') || document.querySelector('.phero');
   if (hero && 'IntersectionObserver' in window && matchMedia('(max-width: 640px)').matches) {
     new IntersectionObserver(function (es) { wrap.classList.toggle('away', es[0].intersectionRatio > 0.25); }, { threshold: [0, 0.25, 0.5] }).observe(hero);
   }
