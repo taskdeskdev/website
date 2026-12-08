@@ -12,6 +12,10 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [Your server](https://taskdesk.dev/deploy.html): Run Taskdesk on your own server, in one step.
 - [Security](https://taskdesk.dev/security.html): What Taskdesk protects, how, and the one thing it does not.
 - [Privacy](https://taskdesk.dev/privacy.html): What the app and this website collect: no telemetry in the app.
+- [Careers](https://taskdesk.dev/careers.html): Open roles at Taskdesk: fully remote, worldwide.
+- [Working Student, Software Engineering](https://taskdesk.dev/careers-working-student.html): Part-time role next to your studies, remote.
+- [Software Engineer](https://taskdesk.dev/careers-software-engineer.html): Full-time role, remote, worldwide.
+- [Open Source Developer Advocate](https://taskdesk.dev/careers-open-source-developer-advocate.html): Part-time role, remote, worldwide.
 
 ## Docs
 
