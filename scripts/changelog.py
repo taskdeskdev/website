@@ -8,6 +8,9 @@
 # is not public, an IP address, a tailnet or internal host name, a person's @handle, or an entry of the private
 # denylist, the same hashed list as the CI private-data scan) is left out and reported, without its value.
 #
+# Long notes are curated for readers (curate below): items that only touch tests, CI or chores are left out, the same
+# change listed twice shows once, at most HIGHLIGHTS items show up front and the rest is folded, grouped by area.
+#
 # Run: python3 scripts/changelog.py [--out DIR]. Writes DIR/changelog/ (default: this repository, which is committed).
 # The deploy workflow runs it again on every build, so the live page follows new releases within 10 minutes.
 # GH_TOKEN or GITHUB_TOKEN, when set, only raises the API rate limit; the releases are public.
@@ -19,7 +22,7 @@ APP = os.environ.get('APP_REPO', 'taskdeskdev/taskdesk')
 REPO = f'https://github.com/{APP}'
 FEED = f'{SITE}/changelog/feed.xml'
 root = pathlib.Path(__file__).resolve().parent.parent
-FOLD = 20  # notes with more list items than this are folded into a <details>
+HIGHLIGHTS = 15  # notes with more list items than this show this many up front and fold the rest, grouped
 try:
     from zoneinfo import ZoneInfo
     US = ZoneInfo('America/New_York')
@@ -245,6 +248,133 @@ def markdown(md, tag):
     return '\n'.join(out), count
 
 
+# ---- curation ------------------------------------------------------------------------------------------------------
+
+# Picked by hand for releases with long notes (PR numbers, in this order); other long releases take their first
+# feature items.
+PICKS = {
+    'v0.3.1-beta.1': [272, 281, 436, 297, 383, 428, 347, 375, 417, 328, 321, 278, 381, 458, 518],
+}
+# Rewritten on the way out (stale facts in old notes): pattern, replacement.
+REWRITE = [
+    (re.compile(r"The repository is `?[\w.-]+/taskdesk`?; contributions need no sign-off"), "Contributions need no sign-off"),
+]
+INTERNAL_PREFIX = re.compile(r'\b(?:tests?|ci|lint|docs|chore|refactor|website|play feature graphic)\b', re.I)
+INTERNAL_TEXT = re.compile(r'^(?:tests?\b|website\b|remove the unused\b|remove the proton|update-mac\.sh\b)|: test that\b', re.I)
+FIXISH = re.compile(r'^(?:fix(?:es)?\b|restore\b)|\bfix(?:es)?\b|\bno longer\b|\bnever crash|\bcrash|\bflaky\b|\bstale\b', re.I)
+GROUPS = [
+    ('Phone apps', r'iphone|android|phone|\bios\b|duo|autofill'),
+    ('Desktop app and computers', r'desktop|\bmac\b|windows|linux|cua|computer use|chrome|private window|private badge'),
+    ('Inbox and messengers', r'inbox|email|slack|discord|telegram|whatsapp|messenger|reply to one|reply quote|^reply$'),
+    ('Passwords and logins', r'password|vault|passkey|login|sms_code|approval'),
+    ('Bots, tasks and to-dos', r'\bbots?\b|hire a bot|\btasks?\b|to-dos?\b|\bissues\b|step list|priority|archive|\bsessions?\b|runner|queued|send now|merge cards|undo'),
+    ('Server, network and updates', r'server|network|update|care|release channel|placement|heavy|restart|service|kit|nightly|memory|usage|connector|account|provider|antigravity|codex|claude|pairing|store'),
+]
+
+
+def tidy(text):
+    """Small fixes for public copy: no em or en dashes, US percent signs."""
+    text = re.sub(r'(\d)\s*[–—]\s*(\d)', r'\1 to \2', text)
+    text = re.sub(r'\s+[–—]\s+', ', ', text)
+    text = text.replace('–', '-').replace('—', ', ')
+    return re.sub(r'(\d) %', r'\1%', text)
+
+
+def split_items(md):
+    """Top-level list items (with their continuation lines) and the other lines of a note."""
+    items, rest, code = [], [], False
+    for line in md.split('\n'):
+        if line.strip().startswith('```'):
+            code = not code
+            rest.append(line)
+        elif not code and (m := re.match(r'^(?:[-*+]|\d+[.)])\s+(.*)$', line)):
+            items.append(m.group(1))
+        elif not code and items and re.match(r'^\s+\S', line) and (not rest or rest[-1] != ''):
+            items[-1] += ' ' + line.strip()
+        else:
+            rest.append(line)
+    return items, '\n'.join(rest).strip()
+
+
+def prefix(item):
+    return item.split(':', 1)[0] if ':' in item[:60] else ''
+
+
+def internal(item):
+    return bool(INTERNAL_PREFIX.search(prefix(item)) or INTERNAL_TEXT.search(item))
+
+
+def words(item):
+    body = re.sub(r'\(#\d+\)', '', item.split(':', 1)[1] if prefix(item) else item)
+    return set(re.findall(r'[a-z0-9]+', body.lower()))
+
+
+def refs(item):
+    return re.findall(r'#(\d+)', item)
+
+
+def curate(items):
+    """Drop internal items and the same change listed twice; returns (kept, left out)."""
+    kept, dropped = [], 0
+    own = {}
+    for it in items:
+        if m := re.search(r'\(#(\d+)\)\s*$', it):
+            own[m.group(1)] = it
+    for it in items:
+        if internal(it):
+            dropped += 1
+            continue
+        w = words(it)
+        twin = any(len(w) >= 5 and len(w & words(k)) / len(w | words(k)) >= 0.6 for k in kept)
+        r = refs(it)
+        follow = len(r) > 1 and r[0] in own and own[r[0]] is not it and own[r[0]] in kept
+        if twin or follow:
+            dropped += 1
+            continue
+        kept.append(it)
+    return kept, dropped
+
+
+def group_of(item):
+    if FIXISH.search(item):
+        return 'Fixes'
+    for hay in (prefix(item), item):
+        for name, rx in GROUPS:
+            if hay and re.search(rx, hay, re.I):
+                return name
+    return 'Look and feel'
+
+
+def notes_html(tag, md):
+    """(page HTML, feed HTML, number of items shown in all)."""
+    for rx, new in REWRITE:
+        md = rx.sub(new, md)
+    items, rest = split_items(tidy(md))
+    kept, dropped = curate(items)
+    rest_html, _ = markdown(rest, tag) if rest else ('', 0)
+    if len(kept) <= HIGHLIGHTS:
+        lst = ('<ul>\n' + '\n'.join(f'<li>{inline(i, tag)}</li>' for i in kept) + '\n</ul>') if kept else ''
+        out = '\n'.join(x for x in (lst, rest_html) if x)
+        return out, out, len(kept)
+    by_pr = {m.group(1): it for it in kept if (m := re.search(r'\(#(\d+)\)\s*$', it))}
+    top = [by_pr[str(n)] for n in PICKS.get(tag, []) if str(n) in by_pr]
+    if not top:
+        top = [i for i in kept if group_of(i) != 'Fixes'][:HIGHLIGHTS]
+    top = top[:HIGHLIGHTS]
+    hl = '<h4>Highlights</h4>\n<ul>\n' + '\n'.join(f'<li>{inline(i, tag)}</li>' for i in top) + '\n</ul>'
+    order = [g for g, _ in GROUPS] + ['Look and feel', 'Fixes']
+    groups = {g: [] for g in order}
+    for it in kept:
+        groups[group_of(it)].append(it)
+    body = '\n'.join(f'<h4>{g} ({len(groups[g])})</h4>\n<ul>\n' + '\n'.join(f'<li>{inline(i, tag)}</li>' for i in groups[g]) + '\n</ul>'
+                     for g in order if groups[g])
+    note = f'\n<p class="cl-builds">Tests, CI changes and duplicates are left out ({dropped}).</p>' if dropped else ''
+    more = f'<details class="cl-more"><summary>All {len(kept)} changes, by area</summary>\n{body}{note}\n</details>'
+    page_html = '\n'.join(x for x in (hl, rest_html, more) if x)
+    feed_html = '\n'.join(x for x in (hl, rest_html, f'<p><a href="{SITE}/changelog/#{html.escape(tag)}">All {len(kept)} changes</a></p>') if x)
+    return page_html, feed_html, len(kept)
+
+
 # ---- model ---------------------------------------------------------------------------------------------------------
 
 VER = re.compile(r'^v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$')
@@ -273,9 +403,10 @@ def build(rels):
     for r in versions:
         tag = r['tag_name']
         m = VER.match(tag)
-        notes, n = markdown(clean(tag, r.get('body')), tag)
+        notes, feed_notes, n = notes_html(tag, clean(tag, r.get('body')))
         entries.append(dict(tag=tag, version=tag[1:], beta=bool(r.get('prerelease') or m.group(4)), date=when(r),
-                            url=r['html_url'], notes=notes, items=n, minor=(int(m.group(1)), int(m.group(2)))))
+                            url=r['html_url'], notes=notes, feed_notes=feed_notes, items=n,
+                            minor=(int(m.group(1)), int(m.group(2)))))
     # Desktop builds go under the newest stable release of their minor version (else their own line).
     stable = {}
     for e in entries:
@@ -310,8 +441,6 @@ def relink(fragment):
 def entry_html(e):
     badge = ' <span class="cl-beta">Beta</span>' if e['beta'] else ''
     notes = e['notes'] or '<p>No release notes.</p>'
-    if e['items'] > FOLD:
-        notes = f'<details class="cl-more"><summary>All {e["items"]} changes</summary>\n{notes}\n</details>'
     builds = ''
     if e.get('builds'):
         links = ', '.join(f'<a href="{html.escape(b["html_url"])}">{html.escape(b["tag_name"][len("desktop-v"):])}</a>'
@@ -382,7 +511,7 @@ def feed(entries):
     <link>{SITE}/changelog/#{html.escape(e["tag"])}</link>
     <guid isPermaLink="false">{html.escape(APP)}@{html.escape(e["tag"])}</guid>
     <pubDate>{rfc(e["date"])}</pubDate>
-    <description>{html.escape(e["notes"] or "No release notes.")}</description>
+    <description>{html.escape(e["feed_notes"] or "No release notes.")}</description>
   </item>''')
     last = rfc(entries[0]['date']) if entries else rfc(datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc))
     return f'''<?xml version="1.0" encoding="UTF-8"?>

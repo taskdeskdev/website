@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taskdesk vs Devin | Taskdesk</title>
-<meta name="description" content="Taskdesk vs Devin: a self-hosted, open-source agent desk next to a hosted AI software engineer. Where each runs, models, pricing and when to pick which, with sources.">
+<meta name="description" content="Taskdesk vs Devin: self-hosted, open-source agents next to a hosted AI software engineer. Where each runs, models, pricing, with sources.">
 <link rel="canonical" href="https://taskdesk.dev/compare/taskdesk-vs-devin.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="Taskdesk vs Devin">
-<meta property="og:description" content="Taskdesk vs Devin: a self-hosted, open-source agent desk next to a hosted AI software engineer. Where each runs, models, pricing and when to pick which, with sources.">
+<meta property="og:description" content="Taskdesk vs Devin: self-hosted, open-source agents next to a hosted AI software engineer. Where each runs, models, pricing, with sources.">
 <meta property="og:url" content="https://taskdesk.dev/compare/taskdesk-vs-devin.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="twitter:card" content="summary">
@@ -27,18 +27,18 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Is Taskdesk a replacement for Devin?",
+   "name": "What does Taskdesk cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not always. Devin is the better fit when your work is mostly engineering tickets, you want a managed service with SSO and support, and you do not want to run a server. Taskdesk fits when you want agents on your own machine with the model subscriptions you already pay for, the code open, and work that also reaches into your browser, mail and other accounts."
+    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider."
    }
   },
   {
    "@type": "Question",
-   "name": "What does Taskdesk cost?",
+   "name": "What does it take to try Taskdesk?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size."
+    "text": "An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your Devin setup has to change."
    }
   }
  ]
@@ -74,10 +74,10 @@
     <tr><th scope="row">What it is</th><td>Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons.<sup><a href="#src-td">T</a></sup></td><td>An autonomous AI software engineer that writes, runs and tests code, with its own shell, IDE and browser.<sup><a href="#src-2">2</a></sup></td></tr>
     <tr><th scope="row">Where the agent runs</th><td>Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server.<sup><a href="#src-td">T</a></sup></td><td>Devin Cloud, hosted by Cognition. Enterprise can deploy in your own virtual private cloud (VPC).<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Models</th><td>Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next.<sup><a href="#src-td">T</a></sup></td><td>Frontier models from OpenAI, Anthropic, Google and others on Pro and up; limited models on Free.<sup><a href="#src-1">1</a></sup></td></tr>
-    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server, about $10 to $50 a month.<sup><a href="#src-td">T</a></sup></td><td>Free $0, Pro $20 a month, Max $200 a month, Teams $80 a month flat for up to 100 members, Enterprise custom.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.<sup><a href="#src-td">T</a></sup></td><td>Free $0, Pro $20 a month, Max $200 a month, Teams $80 a month flat for up to 100 members, Enterprise custom.<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Self-hosting</th><td>Yes, that is the only way it runs. There is no hosted Taskdesk service.<sup><a href="#src-td">T</a></sup></td><td>VPC deployment on the Enterprise plan.<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Open source</th><td>Yes, MIT license.<sup><a href="#src-td">T</a></sup></td><td>A commercial hosted product; no open-source license is listed.<sup><a href="#src-1">1</a></sup></td></tr>
-    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.<sup><a href="#src-td">T</a></sup></td><td>Web app, Slack and Teams threads, Linear and Jira tickets, an API and a CLI.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android, and chat on WhatsApp, Telegram, Slack, Discord or email.<sup><a href="#src-td">T</a></sup></td><td>Web app, Slack and Teams threads, Linear and Jira tickets, an API and a CLI.<sup><a href="#src-2">2</a></sup></td></tr>
     <tr><th scope="row">Beyond code</th><td>A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.<sup><a href="#src-td">T</a></sup></td><td>Focused on software engineering.<sup><a href="#src-2">2</a></sup></td></tr>
     </tbody>
     </table>
@@ -89,10 +89,10 @@
     <p class="cmp-pick"><b>Pick Devin</b> when your work is mostly engineering tickets, you want a managed service with SSO and support, and you do not want to run a server.</p>
     <p class="cmp-pick"><b>Pick Taskdesk</b> when you want agents on your own machine with the model subscriptions you already pay for, the code open, and work that also reaches into your browser, mail and other accounts.</p>
     <h2>Questions</h2>
-    <h3>Is Taskdesk a replacement for Devin?</h3>
-    <p>Not always. Devin is the better fit when your work is mostly engineering tickets, you want a managed service with SSO and support, and you do not want to run a server. Taskdesk fits when you want agents on your own machine with the model subscriptions you already pay for, the code open, and work that also reaches into your browser, mail and other accounts.</p>
     <h3>What does Taskdesk cost?</h3>
-    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size.</p>
+    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider.</p>
+    <h3>What does it take to try Taskdesk?</h3>
+    <p>An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your Devin setup has to change.</p>
     <h2>Sources</h2>
     <ol class="cmp-src">
       <li id="src-1"><a href="https://devin.ai/pricing">Devin pricing</a></li>
@@ -100,7 +100,7 @@
     </ol>
     <p id="src-td">T: the Taskdesk column is from the <a href="https://github.com/taskdeskdev/taskdesk#readme">Taskdesk README</a> on GitHub.</p>
     </article>
-    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we fix it.</p>
+    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we'll fix it.</p>
   </div>
 </main>
 <footer class="foot dk">

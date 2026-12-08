@@ -1,38 +1,38 @@
 # Taskdesk
 
-> Taskdesk runs background AI agents with your own tools, logins and connectors. They work until a task is done and bring you only what needs you. Self-hosted, any model (Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, local models), with web, desktop, iPhone and Android apps. Open source, MIT license.
+> Taskdesk runs Claude Code, Codex and other agents on your own server, with your own tools, logins and connectors. They work until a task is done and bring you only what needs you. Any engine (Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, local models), with web, desktop, iPhone and Android apps. Open source, MIT license.
 
 Source code: https://github.com/taskdeskdev/taskdesk
 
 ## Pages
 
-- [Taskdesk](https://taskdesk.dev/): Background AI agents with your tools, logins and connectors. Self-hosted, any model, web, desktop and phone apps.
+- [Taskdesk](https://taskdesk.dev/): Runs Claude Code, Codex and other agents on your own server, with your tools, logins and connectors. Web, desktop and phone apps.
 - [Bots](https://taskdesk.dev/bots.html): Standing agents with a job that does not end: a schedule, a level, a budget and a team.
 - [Bot templates](https://taskdesk.dev/bots/templates/): Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.
-- [Security & Updates Bot template](https://taskdesk.dev/bots/templates/security-updates.html): A Bot that keeps dependencies current and closes security alerts: its bot.md, schedule, gate and install steps.
-- [Apps](https://taskdesk.dev/mobile.html): The desktop, iPhone and Android apps.
-- [Your server](https://taskdesk.dev/deploy.html): Run Taskdesk on your own server, in one step.
+- [Security & Updates Bot template](https://taskdesk.dev/bots/templates/security-updates.html): A Bot that keeps dependencies current and opens a fix PR for every security alert: its bot.md, schedule, gate and install steps.
+- [Apps](https://taskdesk.dev/mobile.html): Taskdesk apps for iPhone, Android, Windows, Linux and Mac.
+- [Your server](https://taskdesk.dev/deploy.html): Run Taskdesk on your own server: about 15 minutes, most of it waiting.
 - [Security](https://taskdesk.dev/security.html): What Taskdesk protects, how, and the one thing it does not.
 - [Privacy](https://taskdesk.dev/privacy.html): What the app and this website collect: no telemetry in the app.
 - [Changelog](https://taskdesk.dev/changelog/): What changed in each Taskdesk release, newest first. RSS: https://taskdesk.dev/changelog/feed.xml
 - [Careers](https://taskdesk.dev/careers.html): Open roles at Taskdesk: fully remote, worldwide.
-- [Working Student, Software Engineering](https://taskdesk.dev/careers-working-student.html): Part-time role next to your studies, remote.
+- [Student Software Engineer (part-time)](https://taskdesk.dev/careers-student-software-engineer.html): Part-time role next to your studies, remote.
 - [Software Engineer](https://taskdesk.dev/careers-software-engineer.html): Full-time role, remote, worldwide.
 - [Open Source Developer Advocate](https://taskdesk.dev/careers-open-source-developer-advocate.html): Part-time role, remote, worldwide.
 
 ## Compare
 
-- [Compare](https://taskdesk.dev/compare/): Honest comparisons of Taskdesk with Devin, Codex cloud, Claude Code on the web, Cursor background agents, Manus and Conductor, with sources.
-- [Taskdesk vs Devin](https://taskdesk.dev/compare/taskdesk-vs-devin.html): A self-hosted, open-source agent desk next to a hosted AI software engineer. Where each runs, models, pricing and when to pick which, with sources.
+- [Compare](https://taskdesk.dev/compare/): Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor background agents, Manus and Conductor, with sources.
+- [Taskdesk vs Devin](https://taskdesk.dev/compare/taskdesk-vs-devin.html): Self-hosted, open-source agents next to a hosted AI software engineer. Where each runs, models, pricing, with sources.
 - [Taskdesk vs OpenAI Codex (cloud)](https://taskdesk.dev/compare/taskdesk-vs-openai-codex.html): Where they run, models, plans and self-hosting, and how Taskdesk can run Codex with your ChatGPT plan. With sources.
-- [Taskdesk vs Claude Code on the web](https://taskdesk.dev/compare/taskdesk-vs-claude-code-web.html): Where sessions run, plans, self-hosted environments, and how Taskdesk runs Claude Code on your own server. With sources.
-- [Taskdesk vs Cursor background agents](https://taskdesk.dev/compare/taskdesk-vs-cursor-background-agents.html): Isolated cloud VMs, models, plans and self-hosted machines, next to a self-hosted open-source agent desk. With sources.
-- [Taskdesk vs Manus](https://taskdesk.dev/compare/taskdesk-vs-manus.html): A general AI agent in a hosted sandbox next to a self-hosted, open-source agent desk. Where each runs, models, credits and when to pick which, with sources.
-- [Taskdesk vs Conductor](https://taskdesk.dev/compare/taskdesk-vs-conductor.html): Two ways to run Claude Code, Codex and other agents in parallel with your own subscriptions. Where they run, cloud, pricing and when to pick which, with sources.
+- [Taskdesk vs Claude Code on the web](https://taskdesk.dev/compare/taskdesk-vs-claude-code-web.html): Where sessions run, plans, self-hosted environments, and how Taskdesk runs Claude Code on your own server.
+- [Taskdesk vs Cursor background agents](https://taskdesk.dev/compare/taskdesk-vs-cursor-background-agents.html): Cloud VMs, models, plans and self-hosted machines, next to self-hosted Taskdesk.
+- [Taskdesk vs Manus](https://taskdesk.dev/compare/taskdesk-vs-manus.html): A general AI agent in a hosted sandbox next to self-hosted, open-source Taskdesk. Where each runs, models, credits, with sources.
+- [Taskdesk vs Conductor](https://taskdesk.dev/compare/taskdesk-vs-conductor.html): Two ways to run Claude Code, Codex and other agents in parallel with your own subscriptions. Where they run, cloud, pricing.
 
 ## Docs
 
-- [Run Taskdesk on your own server](https://taskdesk.dev/docs/self-host.md): Your own Taskdesk server in one step: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine, never on the public internet.
+- [Run Taskdesk on your own server](https://taskdesk.dev/docs/self-host.md): Your own Taskdesk server in about 15 minutes: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.
 - [Security model](https://taskdesk.dev/docs/security-model.md): What Taskdesk protects, what it does not, and what leaves your machine.
 - [Memory](https://taskdesk.dev/docs/memory.md): One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.
 - [The Inbox](https://taskdesk.dev/docs/inbox.md): One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.

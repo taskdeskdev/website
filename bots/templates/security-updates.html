@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Security &amp; Updates Bot template | Taskdesk</title>
-<meta name="description" content="A ready-made Taskdesk Bot that keeps your dependencies current and closes security alerts: the full bot.md, its schedule and gate, what it reports and how to hire it.">
+<meta name="description" content="A Taskdesk Bot that keeps dependencies current and opens a fix PR for every security alert: the full bot.md, its schedule, gate and reports.">
 <link rel="canonical" href="https://taskdesk.dev/bots/templates/security-updates.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="Security &amp; Updates: a Bot template">
-<meta property="og:description" content="A ready-made Taskdesk Bot that keeps your dependencies current and closes security alerts: the full bot.md, its schedule and gate, what it reports and how to hire it.">
+<meta property="og:description" content="A Taskdesk Bot that keeps dependencies current and opens a fix PR for every security alert: the full bot.md, its schedule, gate and reports.">
 <meta property="og:url" content="https://taskdesk.dev/bots/templates/security-updates.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
@@ -39,7 +39,7 @@
   <section class="phero slim dk" aria-label="Security and Updates">
     <div class="wrap">
       <a class="crumb" href="./">&larr; Bot templates</a>
-      <div class="tpl-head"><span class="f" data-face="security"></span><h1>Security &amp; Updates. <span>Patched before you notice.</span></h1></div>
+      <div class="tpl-head"><span class="f" data-face="security"></span><h1>Security &amp; Updates Bot: a small fix PR for every security alert, within a day</h1></div>
       <p class="lede">A Bot that keeps one repository safe and current. Every weekday morning it looks at new security alerts and outdated packages, opens small pull requests that fix them, and tells you only what needs a decision.</p>
       <div class="tpl-meta" aria-label="Its usual setup">
         <span>Level <b>1 &middot; Propose</b>, 2 once trusted</span>
@@ -54,7 +54,7 @@
   <section class="sec" id="does">
     <div class="wrap">
       <p class="kicker">What it does</p>
-      <h2 class="h2x">Small pull requests, <span>not a wall of alerts.</span></h2>
+      <h2 class="h2x">Small pull requests instead of a wall of alerts</h2>
       <p class="sec-lede">Scanners already tell you what is old. This Bot judges what matters for your project, fixes it in a pull request you can read in a minute, and stays quiet the rest of the time.</p>
       <div class="does">
         <div><h3>Does alone</h3><ul>
@@ -65,7 +65,7 @@
           <li>Watches for leaked secrets and expiring certificates</li>
         </ul></div>
         <div class="ask"><h3>Asks you</h3><ul>
-          <li>Every merge, at level 1</li>
+          <li>Leaves every merge to you (level 1)</li>
           <li>A reachable critical or high vulnerability, at once</li>
           <li>A major update that needs code changes</li>
           <li>A leaked secret or a certificate under 14 days</li>
@@ -83,7 +83,7 @@
   <section class="sec" id="botmd">
     <div class="wrap">
       <p class="kicker">The job description</p>
-      <h2 class="h2x">Its bot.md. <span>Copy it, change three lines.</span></h2>
+      <h2 class="h2x">Its bot.md: copy it, change three lines</h2>
       <p class="sec-lede">The Bot reads this file at every wake-up. Replace <code>your-org/your-repo</code>, the worktree path and the domains, and leave the rest as it is or make it yours.</p>
       <div class="tpl-files">
         <div class="file">
@@ -156,7 +156,7 @@ than a few weeks behind. Quiet when nothing is new.
   <section class="sec" id="schedule">
     <div class="wrap">
       <p class="kicker">Schedule</p>
-      <h2 class="h2x">Wakes every weekday. <span>Costs nothing on quiet days.</span></h2>
+      <h2 class="h2x">Wakes every weekday, no model call on quiet days</h2>
       <p class="sec-lede">One routine at <code>0 9 * * 1-5</code> (weekdays, 9:00 your time). A small shell check runs first: when there is no new alert and the week has not changed, the Bot stays asleep and no model is called.</p>
       <div class="tpl-files">
         <div>
@@ -200,7 +200,7 @@ echo "$now"</pre>
   <section class="sec dk" id="reports">
     <div class="wrap">
       <p class="kicker">What it reports</p>
-      <h2 class="h2x">Quiet by default. <span>Loud when it matters.</span></h2>
+      <h2 class="h2x">What it tells you</h2>
       <div class="rep">
         <div><span class="lbl">Most days</span><h3>Nothing</h3><p>No message. One line in its journal, which you can read any time.</p><div class="say">Tue 09:00 &middot; no new alerts, 2 PRs wait for CI</div></div>
         <div><span class="lbl">Routine work</span><h3>One line in its feed</h3><p>What it opened or fixed, with the link. No card, nothing to answer.</p><div class="say">Opened #128: 9 minor updates, CI green</div></div>
@@ -241,7 +241,7 @@ echo "$now"</pre>
           <p class="note2">It saves the file in its own folder and sets up the routine. You see it under Schedule in its panel.</p>
         </div></div>
         <div class="stp"><b>5</b><div>
-          <h3>Raise the level when it earned it</h3>
+          <h3>Raise the level once it has earned it</h3>
           <p>After a few weeks of good pull requests, open Bot settings (<kbd>&#8679;G</kbd>) and set level 2: it then merges its own patch and minor updates when every check is green. Taskdesk enforces the level, so a merge below level 2 is refused.</p>
         </div></div>
       </div>
@@ -264,7 +264,7 @@ echo "$now"</pre>
       <p>You decide. It does the rest.</p>
       <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
     </div>
-    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../../bots.html">Bots</a><a href="./">Bot templates</a><a href="../../mobile.html">Apps</a><a href="../../deploy.html">Your server</a><a href="../../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../../bots.html">Bots</a><a href="./">Bot templates</a><a href="../../mobile.html">Apps</a><a href="../../deploy.html">Your server</a><a href="../../compare/">Compare</a><a href="../../#install">Get started</a></nav>
     <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../../changelog/">Changelog</a><a href="../../docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../../careers.html">Careers</a></nav>
     <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../../security.html">Security</a><a href="../../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
     <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>

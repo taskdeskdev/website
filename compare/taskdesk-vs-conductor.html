@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taskdesk vs Conductor | Taskdesk</title>
-<meta name="description" content="Taskdesk vs Conductor: two ways to run Claude Code, Codex and other agents in parallel with your own subscriptions. Where they run, cloud, pricing and when to pick which, with sources.">
+<meta name="description" content="Taskdesk vs Conductor: two ways to run Claude Code, Codex and other agents in parallel with your own subscriptions. Where they run, cloud, pricing.">
 <link rel="canonical" href="https://taskdesk.dev/compare/taskdesk-vs-conductor.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="Taskdesk vs Conductor">
-<meta property="og:description" content="Taskdesk vs Conductor: two ways to run Claude Code, Codex and other agents in parallel with your own subscriptions. Where they run, cloud, pricing and when to pick which, with sources.">
+<meta property="og:description" content="Taskdesk vs Conductor: two ways to run Claude Code, Codex and other agents in parallel with your own subscriptions. Where they run, cloud, pricing.">
 <meta property="og:url" content="https://taskdesk.dev/compare/taskdesk-vs-conductor.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="twitter:card" content="summary">
@@ -27,18 +27,18 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Is Taskdesk a replacement for Conductor?",
+   "name": "What does Taskdesk cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not always. Conductor is the better fit when you code on a Mac, you want to run several coding agents side by side and review and merge their diffs quickly, and you do not need agents to work while the Mac is off (or you use their cloud). Taskdesk fits when you want agents that keep working on your own always-on server, answer their own routine questions, reach you on your phone or WhatsApp, and also work outside the repository."
+    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider."
    }
   },
   {
    "@type": "Question",
-   "name": "What does Taskdesk cost?",
+   "name": "What does it take to try Taskdesk?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size."
+    "text": "An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your Conductor setup has to change."
    }
   }
  ]
@@ -74,10 +74,10 @@
     <tr><th scope="row">What it is</th><td>Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons.<sup><a href="#src-td">T</a></sup></td><td>A Mac app that runs Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity in parallel. Each task gets its own workspace, branch, terminal, diff and review path.<sup><a href="#src-2">2</a></sup></td></tr>
     <tr><th scope="row">Where the agent runs</th><td>Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server.<sup><a href="#src-td">T</a></sup></td><td>Your Mac; local sessions end when you close the app or shut down the Mac. Cloud workspaces run in Vercel sandboxes (us-east-1).<sup><a href="#src-3">3</a></sup><sup><a href="#src-4">4</a></sup></td></tr>
     <tr><th scope="row">Models</th><td>Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next.<sup><a href="#src-td">T</a></sup></td><td>The agents above, with your own subscriptions or API keys.<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup></td></tr>
-    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server, about $10 to $50 a month.<sup><a href="#src-td">T</a></sup></td><td>Cloud workspaces are on Pro, Teams and Enterprise plans, with no extra fee for cloud compute for now. The official site lists no plan prices we could cite.<sup><a href="#src-4">4</a></sup></td></tr>
+    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.<sup><a href="#src-td">T</a></sup></td><td>Cloud workspaces are on Pro, Teams and Enterprise plans, with no extra fee for cloud compute for now. The official site lists no plan prices we could cite.<sup><a href="#src-4">4</a></sup></td></tr>
     <tr><th scope="row">Self-hosting</th><td>Yes, that is the only way it runs. There is no hosted Taskdesk service.<sup><a href="#src-td">T</a></sup></td><td>Local workspaces run on your Mac. No self-hosted server is described.<sup><a href="#src-3">3</a></sup></td></tr>
     <tr><th scope="row">Open source</th><td>Yes, MIT license.<sup><a href="#src-td">T</a></sup></td><td>A commercial product from Meta; no open-source license is listed.<sup><a href="#src-1">1</a></sup></td></tr>
-    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.<sup><a href="#src-td">T</a></sup></td><td>macOS app, iOS app and the Conductor API.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android, and chat on WhatsApp, Telegram, Slack, Discord or email.<sup><a href="#src-td">T</a></sup></td><td>macOS app, iOS app and the Conductor API.<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Beyond code</th><td>A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.<sup><a href="#src-td">T</a></sup></td><td>Focused on code. Cloud workspaces support GitHub repositories only.<sup><a href="#src-4">4</a></sup></td></tr>
     </tbody>
     </table>
@@ -89,10 +89,10 @@
     <p class="cmp-pick"><b>Pick Conductor</b> when you code on a Mac, you want to run several coding agents side by side and review and merge their diffs quickly, and you do not need agents to work while the Mac is off (or you use their cloud).</p>
     <p class="cmp-pick"><b>Pick Taskdesk</b> when you want agents that keep working on your own always-on server, answer their own routine questions, reach you on your phone or WhatsApp, and also work outside the repository.</p>
     <h2>Questions</h2>
-    <h3>Is Taskdesk a replacement for Conductor?</h3>
-    <p>Not always. Conductor is the better fit when you code on a Mac, you want to run several coding agents side by side and review and merge their diffs quickly, and you do not need agents to work while the Mac is off (or you use their cloud). Taskdesk fits when you want agents that keep working on your own always-on server, answer their own routine questions, reach you on your phone or WhatsApp, and also work outside the repository.</p>
     <h3>What does Taskdesk cost?</h3>
-    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size.</p>
+    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider.</p>
+    <h3>What does it take to try Taskdesk?</h3>
+    <p>An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your Conductor setup has to change.</p>
     <h2>Sources</h2>
     <ol class="cmp-src">
       <li id="src-1"><a href="https://www.conductor.build/">Conductor</a></li>
@@ -102,7 +102,7 @@
     </ol>
     <p id="src-td">T: the Taskdesk column is from the <a href="https://github.com/taskdeskdev/taskdesk#readme">Taskdesk README</a> on GitHub.</p>
     </article>
-    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we fix it.</p>
+    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we'll fix it.</p>
   </div>
 </main>
 <footer class="foot dk">

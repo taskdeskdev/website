@@ -110,7 +110,7 @@
 .hb dd { margin: 2px 0 0; color: var(--muted); }
 .hb .wk { margin-top: auto; padding-top: 16px; }
 .hb .wk div { padding: 10px 12px; border-radius: 10px; background: var(--hover); font-size: 13px; color: var(--ink); }
-.hb .wk div::before { content: "Last week  "; font: 500 11px var(--mono); letter-spacing: .04em; color: var(--muted); }
+.hb .wk div::before { content: "Example week  "; font: 500 11px var(--mono); letter-spacing: .04em; color: var(--muted); }
 .hb-foot { margin-top: 14px; display: flex; align-items: center; gap: 8px; }
 .hb-foot .lvl { font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 8px; }
 .hb-foot .r-tools { margin-left: auto; }

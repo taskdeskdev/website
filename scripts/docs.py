@@ -15,20 +15,27 @@ root = pathlib.Path(__file__).resolve().parent.parent
 
 # The site's own pages, for sitemap.xml and llms.txt: path, title, one line.
 PAGES = [
-    ('', 'Taskdesk', 'Background AI agents with your tools, logins and connectors. Self-hosted, any model, web, desktop and phone apps.'),
+    ('', 'Taskdesk', 'Runs Claude Code, Codex and other agents on your own server, with your tools, logins and connectors. Web, desktop and phone apps.'),
     ('bots.html', 'Bots', 'Standing agents with a job that does not end: a schedule, a level, a budget and a team.'),
     ('bots/templates/', 'Bot templates', 'Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.'),
-    ('bots/templates/security-updates.html', 'Security & Updates Bot template', 'A Bot that keeps dependencies current and closes security alerts: its bot.md, schedule, gate and install steps.'),
-    ('mobile.html', 'Apps', 'The desktop, iPhone and Android apps.'),
-    ('deploy.html', 'Your server', 'Run Taskdesk on your own server, in one step.'),
+    ('bots/templates/security-updates.html', 'Security & Updates Bot template', 'A Bot that keeps dependencies current and opens a fix PR for every security alert: its bot.md, schedule, gate and install steps.'),
+    ('mobile.html', 'Apps', 'Taskdesk apps for iPhone, Android, Windows, Linux and Mac.'),
+    ('deploy.html', 'Your server', 'Run Taskdesk on your own server: about 15 minutes, most of it waiting.'),
     ('security.html', 'Security', 'What Taskdesk protects, how, and the one thing it does not.'),
     ('privacy.html', 'Privacy', 'What the app and this website collect: no telemetry in the app.'),
     ('changelog/', 'Changelog', 'What changed in each Taskdesk release, newest first. RSS: https://taskdesk.dev/changelog/feed.xml'),
     ('careers.html', 'Careers', 'Open roles at Taskdesk: fully remote, worldwide.'),
-    ('careers-working-student.html', 'Working Student, Software Engineering', 'Part-time role next to your studies, remote.'),
+    ('careers-student-software-engineer.html', 'Student Software Engineer (part-time)', 'Part-time role next to your studies, remote.'),
     ('careers-software-engineer.html', 'Software Engineer', 'Full-time role, remote, worldwide.'),
     ('careers-open-source-developer-advocate.html', 'Open Source Developer Advocate', 'Part-time role, remote, worldwide.'),
 ]
+
+# Docs that are for maintainers and advanced setups, not for a new user: the hub lists them in their own group.
+# The hub's order: first steps first. Pages not named here follow in the order of docs-published.txt.
+ORDER = ['overview', 'self-host', 'mesh', 'security-model', 'passwords', 'inbox', 'messengers', 'whatsapp', 'memory',
+         'todos', 'care', 'support', 'contributing', 'connectors', 'connector-gateway', 'accounts', 'chrome',
+         'coordinator', 'leftovers']
+ADVANCED = {'contributing', 'connectors', 'connector-gateway', 'accounts', 'coordinator', 'chrome', 'leftovers'}
 
 # The comparison pages (scripts/compare.py keeps their list).
 sys.dont_write_bytecode = True
@@ -176,13 +183,19 @@ def main():
             f.unlink()
             print('removed', f.name)
 
-    items = '\n'.join(
-        f'      <li><a href="{e["slug"]}.html"><b>{html.escape(e["title"])}</b><span>{html.escape(e["desc"])}</span></a></li>'
-        for e in entries)
+    def items(group):
+        return '\n'.join(
+            f'      <li><a href="{e["slug"]}.html"><b>{html.escape(e["title"])}</b><span>{html.escape(e["desc"])}</span></a></li>'
+            for e in sorted(entries, key=lambda e: ORDER.index(e['slug']) if e['slug'] in ORDER else len(ORDER))
+            if (e['slug'] in ADVANCED) == group)
     hub = (f'    <h1>Taskdesk docs</h1>\n'
-           f'    <p class="lede">How to install, run and use Taskdesk. More pages come step by step; everything else is in '
+           f'    <p class="lede">How to install, run and use Taskdesk. We\'re adding pages. Until then, the rest is in '
            f'<a href="{REPO}/tree/master/docs">the docs folder on GitHub</a>. For agents: <a href="../llms.txt">llms.txt</a>.</p>\n'
-           f'    <ul class="doc-list">\n{items}\n    </ul>')
+           f'    <h2>Guides</h2>\n'
+           f'    <ul class="doc-list">\n{items(False)}\n    </ul>\n'
+           f'    <h2>For maintainers and advanced setups</h2>\n'
+           f'    <p>Contributing, connector internals and the tools we use to build Taskdesk with Claude Code.</p>\n'
+           f'    <ul class="doc-list">\n{items(True)}\n    </ul>')
     (out / 'index.html').write_text(page('Docs', 'Taskdesk documentation: install on your own server, Bots, memory, messengers, security and more.', 'docs/', hub, 'docs'))
 
     today = datetime.date.today().isoformat()
@@ -193,9 +206,10 @@ def main():
     (root / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
 
     llms = ['# Taskdesk', '',
-            '> Taskdesk runs background AI agents with your own tools, logins and connectors. They work until a task is done '
-            'and bring you only what needs you. Self-hosted, any model (Claude Code, OpenAI Codex, Google Antigravity, '
-            'OpenRouter, local models), with web, desktop, iPhone and Android apps. Open source, MIT license.', '',
+            '> Taskdesk runs Claude Code, Codex and other agents on your own server, with your own tools, logins and '
+            'connectors. They work until a task is done and bring you only what needs you. Any engine (Claude Code, OpenAI '
+            'Codex, Google Antigravity, OpenRouter, local models), with web, desktop, iPhone and Android apps. Open source, '
+            'MIT license.', '',
             f'Source code: {REPO}', '', '## Pages', '']
     llms += [f'- [{t}]({SITE}/{p}): {d}' for p, t, d in PAGES]
     llms += ['', '## Compare', '']
