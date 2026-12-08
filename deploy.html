@@ -36,7 +36,7 @@
         <h1>Agents that work <span>while your laptop sleeps.</span></h1>
         <p class="lede">One Ubuntu machine at any cloud, about 15 minutes, most of it waiting. It brings its own private network: no Tailscale or other account, no VPN, and nothing of it on the public internet.</p>
         <div class="cta"><a class="btn btn-primary btn-lg" href="#steps">Set it up</a><a class="btn btn-ghost btn-lg" href="#ssh">I have a server</a></div>
-        <p class="fine3">Open source, MIT · From about €6 a month at the cloud · Your data stays on it</p>
+        <p class="fine3">Open source, MIT · From about $24 a month at the cloud · Your data stays on it</p>
       </div>
       <div class="term" aria-hidden="true">
         <div class="term-bar"><i></i><i></i><i></i></div>
@@ -94,14 +94,14 @@ runcmd:
             </div>
             <div class="hosts">
               <a class="host" href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a>
-              <a class="host" href="https://console.hetzner.cloud/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
-              <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
-              <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Linode</a>
               <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
+              <a class="host" href="https://console.cloud.google.com/compute/instancesAdd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#googlecloud"/></svg>Google Cloud</a>
+              <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
+              <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Akamai (Linode)</a>
             </div>
-            <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · Hetzner › Cloud config (CX33 or CPX31) · Vultr › Cloud-init user data · Linode › Add user data (Linode 8 GB) · AWS › Advanced details › User data (<code>t3.large</code>).</p>
+            <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · AWS EC2 › Advanced details › User data (<code>t3.large</code>) · Google Cloud › Advanced › Management › Metadata, key <code>user-data</code> (<code>e2-standard-4</code>) · Vultr › Cloud-init user data · Akamai (Linode) › Add user data (Linode 8 GB).</p>
           </div>
-          <p class="note2">Either way: a provider firewall in front of the machine (AWS security groups, Hetzner's cloud firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.</p>
+          <p class="note2">Either way: a provider firewall in front of the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.</p>
         </div></div>
         <div class="stp"><b>3</b><div>
           <h3>Connect the app with your join code</h3>
@@ -133,7 +133,7 @@ runcmd:
       <div class="kicker">Questions</div>
       <h2 class="h2x">Before you start.</h2>
       <div class="faq">
-        <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. You pay the cloud for the machine (4 vCPU and 8 GB: about €6 a month at Hetzner, $48 at DigitalOcean) and your model provider as usual, for example your Claude subscription.</p></details>
+        <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. You pay the cloud for the machine (4 vCPU and 8 GB: about $48 a month at DigitalOcean or Akamai; 2 vCPU and 4 GB, the minimum, from about $24) and your model provider as usual, for example your Claude subscription.</p></details>
         <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the web UI and the API are never on the public internet: only devices that joined the server's own network with a code reach it. The server runs that network itself; there is no Taskdesk service or account in between.</p></details>
         <details><summary>Already on Tailscale?</summary><p>The server can live on your tailnet instead: add <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> (a pre-approved key) to the user data's env lines. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#with-tailscale-instead">How</a></p></details>
         <details><summary>Can I run it on my computer instead?</summary><p>Yes, on a Mac today, with one command (the desktop app for Windows and Linux connects to a server). Agents then stop while it sleeps. You can add a server later and keep both. <a href="./#install">Get started</a></p></details>
