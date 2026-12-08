@@ -3,7 +3,7 @@
 
 /* Hero: the AI asks, you type, faster and faster, until the line. A click replays it. */
 .hero2 { position: relative; min-height: calc(100svh - var(--top-h) - 33px); display: grid; place-items: center; overflow: hidden; padding: 40px 20px 14vh; cursor: pointer; }
-.hero2 .stage { width: 100%; max-width: 1160px; display: grid; justify-items: center; text-align: center; transition: opacity .35s var(--ease); }
+.hero2 .stage { width: 100%; max-width: 1160px; display: grid; justify-items: center; text-align: center; transition: opacity .25s var(--ease); }
 .hero2 .hist { display: grid; gap: 8px; justify-items: center; margin-bottom: 26px; min-height: 108px; align-content: end; }
 .hero2 .hist div { font-size: clamp(17px, 1.8vw, 22px); color: #5c5650; white-space: nowrap; letter-spacing: -0.01em; }
 .hero2 .hist div b { color: #7a726b; font-weight: 500; }
@@ -13,20 +13,20 @@
 .hero2 .a .me { font: 400 max(17px, .2em) var(--mono); color: var(--dk-faint); letter-spacing: -0.02em; position: absolute; right: calc(100% + .6em); top: 50%; transform: translateY(-50%); white-space: nowrap; }
 .caret::after { content: ""; display: inline-block; width: .06em; height: .9em; background: currentColor; margin-left: .05em; vertical-align: -.08em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.hero2 .payoff { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 40px 20px 72px; opacity: 0; pointer-events: none; transition: opacity .6s var(--ease); }
+.hero2 .payoff { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 40px 20px 72px; opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
 .hero2 .payoff > div { max-width: 980px; }
-.hero2 h1 { font-size: clamp(44px, 6.8vw, 104px); line-height: .96; letter-spacing: -0.055em; transform: translateY(14px); transition: transform .8s var(--ease); }
+.hero2 h1 { font-size: clamp(44px, 6.8vw, 104px); line-height: .96; letter-spacing: -0.055em; transform: translateY(14px); transition: transform .5s var(--ease); }
 .hero2 .sign { margin-top: 26px; font-size: clamp(20px, 2vw, 26px); display: inline-flex; gap: 12px; align-items: center; letter-spacing: -0.02em; }
 .hero2 .sign i { width: 10px; height: 10px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 5px rgb(74 222 128 / .15); flex: none; }
 .hero2 .lede { margin: 22px auto 0; max-width: 620px; font-size: clamp(17px, 1.5vw, 19px); color: var(--dk-muted); }
 .hero2 .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
-.hero2 .sign, .hero2 .lede, .hero2 .cta, .hero2 .fine2 { opacity: 0; transition: opacity .6s; }
+.hero2 .sign, .hero2 .lede, .hero2 .cta, .hero2 .fine2 { opacity: 0; transition: opacity .4s; }
 .hero2.end { cursor: auto; }
 .hero2.end .payoff { opacity: 1; pointer-events: auto; }
 .hero2.end h1 { transform: none; }
-.hero2.end .sign { opacity: 1; transition-delay: .45s; }
-.hero2.end .lede { opacity: 1; transition-delay: .75s; }
-.hero2.end .cta, .hero2.end .fine2 { opacity: 1; transition-delay: .95s; }
+.hero2.end .sign { opacity: 1; transition-delay: .2s; }
+.hero2.end .lede { opacity: 1; transition-delay: .32s; }
+.hero2.end .cta, .hero2.end .fine2 { opacity: 1; transition-delay: .45s; }
 .hero2.end .stage { opacity: 0; }
 .hero2 .fine2 { margin-top: 18px; font-size: var(--fs-small); color: var(--dk-faint); }
 .hero2 .foot { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; font: 15px var(--mono); color: var(--dk-faint); }
