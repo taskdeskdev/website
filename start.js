@@ -1,10 +1,9 @@
 // Get started on the home page: the one download button for the visitor's own system, the other systems below,
-// and the "Set up with my AI agent" prompt. The prompt text lives only here (SETUP_PROMPT).
+// and the "Set up with my AI agent" prompt. The prompt text lives only here (SETUP_PROMPT), word for word as in the app's docs/AGENTS-SETUP.md.
 (function () {
-  var SETUP_PROMPT = 'Set up Taskdesk for me: follow https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md step by step. ' +
-    'Install the Taskdesk desktop app for my computer first, open it, and let me connect my AI model account in its welcome tour ' +
-    '(I type keys myself, never into this chat). Then stop: the rest of the setup happens inside Taskdesk with its own setup agent. ' +
-    'Do every step you can yourself; stop only for my sign-ins, my keys and taps on my devices.';
+  var SETUP_PROMPT = 'Set up Taskdesk for me: follow https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md step by step.\n' +
+    'Do every step you can yourself. Use saved logins or credentials when available. Ask me only for sign-ins or approvals that need me. ' +
+    'Never ask me to put a key or password in this chat.';
 
   var BASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
   var R = 'https://github.com/taskdeskdev/taskdesk/releases/download/desktop/';
