@@ -11,9 +11,8 @@ POSTED = '2026-12-09'
 VALID = '2027-03-31'
 root = pathlib.Path(__file__).resolve().parent.parent
 
-CONTRACT = ('Employment everywhere. In Germany you are employed directly by Sauerbier & Gutberlet GmbH, the company '
-            'behind Taskdesk. In every other country you get a local employment contract through an employer of record, '
-            'with the same pay, paid holidays and local benefits. Fully remote, flexible hours, no fixed core times.')
+CONTRACT = ('Fully remote, fully employed. Wherever you live, in the US or anywhere else, you get a real employment '
+            'contract in your country, with the same pay, paid time off and local benefits. Flexible hours, no fixed core times.')
 
 PR_NOTE = ('Optional, but it says more than a CV: send a pull request to <a href="' + REPO + '">Taskdesk on GitHub</a> '
            'in addition to your CV. Pick an open issue or fix something that bothers you. It also moves the open-source '
@@ -21,8 +20,8 @@ PR_NOTE = ('Optional, but it says more than a CV: send a pull request to <a href
 
 ROLES = [
     dict(slug='working-student', title='Working Student, Software Engineering', type='PART_TIME',
-         hours='15 to 20 hours a week, more in semester breaks', pay='EUR 20 to 25 per hour',
-         pay_min=20, pay_max=25, unit='HOUR',
+         hours='15 to 20 hours a week, more in semester breaks', pay='$22 to $27 an hour',
+         pay_min=22, pay_max=27, unit='HOUR',
          short='Work on a real open-source product next to your studies: server, web app, desktop and phone apps.',
          about='You build features and fix bugs across Taskdesk while you study. You pick up issues from the tracker, '
                'ship them as pull requests, and see them in the hands of users within days.',
@@ -36,8 +35,8 @@ ROLES = [
                'Good written English'],
          nice=['Experience with Node.js, React or Electron', 'Open-source contributions', 'Swift or Kotlin']),
     dict(slug='software-engineer', title='Software Engineer', type='FULL_TIME',
-         hours='Full-time', pay='EUR 65,000 to 85,000 a year, depending on experience',
-         pay_min=65000, pay_max=85000, unit='YEAR',
+         hours='Full-time, 40 hours a week', pay='$76,000 to $98,000 a year, depending on experience',
+         pay_min=76000, pay_max=98000, unit='YEAR',
          short='Own large parts of Taskdesk end to end: server, apps, integrations and the way agents run.',
          about='You own whole areas of Taskdesk: from the server that runs the agents to the apps people use to '
                'answer them. Small team, short paths, and your work is public on GitHub.',
@@ -53,8 +52,8 @@ ROLES = [
          nice=['Electron, Swift or Kotlin', 'Systems work: systemd, networking, Tailscale or WireGuard',
                'Maintainer experience in open source']),
     dict(slug='open-source-developer-advocate', title='Open Source Developer Advocate (part-time)', type='PART_TIME',
-         hours='About 20 hours a week', pay='EUR 30 to 40 per hour',
-         pay_min=30, pay_max=40, unit='HOUR',
+         hours='15 to 20 hours a week', pay='$38 to $54 an hour',
+         pay_min=38, pay_max=54, unit='HOUR',
          short='Be the first person developers and self-hosters meet: docs, examples, GitHub and community.',
          about='You make Taskdesk easy to start with and pleasant to contribute to. You write, you build small examples, '
                'and you are around where developers ask questions.',
@@ -124,8 +123,8 @@ def jobposting(r):
         'hiringOrganization': {'@type': 'Organization', 'name': 'Taskdesk', 'legalName': COMPANY,
                                'sameAs': REPO, 'url': SITE, 'logo': f'{SITE}/icon.png'},
         'jobLocationType': 'TELECOMMUTE',
-        'applicantLocationRequirements': {'@type': 'Country', 'name': 'Worldwide'},
-        'baseSalary': {'@type': 'MonetaryAmount', 'currency': 'EUR',
+        'applicantLocationRequirements': [{'@type': 'Country', 'name': c} for c in ('US', 'CA', 'GB', 'IE', 'DE', 'NL', 'FR', 'ES', 'PL', 'PT', 'IN', 'BR', 'MX', 'AU')],
+        'baseSalary': {'@type': 'MonetaryAmount', 'currency': 'USD',
                        'value': {'@type': 'QuantitativeValue', 'minValue': r['pay_min'], 'maxValue': r['pay_max'],
                                  'unitText': r['unit']}},
         'directApply': True,
@@ -139,7 +138,7 @@ def role_body(r):
     <h1>{html.escape(r["title"])}</h1>
     <p class="lede">{r["short"]}</p>
     <table><tbody>
-    <tr><th>Where</th><td>Fully remote, worldwide. English is the team language.</td></tr>
+    <tr><th>Where</th><td>Fully remote: the US or anywhere in the world. English only.</td></tr>
     <tr><th>Hours</th><td>{r["hours"]}</td></tr>
     <tr><th>Pay</th><td>{r["pay"]}</td></tr>
     <tr><th>Contract</th><td>{CONTRACT}</td></tr>
@@ -167,21 +166,21 @@ def about_taskdesk():
 def main():
     for r in ROLES:
         (root / f'careers-{r["slug"]}.html').write_text(page(
-            f'careers-{r["slug"]}.html', r['title'], f'{r["short"]} Fully remote, worldwide. {r["pay"]}.',
+            f'careers-{r["slug"]}.html', r['title'], f'{r["short"]} Fully remote, US or worldwide. {r["pay"]}.',
             role_body(r), jobposting(r)))
     items = '\n'.join(
         f'      <li><a href="careers-{r["slug"]}.html"><b>{html.escape(r["title"])}</b>'
-        f'<span>{r["hours"]} · {r["pay"]} · remote, worldwide</span></a></li>' for r in ROLES)
+        f'<span>{r["hours"]} · {r["pay"]} · remote, US or worldwide</span></a></li>' for r in ROLES)
     hub = f'''    <h1>Work on Taskdesk</h1>
     <div class="lede">{about_taskdesk()}</div>
-    <p style="margin-top:20px">We are a small team. Everyone works fully remote, from any country, with flexible hours and no fixed core times. {CONTRACT.split(". ", 1)[1].rsplit(" Fully remote", 1)[0]}</p>
+    <p style="margin-top:20px">We are a small team and we hire people who ship. {CONTRACT}</p>
     <ul class="doc-list">
 {items}
     </ul>
     <h2>How we hire</h2>
     <p>Email your CV to <a href="mailto:{APPLY}">{APPLY}</a>. {PR_NOTE}</p>'''
     (root / 'careers.html').write_text(page('careers.html', 'Careers',
-        'Open roles at Taskdesk: working student, software engineer, open source developer advocate. Fully remote, worldwide.', hub))
+        'Open roles at Taskdesk: working student, software engineer, open source developer advocate. Fully remote, US or worldwide.', hub))
 
     # jobs.xml: the common XML feed format job search sites read (Indeed-style).
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')
@@ -195,8 +194,8 @@ def main():
     <url><![CDATA[{SITE}/careers-{r["slug"]}.html]]></url>
     <company><![CDATA[Taskdesk]]></company>
     <city><![CDATA[Remote]]></city>
-    <country><![CDATA[Worldwide]]></country>
-    <remotetype><![CDATA[Fully remote]]></remotetype>
+    <country><![CDATA[US]]></country>
+    <remotetype><![CDATA[Fully remote, US or worldwide]]></remotetype>
     <email><![CDATA[{APPLY}]]></email>
     <description><![CDATA[{desc}]]></description>
     <salary><![CDATA[{r["pay"]}]]></salary>
