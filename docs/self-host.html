@@ -70,7 +70,7 @@ runcmd:
   - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']
 </code></pre>
 <p>Most providers take it in a "user data" or "cloud-init" field. Where the field wants a shell script instead (or
-when in doubt: cloud-init runs one too), paste <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">deploy/user-data.sh</a>:</p>
+when in doubt: cloud-init runs one too), paste this script:</p>
 <pre><code class="language-bash">#!/bin/bash
 set -eu
 export TASKDESK_NETWORK=mesh
@@ -130,13 +130,13 @@ curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
 </tr>
 <tr>
 <td>UpCloud</td>
-<td><a href="https://hub.upcloud.com/">Hub</a> → Deploy a server → Initialization script (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">user-data.sh</a>)</td>
+<td><a href="https://hub.upcloud.com/">Hub</a> → Deploy a server → Initialization script (the script above)</td>
 <td>4 vCPU, 8 GB</td>
 <td>check UpCloud</td>
 </tr>
 <tr>
 <td>AWS Lightsail</td>
-<td><a href="https://lightsail.aws.amazon.com/">Create instance</a> → Linux, OS Only, Ubuntu 24.04 → Add launch script (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">user-data.sh</a>)</td>
+<td><a href="https://lightsail.aws.amazon.com/">Create instance</a> → Linux, OS Only, Ubuntu 24.04 → Add launch script (the script above)</td>
 <td>2 vCPU, 4 GB at least</td>
 <td>from $24 / month</td>
 </tr>
@@ -155,7 +155,6 @@ curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
 </tbody>
 </table>
 <p>Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month.</p>
-<p>One-click listings in provider marketplaces (DigitalOcean, Vultr, Akamai, Hetzner) and why others are not possible: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/marketplace/README.md">deploy/marketplace/README.md</a>.</p>
 <p><strong>Without a user data field</strong> (Hostinger VPS, Contabo, IONOS VPS, netcup, Strato, any VPS with Ubuntu 24.04): create
 the server with Ubuntu 24.04, open its terminal (Hostinger: hPanel → VPS → your server → Browser terminal; elsewhere
 the provider's web console or <code>ssh root@&lt;the IP&gt;</code>) and paste the one line from
@@ -287,6 +286,7 @@ the timer off.</p>
     <div class="f-brand">
       <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
       <p>You decide. It does the rest.</p>
+      <nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav>
     </div>
     <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
     <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>

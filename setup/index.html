@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Watch your server set itself up | Taskdesk</title>
+<meta name="description" content="Follow the install of your new Taskdesk server, check its firewall, and join it with the code it makes. No SSH needed.">
+<meta name="robots" content="noindex">
+<!-- The setup token is only in the address's fragment (after #), which the browser never sends to any server; the page
+     reads it, keeps it in this tab and takes it out of the address. No analytics on this page. -->
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html" aria-current="page">Your server</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="su">
+  <div class="wrap su-wrap">
+    <span class="kick"><i></i>Your server</span>
+    <h1 id="su-title">Watch your server set itself up</h1>
+    <p class="su-body" id="su-body">This page shows the install of a new Taskdesk server, live, and its join code at the end.</p>
+
+    <div id="su-ask" class="su-card" hidden>
+      <h2>A new server, without SSH</h2>
+      <p>Make a setup token in this browser (it is made here and never sent anywhere), paste the user data with it into your cloud provider, and this page shows the install live and the join code at the end.</p>
+      <p><button class="btn btn-primary" type="button" id="su-make">Make a setup token</button></p>
+      <h2>Already have one?</h2>
+      <p>Paste the setup token (<code>tdc1_…</code>) or the watch link you got when you made it.</p>
+      <form id="su-form" class="su-row"><input id="su-token" placeholder="tdc1_… or https://taskdesk.dev/setup/#tdc1_…" spellcheck="false" autocomplete="off" aria-label="Setup token"><button class="btn" type="submit">Watch</button></form>
+      <p class="su-err" id="su-ask-err" hidden></p>
+    </div>
+
+    <div id="su-watch" hidden>
+      <p class="su-err" id="su-err" hidden></p>
+      <div class="su-card su-join" id="su-join" hidden>
+        <h2>Your join code</h2>
+        <div class="su-joingrid">
+          <div class="su-qr" id="su-qr" aria-label="QR code of the join code for the phone app"></div>
+          <div>
+            <p>For the server <b id="su-host"></b>: scan the QR code with the phone app, or open it in the desktop app. It works once, for one device. <span id="su-until"></span></p>
+            <div class="su-row su-btns"><a class="btn btn-primary" id="su-open" href="#">Open in the desktop app</a><button class="btn btn-ghost" type="button" id="su-copy">Copy the code</button></div>
+            <code class="su-code" id="su-code"></code>
+          </div>
+        </div>
+      </div>
+      <ol class="su-steps" id="su-steps"></ol>
+      <p class="su-srv" id="su-srv"></p>
+      <div class="su-card" id="su-fw" hidden>
+        <h2>Reachable from the internet</h2>
+        <p class="su-chk"><span id="su-tcp">443/tcp (network and certificate)</span><span id="su-udp">3478/udp (direct connections)</span></p>
+        <div id="su-fix" hidden><p id="su-fixhead"></p><p class="su-fixtext" id="su-fixtext"></p></div>
+      </div>
+      <details class="su-card" id="su-logbox" hidden><summary>What the server logged</summary><pre id="su-log"></pre></details>
+      <details class="su-card" id="su-ud"><summary>User data for your new server</summary>
+        <p>Create the machine with Ubuntu 24.04 (4 vCPU and 8 GB; 2 vCPU and 4 GB work too) and paste this where your provider takes user data.</p>
+        <div class="su-tabs"><button type="button" class="btn btn-sm" id="su-tcloud" aria-pressed="true">cloud-config</button><button type="button" class="btn btn-sm btn-ghost" id="su-tbash" aria-pressed="false">Script</button></div>
+        <div class="copy-box"><code id="su-udtext"></code><button class="copy-btn" type="button" data-copy="#su-udtext">Copy</button></div>
+        <p class="su-hint" id="su-hint-cloud">Where it goes: DigitalOcean › Advanced options › Add initialization scripts · Hetzner › Cloud config · Vultr › Cloud-init user data · Akamai (Linode) › Add user data · Scaleway › Cloud-init · OVHcloud Public Cloud › Post-installation script · IONOS Cloud › the volume › Cloud-Init user data · AWS EC2 › Advanced details › User data · Google Cloud › Management › Metadata, key <code>user-data</code>. A field that takes only a script: the Script tab.</p>
+        <p class="su-hint" id="su-hint-bash" hidden>Where it goes: UpCloud › Initialization script · AWS Lightsail › Add launch script · any user data field. Without such a field (Hostinger VPS, Contabo): create the server with Ubuntu 24.04, open its browser terminal (Hostinger: hPanel › VPS › your server › Browser terminal; Contabo: the VNC console) and paste the <code>curl … | … bash</code> line alone. The Script tab adds your setup token to the <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Taskdesk bootstrap command</a>.</p>
+        <p class="su-hint" id="su-fresh" hidden>Keep this watch link, it holds the token (this tab forgets it when you close it): <code id="su-watchurl"></code> Or <a id="su-app" href="#">watch in the desktop app</a>. Anyone with the token can read the server's report and its join code until your first device joined, and the cloud provider keeps the user data. The token is good for 48 hours.</p>
+      </details>
+      <p class="su-fine">The page asks the setup relay every 3 seconds. Your server seals what it reports with your token, so only this page can read it (<a href="../privacy.html#setup-relay">what the relay keeps</a>). <button type="button" class="su-link" id="su-forget">Forget this token here</button></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><span>Open source, MIT. <a href="../privacy.html">Privacy</a> · <a href="../legal.html">Legal notice</a> · <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#without-ssh">How it works</a></span></div>
+</footer>
+<script src="setupclaim.js"></script>
+<script src="qrcode.min.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

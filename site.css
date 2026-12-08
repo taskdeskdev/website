@@ -333,6 +333,10 @@ footer.foot { padding: 64px 0 40px; font-size: var(--fs-small); color: var(--dk-
 footer.foot .wrap { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; align-items: start; }
 footer.foot .f-brand p { margin-top: 12px; color: var(--dk-muted); }
 footer.foot .f-brand .btn { margin-top: 20px; }
+footer.foot .f-social { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 18px; margin-left: -8px; }
+footer.foot .f-social a { display: inline-flex; padding: 8px; color: var(--dk-muted); border-radius: 8px; }
+footer.foot .f-social a:hover { color: var(--dk-ink); }
+footer.foot .f-social svg { width: 18px; height: 18px; fill: currentColor; }
 footer.foot .f-col { display: grid; gap: 10px; }
 footer.foot .f-col b { color: var(--dk-ink); font-weight: 550; margin-bottom: 2px; }
 footer.foot a { text-decoration: none; }
