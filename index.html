@@ -182,12 +182,12 @@ runcmd:
             <li><span>Create an Ubuntu 24.04 machine with 4 vCPU and 8 GB:
               <span class="hosts">
                 <a class="host" href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a>
-                <a class="host" href="https://console.hetzner.cloud/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
-                <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
-                <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Linode</a>
                 <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
+                <a class="host" href="https://console.cloud.google.com/compute/instancesAdd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#googlecloud"/></svg>Google Cloud</a>
+                <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
+                <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Akamai (Linode)</a>
               </span>
-              <span class="host-note">The user data field: DigitalOcean › Advanced options › Add initialization scripts · Hetzner › Cloud config · Vultr › Cloud-init user data · Linode › Add user data · AWS › Advanced details › User data. <a href="deploy.html">Step by step</a></span></span></li>
+              <span class="host-note">The user data field: DigitalOcean › Advanced options › Add initialization scripts · AWS EC2 › Advanced details › User data · Google Cloud › Advanced › Management › Metadata, key user-data · Vultr › Cloud-init user data · Akamai (Linode) › Add user data. <a href="deploy.html">Step by step</a></span></span></li>
             <li><span>After 10 to 15 minutes, <code>ssh root@&lt;its IP&gt;</code> shows a join code and a QR code. Paste it into the <a href="mobile.html">desktop app</a> or scan it with the phone app: you are in as its admin.</span></li>
           </ol>
           <div class="or">A server you already have? One line over SSH, it asks nothing and prints your join code:
