@@ -13,7 +13,9 @@
 .hero2 .a .me { font: 400 max(17px, .2em) var(--mono); color: var(--dk-faint); letter-spacing: -0.02em; position: absolute; right: calc(100% + .6em); top: 50%; transform: translateY(-50%); white-space: nowrap; }
 .caret::after { content: ""; display: inline-block; width: .06em; height: .9em; background: currentColor; margin-left: .05em; vertical-align: -.08em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.hero2 .payoff { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 40px 20px 72px; opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
+.hero2 .payoff { display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
+/* The typing stage and the end text share one grid cell: the hero grows to the taller one instead of cutting it off. */
+.hero2 .stage, .hero2 .payoff { grid-area: 1 / 1; }
 .hero2 .payoff > div { max-width: 980px; }
 .hero2 h1 { font-size: clamp(44px, 6.8vw, 104px); line-height: .96; letter-spacing: -0.055em; transform: translateY(14px); transition: transform .5s var(--ease); }
 .hero2 .sign { margin-top: 26px; font-size: clamp(20px, 2vw, 26px); display: inline-flex; gap: 12px; align-items: center; letter-spacing: -0.02em; }
@@ -90,9 +92,10 @@
   .frame { margin-left: -8px; margin-right: -8px; border-radius: 12px; }
 }
 @media (max-width: 640px) {
-  .hero2 { padding: 40px 18px 90px; min-height: min(calc(100svh - var(--top-h) - 33px), 640px); place-items: start center; }
+  .hero2 { padding: 44px 18px 90px; min-height: min(calc(100svh - var(--top-h) - 33px), 640px); place-items: start center; }
   .hero2 .payoff { align-items: start; }
-  .hero2 .payoff { padding: 48px 18px 80px; }
+  .hero2 .cta { flex-direction: column; align-items: stretch; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .hero2 .cta .btn { justify-content: center; }
   .hero2 .a { white-space: normal; text-align: center; flex-direction: column; align-items: center; font-size: clamp(48px, 15vw, 72px); }
   .hero2 .a .me { position: static; transform: none; margin: 0 0 10px; }
   .hero2 .hist { min-height: 130px; margin-bottom: 18px; }
