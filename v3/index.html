@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskdesk: hand your AI a task, hear back when it needs you</title>
+<meta name="description" content="Taskdesk is an open-source app that runs Claude Code, Codex and other AI agents in the background until the work is done. You get one card when it needs you, on your computer or your phone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../start.css">
+<style>
+
+main { overflow-x: clip; }
+main > section { padding: 0; border-top: 0 !important; }
+h1 { font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: 0; text-wrap: balance; }
+.lead { color: var(--muted); font-size: clamp(17px, 2vw, 20px); line-height: 1.5; text-wrap: balance; margin: 20px 0 0; }
+.pill { display: inline-flex; gap: 8px; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); background: var(--surface); text-decoration: none; }
+.pill b { color: var(--ink); font-weight: 550; }
+.shot img { display: block; width: 100%; height: auto; }
+.phone { display: block; width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow-float); }
+.srv { font-size: var(--fs-small); color: var(--muted); }
+.srv a { color: var(--ink); }
+.agent-h { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+
+.hero { background: #141210; color: #fafaf8; text-align: center; padding: clamp(56px, 10vw, 120px) 0 0; --ink: #fafaf8; --muted: #a8a29e; --faint: #78716c; --line: #2f2b28; --line-strong: #3d3834; --bg: #141210; --surface: #1c1917; --hover: #26221f; }
+.hero h1 { font-size: clamp(40px, 7vw, 80px); }
+.hero .lead { max-width: 600px; margin-left: auto; margin-right: auto; }
+.hero .dl-wrap { margin-top: 36px; }
+.hero .dl-main { background: #fafaf8; color: #141210; }
+.hero .stage { margin: clamp(48px, 7vw, 80px) auto 0; max-width: 1120px; transform: translateY(80px); margin-top: calc(clamp(48px, 7vw, 80px)); }
+.hero .stage .shot { border-radius: 14px 14px 14px 14px; overflow: hidden; border: 1px solid #3d3834; box-shadow: 0 40px 100px -30px rgb(0 0 0 / .7); }
+.after-hero { height: 80px; }
+.start { padding: clamp(64px, 9vw, 112px) 0 0; }
+.start .box { max-width: 720px; margin: 0 auto; }
+.start h2 { max-width: none; text-align: center; font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -0.04em; margin: 0 0 24px; font-weight: 600; }
+.seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--hover); border: 1px solid var(--line); max-width: 440px; margin: 0 auto 24px; }
+.seg button { flex: 1; height: 40px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-size: 14px; font-weight: 550; color: var(--muted); cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); }
+.pane { text-align: center; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 36px 28px; }
+.pane[hidden] { display: none; }
+.pane .agents { justify-content: center; margin-bottom: 18px; }
+.pane .dl-note { margin-top: 14px; }
+.pane .agent-h { font-size: 20px; margin-bottom: 8px; }
+.pane > p { color: var(--muted); margin: 0 auto 18px; max-width: 460px; line-height: 1.55; }
+.pane .prompt-box { margin-top: 18px; }
+.pane .copy-big { height: 52px; padding: 0 26px; border-radius: 12px; border: 0; background: var(--ink); color: var(--bg); font: inherit; font-size: 16px; font-weight: 550; cursor: pointer; }
+.rows { padding-top: clamp(72px, 10vw, 128px); padding-bottom: clamp(56px, 8vw, 96px); display: grid; gap: clamp(64px, 9vw, 112px); }
+.row { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: center; }
+.row.rev { grid-template-columns: 1.5fr 1fr; }
+.row.rev > :first-child { order: 2; }
+.row h2 { font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -0.035em; margin: 0 0 12px; font-weight: 600; }
+.row p { color: var(--muted); line-height: 1.6; margin: 0; }
+.row .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-float); }
+.row .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 460px; }
+.srv-sec { text-align: center; padding-bottom: clamp(64px, 8vw, 96px); }
+@media (max-width: 800px) {
+  .row, .row.rev { grid-template-columns: 1fr; gap: 28px; }
+  .row.rev > :first-child { order: 0; }
+  .hero .stage { transform: translateY(40px); } .after-hero { height: 40px; }
+  .pane { padding: 26px 18px; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../docs/">Docs</a>
+      <a href="../changelog/">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero dk" id="hero">
+    <div class="wrap">
+      <a class="pill" href="../changelog/"><b>Beta</b> Open source, MIT</a>
+      <h1 style="margin-top:22px">Hand it off.<br>Hear back when it matters.</h1>
+      <p class="lead">Taskdesk gives Claude Code, Codex and other AI agents your tasks to finish in the background. It asks you only what only you can decide.</p>
+      <div class="dl-wrap">
+        <a class="dl-main" data-dl-main href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk.dmg"><span>Download</span></a>
+        <p class="dl-note" data-dl-note></p>
+        <p class="dl-others" data-dl-others></p>
+      </div>
+      <div class="stage"><div class="shot"><picture class=""><img src="../media/shot-card-dark.png" width="1600" height="711" alt="Taskdesk: a task waits for you with one question card and three answers"></picture></div></div>
+    </div>
+  </section>
+  <div class="after-hero"></div>
+
+  <section class="start" id="download">
+    <div class="wrap"><div class="box">
+      <h2>Two ways to start</h2>
+      <div class="seg" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="dl">Download the app</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="ai">Set up with my AI agent</button>
+      </div>
+      <div class="pane" data-pane="dl">
+        <a class="dl-main" data-dl-main href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk.dmg"><span>Download</span></a>
+        <p class="dl-note" data-dl-note></p>
+        <p class="dl-others" data-dl-others></p>
+        <p class="next-line">Open the app and connect Claude or another model. Then an agent sets up the rest with you.</p>
+      </div>
+      <div class="pane" data-pane="ai" hidden>
+        <div class="agents" data-agents></div>
+        <p class="agent-h">Set up with my AI agent</p>
+        <p>Paste this into Claude, ChatGPT, Gemini, Cursor or any agent on your computer. It installs the app and hands over to it.</p>
+        <button type="button" class="copy-big" data-copy-prompt>Copy prompt</button>
+        <details class="prompt-box" open>
+          <summary><span>Show the prompt</span><span class="sp"></span></summary>
+          <pre data-prompt></pre>
+        </details>
+      </div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="wrap rows">
+      <div class="row">
+        <div><h2>Hand over a task</h2><p>Write what you want like a message to a colleague. An agent picks it up and works on it in the background, with your tools and logins. Start ten at once if you like.</p></div>
+        <div class="shot"><picture class=""><source srcset="../media/shot-done-dark.png" media="(prefers-color-scheme: dark)"><img src="../media/shot-done.png" width="1600" height="711" alt="Taskdesk: a finished task with its summary and next steps"></picture></div>
+      </div>
+      <div class="row rev">
+        <div><h2>A card only when it needs you</h2><p>A question, an approval, or the finished work with next steps. One tap answers it. Everything else the agent handles alone.</p></div>
+        <div class="phones"><img class="phone" src="../media/app-question.webp" width="1080" height="1920" alt="A question card in the phone app"><img class="phone" src="../media/app-tasks.webp" width="1080" height="1920" alt="The task list in the phone app"></div>
+      </div>
+      <div class="row">
+        <div><h2>On your phone too</h2><p>The <a href="../mobile.html">iPhone and Android apps</a> show the same tasks and cards. Approve a payment with Face ID from anywhere.</p></div>
+        <div class="phones"><img class="phone" src="../media/app-done.webp" width="1080" height="1920" alt="A finished task in the phone app"><img class="phone" src="../media/app-approve.webp" width="1080" height="1920" alt="An approval in the phone app"></div>
+      </div>
+    </div>
+  </section>
+  <section class="srv-sec"><div class="wrap"><p class="srv">Want agents to keep working while your laptop sleeps? <a href="../deploy.html">Run Taskdesk on a server</a>. The app helps you pick one.</p></div></section>
+</main>
+<script>
+document.querySelectorAll('[data-tab]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== b.getAttribute('data-tab'); });
+  });
+});
+</script>
+
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="./"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="#download">Download</a><a href="../mobile.html">Phone apps</a><a href="../bots.html">Bots</a><a href="../deploy.html">Your own server</a><a href="../compare/">Compare</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="../docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+
+<script src="../site.js"></script>
+<script src="../start.js"></script>
+</body>
+</html>
