@@ -274,3 +274,6 @@ footer a:hover { color: var(--ink); }
 .ui.anim .ui-use i { transform-origin: left; transition: transform .9s var(--ease); }
 .ui-btn { transition: background .2s, border-color .2s, opacity .4s var(--ease), transform .4s var(--ease); }
 .ui.anim .ui-btn.pressed { background: var(--hover); border-color: var(--ink); }
+.pm-logos { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-logos .lg-item { height: 30px; font-size: var(--fs-xs); padding: 0 10px 0 8px; }
+.pm-logos img.lg { border-radius: 4px; }
