@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Run Taskdesk on your own server | Taskdesk docs</title>
-<meta name="description" content="Your own Taskdesk server in about 15 minutes: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.">
+<meta name="description" content="Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.">
 <link rel="canonical" href="https://taskdesk.dev/docs/self-host.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="Run Taskdesk on your own server">
-<meta property="og:description" content="Your own Taskdesk server in about 15 minutes: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.">
+<meta property="og:description" content="Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.">
 <meta property="og:url" content="https://taskdesk.dev/docs/self-host.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
@@ -40,11 +40,12 @@
   <div class="wrap doc-wrap">
     <p class="doc-crumb"><a href="./">Docs</a> / Run Taskdesk on your own server</p>
     <article class="doc-body">
-<h1 id="taskdesk-on-your-own-server-in-one-step">Taskdesk on your own server, in one step</h1>
+<h1 id="taskdesk-on-your-own-server">Taskdesk on your own server</h1>
 <p>Your own Taskdesk server works around the clock: agents keep going while your laptop sleeps, and you answer them from
 the desktop app or your phone. It runs on any cloud machine with Ubuntu 24.04 and brings its own private network,
-the Taskdesk network (<a href="mesh.html">docs/mesh.md</a>): no Tailscale or other account, no VPN. Your devices join it with a
-one-time code; the web UI and the API are never on the public internet.</p>
+the Taskdesk network (<a href="mesh.html">docs/mesh.md</a>): no Tailscale account and no VPN app to set up (it is a WireGuard network run by Headscale on
+the server). Your devices join it with a one-time code; the web UI and the API are never on the public internet.
+The setup takes about 15 minutes, mostly waiting.</p>
 <p>You need:</p>
 <ul>
 <li>A cloud account (Hetzner, DigitalOcean, Hostinger, Vultr, Akamai (Linode), Scaleway, OVH, AWS, Google Cloud, ... any
@@ -154,6 +155,7 @@ curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
 </tbody>
 </table>
 <p>Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month.</p>
+<p>One-click listings in provider marketplaces (DigitalOcean, Vultr, Akamai, Hetzner) and why others are not possible: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/marketplace/README.md">deploy/marketplace/README.md</a>.</p>
 <p><strong>Without a user data field</strong> (Hostinger VPS, Contabo, IONOS VPS, netcup, Strato, any VPS with Ubuntu 24.04): create
 the server with Ubuntu 24.04, open its terminal (Hostinger: hPanel → VPS → your server → Browser terminal; elsewhere
 the provider's web console or <code>ssh root@&lt;the IP&gt;</code>) and paste the one line from
@@ -197,7 +199,7 @@ a QR code: paste the code into the desktop app's start page, or scan the QR code
 server's first person and its admin. The welcome tour connects your model account and walks you through the rest:
 GitHub for your repos, the server browser for sign-ins, passwords, the phone app.</p>
 <p>A code is good for one device for 30 minutes. Every SSH login shows a fresh one until your first device joined, and
-<code>sudo taskdesk-join</code> makes one any time. Your next devices: Settings › Taskdesk network in the app (C a computer, P a
+<code>sudo taskdesk-join</code> makes one any time. Your next devices: Settings › Places › Taskdesk network in the app (C a computer, P a
 phone). Someone else joins as their own person:
 <code>sudo /srv/taskdesk/app/scripts/add-person.sh &lt;id&gt; --login &lt;id&gt;@taskdesk.invalid</code>, then <code>sudo taskdesk-join &lt;id&gt;</code>
 (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Several people").</p>

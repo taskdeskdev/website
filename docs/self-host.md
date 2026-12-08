@@ -1,9 +1,10 @@
-# Taskdesk on your own server, in one step
+# Taskdesk on your own server
 
 Your own Taskdesk server works around the clock: agents keep going while your laptop sleeps, and you answer them from
 the desktop app or your phone. It runs on any cloud machine with Ubuntu 24.04 and brings its own private network,
-the Taskdesk network ([docs/mesh.md](mesh.html)): no Tailscale or other account, no VPN. Your devices join it with a
-one-time code; the web UI and the API are never on the public internet.
+the Taskdesk network ([docs/mesh.md](mesh.html)): no Tailscale account and no VPN app to set up (it is a WireGuard network run by Headscale on
+the server). Your devices join it with a one-time code; the web UI and the API are never on the public internet.
+The setup takes about 15 minutes, mostly waiting.
 
 You need:
 
@@ -59,6 +60,8 @@ curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
 
 Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month.
 
+One-click listings in provider marketplaces (DigitalOcean, Vultr, Akamai, Hetzner) and why others are not possible: [deploy/marketplace/README.md](https://github.com/taskdeskdev/taskdesk/blob/master/deploy/marketplace/README.md).
+
 **Without a user data field** (Hostinger VPS, Contabo, IONOS VPS, netcup, Strato, any VPS with Ubuntu 24.04): create
 the server with Ubuntu 24.04, open its terminal (Hostinger: hPanel → VPS → your server → Browser terminal; elsewhere
 the provider's web console or `ssh root@<the IP>`) and paste the one line from
@@ -84,7 +87,7 @@ server's first person and its admin. The welcome tour connects your model accoun
 GitHub for your repos, the server browser for sign-ins, passwords, the phone app.
 
 A code is good for one device for 30 minutes. Every SSH login shows a fresh one until your first device joined, and
-`sudo taskdesk-join` makes one any time. Your next devices: Settings › Taskdesk network in the app (C a computer, P a
+`sudo taskdesk-join` makes one any time. Your next devices: Settings › Places › Taskdesk network in the app (C a computer, P a
 phone). Someone else joins as their own person:
 `sudo /srv/taskdesk/app/scripts/add-person.sh <id> --login <id>@taskdesk.invalid`, then `sudo taskdesk-join <id>`
 ([SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md), "Several people").
