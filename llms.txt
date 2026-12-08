@@ -8,6 +8,8 @@ Source code: https://github.com/taskdeskdev/taskdesk
 
 - [Taskdesk](https://taskdesk.dev/): Background AI agents with your tools, logins and connectors. Self-hosted, any model, web, desktop and phone apps.
 - [Bots](https://taskdesk.dev/bots.html): Standing agents with a job that does not end: a schedule, a level, a budget and a team.
+- [Bot templates](https://taskdesk.dev/bots/templates/): Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.
+- [Security & Updates Bot template](https://taskdesk.dev/bots/templates/security-updates.html): A Bot that keeps dependencies current and closes security alerts: its bot.md, schedule, gate and install steps.
 - [Apps](https://taskdesk.dev/mobile.html): The desktop, iPhone and Android apps.
 - [Your server](https://taskdesk.dev/deploy.html): Run Taskdesk on your own server, in one step.
 - [Security](https://taskdesk.dev/security.html): What Taskdesk protects, how, and the one thing it does not.

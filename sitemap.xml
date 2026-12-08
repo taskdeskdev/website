@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://taskdesk.dev/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/bots.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://taskdesk.dev/bots/templates/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://taskdesk.dev/bots/templates/security-updates.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/mobile.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/deploy.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/security.html</loc><lastmod>2026-12-08</lastmod></url>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security &amp; Updates Bot template | Taskdesk</title>
+<meta name="description" content="A ready-made Taskdesk Bot that keeps your dependencies current and closes security alerts: the full bot.md, its schedule and gate, what it reports and how to hire it.">
+<link rel="canonical" href="https://taskdesk.dev/bots/templates/security-updates.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Security &amp; Updates: a Bot template">
+<meta property="og:description" content="A ready-made Taskdesk Bot that keeps your dependencies current and closes security alerts: the full bot.md, its schedule and gate, what it reports and how to hire it.">
+<meta property="og:url" content="https://taskdesk.dev/bots/templates/security-updates.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../icon.png" type="image/png">
+<link rel="preload" href="../../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../pages.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Taskdesk home"><img src="../../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../../bots.html" aria-current="page">Bots</a>
+      <a href="../../mobile.html">Apps</a>
+      <a href="../../security.html">Security</a>
+      <a href="../../deploy.html">Your server</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../../#install">Get started</a>
+  </div>
+</header>
+<p class="notice" role="note"><b>Beta.</b> Agents act with your real logins, files and money, and not everything works perfectly yet. <a href="../../security.html">Risks and safeguards</a></p>
+<main>
+  <section class="phero slim dk" aria-label="Security and Updates">
+    <div class="wrap">
+      <a class="crumb" href="./">&larr; Bot templates</a>
+      <div class="tpl-head"><span class="f" data-face="security"></span><h1>Security &amp; Updates. <span>Patched before you notice.</span></h1></div>
+      <p class="lede">A Bot that keeps one repository safe and current. Every weekday morning it looks at new security alerts and outdated packages, opens small pull requests that fix them, and tells you only what needs a decision.</p>
+      <div class="tpl-meta" aria-label="Its usual setup">
+        <span>Level <b>1 &middot; Propose</b>, 2 once trusted</span>
+        <span>Wakes <b>weekdays at 9:00</b>, only when something is new</span>
+        <span>Budget <b>$0 / month</b></span>
+        <span>Works with <b>GitHub</b></span>
+      </div>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="#install">Hire this Bot</a><a class="btn btn-ghost btn-lg" href="#botmd">Read its bot.md</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="does">
+    <div class="wrap">
+      <p class="kicker">What it does</p>
+      <h2 class="h2x">Small pull requests, <span>not a wall of alerts.</span></h2>
+      <p class="sec-lede">Scanners already tell you what is old. This Bot judges what matters for your project, fixes it in a pull request you can read in a minute, and stays quiet the rest of the time.</p>
+      <div class="does">
+        <div><h3>Does alone</h3><ul>
+          <li>Checks new security alerts and whether the code is reachable</li>
+          <li>Opens a fix pull request with the smallest safe upgrade</li>
+          <li>Groups the week&rsquo;s patch and minor updates into one pull request</li>
+          <li>Fixes CI when an update breaks it</li>
+          <li>Watches for leaked secrets and expiring certificates</li>
+        </ul></div>
+        <div class="ask"><h3>Asks you</h3><ul>
+          <li>Every merge, at level 1</li>
+          <li>A reachable critical or high vulnerability, at once</li>
+          <li>A major update that needs code changes</li>
+          <li>A leaked secret or a certificate under 14 days</li>
+        </ul></div>
+        <div class="never"><h3>Never</h3><ul>
+          <li>Picks a version younger than 3 days, unless it fixes a named CVE</li>
+          <li>Turns off a test or a check to get green</li>
+          <li>Pushes to main or deploys</li>
+          <li>Prints a secret anywhere</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="botmd">
+    <div class="wrap">
+      <p class="kicker">The job description</p>
+      <h2 class="h2x">Its bot.md. <span>Copy it, change three lines.</span></h2>
+      <p class="sec-lede">The Bot reads this file at every wake-up. Replace <code>your-org/your-repo</code>, the worktree path and the domains, and leave the rest as it is or make it yours.</p>
+      <div class="tpl-files">
+        <div class="file">
+          <div class="file-bar"><i></i><i></i><i></i><span>bot.md</span><button class="copy-btn" type="button" data-copy="#src-botmd">Copy</button></div>
+<pre class="code" id="src-botmd"><span class="h"># Security &amp; Updates</span>
+
+<span class="h">## Job</span>
+Keep your-org/your-repo safe and current. The outcome I own: no known, fixable
+vulnerability stays open for more than a day, and dependencies are never more
+than a few weeks behind. Quiet when nothing is new.
+
+<span class="h">## Where things are</span>
+- Repository: your-org/your-repo, default branch main. GitHub through `gh` (my sign-in).
+- I work only in my own worktree: ~/Source/your-repo-updates (from origin/main).
+  The main checkout belongs to other tasks: there I only fetch.
+- Package managers: read from the lockfiles (package-lock.json, pnpm-lock.yaml,
+  yarn.lock, poetry.lock, requirements.txt, go.sum, Cargo.lock, Gemfile.lock).
+- Audits: Dependabot alerts (`gh api repos/your-org/your-repo/dependabot/alerts`),
+  plus the ecosystem's own audit (npm audit, pnpm audit, pip-audit, govulncheck,
+  cargo audit) when it is installed.
+- Domains whose certificates I watch: example.com, api.example.com.
+- My notes: memory.md (what I judged and why), journal.md (one line per wake-up),
+  threads.md (open pull requests and what each waits for).
+
+<span class="h">## Each wake-up</span>
+1. Call run_input first. It says what woke me (new alerts, a new week).
+2. Security alerts. For each new open alert: is the vulnerable code reachable in
+   this project (a runtime dependency on a path we use, not only a dev tool)?
+   - Fixable: a worker task opens one pull request with the smallest upgrade that
+     fixes it, the CVE in the title, and the advisory linked.
+   - Critical or high, and reachable: a card at once, with the fix PR when there is one.
+   - Not reachable: note it in memory.md with the reason; no PR.
+3. Weekly update round (first wake-up of the week): one pull request per ecosystem
+   with all patch and minor updates. Only versions released at least 3 days ago.
+   Major updates get one pull request each, with the breaking changes from the
+   changelog in the description.
+4. My open pull requests: CI red because of the update? Fix it in the same pull
+   request. Not a small fix: leave it open, say why in the PR, and put it in threads.md.
+5. Leaked secrets: open secret scanning alerts, or gitleaks on the commits since my
+   last run when it is installed. Anything found: a card at once.
+6. Certificates: any listed domain that expires in under 14 days gets a card.
+7. Update my work list, write one line in journal.md, and end.
+
+<span class="h">## Level</span>
+- Level 1 (start here): I open pull requests. You merge.
+- Level 2: I also merge my own patch and minor pull requests when every check is
+  green. Majors and security fixes that touch code beyond the version bump still
+  wait for you.
+- I never deploy, at any level.
+
+<span class="h">## Never</span>
+- Never pick a version younger than 3 days, except a security fix (name the CVE).
+- Never turn off a test, a lint rule or a check to make CI green.
+- Never force-push, never push to main, never touch other people's branches.
+- Never print a secret, key or token, also not in a pull request, issue or card.
+- Never dismiss a security alert without the reason in its dismissal comment.
+- Never change auth, crypto or payment code beyond the version bump; that is a card.
+
+<span class="h">## How I report</span>
+- Nothing new: no message. One line in journal.md.
+- Routine work: one line in my feed, e.g. "Opened #128: 9 minor updates, CI green."
+- A card at once: a reachable critical or high alert, a leaked secret, a certificate
+  under 14 days, a major update that needs code changes, or a fix I could not make.
+- Each card has my recommendation first, so one tap decides.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="schedule">
+    <div class="wrap">
+      <p class="kicker">Schedule</p>
+      <h2 class="h2x">Wakes every weekday. <span>Costs nothing on quiet days.</span></h2>
+      <p class="sec-lede">One routine at <code>0 9 * * 1-5</code> (weekdays, 9:00 your time). A small shell check runs first: when there is no new alert and the week has not changed, the Bot stays asleep and no model is called.</p>
+      <div class="tpl-files">
+        <div>
+          <div class="file">
+            <div class="file-bar"><i></i><i></i><i></i><span>The schedule prompt</span><button class="copy-btn" type="button" data-copy="#src-prompt">Copy</button></div>
+<pre class="code" id="src-prompt">You are the Security &amp; Updates Bot. Call run_input first: it says what woke you.
+Then read bot.md, memory.md, threads.md and the last 10 lines of journal.md in your
+folder (GET /api/tasks/self/bot gives the folder) and follow "Each wake-up" in bot.md.
+Stay within your level. Nothing new: append one line to journal.md and end with
+"Quiet: nothing new". Something you could not do: end with "Failed:" and the reason.</pre>
+          </div>
+          <p class="note2">The same text every run, so the prompt cache holds it. What changes from run to run comes from <code>run_input</code>.</p>
+        </div>
+        <div>
+          <div class="file">
+            <div class="file-bar"><i></i><i></i><i></i><span>gate.sh</span><button class="copy-btn" type="button" data-copy="#src-gate">Copy</button></div>
+<pre class="code" id="src-gate">#!/bin/sh
+# Gate for the Security &amp; Updates Bot: wakes it only when something is new.
+# Exit 1 = stay asleep (no model call). Exit 0 = wake up; the output goes to run_input.
+REPO="your-org/your-repo"
+STATE="$HOME/.cache/taskdesk-gates/security-updates"
+mkdir -p "$(dirname "$STATE")"
+
+alerts=$(gh api "repos/$REPO/dependabot/alerts?state=open&amp;per_page=100" \
+  --jq '[.[].number] | sort | join(",")' 2&gt;/dev/null || echo "unreadable")
+secrets=$(gh api "repos/$REPO/secret-scanning/alerts?state=open&amp;per_page=100" \
+  --jq 'length' 2&gt;/dev/null || echo "unreadable")
+week=$(date +%G-W%V)   # a new week starts the weekly update round
+
+now="alerts:$alerts secrets:$secrets week:$week"
+[ "$(cat "$STATE" 2&gt;/dev/null)" = "$now" ] &amp;&amp; exit 1
+echo "$now" &gt; "$STATE"
+echo "$now"</pre>
+          </div>
+          <p class="note2">Needs read access to the repository&rsquo;s security alerts. Without it the gate reads &ldquo;unreadable&rdquo; once, and the Bot tells you so.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dk" id="reports">
+    <div class="wrap">
+      <p class="kicker">What it reports</p>
+      <h2 class="h2x">Quiet by default. <span>Loud when it matters.</span></h2>
+      <div class="rep">
+        <div><span class="lbl">Most days</span><h3>Nothing</h3><p>No message. One line in its journal, which you can read any time.</p><div class="say">Tue 09:00 &middot; no new alerts, 2 PRs wait for CI</div></div>
+        <div><span class="lbl">Routine work</span><h3>One line in its feed</h3><p>What it opened or fixed, with the link. No card, nothing to answer.</p><div class="say">Opened #128: 9 minor updates, CI green</div></div>
+        <div><span class="lbl">Needs you</span><h3>One card</h3><p>A reachable critical alert, a leaked secret, a certificate about to expire, or a major update that needs real code changes.</p><div class="say">Critical alert in a runtime dependency. Fix is ready.</div></div>
+      </div>
+      <div class="rep-card">
+        <div class="dcard">
+          <div class="who"><span class="f" data-face="security"></span><div><b>Security &amp; Updates</b><span>09:04 &middot; Needs you</span></div><span class="pill">1 decision</span></div>
+          <h4>Critical vulnerability in the HTTP client. Merge the fix?</h4>
+          <p>The advisory affects request parsing, and the API server uses it on every request. Pull request #131 moves to the patched release (out for 6 days). All 312 tests pass.</p>
+          <ul><li class="best"><kbd>1</kbd>Merge #131<em>recommended</em></li><li><kbd>2</kbd>I&rsquo;ll review it first</li><li><kbd>3</kbd>Let it merge security fixes on green</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <p class="kicker">Install</p>
+      <h2 class="h2x">Hire it in five minutes.</h2>
+      <div class="steps4">
+        <div class="stp"><b>1</b><div>
+          <h3>Sign in to GitHub in Taskdesk</h3>
+          <p>The setup checklist has a GitHub step. The Bot works through the <code>gh</code> command with your sign-in, so it sees what you see.</p>
+        </div></div>
+        <div class="stp"><b>2</b><div>
+          <h3>Hire a Bot</h3>
+          <p>Press <kbd>&#8679;N</kbd> (or Bots &rsaquo; Hire a Bot) and pick <b>Security &amp; Updates</b> under Engineering. Write one line, for example &ldquo;Keep your-org/your-repo safe and current&rdquo;, and choose the repository&rsquo;s folder.</p>
+        </div></div>
+        <div class="stp"><b>3</b><div>
+          <h3>Take its plan</h3>
+          <p>Its first card shows what it will check, what it does alone and when it wakes up. &ldquo;Go with this plan&rdquo; takes weekdays at 9:00 and level 1.</p>
+        </div></div>
+        <div class="stp"><b>4</b><div>
+          <h3>Give it this bot.md, gate and schedule</h3>
+          <p>Paste the three blocks above into its chat with your repository filled in, and say:</p>
+          <div class="copy-box"><code id="src-say">Use this as your bot.md, save the gate next to it, and schedule yourself with cron 0 9 * * 1-5, this gate and this prompt.</code><button class="copy-btn" type="button" data-copy="#src-say">Copy</button></div>
+          <p class="note2">It saves the file in its own folder and sets up the routine. You see it under Schedule in its panel.</p>
+        </div></div>
+        <div class="stp"><b>5</b><div>
+          <h3>Raise the level when it earned it</h3>
+          <p>After a few weeks of good pull requests, open Bot settings (<kbd>&#8679;G</kbd>) and set level 2: it then merges its own patch and minor updates when every check is green. Taskdesk enforces the level, so a merge below level 2 is refused.</p>
+        </div></div>
+      </div>
+      <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md">How Bots work</a></p>
+    </div>
+  </section>
+
+  <section class="endcta dk">
+    <div class="wrap">
+      <h2>More Bots are on the way.</h2>
+      <p>Each template is one job description you can read, copy and change. No marketplace, no lock-in.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="./">All templates</a><a class="btn btn-ghost btn-lg" href="../../#install">Get Taskdesk</a></div>
+    </div>
+  </section>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../../"><img src="../../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../../bots.html">Bots</a><a href="./">Bot templates</a><a href="../../mobile.html">Apps</a><a href="../../deploy.html">Your server</a><a href="../../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../../changelog/">Changelog</a><a href="../../docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../../security.html">Security</a><a href="../../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../../site.js"></script>
+<script src="../../film/bots-data.js"></script>
+<script src="../../bots.js"></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+</body>
+</html>
