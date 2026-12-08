@@ -17,3 +17,10 @@ changes there.
 build step. Only the pages listed in `docs-published.txt` go out, in small waves (search engines prefer steady new
 pages to one big drop). The same run writes `sitemap.xml` and `llms.txt`. After changing the list or the app's docs:
 `python3 scripts/docs.py --app <checkout of taskdeskdev/taskdesk master>`.
+
+## Changelog
+
+`changelog/` (page and RSS feed `changelog/feed.xml`) is built from the app repository's GitHub releases by
+`scripts/changelog.py`. The deploy workflow builds it again on every run (the 10-minute schedule included), so the live
+page follows a new release without a commit; the committed copy is the fallback. Run `python3 scripts/changelog.py` to
+refresh it here. Lines in release notes that look private are left out and reported, never published.

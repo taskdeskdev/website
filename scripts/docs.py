@@ -21,6 +21,7 @@ PAGES = [
     ('deploy.html', 'Your server', 'Run Taskdesk on your own server, in one step.'),
     ('security.html', 'Security', 'What Taskdesk protects, how, and the one thing it does not.'),
     ('privacy.html', 'Privacy', 'What the app and this website collect: no telemetry in the app.'),
+    ('changelog/', 'Changelog', 'What changed in each Taskdesk release, newest first. RSS: https://taskdesk.dev/changelog/feed.xml'),
     ('careers.html', 'Careers', 'Open roles at Taskdesk: fully remote, worldwide.'),
     ('careers-working-student.html', 'Working Student, Software Engineering', 'Part-time role next to your studies, remote.'),
     ('careers-software-engineer.html', 'Software Engineer', 'Full-time role, remote, worldwide.'),
@@ -125,7 +126,7 @@ def page(title, desc, path, body, current=''):
       <p>You decide. It does the rest.</p>
     </div>
     <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
-    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="{REPO}">Source code</a><a href="{REPO}/releases">Releases</a><a href="./">Docs</a><a href="{REPO}/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="{REPO}">Source code</a><a href="{REPO}/releases">Releases</a><a href="../changelog/">Changelog</a><a href="./">Docs</a><a href="{REPO}/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
     <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="{REPO}/blob/master/LICENSE">MIT license</a></nav>
   </div>
   <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>

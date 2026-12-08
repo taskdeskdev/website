@@ -1,0 +1,14 @@
+/* The changelog page (changelog/index.html, built by scripts/changelog.py), on top of docs/docs.css. */
+.cl-entry { padding: 32px 0 8px; border-top: 1px solid var(--line); }
+.cl-entry:first-child { margin-top: 32px; }
+.cl-entry h2 { margin: 0; display: flex; align-items: center; gap: 10px; }
+.cl-entry h2 a { text-decoration: none; }
+.cl-beta { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 8px; }
+.cl-date { margin: 6px 0 16px; color: var(--muted); font-size: var(--fs-small); }
+.dpage .cl-date a { color: var(--muted); }
+.cl h4 { font-size: 16px; margin: 20px 0 6px; }
+.cl ul { padding-left: 1.2em; }
+.cl li { margin: 6px 0; }
+.cl-builds { color: var(--muted); font-size: var(--fs-small); }
+.cl-more summary { cursor: pointer; color: var(--muted); font-size: var(--fs-small); margin: 4px 0 8px; }
+.cl-more[open] summary { margin-bottom: 4px; }
