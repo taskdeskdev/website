@@ -46,6 +46,10 @@
   hero.querySelector('[data-replay]').addEventListener('click', e => { e.stopPropagation(); play(true); });
   play();
 
+  // Phones (portrait, narrow) get the vertical cut of the film and of its two animations.
+  const phone = matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
+  if (phone) document.querySelectorAll('[data-anim-v]').forEach(f => { f.dataset.anim = f.dataset.animV; f.classList.add('v'); });
+
   // The film's animations run in frames, only while they are on screen (they loop by themselves).
   const io = new IntersectionObserver(es => es.forEach(e => {
     const f = e.target;
@@ -66,6 +70,7 @@
 
   // The film in a dialog.
   const film = document.getElementById('film'), vid = film.querySelector('video');
+  if (phone && vid.dataset.srcV) { vid.src = vid.dataset.srcV; vid.poster = vid.dataset.posterV; film.classList.add('v'); }
   document.querySelectorAll('[data-film]').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); film.showModal(); vid.currentTime = 0; vid.play(); }));
   film.querySelector('[data-close]').addEventListener('click', () => film.close());
   film.addEventListener('click', e => { if (e.target === film) film.close(); });
