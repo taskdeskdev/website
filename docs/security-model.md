@@ -36,14 +36,14 @@ When a server can run commands on your Mac (`run_on_mac`, Mac as a place), the M
 
 ## Website logins and payment cards
 
-Taskdesk's own vaults ([passwords.md](passwords.html)) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way ([logins.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md)). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (`login_fill`, `login_otp`, `card_fill`), only on the item's own site, and checks the page's address again just before it types.
+Taskdesk's own vaults ([passwords.md](passwords.html)) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way ([logins.md](logins.html)). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (`login_fill`, `login_otp`, `card_fill`), only on the item's own site, and checks the page's address again just before it types.
 
 - **Free vaults:** a vault key (for 1Password a service-account token) that only the service can read. Fills from these vaults need no approval.
 - **On-request vaults:** the token is sealed to the Secure Enclave key of your iPhone (or your Mac). The server cannot open it. Each use needs your Face ID or Touch ID for that task and site; the opened items stay in memory only, for at most 2 hours.
 - **Cards:** always on request, one approval for one fill.
 - **SMS codes:** forwarded from your iPhone only after a Face ID approval, kept 5 minutes, filled once.
 
-The full threat model is in [logins.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md).
+The full threat model is in [logins.md](logins.html).
 
 ## Protected connectors
 

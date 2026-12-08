@@ -24,3 +24,9 @@ coordinator | kit/docs/coordinator.md | Coordinator mode | One session plans and
 leftovers | kit/docs/leftovers.md | Leftovers | Find and stop the dev servers, containers and worktrees that finished agents left running.
 contributing | CONTRIBUTING.md | Contributing | Report bugs and ideas (with your agent if you like), develop locally and open pull requests.
 support | SUPPORT.md | Support | Where to ask for setup help, report bugs, suggest ideas and report security problems.
+
+# Wave 3 (2026-12-08)
+iphone | docs/iphone.md | iPhone and iPad app | Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.
+android | docs/android.md | Android app | How the native Android app pairs over the Taskdesk network, gets push through FCM or the push relay, and how to build it yourself.
+voice-transcription | docs/voice-transcription.md | Voice transcription | Which speech models turn voice messages and dictation into text on your server, the backup engine, and the check for cut-off transcripts.
+logins | docs/logins.md | Website logins for agents | How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.
