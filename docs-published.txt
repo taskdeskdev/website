@@ -1,0 +1,11 @@
+# The docs that are public on taskdesk.dev (scripts/docs.py builds them). They go out in small waves, so search
+# engines see steady new pages instead of one big drop. One line per page:
+#   slug | source file in taskdeskdev/taskdesk | title | description (meta description and the hub)
+
+# Wave 1 (2026-12-08)
+self-host | docs/deploy.md | Run Taskdesk on your own server | Your own Taskdesk server in one step: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine, never on the public internet.
+security-model | docs/security-model.md | Security model | What Taskdesk protects, what it does not, and what leaves your machine.
+memory | docs/memory.md | Memory | One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.
+inbox | docs/inbox.md | The Inbox | One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.
+messengers | docs/channels.md | Messengers | Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.
+whatsapp | docs/whatsapp.md | WhatsApp | Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.

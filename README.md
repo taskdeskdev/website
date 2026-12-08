@@ -10,3 +10,10 @@ the app repository and are pulled in at deploy time: `/install.sh` (its `scripts
 changes there.
 
 `film/` holds the animations of the home page and the launch film. MIT licensed, like the app.
+
+## Docs, sitemap and llms.txt
+
+`docs/` is built from the app repository's Markdown by `scripts/docs.py` and committed, so the deploy stays without a
+build step. Only the pages listed in `docs-published.txt` go out, in small waves (search engines prefer steady new
+pages to one big drop). The same run writes `sitemap.xml` and `llms.txt`. After changing the list or the app's docs:
+`python3 scripts/docs.py --app <checkout of taskdeskdev/taskdesk master>`.

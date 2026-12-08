@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Inbox | Taskdesk docs</title>
+<meta name="description" content="One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.">
+<link rel="canonical" href="https://taskdesk.dev/docs/inbox.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="The Inbox">
+<meta property="og:description" content="One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.">
+<meta property="og:url" content="https://taskdesk.dev/docs/inbox.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / The Inbox</p>
+    <article class="doc-body">
+<h1 id="the-inbox">The Inbox</h1>
+<p>One list for every message other people send the person (mail, Slack, Telegram, WhatsApp, LinkedIn, …), with the whole conversation and the agent next to it. Like Superhuman: a list, ↵ opens a conversation, its whole thread in the middle, the chat of that conversation's own agent on the right.</p>
+<ul>
+<li>Page: <code>#/inbox</code> (G M, sidebar "Inbox" with the count of conversations that need the person), <code>#/inbox/&lt;thread&gt;</code> for one conversation. <code>web/InboxPage.tsx</code>.</li>
+<li>Store: <code>server/inbox.ts</code>, one file per person (<code>&lt;data&gt;/people/&lt;id&gt;/inbox.json</code>, single-user <code>&lt;data&gt;/inbox.json</code>). API: <code>server/routes/inbox.ts</code>. Pure rules shared by both: <code>web/inbox-rules.ts</code>. Tests <code>server/inbox.test.ts</code>.</li>
+</ul>
+<h2 id="sync">Sync</h2>
+<p>Taskdesk reads the channels itself, in code: no agent and no model call fills the Inbox (<code>server/inboxsync.ts</code>, the reading in <code>kit/lib/inboxsync.mjs</code>, <code>taskdesk inbox-sync</code>). It works for everyone who connects Gmail or Slack under Connectors, with nothing else to set up.</p>
+<ul>
+<li>Every 2 minutes (<code>TASKDESK_INBOX_SYNC_MS</code>; <code>TASKDESK_INBOX_SYNC=off</code> turns it off), and at once when a channel is added or on Sync now (<code>POST /api/inbox/sync</code>), each person's mail and Slack channels are read with their own connectors' sign-ins. On a shared server the kit runs as the person (<code>kitJson</code>), so it reads only their token files and keys.</li>
+<li>Gmail (a connector of recipe <code>google</code>): the connector's token file gives an access token; the Gmail API's history since the channel's cursor (the first run: the inbox of the last 3 days) names the threads with new mail, which are read whole. Promotions and Social stay out; Updates, Forums, <code>no-reply</code> senders and mail with <code>List-Unsubscribe</code> come in as FYI (<code>auto</code>) and start no session.</li>
+<li>Slack (recipe <code>slack</code>): direct messages, group DMs and mentions of the person since the cursor (<code>search.messages</code>), each with its whole thread (<code>conversations.replies</code>) or the recent DM history.</li>
+<li>A catch-up starts no sessions: the first run of a channel, a cursor Gmail no longer knows, and more new mail or Slack messages than one run reads (a long outage) bring the newest threads in as history (<code>catchup</code>); they get no turn at once. A normal run starts at most 5 sessions (<code>MAX_SESSIONS</code>); the rest wait the same way. The backlog (<code>backlogOf</code> in <code>server/inboxsync.ts</code>): every sync gives the newest open conversations that never had their agent (catch-up, mirrored in from the Gmail inbox, a full run) a turn in the room left, at most 5 turns running at a time, so every open conversation gets sorted (archived by the sorting rules, FYI, or researched and drafted); FYI ones only get a sorting turn. Only while drafts on their own are on, never on a read-only channel. The cursor never moves past messages a run did not read (Slack also looks 5 minutes back, its search index lags), and a thread that could not be written keeps the old cursor.</li>
+<li>Agents cannot start a sync (403), and a channel an agent adds waits for the next run. An Inbox agent of before (<code>agent</code> in inbox.json) gets one message to stop filling the Inbox, and the field goes.</li>
+<li>Each channel keeps its cursor and last result in <code>source.sync</code> (<code>{cursor, at, ok, error?, unsupported?}</code>); Channels and style shows "Read 2 min ago" or why it could not read (signed out, no connector). A connector the kit has no adapter for is not asked again until the channel's connector changes.</li>
+<li>Empty Inbox: <code>GET /api/inbox/connectors</code> lists the person's Gmail and Slack connectors not added yet; one click adds each.</li>
+<li>Other channels (Telegram, WhatsApp, …) can still be filled through <code>POST /api/inbox/threads</code> by an agent or a script of the person's own; Taskdesk does not read them yet.</li>
+</ul>
+<h2 id="one-agent-per-conversation">One agent per conversation</h2>
+<p>Every conversation has its own session (<code>thread.task</code>, a task with <code>channel: 'inbox'</code>: hidden from the task lists, no push, no orchestrator; its turn ends back in Needs you of the Inbox, not of the task list).</p>
+<ul>
+<li>When a sync brings a new message from someone else, Taskdesk starts that conversation's session (or sends to it) at once: it researches the message (files, mail, calendar, earlier threads, with the person's connectors) and writes a draft, or says with <code>waits</code> what it needs from the person (<code>research</code> in <code>routes/inbox.ts</code>; the row shows "Researching" meanwhile). Its reasoning is its chat, which the right pane shows.</li>
+<li>Its prompt is <code>inboxThreadNote</code>: the thread, the rules for drafts and Send, the level, and that channel's style profile.</li>
+<li>Automatic drafts: on by default, on a cheaper model (<code>draftModel</code>: Sonnet on Claude; on other providers a mini/flash/haiku-type model; OpenRouter's cheap open model). The person changes it in Channels and style ("Drafts on their own": on/off, provider and model; <code>POST /api/inbox/auto</code>, the person only). Off: a session starts only on "Draft it for me" (<code>POST /api/inbox/threads/:id/research</code>) or "Just open a chat" (<code>…/session</code>).</li>
+<li>Level 0 (read only) channels get no automatic research.</li>
+</ul>
+<h2 id="threads">Threads</h2>
+<p>The agent keeps one thread per conversation, with <strong>every message it knows</strong>, not only the newest:</p>
+<ul>
+<li><code>POST /api/inbox/threads {source, ext, subject?, url?, people?, summary?, state?, draft?, messages[]}</code>: upsert by <code>source</code> + <code>ext</code> (the channel's own conversation id). Messages merge by <code>id</code>, oldest first; <code>at</code> in ms (seconds are taken as seconds). <code>fromMe</code> marks the person's own messages.</li>
+<li>Mail: the whole mail thread. Slack: the channel's messages plus sub-thread replies with <code>reply</code> = the id of the message they answer (the page nests them under it). Channels without threads (Telegram, WhatsApp, SMS): the continuous chat as far back as the agent has it.</li>
+<li>A new message from someone else opens a Done or Handled thread again (Needs you, unread).</li>
+<li>Answered: a conversation whose newest message is the person's own (sent from here, from Gmail or from Slack) goes to Done at the next sync and is archived in Gmail (Slack: marked read), like Superhuman (<code>answeredToDone</code> in <code>server/inbox.ts</code>). The other side's next message brings it back.</li>
+<li>A conversation's session is hidden from the task lists until the person writes in it there; then it shows in Active like any task (<code>Task.listed</code>, <code>isHiddenTask</code> in <code>server/store.ts</code>).</li>
+<li>Each conversation's agent works only on its own thread (<code>inboxThreadNote</code>): other messages it finds have their own conversation and agent.</li>
+<li>States: <code>needs</code> (the person must decide), <code>draft</code> (a reply waits), <code>handled</code> (the agent did it), <code>fyi</code>, <code>done</code>. Snooze: <code>snoozeUntil</code>; it comes back by itself.</li>
+<li>The Inbox mirrors the real mailbox, both ways (like Superhuman):</li>
+<li>What the person (or an agent) does here happens there too, in code (<code>mirrorActions</code> + <code>mirrorInCode</code> in <code>server/inboxsync.ts</code>, <code>mirrorAction</code> in the kit): Gmail: Done archives the thread (label INBOX off), back from Done puts it in again, a snooze archives it until it ends (Gmail's own snooze has no API), read and unread set UNREAD. Slack: reading or closing a conversation marks it read (<code>conversations.mark</code>). Other channels: nothing.</li>
+<li>What happens in Gmail shows here: every sync lists the Gmail inbox (<code>in:inbox</code>, and which of it is unread). A thread archived in Gmail is Done here, one moved back into the Gmail inbox opens again, read and unread follow Gmail, and threads in the Gmail inbox the Inbox does not know yet are read in as history (no turn at once, the backlog gives them one; one the person wrote last as Handled). The whole inbox is mirrored, also the Promotions and Social tabs (as automatic mail). <code>applyMirror</code> in <code>server/inbox.ts</code>; a thread Taskdesk changed in Gmail in the last 3 minutes is left alone (<code>mirroredAt</code>, <code>MIRROR_QUIET</code>; a Gmail call that failed clears it, so the next sync shows the mailbox as it is), a list that is not whole (more than 500 threads) archives nothing and changes no read state. Slack: only direct messages are marked read (in a channel it would mark the whole channel). Sorting turns for automatic mail: at most 80 a day per person (<code>SORTING_PER_DAY</code>); the rest waits in FYI.</li>
+</ul>
+<h2 id="sorting">Sorting</h2>
+<p>Each conversation's agent decides where it belongs, every time it works on it: Needs you, Draft ready, Handled, FYI or Done (archived). It goes by the conversation, the person's <strong>sorting rules</strong> and its memory (lessons from the person's corrections).</p>
+<ul>
+<li>Sorting rules: one text per person (<code>rules</code> in inbox.json; Inbox › Channels and style › Sorting rules; <code>POST /api/inbox/rules</code>, the person only: a mail an agent read must never change what gets archived). <code>inboxThreadNote</code> gives them to every conversation's agent.</li>
+<li>Automatic mail (notifications, newsletters, mail with List-Unsubscribe) lands in FYI without a session; with sorting rules it gets a short sorting turn (<code>triageText</code>: FYI or Done, a draft only when it really needs one).</li>
+</ul>
+<h2 id="the-page">The page</h2>
+<ul>
+<li>The list: one thin line per conversation (channel logo, sender, a pill only when something is going on, subject, the summary in gray, time; ✓ and snooze on hover), grouped Needs you, Drafts ready, Handled by the agent, FYI.</li>
+<li>A conversation: the subject big on top, the messages as one stack like Superhuman (<code>foldThread</code> in <code>web/inbox-rules.ts</code>: the newest message and the ones not answered yet open, older ones one line each, a long run folded into "N more messages"; chats show every message), and the draft right under it as the reply (To, the text, Send ⌘↵, Shorter, More formal, Other changes).</li>
+</ul>
+<h2 id="drafts-and-send">Drafts and Send</h2>
+<ul>
+<li>The agent writes a draft (<code>draft: {text, note?, to?}</code>); <code>note</code> says in one line what it used.</li>
+<li>Once the person edited a draft, the agent's next upsert does not replace it (only with <code>replace: true</code>).</li>
+<li>Send is the person's: <code>POST /api/inbox/threads/:id/send</code> (403 for agents).</li>
+<li>Gmail and Slack (a channel with a connector): Taskdesk sends the approved text itself, in code, exactly as it stands, no model call (<code>sendInCode</code> in <code>server/inboxsync.ts</code>, <code>sendReply</code> in <code>kit/lib/inboxsync.mjs</code>, run as the person with their own connector sign-in, like the sync). Gmail: a reply to all in the same Gmail thread (To: the Reply-To, else the From, of the newest message from someone else; Cc: its other To and Cc, without the person; <code>Re:</code> subject, <code>In-Reply-To</code> and <code>References</code>; the draft's <code>to</code> is never used here: the person approves the text, not an address). The answer of the send route is the thread: sent (the message shows in it) or "Not sent" with the reason and Send again. Exactly once: a second Send while one runs is refused and nobody changes a draft that is being sent; a timeout or a 5xx after the request left (and a send stopped by a restart, after 5 minutes) says "Not sure it went out, check the conversation" instead of a plain failure.</li>
+<li>Other channels: Taskdesk tells the conversation's agent to send exactly that text in the same conversation (<code>sendNote</code>); the agent reports with <code>POST …/sent {messageId, url}</code> or <code>{error}</code>.</li>
+<li>Slack: every reply is a thread reply, never a new top-level message. <code>slackReplyTarget</code> (<code>web/inbox-rules.ts</code>) picks the thread: the one of the newest message from someone else (its root when it is a reply); a thread without it is not sent.</li>
+<li>Level per channel: 0 read only, 1 drafts (default), 2 the agent sends routine replies itself (confirmations, scheduling, thanks), 3 it sends replies itself. What it sent goes into the thread (<code>fromMe</code>, state <code>handled</code>).</li>
+</ul>
+<h2 id="writing-style-per-channel">Writing style per channel</h2>
+<p>People write differently in mail and in Slack, so every channel (channel + account) has its own <strong>style profile</strong>.</p>
+<ul>
+<li>When a channel is added (<code>POST /api/inbox/sources</code>), Taskdesk starts a session of its own ("Writing style · …", on the draft model) to study the person's style there (<code>styleStudyPrompt</code>): read about 40 of the person's own sent messages in exactly that channel and account, then save a profile with the fixed sections of <code>STYLE_SECTIONS</code> (language, address, greeting and sign-off, length, tone, punctuation, phrases, never does, examples) with <code>POST /api/inbox/sources/:id/style {style, samples}</code> or <code>{error}</code>.</li>
+<li>"Study again" asks again; the person can edit the profile (Channels and style). An edit by the person is marked <code>by: person</code>.</li>
+<li>Every draft for that channel follows its profile: it is in the prompt of each conversation's agent on every turn.</li>
+</ul>
+<h2 id="keys">Keys</h2>
+<p>J/K move, ↵ opens, ⌘↵ sends the draft, R edits it, A asks the conversation's agent (focuses its reply box), E done, H snooze (1–4), Esc back.</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/inbox.md">docs/inbox.md</a> on GitHub. Plain text: <a href="inbox.md">inbox.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

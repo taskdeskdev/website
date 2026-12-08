@@ -1,0 +1,28 @@
+# Taskdesk
+
+> Taskdesk runs background AI agents with your own tools, logins and connectors. They work until a task is done and bring you only what needs you. Self-hosted, any model (Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, local models), with web, desktop, iPhone and Android apps. Open source, MIT license.
+
+Source code: https://github.com/taskdeskdev/taskdesk
+
+## Pages
+
+- [Taskdesk](https://taskdesk.dev/): Background AI agents with your tools, logins and connectors. Self-hosted, any model, web, desktop and phone apps.
+- [Bots](https://taskdesk.dev/bots.html): Standing agents with a job that does not end: a schedule, a level, a budget and a team.
+- [Apps](https://taskdesk.dev/mobile.html): The desktop, iPhone and Android apps.
+- [Your server](https://taskdesk.dev/deploy.html): Run Taskdesk on your own server, in one step.
+- [Security](https://taskdesk.dev/security.html): What Taskdesk protects, how, and the one thing it does not.
+- [Privacy](https://taskdesk.dev/privacy.html): What the app and this website collect: no telemetry in the app.
+
+## Docs
+
+- [Run Taskdesk on your own server](https://taskdesk.dev/docs/self-host.md): Your own Taskdesk server in one step: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine, never on the public internet.
+- [Security model](https://taskdesk.dev/docs/security-model.md): What Taskdesk protects, what it does not, and what leaves your machine.
+- [Memory](https://taskdesk.dev/docs/memory.md): One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.
+- [The Inbox](https://taskdesk.dev/docs/inbox.md): One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.
+- [Messengers](https://taskdesk.dev/docs/messengers.md): Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.
+- [WhatsApp](https://taskdesk.dev/docs/whatsapp.md): Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.
+
+## Optional
+
+- [All docs on GitHub](https://github.com/taskdeskdev/taskdesk/tree/master/docs): the full docs folder, including developer notes
+- [Releases](https://github.com/taskdeskdev/taskdesk/releases): desktop app downloads and release notes
