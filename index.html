@@ -3,15 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Taskdesk: self-hosted background agents for Claude Code and Codex</title>
-<meta name="description" content="Open-source app that runs Claude Code, Codex and other agents on your own server. They work until done and ask you only for real decisions.">
+<title>Taskdesk: stop babysitting your AI</title>
+<meta name="description" content="Taskdesk is an open-source app that runs Claude Code, Codex and other AI agents in the background until the work is done. You get one card when it needs you, on your computer or your phone.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png" type="image/png">
-<link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="start.css">
+<style>
+
+main { overflow-x: clip; }
+main > section { padding: 0; border-top: 0 !important; }
+h1 { font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: 0; text-wrap: balance; }
+.lead { color: var(--muted); font-size: clamp(17px, 2vw, 20px); line-height: 1.5; text-wrap: balance; margin: 20px 0 0; }
+.pill { display: inline-flex; gap: 8px; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); background: var(--surface); text-decoration: none; }
+.pill b { color: var(--ink); font-weight: 550; }
+.shot img { display: block; width: 100%; height: auto; }
+.phone { display: block; width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow-float); }
+.srv { font-size: var(--fs-small); color: var(--muted); }
+.srv a { color: var(--ink); }
+.agent-h { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+
+.hero { text-align: center; padding: clamp(56px, 11vw, 128px) 0 0; }
+.hero h1 { font-size: clamp(42px, 7.4vw, 84px); margin-top: 22px; }
+.hero .lead { max-width: 620px; margin-left: auto; margin-right: auto; }
+.hero .dl-wrap { margin-top: 36px; }
+.or-agent { margin: 40px auto 0; max-width: 620px; }
+.or-agent .agent-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.or-agent .agent-h { font-size: 15px; color: var(--muted); font-weight: 500; }
+.or-agent .agents { justify-content: center; }
+.frame { margin: clamp(56px, 8vw, 96px) auto 0; max-width: 1080px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgb(0 0 0 / .28), 0 2px 8px rgb(0 0 0 / .04); background: var(--surface); }
+.frame .bar { height: 34px; display: flex; gap: 7px; align-items: center; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.frame .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: clamp(64px, 9vw, 120px) 0 0; max-width: 980px; margin: 0 auto; }
+.three .n { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.three h3 { font-size: 19px; letter-spacing: -0.02em; margin: 10px 0 8px; font-weight: 600; }
+.three p { margin: 0; color: var(--muted); line-height: 1.55; }
+.phone-row { display: grid; grid-template-columns: 1fr 220px 220px; gap: 32px; align-items: center; max-width: 980px; margin: clamp(64px, 9vw, 120px) auto 0; }
+.phone-row h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.035em; margin: 0 0 12px; font-weight: 600; }
+.phone-row p { color: var(--muted); line-height: 1.55; margin: 0 0 16px; }
+.closing { text-align: center; padding: clamp(72px, 10vw, 128px) 0; }
+.closing h2 { max-width: none; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.04em; margin: 0 0 28px; font-weight: 600; }
+.closing .srv { margin-top: 28px; }
+@media (max-width: 760px) {
+  .three { grid-template-columns: 1fr; gap: 28px; }
+  .phone-row { grid-template-columns: 1fr 1fr; }
+  .phone-row > div:first-child { grid-column: 1 / -1; }
+  .frame { border-radius: 10px; }
+  .frame .bar { height: 24px; } .frame .bar i { width: 8px; height: 8px; }
+}
+
+.facts2 { list-style: none; padding: 0; margin: clamp(56px, 8vw, 96px) auto 0; max-width: 980px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.facts2 b { display: block; font-size: 17px; letter-spacing: -0.02em; margin-bottom: 6px; }
+.facts2 li { color: var(--muted); line-height: 1.55; }
+.sec-h { text-align: center; padding-top: clamp(72px, 10vw, 128px); }
+.sec-h h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.04em; margin: 0 auto 14px; font-weight: 600; max-width: 760px; }
+.sec-h p { color: var(--muted); max-width: 620px; margin: 0 auto; line-height: 1.55; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 980px; margin: 40px auto 0; }
+.plan { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.plan.pop { border-color: var(--ink); }
+.plan h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.plan .price { font-size: 34px; font-weight: 600; letter-spacing: -0.04em; }
+.plan .price small { font-size: 14px; color: var(--muted); font-weight: 450; letter-spacing: 0; }
+.plan ul { list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; flex: 1; }
+.plan .btn { justify-content: center; }
+.plan-note { text-align: center; color: var(--muted); font-size: var(--fs-small); margin-top: 18px; }
+@media (max-width: 760px) { .facts2, .plans { grid-template-columns: 1fr; gap: 20px; } }
+</style>
 </head>
 <body>
 
@@ -19,195 +78,82 @@
   <div class="wrap">
     <a class="logo" href="./" aria-label="Taskdesk home"><img src="icon.png" alt=""><span>Taskdesk</span></a>
     <nav aria-label="Main">
-      <a href="bots.html">Bots</a>
-      <a href="mobile.html">Apps</a>
-      <a href="security.html">Security</a>
-      <a href="deploy.html">Your server</a>
+      <a href="docs/">Docs</a>
+      <a href="changelog/">Changelog</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="./#install">Get started</a>
+    <a class="btn btn-sm btn-primary" href="#download">Download</a>
   </div>
 </header>
-<p class="notice" role="note"><b>Beta.</b> Agents act with your real logins, files and money, and not everything works perfectly yet. <a href="security.html">Risks and safeguards</a></p>
 
 <main>
-  <section class="hero2 dk" id="hero" aria-label="Stop babysitting your AI">
-    <div class="stage" aria-hidden="true">
-      <div class="hist" data-hist></div>
-      <div class="q"><span class="ai">AI</span><span data-q></span></div>
-      <div class="a"><span class="me">you ›</span><span data-a class="caret"></span></div>
-    </div>
-    <div class="payoff">
-      <div>
-        <h1>Stop babysitting<br>your AI.</h1>
-        <p class="sign"><i></i>For Claude Code, Codex and other agents.</p>
-        <p class="lede">Taskdesk runs your agents on your own server, start to finish. It signs in from your password manager, enters one-time codes, pays after you approve with Face ID or a fingerprint, and answers its own &ldquo;should I continue?&rdquo; You hear from it when only you can decide, and when it is done.</p>
-        <div class="cta"><a class="btn btn-primary btn-lg" href="#install">Get started</a><button type="button" class="btn btn-ghost btn-lg" data-film><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch the film · 50 s</button></div>
-        <p class="fine2">Open source, MIT · Runs on your own server · Used daily by its makers</p>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <a class="pill" href="changelog/"><b>Beta</b> Open source, MIT</a>
+      <h1>Stop babysitting<br>your AI.</h1>
+      <p class="lead">Taskdesk runs Claude Code, Codex and other agents start to finish. It signs in, enters one-time codes and answers its own &ldquo;should I continue?&rdquo; You hear from it when only you can decide, and when it is done.</p>
+      <div class="dl-wrap" id="download">
+        <a class="dl-main" data-dl-main href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk.dmg"><span>Download</span></a>
+        <p class="dl-note" data-dl-note></p>
+        <p class="dl-others" data-dl-others></p>
+      </div>
+      <p class="next-line">Open the app and connect Claude or another model. Then an agent sets up the rest with you.</p>
+      <div class="or-agent">
+        <div class="agent-row"><span class="agent-h">Or set up with my AI agent:</span></div>
+        <div class="agents" data-agents></div>
+        <div style="margin-top:14px"><details class="prompt-box">
+          <summary><span>Show the prompt</span><span class="sp"></span><button type="button" class="copy-p" data-copy-prompt>Copy prompt</button></summary>
+          <pre data-prompt></pre>
+        </details></div>
       </div>
     </div>
-    <div class="foot"><span>asked <b data-n>0</b>×</span><button type="button" data-replay>Replay</button></div>
+    <div class="wrap">
+      <div class="frame shot"><div class="bar"><i></i><i></i><i></i></div><picture class=""><source srcset="media/shot-card-dark.png" media="(prefers-color-scheme: dark)"><img src="media/shot-card.png" width="1600" height="711" alt="Taskdesk: a task waits for you with one question card and three answers"></picture></div>
+    </div>
   </section>
 
-  <section class="reel dk" id="two">
+  <section>
     <div class="wrap">
-      <h2 class="big-h">Same task. Two ways.</h2>
-      <p class="sec-lede">&ldquo;Cancel the subscriptions we don't use.&rdquo; Your AI today stops at every sign-in, code and &ldquo;are you sure?&rdquo;. Taskdesk walks through them and asks you once.</p>
-      <div class="frame" data-anim="film/compare.html" data-anim-v="film/compare-v.html" data-title="Same task, two ways: your AI today keeps stopping, Taskdesk asks once"></div>
-      <ul class="facts">
+      <div class="three">
+        <div><span class="n">01</span><h3>Hand over a task</h3><p>Write what you want, like a message to a colleague. Fix a bug, file the invoices, clean up a page.</p></div>
+        <div><span class="n">02</span><h3>An agent works on it</h3><p>It runs in the background with your tools and logins. Ten tasks at once is normal.</p></div>
+        <div><span class="n">03</span><h3>You get a card</h3><p>Only when it needs you: a question, an approval or the finished work. One tap answers it.</p></div>
+      </div>
+      <ul class="facts2">
         <li><b>Signs in</b>Your password manager types the login and the code. The agent never sees them.</li>
         <li><b>Handles captchas and ID checks</b>A real browser with your sign-ins. One tap opens it live on your phone when a site wants a person.</li>
         <li><b>Asks once</b>One card when only you can decide. Your fingerprint or face for a payment. Everything else it answers itself.</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="reel dk" id="bots">
-    <div class="wrap">
-      <h2 class="big-h">Or hand off the whole job to a Bot.</h2>
-      <p class="sec-lede">A Bot owns an outcome. It wakes up on its own, does every task to the end and tells you only what is new. You give it a job, a budget and how much it may decide alone.</p>
-      <div class="frame" data-anim="film/overnight.html?skip=1.9" data-anim-v="film/overnight-v.html?skip=1.9" data-title="A Bookkeeper Bot closes November overnight: 47 invoices from the inbox, 19 downloaded from portals"></div>
-      <div class="crew" id="crew" aria-label="Example Bots"></div>
-      <div class="cta"><a class="btn btn-primary btn-lg" href="#install">Hire your first Bot</a><a class="btn btn-ghost btn-lg" href="bots.html">Example Bots, levels and budgets</a></div>
-    </div>
-  </section>
-
-  <section id="connect">
-    <div class="wrap">
-      <h2>Inbox, browser, repos and accounts</h2>
-      <p class="sec-lede">Most agents stop where your tools begin. Taskdesk agents work in your inbox, your browser, your repositories and your accounts.</p>
-      <div class="cols">
-        <div><h3>Your password manager</h3><p>Agents sign in, use a one-time code or pay. Taskdesk types the secret into the page itself, so it never reaches the agent.</p><div class="pm-logos"><span class="lg-item"><img class="lg" src="icon.png" alt=""><span>Its own vault</span></span><span class="lg-item"><svg class="lg" style="color:#145FE4" role="img" aria-label="1Password"><use href="logos.svg#1password"/></svg><span>1Password</span></span><span class="lg-item"><svg class="lg" style="color:#175DDC" role="img" aria-label="Bitwarden"><use href="logos.svg#bitwarden"/></svg><span>Bitwarden <em class="lg-sub">or Vaultwarden</em></span></span><span class="lg-item"><svg class="lg" style="color:#6CAC4D" role="img" aria-label="KeePassXC"><use href="logos.svg#keepassxc"/></svg><span>KeePassXC</span></span></div></div>
-        <div><h3>Every MCP connector</h3><p>What you use in Claude Code or Codex keeps working. Add a connector once and every task can use it.</p></div>
-        <div><h3>A browser and a computer</h3><p>A browser with your saved sign-ins, computer use on your own machine, SMS codes from your phone and a terminal in every task.</p></div>
-      </div>
-      <div class="logo-strip" aria-label="Tools agents use"><span class="lg-item"><svg class="lg" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg><span>Gmail</span></span><span class="lg-item"><svg class="lg" style="color:#4285F4" role="img" aria-label="Google Calendar"><use href="logos.svg#googlecalendar"/></svg><span>Google Calendar</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="Notion"><use href="logos.svg#notion"/></svg><span>Notion</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="GitHub"><use href="logos.svg#github"/></svg><span>GitHub</span></span><span class="lg-item"><svg class="lg" style="color:#5E6AD2" role="img" aria-label="Linear"><use href="logos.svg#linear"/></svg><span>Linear</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="Vercel"><use href="logos.svg#vercel"/></svg><span>Vercel</span></span><span class="lg-item"><svg class="lg" style="color:#F38020" role="img" aria-label="Cloudflare"><use href="logos.svg#cloudflare"/></svg><span>Cloudflare</span></span><span class="lg-item"><svg class="lg" style="color:#635BFF" role="img" aria-label="Stripe"><use href="logos.svg#stripe"/></svg><span>Stripe</span></span><span class="lg-item"><svg class="lg" style="color:#2CA01C" role="img" aria-label="QuickBooks"><use href="logos.svg#quickbooks"/></svg><span>QuickBooks</span></span><span class="lg-item"><svg class="lg" style="color:#7AB55C" role="img" aria-label="Shopify"><use href="logos.svg#shopify"/></svg><span>Shopify</span></span><span class="lg-item"><svg class="lg" style="color:#FF7A59" role="img" aria-label="HubSpot"><use href="logos.svg#hubspot"/></svg><span>HubSpot</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="Zendesk"><use href="logos.svg#zendesk"/></svg><span>Zendesk</span></span><span class="lg-item"><svg class="lg" style="color:#FF0069" role="img" aria-label="Instagram"><use href="logos.svg#instagram"/></svg><span>Instagram</span></span><span class="lg-item"><svg class="lg" style="color:#F24E1E" role="img" aria-label="Figma"><use href="logos.svg#figma"/></svg><span>Figma</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="Sentry"><use href="logos.svg#sentry"/></svg><span>Sentry</span></span><span class="lg-item"><svg class="lg" style="color:#25D366" role="img" aria-label="WhatsApp"><use href="logos.svg#whatsapp"/></svg><span>WhatsApp</span></span><span class="lg-item"><svg class="lg" style="color:#4285F4" role="img" aria-label="Google Drive"><use href="logos.svg#googledrive"/></svg><span>Google Drive</span></span><span class="lg-item"><svg class="lg" style="color:#0052CC" role="img" aria-label="Jira"><use href="logos.svg#jira"/></svg><span>Jira</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="Intercom"><use href="logos.svg#intercom"/></svg><span>Intercom</span></span></div>
-      <p class="fine">And Slack, Microsoft 365, your own database or anything else with an API or an MCP server. Logos are trademarks of their owners.</p>
-    </div>
-  </section>
-
-  <section id="engines">
-    <div class="wrap">
-      <h2>Any engine: Claude Code, Codex and more</h2>
-      <p class="sec-lede">Not tied to one AI company. Every engine runs the same tasks with the same tools and cards. When one runs out of quota, tasks move to the next and come back later.</p>
-      <div class="split">
-        <div>
-          <p class="lg-k">Engines</p>
-          <div class="logo-strip flush"><span class="lg-item"><svg class="lg" style="color:#D97757" role="img" aria-label="Claude Code"><use href="logos.svg#claude"/></svg><span>Claude Code</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="OpenAI Codex"><use href="logos.svg#terminal"/></svg><span>OpenAI Codex</span></span><span class="lg-item"><svg class="lg" style="color:#4285F4" role="img" aria-label="Google Antigravity"><use href="logos.svg#google"/></svg><span>Google Antigravity</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="OpenRouter"><use href="logos.svg#openrouter"/></svg><span>OpenRouter <em class="lg-sub">any model</em></span></span><span class="lg-item"><svg class="lg" role="img" aria-label="Ollama"><use href="logos.svg#ollama"/></svg><span>Ollama</span></span><span class="lg-item"><svg class="lg" role="img" aria-label="LM Studio"><use href="logos.svg#lmstudio"/></svg><span>LM Studio</span></span></div>
-          <p class="fine">Claude Code is where most people start. Any Anthropic-compatible endpoint works too.</p>
-        </div>
-        <figure class="ui ui-engines" data-ui="engines" role="img" aria-label="Taskdesk settings: a Claude account, Google Antigravity, OpenAI Codex (limited, so tasks moved on), OpenRouter, Ollama and LM Studio, each with its usage">
-          <div class="ui-bar"><b>Engines</b><span class="ui-meta">6 connected</span></div>
-          <ul class="ui-rows">
-            <li data-s><svg class="lg" style="color:#D97757" aria-hidden="true"><use href="logos.svg#claude"/></svg><span class="ui-name">Claude Code<em>Max account</em></span><span class="ui-use"><i style="width:38%"></i></span></li>
-            <li data-s><svg class="lg" style="color:#4285F4" aria-hidden="true"><use href="logos.svg#google"/></svg><span class="ui-name">Google Antigravity<em>Gemini</em></span><span class="ui-use"><i style="width:22%"></i></span></li>
-            <li class="lim" data-s><svg class="lg" aria-hidden="true"><use href="logos.svg#terminal"/></svg><span class="ui-name">OpenAI Codex<em>Limited, tasks moved on</em></span><span class="ui-badge">resets in 2 h</span></li>
-            <li data-s><svg class="lg" aria-hidden="true"><use href="logos.svg#openrouter"/></svg><span class="ui-name">OpenRouter<em>Any model</em></span><span class="ui-use"><i style="width:11%"></i></span></li>
-            <li data-s><svg class="lg" aria-hidden="true"><use href="logos.svg#ollama"/></svg><span class="ui-name">Ollama<em>Local</em></span><span class="ui-badge ok">Running</span></li>
-            <li data-s><svg class="lg" aria-hidden="true"><use href="logos.svg#lmstudio"/></svg><span class="ui-name">LM Studio<em>Local</em></span><span class="ui-badge ok">Running</span></li>
-          </ul>
-        </figure>
+      <div class="phone-row">
+        <div><h2>Works on your phone too</h2><p>Answer a card on the train. Approve a payment with Face ID. The apps for iPhone and Android show the same tasks.</p><p class="srv"><a href="mobile.html">Phone apps</a></p></div>
+        <img class="phone" src="media/app-question.webp" width="1080" height="1920" alt="A question card in the phone app">
+        <img class="phone" src="media/app-done.webp" width="1080" height="1920" alt="A finished task in the phone app">
       </div>
     </div>
   </section>
 
-  <section class="band" id="trust">
+  <section id="hosting">
     <div class="wrap">
-      <h2>What it does alone, and what it asks you first</h2>
-      <p class="sec-lede">Agents that ask at every step are not delegation, they are a second job. Taskdesk draws the line once, where it matters.</p>
-      <div class="trust">
-        <div class="t-col">
-          <p class="t-k">Does it alone</p>
-          <ul><li>Read, write, run, test, open PRs</li><li>Use your connectors and your browser</li><li>Use logins you set to &ldquo;fill without asking&rdquo;</li><li>Anything within its level and budget</li></ul>
-        </div>
-        <div class="t-col">
-          <p class="t-k">Asks once, with one tap</p>
-          <ul><li>A payment, or a login you set to &ldquo;ask me first&rdquo;</li><li>Jobs on your own computer</li><li>A decision only you can make</li><li>More budget or a higher level</li></ul>
-        </div>
-        <div class="t-col">
-          <p class="t-k">Never</p>
-          <ul><li>See your passwords, codes or card numbers</li><li>Merge or deploy above its level: a hook blocks it, whatever the prompt says</li><li>Reach private accounts without your phone</li><li>Send your tasks or chats to us. Only masked bug reports reach the project, and one switch turns them off</li></ul>
-        </div>
+      <div class="sec-h"><h2>Or let us run it for you.</h2><p>Taskdesk hosting: your own private server, set up and kept running by us. Sign in with Google or GitHub, pick a plan, and the app connects by itself. You only connect your model account.</p></div>
+      <div class="plans">
+        <div class="plan"><h3>Solo</h3><div class="price">&euro;19.99<small> / month</small></div><ul><li>8 GB memory</li><li>Your own private server</li><li>Set up and updated by us</li></ul><a class="btn btn-ghost" href="#hosting" aria-disabled="true">Coming soon</a></div>
+        <div class="plan pop"><h3>Pro</h3><div class="price">&euro;39.99<small> / month</small></div><ul><li>16 GB memory</li><li>More agents at once</li><li>Set up and updated by us</li></ul><a class="btn btn-primary" href="#hosting" aria-disabled="true">Coming soon</a></div>
+        <div class="plan"><h3>Max</h3><div class="price">&euro;59.99<small> / month</small></div><ul><li>24 GB memory</li><li>For teams and heavy use</li><li>Set up and updated by us</li></ul><a class="btn btn-ghost" href="#hosting" aria-disabled="true">Coming soon</a></div>
       </div>
-      <p class="sec-more"><a href="security.html">How it is protected</a></p>
+      <p class="plan-note">7 days free. Cancel any time. Your model account (Claude, Codex and others) is separate. Prefer your own server? <a href="deploy.html">It is free and open source</a>.</p>
     </div>
   </section>
 
-  <section id="flow">
+  <section class="closing">
     <div class="wrap">
-      <h2>When an agent stops, you get one card</h2>
-      <p class="sec-lede">When an agent stops, Taskdesk does not just wait for you. Finished work arrives as a summary with the links that matter and next steps you pick with one key.</p>
-      <div class="cols">
-        <div><h3>An orchestrator after every stop</h3><p>It decides: go on, answer the question itself, or bring it to you. &ldquo;Should I continue?&rdquo; never reaches you.</p></div>
-        <div><h3>Wake-ups and follow-ups</h3><p>Bots and scheduled tasks wake on a schedule behind a cheap check, so a quiet day costs nothing.</p></div>
-        <div><h3>It survives the night</h3><p>On a server agents keep working while your laptop sleeps, resume after restarts and switch models at a limit.</p></div>
-      </div>
-      <div class="feat">
-        <div><h3>One inbox for every agent</h3><p>Pick with <kbd>1</kbd> to <kbd>9</kbd>, archive with <kbd>E</kbd>, next with <kbd>→</kbd>.</p></div>
-        <div><h3>Your setup stays</h3><p>CLAUDE.md, skills, hooks and MCP servers keep working. <code>claude --resume</code> opens any task.</p></div>
-        <div><h3>Rewind and fork</h3><p>Go back to any message, restore the files, or fork a task.</p></div>
-        <div><h3>Built for teams</h3><p>One server for several people, each with their own user, accounts and keys.</p></div>
-        <div><h3>On every screen</h3><p>Desktop app, browser, <a href="mobile.html">iPhone and Android</a>, or chat on WhatsApp, Telegram, Slack, Discord or email.</p></div>
-        <div><h3>No telemetry</h3><p>No analytics and no Taskdesk cloud. Only the providers you turn on, plus masked bug reports you can switch off.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="signoff" aria-label="Taskdesk">
-    <div class="wrap">
-      <div class="mark"><img src="icon.png" alt=""><span class="name">Taskdesk</span></div>
-      <p>You decide. It does the rest.</p>
-    </div>
-  </section>
-
-  <section class="band" id="install">
-    <div class="wrap">
-      <h2>Get started</h2>
-      <p class="sec-lede">Both end in the same app: a short welcome tour connects your model account, then a setup task walks you through GitHub, passwords, the phone app and the rest. For the full experience, use a server.</p>
-      <div class="ways">
-        <div class="way">
-          <h3>Your own server <span class="rec">Recommended</span></h3>
-          <p>Agents keep working while your laptop sleeps. The server runs its own private network, so there is no Tailscale account or VPN app to set up, and the app is never on the public internet. About 15 minutes, most of it waiting.</p>
-          <ol class="steps3">
-            <li><span>Copy this into the new machine's user data field, as it is.
-              <span class="copy-box"><code id="cloudinit">#cloud-config
-write_files:
-  - path: /root/.taskdesk-bootstrap.env
-    permissions: '0600'
-    content: |
-      TASKDESK_NETWORK=mesh
-runcmd:
-  - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']</code><button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button></span></span></li>
-            <li><span>Create an Ubuntu 24.04 machine with 4 vCPU and 8 GB:
-              <span class="hosts">
-                <a class="host" href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a>
-                <a class="host" href="https://console.hetzner.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
-                <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
-                <a class="host" href="https://console.cloud.google.com/compute/instancesAdd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#googlecloud"/></svg>Google Cloud</a>
-                <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
-                <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Akamai (Linode)</a>
-              </span>
-              <span class="host-note">The user data field: DigitalOcean › Advanced options › Add initialization scripts · Hetzner › Add server › Cloud config · AWS EC2 › Advanced details › User data · Google Cloud › Advanced › Management › Metadata, key user-data · Vultr › Cloud-init user data · Akamai (Linode) › Add user data. <a href="deploy.html">Step by step</a></span></span></li>
-            <li><span>After 10 to 15 minutes, <code>ssh root@&lt;its IP&gt;</code> shows a join code and a QR code. Paste it into the <a href="mobile.html">desktop app</a> or scan it with the phone app: you are in as its admin.</span></li>
-          </ol>
-          <div class="or">A server you already have? One line over SSH, it asks nothing and prints your join code:
-            <div class="copy-box"><code id="oneline">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code><button class="copy-btn" type="button" data-copy="#oneline">Copy</button></div>
-          </div>
-        </div>
-        <div class="way">
-          <h3>Your computer</h3>
-          <p>Not recommended: far more knobs to turn, agents stop when it sleeps, and passwords, payments and protected mail need a server. Still want to try it? Paste this into Claude Code or Codex.</p>
-          <div class="copy-box"><code id="prompt2">Set up Taskdesk for me: follow https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md step by step. Recommend a server over this computer. Do every step yourself; stop only for my sign-ins, my keys and taps on my devices.</code><button class="copy-btn" type="button" data-copy="#prompt2">Copy</button></div>
-          <p class="fine"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">Manual setup</a></p>
-        </div>
-      </div>
-      <p class="platforms"><span data-dl="line">Desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a> and <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a> (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md#6b3-linux-desktop-app-optional">.deb, .rpm, arm64</a>), the Mac app from the setup, <a href="mobile.html">iPhone and Android</a>.</span> Beta: not everything works perfectly yet, read <a href="security.html">the risks</a> first.</p>
+      <h2>Try it on your next task.</h2>
+      <a class="dl-main" data-dl-main href="#download"><span>Download</span></a>
+      <p class="dl-others" data-dl-others></p>
+      <p class="srv">Want agents to keep working while your laptop sleeps? <a href="#hosting">Let us host it</a> or <a href="deploy.html">run your own server</a>. The app helps you pick one.</p>
     </div>
   </section>
 </main>
-
-<dialog class="film" id="film" aria-label="The Taskdesk film"><button type="button" class="x" aria-label="Close" data-close>×</button><video controls playsinline preload="none" poster="film/poster.jpg" data-src-v="film/film-vertical.mp4" data-poster-v="film/poster-vertical.jpg" src="film/film.mp4"></video></dialog>
 
 <footer class="foot dk">
   <div class="wrap">
@@ -216,7 +162,7 @@ runcmd:
       <p>You decide. It does the rest.</p>
       <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
     </div>
-    <nav class="f-col" aria-label="Product"><b>Product</b><a href="bots.html">Bots</a><a href="mobile.html">Apps</a><a href="deploy.html">Your server</a><a href="compare/">Compare</a><a href="./#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="#download">Download</a><a href="mobile.html">Phone apps</a><a href="bots.html">Bots</a><a href="deploy.html">Your own server</a><a href="compare/">Compare</a></nav>
     <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="changelog/">Changelog</a><a href="docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="careers.html">Careers</a></nav>
     <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
     <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
@@ -225,10 +171,6 @@ runcmd:
 </footer>
 
 <script src="site.js"></script>
-<script src="ui-anim.js" defer></script>
-<script src="film/bots-data.js"></script>
-<script src="home.js"></script>
-<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+<script src="start.js"></script>
 </body>
 </html>
