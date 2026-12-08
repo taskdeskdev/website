@@ -32,7 +32,7 @@ Source code: https://github.com/taskdeskdev/taskdesk
 
 ## Docs
 
-- [Run Taskdesk on your own server](https://taskdesk.dev/docs/self-host.md): Your own Taskdesk server in about 15 minutes: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.
+- [Run Taskdesk on your own server](https://taskdesk.dev/docs/self-host.md): Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.
 - [Security model](https://taskdesk.dev/docs/security-model.md): What Taskdesk protects, what it does not, and what leaves your machine.
 - [Memory](https://taskdesk.dev/docs/memory.md): One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.
 - [The Inbox](https://taskdesk.dev/docs/inbox.md): One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.
