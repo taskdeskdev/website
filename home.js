@@ -68,13 +68,12 @@
     crew.append(d);
   });
 
-  // The film in a dialog.
-  const film = document.getElementById('film'), vid = film.querySelector('video');
-  if (phone && vid.dataset.srcV) { vid.src = vid.dataset.srcV; vid.poster = vid.dataset.posterV; film.classList.add('v'); }
-  document.querySelectorAll('[data-film]').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); film.showModal(); vid.currentTime = 0; vid.play(); }));
+  // The film in a dialog: the YouTube video (privacy-enhanced mode), loaded only when someone asks to watch it.
+  const film = document.getElementById('film'), yt = film.querySelector('iframe');
+  document.querySelectorAll('[data-film]').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); yt.src = yt.dataset.src; film.showModal(); }));
   film.querySelector('[data-close]').addEventListener('click', () => film.close());
   film.addEventListener('click', e => { if (e.target === film) film.close(); });
-  film.addEventListener('close', () => vid.pause());
+  film.addEventListener('close', () => { yt.src = 'about:blank'; });
 
   // Your own server: the Tailscale key goes into the user data here in the page, nowhere else.
 })();
