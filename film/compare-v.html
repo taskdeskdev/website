@@ -57,7 +57,7 @@ const D = 17.5;
 window.TASK = 'Cancel unused subscriptions';
 const R0 = 6.8;          // the right screen (Taskdesk) takes over here
 const L_END = 6.5;      // the left side stops asking here (still stuck)
-const VERDICT = 14.4;
+const VERDICT = 13.0;
 const divider = el(stage, 'divider');
 function half(side) {
   const h = el(stage, 'half ' + side);
@@ -134,7 +134,7 @@ const left = t => {
 };
 
 const RS = [[0.5, 1.6], [1.6, 2.7], [2.7, 3.8], [3.8, 5.6], [5.6, 6.7]];
-const ASK = 4.1, TAP = 5.0, DONE = 7.1;
+const ASK = 4.1, TAP = 5.3, DONE = 7.1;
 const ask = el(Rt.sh.firstChild, 'ask', `<div class="q">Keep Docspace?</div><div class="s">3 of 8 seats used last month.</div><div class="o" data-o1><kbd>1</kbd>Keep it, down to 3 seats</div><div class="o"><kbd>2</kbd>Cancel it</div>`);
 const o1 = ask.querySelector('[data-o1]');
 const done = el(Rt.sh.firstChild, 'done', `<div class="hd"><span class="dot"></span>${TASK}<span class="chip">Done</span></div><div class="big">$${SAVED} a month saved.</div><div class="sum">4 cancelled, Docspace down to 3 seats.</div><div class="ft"><span>Asked you once</span><span class="sp"></span>Archive <kbd>E</kbd></div>`);
@@ -168,7 +168,7 @@ function render(t) {
   const m = P(t, R0 - 0.25, R0);
   css(L.h, { display: t < R0 ? '' : 'none' });
   css(Rt.h, { display: t >= R0 - 0.01 ? '' : 'none', transform: `translateY(${lerp(30, 0, eo(P(t, R0, R0 + 0.35)))}px)` });
-  left(t); right(Math.max(0, t - R0) / 0.85);
+  left(t); right(Math.max(0, t - R0) / 0.62);
   // the verdict: both scores grow, the pains dim
   const v = eo(P(t, VERDICT, VERDICT + 0.6));
   [L, Rt].forEach(S => css(S.sh, { opacity: lerp(1, 0.03, v) }));
