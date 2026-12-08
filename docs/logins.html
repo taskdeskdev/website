@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website logins for agents | Taskdesk docs</title>
+<meta name="description" content="How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.">
+<link rel="canonical" href="https://taskdesk.dev/docs/logins.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Website logins for agents">
+<meta property="og:description" content="How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.">
+<meta property="og:url" content="https://taskdesk.dev/docs/logins.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Website logins for agents</p>
+    <article class="doc-body">
+<h1 id="website-logins-from-1password">Website logins from 1Password</h1>
+<p>Taskdesk's own vaults are the default way now (docs/passwords.md); they plug into everything below as the manager
+<code>taskdesk</code>. This page covers the connected password managers and the approvals both share.</p>
+<p>Agents in the server browser sign in to websites with logins from the person's 1Password. Taskdesk types the
+username, password and one-time code into the form of the agent's own tab; the agent never sees them. This is the
+way to give agents website logins (the server browser loads no password manager extension).</p>
+<p>Code: <code>server/sitelogins.ts</code> (tiers, approvals, the in-memory secrets), <code>server/loginflow.ts</code> (what the tools do),
+<code>server/loginfill.ts</code> (the fill over CDP), <code>server/onepass.ts</code> (the <code>op</code> CLI, TOTP), <code>server/sealed.ts</code> (sealed
+tokens), <code>server/routes/sitelogins.ts</code> (setup API), the phone half in <code>server/mobile.ts</code> (<code>/api/vault/logins/…</code>) and
+<code>ios/Taskdesk/WebLogins.swift</code>, approvals on the Mac in <code>server/loginsonmac.ts</code> (server) + <code>server/loginsmac.ts</code> and
+<code>native/loginskey.swift</code> (Mac), the setup in <code>scripts/logins-setup.ts</code>, <code>op</code> on the server from
+<code>scripts/install-op.sh</code>. Bitwarden and KeePassXC: "Other password managers" below. Tests: <code>server/sitelogins.test.ts</code>,
+<code>server/loginsmac.test.ts</code>, <code>server/pwmanagers.test.ts</code>.</p>
+<h2 id="tiers">Tiers</h2>
+<p>Each person has 1Password vaults in three tiers. Every vault is read through its own 1Password service account on
+that one vault only.</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Example vaults</th>
+<th>Where the token is</th>
+<th>A fill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>free</td>
+<td>"Agents" (business account)</td>
+<td>the server, a service-only file (<code>/srv/taskdesk/secrets/onepassword/&lt;person&gt;/&lt;vault&gt;</code>, 0600, user <code>taskdesk</code>)</td>
+<td>at once</td>
+</tr>
+<tr>
+<td>on request</td>
+<td>"Agents (on request)" (business), "Private (on request)" (Families)</td>
+<td>only sealed to a key in the person's iPhone Secure Enclave, and to one in their Mac's once the iPhone is paired with it</td>
+<td>after Face ID on the iPhone or Touch ID on the Mac</td>
+</tr>
+<tr>
+<td>item (one item per approval, the default for everything not free)</td>
+<td>"Work (Approval)", "Private (Approval)"</td>
+<td>nowhere on the server: a read+write token in the person's Mac Keychain only</td>
+<td>after Face ID or Touch ID, and only the approved item(s) reach the server</td>
+</tr>
+</tbody>
+</table>
+<p>Everything outside these vaults cannot be reached (service accounts cannot read Private/Personal/Employee vaults).</p>
+<h2 id="how-a-fill-works">How a fill works</h2>
+<ol>
+<li>The agent calls <code>login_fill {reason, url?, item_id?}</code> (or <code>login_otp</code>, <code>login_list</code>). Taskdesk takes the task's
+   tab in the person's server browser (the one the agent used last, or the one whose address contains <code>url</code>).</li>
+<li>It finds the login items whose website host fits the tab's host (<code>hostMatch</code>), best fit first: the same host
+   (<code>www.</code> counts as the same), then the tab on a subdomain of the item's host, then any host on the same registrable
+   domain (a <code>dashboard.stripe.com</code> login fills on <code>connect.stripe.com</code>, so that a login is not
+   missed only because the item's address differs a little). The registrable domain comes from the Public Suffix List
+   with its private part (<code>tldts</code>), so apps on shared hosts stay apart: <code>evil.vercel.app</code> gets nothing of
+   <code>good.vercel.app</code>, and <code>github.com.evil.io</code> nothing of <code>github.com</code>. Only the best tier is offered: on
+   <code>staging.example.com</code> a login for staging beats one for <code>app.example.com</code>; prod's login comes only when there is
+   no staging one. https only; never localhost or an IP address (any local user of the shared server can open a port). Several items fit: the
+   agent gets titles, hosts, vault and <code>item_id</code> (no secrets) and calls again with one.</li>
+<li>Free vault: Taskdesk fetches the item with the stored token and fills. On request: see below.</li>
+<li>The fill: Taskdesk's own CDP client attaches to the tab, makes an isolated world in its main frame and calls one
+   function there with the values as its argument. The function checks <code>location</code> again (a navigation since the
+   server's check gets nothing), fills username + password, or the one-time code when the page shows a 2FA field
+   (also one box per digit), or only the username on a first step, fires input/change events and sends the form. It
+   returns only which kinds of fields it filled.</li>
+<li>Each fill is logged (site, item title, tier, task; never a value): an activity row in the task, the grant's list
+   on the iPhone, a line in the service log.</li>
+</ol>
+<p>The one-time code is made by Taskdesk from the item's TOTP secret (RFC 6238), so <code>login_otp</code> needs no new 1Password
+call.</p>
+<h3 id="sign-in-with-google-microsoft-or-apple">Sign in with Google, Microsoft or Apple</h3>
+<p>Many sites have no password of their own: the person signs in with Google, Microsoft or Apple. The login that counts
+is then the provider's account, so it is the one to keep in a vault:</p>
+<ul>
+<li>On the provider's own sign-in page, a login saved for any of the provider's domains fits (<code>IDPS</code> and <code>idpOf</code> in
+  <code>server/sitelogins.ts</code>, a fixed list): Google <code>accounts.google.com</code> takes logins for google.com and gmail.com;
+  Microsoft <code>login.microsoftonline.com</code>, <code>login.live.com</code>, <code>login.microsoft.com</code>, <code>account.live.com</code> take logins for
+  microsoft.com, microsoftonline.com, live.com, outlook.com, hotmail.com, office.com, microsoft365.com; Apple
+  <code>appleid.apple.com</code>, <code>idmsa.apple.com</code>, <code>account.apple.com</code> take logins for apple.com, icloud.com, me.com. Only on
+  those exact hosts (the lowest tier of the host match), never on another page of these domains.</li>
+<li>When no item fits a site, <code>login_fill</code> and <code>login_list</code> tell the agent to look for the "Sign in with …" button and
+  call <code>login_fill</code> again on the provider's page; on that page, an account already signed in in the server browser
+  needs only a click in the account chooser.</li>
+<li>Without a password manager: the person signs in to the provider once in the server browser (⇧B). Its session then
+  covers every "Sign in with …" button there. Sensitive sites are wiped after a turn, but the providers' sign-in
+  pages are not on that list.</li>
+<li>1Password's own "Sign in with" records (saved by its browser extension) hold no password and are not shown to the
+  CLI as such: they are not used. Save the provider's login itself instead.</li>
+</ul>
+<h2 id="on-request-vaults">On-request vaults</h2>
+<ul>
+<li>At setup the token is sealed to the iPhone's key for the purpose <code>release</code> ("Sealed tokens" below). The server
+  stores only the ciphertext.</li>
+<li>A fill without an approval asks the phone: a push, and the request on Settings → Protected (site, item, vault, task,
+  reason). Requests of one task within 2 minutes join the open request: one push, one card, one Face ID. The phone
+  approves the revision it showed (<code>rev</code>): an item that joined since is refused until the person looks again; once
+  approved, nothing joins. At most 4 requests per task in 10 minutes. A site with no known item asks for one vault
+  at a time.</li>
+<li>Approve: Face ID, the phone opens the sealed token(s) and sends them over the phone listener (Tailscale + the
+  person's bearer token). A token must hash to the one of the vault's setup (<code>tokenHash</code>). Taskdesk fetches exactly the request's item(s) with them (one <code>item get</code> each; a site with
+  no known item first lists the vault's titles and URLs once) and drops the token right away. Only those items'
+  secrets (username, password, TOTP secret) stay in the service's memory, for 2 hours (<code>minutes</code> per person,
+  default 120), for that task and those sites. A new site or another task asks again.</li>
+<li>End now on the phone, the end of the time, or a restart forget them. Deny is final for that request.</li>
+<li>A request has no time limit: it stays open (on the phone, on the Mac and in the app) until the person approves or
+  denies it, also across a restart of the service (it holds no secret: task, reason, sites, item titles). It closes
+  when its task is archived, deleted or handed over to another person (<code>server/taskapprovals.ts</code>, <code>endedBy: task</code>,
+  no message to the agent). An approval that was still being fetched when the service restarted is open again as a
+  new revision (the opened tokens were in memory only), so the person approves once more. A late approval reaches
+  the agent as a message ("approved … call login_fill again now"), whenever it comes. The same holds for cards,
+  1Password changes, protected connectors, SMS codes and the Mac guard. What an approval made still ends at its own
+  time (the 2 hours above, one fill, a signed grant's <code>notAfter</code>), and each signed text keeps its own short validity
+  (<code>SIGNED_MS</code>, <code>CHANGE_SIGNED_MS</code>): the phone signs the text it got with the request list, so a sheet left open past
+  it needs a reload.</li>
+<li>Because a request stays open, asking again never piles up requests, and a late approval only ever covers what the
+  person saw:</li>
+<li>Website logins: a task's new request joins its open one from the last 2 minutes, or its open one for the same
+    site however old (new items, sites or reason: a new revision, shown again; an approval of the older revision is
+    refused).</li>
+<li>Cards: a new <code>card_fill</code> on the same site replaces the task's open card request (<code>endedBy: replaced</code>). An
+    approved card fills only a call with the same card, the same amount and the same submit; another one asks again.</li>
+<li>Mac guard: a later job of the task with another command updates the open request (a new revision): the Mac's
+    dialog is replaced, the phone shows the new command, and an approval signed for the old text is refused. A
+    one-job ("every time") approval covers only the command it showed.</li>
+<li>Every kind keeps at most 10 open requests per task (a new one closes the oldest, <code>endedBy: replaced</code>); logins,
+    cards and SMS codes also take at most 4 new requests per task in 10 minutes.</li>
+<li>At start, Taskdesk closes the open requests of tasks that are gone or archived (unless a workflow of the task
+    still runs) and Mac guard requests for a Mac that is no longer paired (<code>closeAtStart</code> in
+    <code>server/taskapprovals.ts</code>).</li>
+<li>An open 1Password change (<code>login_change</code>) keeps its proposed new values (a new password included) in
+    <code>site-logins.json</code> (0600, service only) while it is open, since it must survive a restart to be approved later;
+    they are dropped once it is approved and made, denied or closed.</li>
+<li>A failed approval is not a denial. When Face ID passed but the phone could not do it (1Password's SDK, the network,
+  a rate limit, a provider that refused the sign-in), the phone reports it (<code>POST /api/vault/logins/&lt;id&gt;/fail</code> or
+  <code>/api/vault/grants/&lt;id&gt;/fail</code>, <code>{error}</code>): the request ends (<code>ended</code>, <code>endedBy: error</code>, <code>failedOn: phone</code>) with a
+  readable reason (<code>server/vaulterrors.ts</code>, one mapping for the iPhone and the Mac) and the agent is told it may ask
+  again. The popup shows the reason with Try again (<code>…/retry</code>: the same request once more, a new id) and Later.</li>
+<li>A 1Password rate limit (on the iPhone, or the Mac's <code>items-cannot … limited</code>) pauses that vault for an hour on the
+  server too (<code>paused</code> per person): <code>login_fill</code> and <code>card_fill</code> then say until when at once and ask no device.</li>
+<li>Approve, deny and end exist only on the phone listener, not in the app's API (so neither the web app nor an agent's
+  <code>api</code> tool can approve).</li>
+</ul>
+<h2 id="sealed-tokens">Sealed tokens</h2>
+<p>Every vault token that is stored on the server for a device (never in the clear) is sealed with the same ECIES on
+every end: <code>server/sealed.ts</code> (server, Mac setup, the Mac's companion share), <code>ios/Taskdesk/Sealing.swift</code> (iPhone),
+<code>android/.../secure/Crypto.kt</code> (Android) and <code>native/loginskey.swift</code> (the Mac's Touch ID helper, opens only).</p>
+<ul>
+<li>Ephemeral P-256 key → ECDH with the recipient's key (iPhone/Android Keystore or Secure Enclave, the Mac's Secure
+  Enclave) → HKDF-SHA256 (salt <code>taskdesk-logins/v1</code>, info = ephemeral key ‖ recipient key, 32 bytes) → AES-256-GCM
+  with a 12-byte nonce. Stored as <code>{v: 2, epk, box: nonce ‖ ciphertext ‖ tag, kid}</code> (base64; <code>kid</code> = the
+  recipient key's code).</li>
+<li>The AAD binds the box to what it is for: <code>taskdesk-seal/v2\n&lt;purpose&gt;\n&lt;person&gt;\n&lt;vault slug&gt;</code>. A field with a
+  line break is refused on every end (two different triples could otherwise give the same text).</li>
+<li>Two purposes, because the same vault token is sealed for two uses that must never mix:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Which boxes</th>
+<th>Who opens it, for what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>release</code></td>
+<td>an on-request vault's <code>sealed</code> (to the phone) and <code>sealedMac</code> (to the Mac); the phone reseals its copy to the Mac's key with the same purpose when it adds the Mac</td>
+<td>the phone or the Mac, after Face ID / Touch ID for one approval, and hands the token to Taskdesk for that request</td>
+</tr>
+<tr>
+<td><code>keep</code></td>
+<td>the phone's own read+write token of an item or free vault (<code>sealed</code> of those tiers, sent as <code>listTokens</code> / <code>itemTokens</code>): from the setup (<code>--item</code>, <code>--phone</code>), the paired Mac's companion share, or the phone's own "Add a vault"</td>
+<td>only the phone, to read, list or change 1Password itself; it never leaves the phone</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Why: the server decides which tier a vault has and which box goes into which field of an approval. Without the
+  purpose in the AAD a broken-into server could set an item vault to "on request" and put the phone's own <code>keep</code> box
+  into the approval's <code>sealed</code>: the phone would open it after Face ID and send the read+write token out. Now each
+  device opens an approval's boxes only as <code>release</code> and its own tokens only as <code>keep</code>; a box sealed for the other
+  purpose fails its GCM tag. This holds also for a vault the phone has never seen (a new phone, a reinstall), where
+  the phones' memory of item vaults (<code>ItemVaults</code>, "One item per approval") cannot help. The Mac opens only <code>release</code> boxes (it keeps its item tokens in its Keychain, unsealed).</li>
+<li>Tests: <code>server/sealed.test.ts</code>, <code>ios/TaskdeskTests/SealingTests.swift</code> and <code>android/.../CryptoTest.kt</code> open the
+  same boxes, <code>server/sealed.cases.json</code> (made once by <code>scripts/sealed-cases.ts</code> with a throwaway key), each for its
+  own purpose only, and refuse a box of before.</li>
+<li>Boxes of before (v 1, AAD <code>taskdesk-logins/v1/&lt;person&gt;/&lt;vault&gt;</code>, from older builds) are not read any
+  more and there is no fallback: the server treats them as missing (<code>isSealed</code>). Item vaults the paired Mac holds come
+  back to the phone by themselves (companion share, <code>phoneNeeds</code>); on-request vaults and vaults added on the phone
+  alone need their setup again.</li>
+</ul>
+<h2 id="on-the-mac-touch-id">On the Mac (Touch ID)</h2>
+<p>Once the person paired their iPhone with their Mac (iPhone → Settings → Your Mac → Pair, the Mac guard), an
+on-request login can also be approved there, with Touch ID (or the Mac's password), whichever device answers first.
+There is no step of its own: the one pairing covers both (the older "Add this Mac" step is gone).</p>
+<ul>
+<li>The key: <code>native/loginskey.swift</code> (built by <code>install.sh</code> into <code>~/.taskdesk/bin/taskdesk-logins</code>, like the Mac
+  guard's helper) makes a P-256 key in the Mac's Secure Enclave with <code>[.privateKeyUsage, .userPresence]</code>: it cannot be
+  exported and every use needs Touch ID or the password. <code>~/.taskdesk/logins-key.json</code> (0600) holds only the
+  Enclave's wrapped blob (useless on any other Mac) and the public key; the Mac channel's <code>file.read</code>/<code>file.write</code>
+  refuse it.</li>
+<li>The Mac guard must be paired: without it any agent could run commands on the Mac and replace the helper with one
+  that holds a plain key and approves without Touch ID. A Mac whose guard is off is neither asked nor can it approve,
+  and unpairing (Turn Mac guard off on the iPhone) removes the Mac's logins key and its sealed copies on the server.</li>
+<li>The pairing (<code>server/macguardsig.ts</code> <code>pairCode</code>/<code>pairCommit</code>, the same in <code>ios/Taskdesk/MacGuard.swift</code>), commit
+  then reveal:
+  1. The phone makes a fresh 16-byte nonce and sends only a commitment, <code>SHA-256("taskdesk-pair/v2/commit\n" + phone
+     key + "\n" + nonce)</code> (<code>POST /api/vault/mac/pair/begin</code> → <code>guard-pair-begin</code>). The Mac keeps it (one at a time,
+     6 minutes, used once) and answers with its logins key (the helper makes it if there is none,
+     <code>taskdesk-logins key</code>; no helper: <code>null</code>) and a fresh nonce of its own.
+  2. Now the phone reveals its key and nonce (<code>POST /api/vault/mac/pair</code> → <code>guard-pair</code>); the Mac refuses them unless
+     they fit the commitment. Both show the code <code>SHA-256("taskdesk-pair/v2\n" + phone key + "\n" + logins key +
+     "\n" + phone nonce + "\n" + Mac nonce)</code>, 64 bits as XXXX-XXXX-XXXX-XXXX; the Mac computes it with its own logins
+     key and nonce (never from the server) and shows it in its Trust dialog. A server in between must fix what it
+     shows each side before it can know the other side's code: one try in 2^64, no grinding. A pairing without the
+     commitment (an older iPhone, or a server that skips it) is refused by the Mac.
+  3. The Mac keeps the phone key (and the logins key, <code>mac-guard.json</code>); the server notes which logins key the Mac
+     said it used (<code>notePairing</code>).
+  4. The phone does not take the server's "paired" as proof: it asks the person "Did your Mac show exactly
+     XXXX-…, and did you click Trust there?". Yes, then one Face ID: the phone keeps that logins key (never takes it
+     from the server later), signs <code>{"key":…,"kind":"logins-mac-key","v":1}</code> with its Mac guard key, opens its own
+     sealed copy of each on-request token and seals it to the Mac key on the phone; only the new ciphertexts and the
+     signature go to the server (phone listener only, <code>/api/vault/logins/mac/approve</code>, <code>setMacKey</code>). The server takes
+     only the key the last pairing covered and only with the signature of that pairing's phone key. Face ID
+     cancelled: Settings → Your Mac asks again (Face ID only, no code), also when the app comes to the front.
+  iPhone and Mac must both be updated (a Mac refuses the old pairing, an old Mac tells the phone to update it). A Mac
+  paired with an older version (that code covered only the phone key) needs <strong>Pair again</strong> once (Settings → Your Mac)
+  for Touch ID approvals. A new pairing that covers another logins key drops the old Mac key and its copies. Remove
+  (⇧D, or on the phone) drops the Mac's copies; only a new pairing adds them back.</li>
+<li>Left open: the logins key is what the helper <code>~/.taskdesk/bin/taskdesk-logins</code> on the Mac reports. Something that
+  ran on the Mac as the person before the pairing (when no guard stops it) could have swapped that helper, or the
+  Taskdesk service itself, which would defeat the Mac guard as well. Pair only a Mac you trust.</li>
+<li>Later setups (<code>logins-setup.ts</code> on the Mac) seal each on-request token to both keys, but to the Mac key only when it
+  is this Mac's own key (the helper's <code>pubkey</code>) and the iPhone this Mac trusts for the Mac guard signed it
+  (<code>--no-mac</code> seals to the phone only). A setup run without the Mac copy drops the old one (it would hold an old token).</li>
+<li>A request: when it opens (and when an item joins, 2 s after), the server sends <code>logins-ask</code> with the request and the
+  Mac's sealed copies to the Mac (<code>server/loginsonmac.ts</code>); the Mac (<code>server/loginsmac.ts</code>) posts a notification and the
+  helper shows the request (task, sites, logins with their vaults, reason, how long) with "Approve with Touch ID" /
+  "Deny", one at a time. Approve: Touch ID, the helper opens the tokens and they go straight back over the Mac channel
+  (<code>logins-local</code>), into <code>approveLogin</code> like the phone's (the same checks: the revision shown, <code>tokenHash</code>, only the
+  request's items). The app shows open requests in the sidebar ("Show on Mac" shows the dialog again; the app itself
+  cannot approve). The first approval wins (the other is refused: the request is not pending any more), a deny wins
+  over a later approval and over one still fetching; the other device's card closes (<code>logins-dismiss</code>, the phone's
+  list reloads). Grant semantics are the same (task + site, 2 h, bundling).</li>
+<li>Each time the Mac connects (after sleep, or a restart of either side) the server sends its open requests again
+  (<code>reaskAllOnMac</code>, and <code>items-ask</code> on <code>items-hello</code>); the Mac shows one dialog at a time and skips one it shows
+  already.</li>
+<li>Without the helper (no <code>swiftc</code>) or with a vault that has no Mac copy, only the iPhone approves.</li>
+</ul>
+<h2 id="one-item-per-approval-item-vaults">One item per approval (item vaults)</h2>
+<p>Code: <code>server/itemlogins.ts</code> (the shared texts and checks), <code>server/itemsonmac.ts</code> (the server's half),
+<code>server/macitemlogins.ts</code> (the Mac's half), <code>server/vaultops.cjs</code> (reading and writing 1Password through the official
+SDK, the one piece of code the Mac and the iPhone both run), <code>server/vaultsdk.ts</code> (the Mac's SDK clients), the iPhone
+in <code>ios/Taskdesk/WebLogins.swift</code> and <code>ios/Taskdesk/OnePassword.swift</code>, the helper's <code>confirm</code> and <code>token-*</code> commands in
+<code>native/loginskey.swift</code>. Tests <code>server/itemlogins.test.ts</code>.</p>
+<p>The problem it solves: an on-request vault hands the server the whole vault's token for the seconds of an approval, so
+one approval for Canva would let a server that is broken into at that moment read the bank logins of the same vault
+too. An item vault never gives the server a token.
+Both phone apps enforce it themselves: they remember every vault they have seen as an item vault (and their own tokens
+of vaults they added) and refuse a website-login request whose <code>sealed</code> names one (<code>ItemVaults</code>, iOS
+<code>WebLogins.swift</code>, Android <code>vault/Approve.kt</code>), so a broken-into server cannot get such a token released with one
+approval. That rests on the phone's memory (a vault it has never seen); the box itself refuses too: the phone's own
+tokens are sealed for the purpose <code>keep</code> and open only as that, never as an on-request token ("Sealed tokens").</p>
+<ul>
+<li><strong>The Mac and the iPhone each read and write 1Password themselves</strong>, through the official 1Password SDK
+  (<code>@1password/sdk</code>, pinned in package.json) and the same <code>vaultops.cjs</code>. <code>logins-setup.ts --item "&lt;account&gt;:&lt;vault&gt;"</code>
+  makes one service account with <code>read_items,write_items</code> on that vault. Its token goes into the Mac's login Keychain
+  (service <code>dev.taskdesk.logins</code>; only the logins helper reads it without the Keychain's own prompt;
+  <code>~/.taskdesk/logins-tokens.json</code> lists the vaults, no token, refused for file.read/file.write), and the same token
+  sealed to the iPhone's Secure Enclave key goes to the server (<code>POST /api/site-logins/phone-token</code>, <code>setPhoneToken</code>,
+  the vault's <code>sealed</code>, purpose <code>keep</code>, "Sealed tokens" below). Only the phone opens it, after Face ID, to use it
+  itself; it never comes back, and it never opens as an on-request token to hand out. <code>--phone</code> hands a token this Mac has already to the phone (vaults set up before). The Mac uses the SDK in Node
+  (officially supported); the iPhone runs it in a hidden WKWebView (<code>OnePassword.swift</code>): the SDK targets Node, so a
+  small loader gives it its modules and instantiates its WebAssembly core asynchronously, and its requests go through
+  URLSession (1Password's servers allow browsers only from their own sites), only over https to 1Password's own hosts.
+  The SDK files come from the npm registry at build time, checked against the sha512 in pnpm-lock.yaml
+  (<code>scripts/onepassword-sdk-ios.sh</code>, run before every xcodegen; <code>ios/OnePasswordSDK</code> is not in the repo). Clients are
+  kept a few minutes (a sign-in costs about eight requests).</li>
+<li><strong>Sync (lists only).</strong> Every 3 minutes for business accounts, once an hour for family accounts (1Password allows
+  their service accounts only 1,000 reads a day; a rate limit pauses the vault for an hour), and right after a change,
+  the Mac sends each vault's list (title, URLs, username, a card's last 4; no secrets). Usernames and cards are read
+  once per new or changed item (<code>getAll</code>, in batches). No secret goes to the server: the copies of items sealed to the
+  phone ("snapshots") of before are gone and dropped at the next sync. An item added in 1Password since the last round
+  (up to an hour on a family account): <code>login_list {refresh: true}</code> (or <code>POST /api/site-logins/sync {vault?}</code>) asks the
+  Mac to read the item vaults' lists now (<code>items-sync-now</code>) and waits for them, without the phone.</li>
+<li><strong>What agents see.</strong> <code>login_list</code> shows item vaults with usernames and the vault slug, and searches title, site and
+  username (<code>query</code>). <code>login_fill</code> on a site asks for exactly the items of that site (at most 5), never "any login".</li>
+<li><strong>Approve on the iPhone.</strong> The phone draws the whole request from the text it signs and from nothing else
+  (<code>releaseText</code> v2, canonical JSON: grant, revision, person, task, reason, minutes, sites, every vault's name and
+  1Password account, each item's vault, id, title, site and a card's last 4, a card's amount and whether Taskdesk
+  presses pay; valid 10 min), and signs the byte 0xFF, <code>taskdesk-logins/shown/v2\n</code> and that text. Builds before
+  signed any string the server sent them; a Swift string is valid UTF-8 and never holds 0xFF, so no such build can be
+  made to sign what the Mac takes (also not with the prefix in the text). The Mac also takes only a text that is
+  exactly its canonical JSON (no duplicate keys, so the phone and the Mac read the same values). Item checks are
+  exact: id, title, and a login's own host (<code>itemHost</code>) or a card's last 4 (the card's snapshot holds its last 4 too);
+  a card goes only to a card release. After Face ID the phone opens its tokens of exactly the request's vaults
+  (<code>itemTokens</code>), reads the signed items live from 1Password itself and checks each against what it showed (id, title,
+  site or last 4, <code>LoginsKey.checked</code>), then sends only their secrets. No Mac is needed. For an item of a vault the
+  phone has no token for, it signs the text instead and the paired Mac reads it (<code>items-read</code>): the Mac checks the
+  signature with its trusted key and its own clock, uses each signature once, reads the items live and checks each.</li>
+<li><strong>Approve on the Mac.</strong> The same request shows in a dialog (<code>items-ask</code>, Touch ID, <code>confirm</code>). The Mac first reads
+  the items the request names itself (and refuses any whose id, title, site or last 4 do not fit), draws the dialog
+  from those reads and its own vault names, and after Touch ID sends exactly the items it showed (<code>items-local</code>). Only
+  the task, the reason and a card's amount are the server's words there (they decide nothing).</li>
+<li><strong>Vaults by account and name.</strong> The signed texts name each vault with its 1Password account; the Mac uses a vault
+  only when its own list has that slug once, with that name and account. Two vaults of the same name in two accounts
+  would share a slug (the server knows vaults by slug): the setup refuses the second one, and a list that has both
+  anyway uses neither. The Keychain entry is <code>&lt;account&gt;/&lt;slug&gt;</code> (older setups: <code>&lt;slug&gt;</code>).</li>
+<li><strong>Changes.</strong> <code>login_change</code> proposes one change (create, edit, delete or archive, move). The person sees it as old →
+  new (<code>changeLines</code>, never a password) and approves it; the phone signs the change itself (<code>changeText</code> v2: the
+  canonical JSON of the change with a given password and one-time-code secret only as SHA-256 hashes, the item as it
+  was (title, website, username), the vaults with their accounts, task and reason; valid 24 h so a sleeping Mac can
+  still run it) and draws its lines from that text (<code>ShownChange</code> in <code>WebLogins.swift</code>, the same lines as
+  <code>changeLinesOf</code>; <code>server/shown.cases.json</code> holds cases both test). The Mac checks it like a release, takes the
+  password and code the server hands along only when they hash to the signed ones, reads the item live and refuses
+  when its title, website or username is not the signed old one (a server that shows "Archive Canva" while the id is the bank's gets nothing),
+  and runs it through the SDK (no value on any command line or in any file); a new password with <code>generate</code> is made
+  by 1Password's generator (<code>Secrets.generatePassword</code>). When the phone has the tokens of the change's vaults it makes
+  the change itself (<code>changeHere</code> in <code>WebLogins.swift</code>): the change exactly as the text names it, the given password
+  and code taken only when they hash to the signed ones (<code>changeSecrets</code> in the phone view), the item's title checked
+  live against the shown one first; only the outcome goes to the server (<code>result</code>). Otherwise it signs and the Mac runs
+  it; such an approved change waits for a Mac that is away (also across a restart of the service) and runs when it is
+  back. Free vaults can be changed the same way: the setup also keeps a read+write token for them on the Mac.
+  A change never opens a vault token on the phone (the phone view lists no vaults for it, so builds before
+  <code>login_change</code> cannot ask for one either; they send no signature and are told to update), and the Mac shows it in
+  its own dialog for item and free vaults alike (<code>items-ask</code>, never <code>logins-ask</code>). The Mac reports the vaults it holds
+  a token for (<code>changeable</code> in <code>items-hello</code> and every sync round); a change in another one is refused at
+  <code>login_change</code> with what to run, before the person is asked. A free vault set up before <code>login_change</code> has no Mac
+  token: run the setup for it again (<code>--free</code>). After a change in a free vault the server reads its list again.</li>
+<li><strong>Approved on both at once.</strong> The server takes the first decision in one synchronous step (<code>approvingChange</code>): a
+  Touch ID approval on the Mac only claims the request (<code>items-local</code> with <code>claim</code>) and the Mac runs nothing until the
+  server answers with <code>items-run</code>, so a deny or the phone's approval that came first wins and the Mac's change never
+  runs; the Mac then runs the change it showed and kept, not one the server sends. A deny wins until the change went
+  out to the connected Mac (<code>sentAt</code>, cleared again when it never left); after that it is refused (the Mac may be
+  running it). The Mac runs each request id
+  once, whichever way it arrives (<code>~/.taskdesk/logins-done.json</code>, refused for file.read/file.write): the same change
+  sent again gets the first result.</li>
+<li><strong>What a broken-into server can do:</strong> fill items the person approved (as before), and keep the phone's sealed
+  tokens, which it cannot open. It cannot make the Mac read or change anything without a fresh signature of the iPhone
+  or the person's Touch ID, and it gets no secret from the phone beyond the approved items. <strong>A broken-into Mac</strong> has
+  the vault tokens (as it has the person's 1Password app anyway). <strong>A broken-into iPhone</strong> while unlocked could open its
+  tokens with the person's face; they are the same tokens as the Mac's: revoke the service accounts in 1Password.</li>
+</ul>
+<h2 id="credit-cards">Credit cards</h2>
+<p>Agents can pay with a card from the same vaults: <code>card_list</code> (title, last 4 digits, expiry, vault, item_id; never the
+number or the code) and <code>card_fill {reason, item_id?, url?, amount?, submit?}</code>. Code: <code>server/cardfill.ts</code> (the fill),
+the card parts of <code>server/sitelogins.ts</code> (<code>requestCard</code>, <code>activeCard</code>, <code>useCard</code>) and <code>server/loginflow.ts</code>
+(<code>cardList</code>, <code>cardFill</code>), <code>parseCard</code> in <code>server/onepass.ts</code>. Tests: <code>server/cardfill.test.ts</code> (with a real Chrome
+and a cross-origin payment iframe).</p>
+<ul>
+<li>Always on request: a card fills only from an on-request vault (a card in a free vault is listed but refused), and
+  every fill needs an approval on the iPhone (Face ID) or the Mac (Touch ID). The approval shows the site, the card's
+  title and last 4 digits, the task, the reason and the amount the agent named (<code>amount</code> is shown, not checked
+  against the page), and whether Taskdesk presses the pay button (<code>submit</code>).</li>
+<li>One approval, one fill: an approved card waits 10 minutes for its fill; the first fill that types any card field
+  uses it up (<code>endedBy: used</code>) and its secrets are gone. The next payment asks again. Card requests never join login
+  requests (no bundling).</li>
+<li>On Approve the device opens the vault's token as for a login; Taskdesk reads exactly that card item (<code>op item get</code>,
+  its last 4 must still be the ones of the request) and drops the token. Number, code, expiry, name and a billing
+  ZIP/address (from an ADDRESS field or fields named so) stay in memory only until the fill.</li>
+<li>The fill (<code>fillCardTab</code>): the tab's top page must be https on the approved site (registrable domain). Every frame of
+  the tab takes part when it is https and on that site or on the exact host of a payment processor's card-field iframe
+  (<code>PROCESSORS</code>: js.stripe.com, assets.braintreegateway.com, checkoutshopper-*.adyen.com, api.recurly.com,
+  js/frames.checkout.com, Square, Chargebee, Mollie, Spreedly, Worldpay, Paddle, Chargify, Authorize.net, CyberSource,
+  PayPal; never a whole parent domain, since merchants have pages on subdomains of some processors); cross-origin iframes are their own targets (found by <code>parentId</code>) and get an
+  isolated world there. Inside each frame the function checks its own address and the top page's
+  (<code>location.ancestorOrigins</code>, all https, the top on the site, and every frame in between on the site or a processor: a third-party frame on the shop's page never gets the card; a checkout hosted by another company inside the shop opens as its own top page and is approved for its own site) again. Fields by <code>autocomplete</code> (cc-name, cc-number,
+  cc-exp, cc-exp-month/-year, cc-csc, postal-code, address-line1, address-level2) and then by name/id/placeholder/
+  data attributes (Stripe, Braintree, Adyen, Recurly); a field with any other <code>autocomplete</code> (tel, email, one-time-code)
+  never gets card data, and a bare "number" counts only inside a processor's frame. MM/YY or MM/YYYY in one field, month and year as fields or
+  selects. A field that formats its value away or takes only real typing gets the digits typed (<code>Input.insertText</code>).
+  A billing address block (Stripe's Address Element and the like: <code>billing name</code>, a <code>country</code> select matched by code or
+  name, an address search combobox) is filled the same way; address, ZIP, city and name that a combobox threw away are
+  typed with the focus in the field itself, so a page's keyboard shortcuts (x.com) never see the keys.
+  A field the form asks for that the item has no value for (no expiry date, no ZIP) is said plainly in the result
+  (<code>lacking</code>: ask the person to add it in 1Password, or type it if they gave it), and pay is then never pressed. The
+  result also says which device read the card live and when, and when the item was last changed in 1Password
+  (<code>readNote</code>; the read carries the item's <code>updatedAt</code> as <code>changedAt</code>, not secret, also on the grant as
+  <code>cardChangedAt</code>): an edit made later went to another copy of the card or was not saved. The expiry is found by its
+  label first, in English and German (<code>expiryOfFields</code> in <code>vaultops.cjs</code>, the one reader for the SDK and the <code>op</code> path:
+  expiry, valid until/thru, Ablaufdatum, gültig bis, Gültigkeitsdatum, verfällt; a text or date field a person added
+  counts when its value reads as a month), then any other filled month-year field; never "valid from"/"gültig ab".
+  The pay button only with <code>submit: true</code> on the approval; otherwise the agent checks the form and presses pay.</li>
+<li>Scrubbing, for 6 hours after a fill: the number's digits with any separators between them (4-4-4-4, Amex 4-6-5, …;
+  <code>redactDigits</code>) in everything the browser sends agents, the security code wherever it is a whole JSON string
+  (<code>redactShort</code>), and no request bodies (<code>postData</code>) at all for agents (the code goes form-encoded to the processor).
+  The number and code fields are dots (<code>-webkit-text-security</code>) before the value is set, so screenshots do not show
+  them. Retyping goes into the field's own frame, only after it reports the focus. What this does not stop: a script
+  an agent puts into the page, or an agent that removes the dots over DevTools before a screenshot. Treat a card an
+  agent may fill as one it could learn if it tried, and keep in on-request vaults only cards meant for agents.</li>
+<li>The index: the setup lists each vault's credit cards on the Mac with the person's own 1Password and sends only
+  title, last 4 digits and expiry. To pick up new cards (or logins) later without new service accounts:</li>
+</ul>
+<p><code>bash
+  node ~/.taskdesk/app/scripts/logins-setup.ts --reindex \
+    --request "example.1password.eu:Agents (on request)"</code></p>
+<p>(the same <code>--free</code>/<code>--request</code> names as at the setup; <code>POST /api/site-logins/index</code>, the person only).</p>
+<h2 id="threat-model-what-this-does-and-does-not-protect">Threat model (what this does and does not protect)</h2>
+<ul>
+<li>What is shown is what is signed: a broken-into server writes every request, so neither device
+  shows the server's description of it. The iPhone draws item releases and changes only from the text its Face ID
+  signs; the Mac checks that signature, the vaults (name and account) and the items (id, title, site, last 4, and the
+  item's live title before a change) against 1Password itself, and runs exactly the signed change. The Mac's own
+  dialog is drawn from its own reads. What stays the server's word: the task title, the reason and a card's amount
+  (shown, signed, but nobody can check them), and for on-request vaults everything except which vaults open: the
+  device hands the whole token of each vault it names to the server (see "during an approval" below), so the sites
+  and items shown for those cannot bound what a broken-into server reads with it. Both devices name those vaults from
+  the sealed boxes themselves (a box opens only for its own purpose, person and vault slug, and a vault name must
+  have that slug), so an approval for "Agents (on request)" cannot open "Private (on request)", and an approval cannot open a token the
+  phone keeps for itself ("Sealed tokens" below).</li>
+<li>The agent never gets a password, a TOTP secret or code, or a token: not in tool results, events, logs or API
+  responses. The page itself gets the values (that is what a login is), and the agent drives that page. So for 30
+  minutes after a fill the browser's mux (<code>redact</code> in <code>cdpmux.ts</code>) replaces the password in everything it sends to
+  agents (reading the field with evaluate, the sent form in the network panel: raw, JSON- and URL-encoded) and drops
+  posted form bytes. What this does not stop: a script the agent puts into the page that changes the value (e.g.
+  base64) and sends it somewhere, or shows it on screen. Usernames and one-time codes are not scrubbed. Treat a login an
+  agent may fill as one it could learn if it tried; the tiers decide which logins that is.</li>
+<li>Other people's messages: a person who may reply to a task (another admin) can make its agent use the owner's free
+  logins and approvals of that task. Same as everything else such a person can do in that task.</li>
+<li>Anti-phishing: only into a tab whose host fits the item's host or its registrable domain (Public Suffix List, private suffixes included), checked on the server and again inside the page (the server passes the registrable domains along). A takeover of any subdomain of a site (a dangling DNS record) could receive that site's login. Accepted risk: on services that give each customer a subdomain of their own domain without a Public Suffix List entry (Okta, Auth0, Atlassian, Slack, Zendesk, SharePoint, Salesforce, WordPress, …), a login for <code>mycorp.okta.com</code> also fills on another customer's <code>attacker.okta.com</code>, and an approval for the site covers it. An agent led there by a page could hand the login to that tenant.</li>
+<li>Free vault: anyone who is root on the server, or the <code>taskdesk</code> service user, can read the free vault's token and
+  so the whole free vault. Put only what agents may use freely there.
+  Setting one up in the browser (Settings › Passwords) is the same as <code>logins-setup.ts --free</code>: only the person
+  (never an agent: the <code>api</code> tool and requests from the server itself are refused) can add it, and the token is
+  never sent back or logged.</li>
+<li>On-request vaults at rest: the server has only ciphertext. Root on the server cannot open it without the iPhone.
+  After an approval it holds only the approved items' secrets, for 2 hours, in memory.</li>
+<li>On-request vaults during an approval: the phone hands the service-account token to the server for the seconds of
+  the fetch. Someone who is root on the server at that moment could copy it and read that whole vault until the
+  service account is revoked. Use <code>--expires-in</code> at setup and rotate the service accounts now and then; after a
+  suspected break-in, delete them in 1Password (Developer → Service Accounts).</li>
+<li>The phone's key: the setup on the Mac checks it with the phone key the Mac trusts for the Mac guard
+  (<code>~/.taskdesk/mac-guard.json</code>: the phone signed its logins key with it) and refuses an unsigned one when the Mac has
+  a guard (<code>--trust-code</code> overrides, for a new iPhone). Without a guard the person compares the code (64 bits of the
+  key's SHA-256) that the iPhone computes from its own key with the one the script shows. So a server that hands out
+  its own key at setup is found out.</li>
+<li>The setup API takes no request that starts on the server itself (<code>fromThisMachine</code>): <code>tailscale serve</code> names the
+  node's owner as the user of such a request, so any local user could otherwise act as that person. Since then the
+  whole service refuses such requests in server mode (<code>identity.ts</code> <code>localRefused</code>, see SECURITY.md). Agents (the <code>api</code>
+  tool) are refused too. A vault's tier changes only by removing it and setting it up again. Left open: someone who can run commands on the person's Mac (an agent through <code>run_on_mac</code> while it runs without asking and no Mac guard is paired) could remove a vault and set it up again as free; 1Password's own Touch ID prompt for <code>op service-account create</code> is the gate there.</li>
+<li>The Mac: a Mac approval needs the Mac's Secure Enclave and the person's finger (or the Mac's password). Neither the
+  server nor an agent can approve: a made-up token fails <code>tokenHash</code>, and the key never leaves the Enclave. A server
+  cannot add a Mac by itself: the iPhone must sign it and seal the tokens to it (Face ID), and only the key the
+  pairing's one code covered.
+  What is left: something that runs commands on the Mac as the person (an agent through <code>run_on_mac</code> while it runs
+  without asking and no Mac guard is paired) can start the helper itself and show a Touch ID prompt with its own text;
+  a finger on it would open the tokens for that program. Approve only a dialog that matches a request in Taskdesk (the
+  app lists them, the iPhone too), and pair the Mac guard so agents run nothing on the Mac without an approval. Such
+  a program cannot add another key: only a pairing that the person confirms on both screens names one.
+  A deny from the Mac channel needs no proof (it only stops a request). The helper is a file of the person's own
+  user (<code>~/.taskdesk/bin</code>), and nothing proves to the iPhone that the key it signs is in a Secure Enclave: a program
+  that ran on the Mac before the pairing (or under a Mac guard grant) could swap the helper, so that the pairing
+  covers its plain key, and later open tokens without Touch ID. That is why the Mac guard is required; pair only a
+  Mac you trust, and Remove it (⇧D or the iPhone) or turn the guard off when in doubt. Remove closes the Mac's open dialogs and a dialog shown before
+  approves nothing.</li>
+<li>Backups: a server backup that covers <code>/srv/taskdesk/secrets</code> holds the free tokens too (encrypted like the rest).</li>
+<li>Metadata: the server keeps the item titles and website hosts of each vault (usernames only for free vaults), so it
+  can match a tab to an item before an approval.</li>
+<li>1Password's limits: service accounts read about 1,000 times an hour on Families and 10,000 on Business; the free
+  vault's list is read at most every 10 minutes, each fill reads one item.</li>
+</ul>
+<h2 id="the-iphone-and-the-mac-companion-or-on-their-own">The iPhone and the Mac: companion or on their own</h2>
+<p>Each device works alone, and pairing only joins them:</p>
+<ul>
+<li><strong>Paired (companion mode, the default):</strong> the vaults are set up on the Mac (<code>logins-setup.ts</code>, below). The iPhone
+  needs no setup of its own: the Mac hands it a copy of each vault's read+write token by itself (<code>items-share</code>). The
+  server lists in <code>items-config</code> the item and free vaults without a copy for the iPhone key it has (<code>phoneNeeds</code>); the
+  Mac seals its own token to that key, but only to a key the iPhone it trusts signed (the Mac guard pairing,
+  <code>trustedLoginsKey</code> in <code>macitemlogins.ts</code>), once per vault and key an hour. With its copies the iPhone does
+  everything itself while the Mac is offline: approve fills, make changes (also in free vaults: the server's own
+  token there only reads), and read a vault's list and send it (<code>POST /api/vault/logins/list</code>, "Read the lists from
+  1Password", and right after each change it made). Requests show on both devices.</li>
+<li><strong>iPhone without a Mac:</strong> Settings → Protected → Website logins → Set up, then <strong>Add a vault</strong>: paste a 1Password
+  service-account token (1Password › Developer › Service accounts), the phone checks it with the SDK and shows the
+  vault it reads (one service account per vault: a token that reads several vaults is refused, on the phone and on
+  the server). "Needs approval": the token is stored only sealed to the phone's key (an item vault); "Fills at once":
+  a second, read-only token goes to the server to fill without asking (a free vault), the first stays sealed to the
+  phone for changes. Swipe a vault to remove it.
+  (<code>POST /api/vault/logins/vault</code>, <code>/remove</code>.)</li>
+<li><strong>Mac without an iPhone:</strong> <code>logins-setup.ts --item</code> and <code>--free</code> need no iPhone key; the Mac reads, changes and lists
+  on its own, and approvals are Touch ID on the Mac (with the Mac guard on).</li>
+<li><strong>Unpairing:</strong> each device keeps what it holds and goes on alone.</li>
+</ul>
+<p>The list both devices make is the same code (<code>listing</code> in <code>vaultops.cjs</code>): only new or changed items are read again;
+each device keeps what it read (the Mac <code>~/.taskdesk/logins-seen.json</code>, the iPhone <code>logins-known.json</code> in its app
+data; titles, sites, usernames, never a secret).</p>
+<h2 id="other-password-managers-bitwarden-keepassxc">Other password managers (Bitwarden, KeePassXC)</h2>
+<p>1Password is not required. Taskdesk reads a vault through one of several managers (<code>server/pwmanagers.ts</code>); the
+tiers, approvals, sealing to the iPhone and the Mac, the fill and every check above are the same for each. Only how
+a vault is read differs:</p>
+<table>
+<thead>
+<tr>
+<th>Manager</th>
+<th>Credential ("token")</th>
+<th>A "vault" is</th>
+<th>Read with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1Password</td>
+<td>a service-account token per vault (<code>ops_…</code>)</td>
+<td>a vault</td>
+<td><code>op</code> (<code>server/onepass.ts</code>)</td>
+</tr>
+<tr>
+<td>Bitwarden / Vaultwarden</td>
+<td>the account's API key + master password (<code>bw_…</code>)</td>
+<td>a folder, collection or organization</td>
+<td><code>bw</code> (<code>server/bitwarden.ts</code>, <code>scripts/install-bw.sh</code>)</td>
+</tr>
+<tr>
+<td>KeePassXC</td>
+<td>the path of a <code>.kdbx</code> on the server + its password, optional key file (<code>kpx_…</code>)</td>
+<td>a group (<code>Agents</code>, <code>Agents/Deep</code>)</td>
+<td><code>keepassxc-cli</code> (<code>server/keepassxc.ts</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A token names its manager (<code>bw_</code>/<code>kpx_</code> + base64url JSON, one line), so the token store, the sealing and the phone
+  treat every token alike; the vault keeps <code>manager</code> in its config (missing = 1Password).</li>
+<li>Bitwarden and KeePass credentials read the whole account or file, not one vault. The scope is Taskdesk's filter:
+  a manager never returns an item outside the folder/collection/group named at the setup, also when asked for by id.
+  Give agents their own Bitwarden account (shared into one collection) or their own <code>.kdbx</code> when that matters.</li>
+<li>Each Bitwarden read runs <code>bw</code> in a fresh private folder in <code>/dev/shm</code> (wiped after), the API key and password only
+  in its environment (never argv), the server must be https. Each KeePass read decrypts the file once with
+  <code>keepassxc-cli export -f xml</code>, the password on stdin; the recycle bin and entry history are never used.</li>
+<li>Item vaults (one item per approval) and changes (<code>login_change</code>) stay 1Password only. Cards: Bitwarden yes,
+  KeePassXC no.</li>
+<li>Setup in the browser: Settings › Passwords picks the manager (1Password, Bitwarden, KeePassXC) and takes a free vault's
+  credential in hidden fields; the server makes the token from them (<code>fields</code> on <code>POST /api/site-logins/vault</code>) and never
+  sends it back.</li>
+<li>Setup on the Mac: <code>scripts/logins-setup.ts</code> with <code>--manager bitwarden</code> or <code>--manager keepassxc</code> before the vaults it applies to
+  (<code>--manager onepassword</code> switches back); it asks for the credential with hidden prompts. Bitwarden:
+  <code>--free "vault.bitwarden.com:Agents"</code> (server and folder/collection). KeePassXC: <code>--free "/srv/kdbx/agents.kdbx:Agents"</code>
+  (<code>--key-file</code> for a key file; an on-request KeePass vault is listed from a copy on the Mac, <code>--local-kdbx &lt;path&gt;</code>).</li>
+<li>Server: <code>install-server.sh</code> installs the pinned <code>bw</code> (<code>scripts/install-bw.sh</code>, SHA-256 checked) and <code>keepassxc-cli</code>
+  from apt.</li>
+</ul>
+<p>Tests: <code>server/pwmanagers.test.ts</code> (tokens, the parsers, a fake <code>bw</code> that fails on a secret in argv, a real <code>.kdbx</code>
+through keepassxc-cli, the logins flow on a Bitwarden vault).</p>
+<h2 id="setup-once-per-person">Setup (once per person)</h2>
+<p>The quickest start, in the browser (no Mac, no Terminal): a free vault. In 1Password, make a read-only service account
+for one vault (Developer → Service accounts → New, the vault with "Read items"; developer.1password.com/docs/service-accounts/get-started),
+then in Taskdesk open Settings › Passwords, type the vault's name and paste the token into the hidden field. Taskdesk
+checks that the token reads that vault (its list is the index), stores it like the setup script does (service-only
+file), and never shows it again. The same rule as step 4 below: the token goes to the server in the clear over the
+Tailscale HTTPS connection. On-request and item vaults (and payment cards) still need the phone or the Mac, below:
+their tokens never reach the server in the clear.</p>
+<ol>
+<li>On the server (done by <code>install-server.sh</code>): <code>sudo ./scripts/install-op.sh</code> puts the pinned 1Password CLI into
+   <code>/usr/local/bin/op</code>.</li>
+<li>In 1Password: the vaults exist (business: "Agents", "Agents (on request)"; Families: "Private (on request)" with
+   the private logins agents may ask for). Service accounts must be allowed for the accounts (business:
+   Developer → Service Accounts; on Families the same page, for the family organizer).</li>
+<li>iPhone: Taskdesk → Settings → Protected → Website logins → <strong>Set up</strong> (Face ID). It makes the key and shows its
+   code.</li>
+<li>Mac (1Password app with Settings → Developer → "Integrate with 1Password CLI" on; <code>brew install 1password-cli</code>):</li>
+</ol>
+<p><code>bash
+   node ~/.taskdesk/app/scripts/logins-setup.ts \
+     --free "example.1password.eu:Agents" \
+     --request "example.1password.eu:Agents (on request)" \
+     --request "my.1password.eu:Private (on request)" \
+     --expires-in 89d</code></p>
+<p>1Password asks for Touch ID. For each vault the script lists the items (titles and URLs), makes a read-only
+   service account (<code>op service-account create … --vault "&lt;vault&gt;:read_items" --raw</code>), and sends the token straight to
+   the server: in the clear over the Tailscale HTTPS connection for the free vault, sealed to the iPhone key for the
+   others. The token is never printed. <code>--dry-run</code> only checks. If the account address is ambiguous (several
+   accounts on my.1password.eu), use the account ID from <code>op account list</code>. Run it yourself in the Mac's Terminal
+   (not through an agent).
+5. Check: the iPhone lists the vaults under Website logins; an agent's <code>login_list</code> shows the items.</p>
+<ol start="6">
+<li>Approve on the Mac too: nothing extra. Pairing the iPhone with the Mac (Settings → Your Mac → Pair, one code)
+   adds it, with one Face ID right after. No setup run is needed; later setup runs seal to the Mac too.</li>
+</ol>
+<p>Again (rotate, a new iPhone): run step 4 again (a new iPhone first does step 3; "Use this iPhone" replaces the key).
+Delete the old service accounts in 1Password.</p>
+<h2 id="sms-codes">SMS codes</h2>
+<p>Some sites send a code by SMS (bank TANs, smsTAN sign-ins). iOS lets no app read SMS, so:</p>
+<ol>
+<li>The agent makes the site send the SMS, then calls <code>sms_code {reason, from?, url?, submit?}</code>. Taskdesk opens a
+   request for the task and the tab's site (<code>server/smscode.ts</code>) and pushes it to the iPhone (<code>open: vault</code>).</li>
+<li>On the iPhone (Settings › Protected, or the push) the request shows the site, the purpose, the task and the code
+   field. The code is already in it when the Shortcuts automation kept it; else iOS suggests it above the keyboard
+   (<code>textContentType(.oneTimeCode)</code>). "Send with Face ID" posts it to <code>/api/vault/sms/&lt;id&gt;/approve</code> (phone listener only).</li>
+<li>Taskdesk types it once into the code field of the task's tab (<code>loginfill.ts</code>, the tab's exact host, https only)
+   and drops it. The agent never sees it. An approved code runs out after 5 minutes. A request waits for the person
+   with no time limit, also across a restart (<code>&lt;data&gt;/sms-requests.json</code>, 0600: task, site, reason, never a code),
+   until it is approved, denied, or its task is archived, deleted or handed over; a code approved before a restart is
+   gone with it (memory only).</li>
+</ol>
+<p>The automation (once per iPhone): Shortcuts › Automation › + › Message › Message Contains "Code" (one more each for
+"TAN" and "Bestätigung") › Run Immediately › action "Keep SMS Code for Taskdesk" with Message = Shortcut Input ›
+Content and Sender = Shortcut Input › Sender. The intent keeps only the code and the sender, 10 minutes, in this
+device's Keychain (<code>SMSInbox</code>), and posts a local notification when an agent waits for a code. It sends nothing.</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">docs/logins.md</a> on GitHub. Plain text: <a href="logins.md">logins.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

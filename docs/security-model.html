@@ -89,14 +89,14 @@
 <h2 id="the-mac-guard">The Mac guard</h2>
 <p>When a server can run commands on your Mac (<code>run_on_mac</code>, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a>, "Mac guard".</p>
 <h2 id="website-logins-and-payment-cards">Website logins and payment cards</h2>
-<p>Taskdesk's own vaults (<a href="passwords.html">passwords.md</a>) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">logins.md</a>). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (<code>login_fill</code>, <code>login_otp</code>, <code>card_fill</code>), only on the item's own site, and checks the page's address again just before it types.</p>
+<p>Taskdesk's own vaults (<a href="passwords.html">passwords.md</a>) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way (<a href="logins.html">logins.md</a>). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (<code>login_fill</code>, <code>login_otp</code>, <code>card_fill</code>), only on the item's own site, and checks the page's address again just before it types.</p>
 <ul>
 <li><strong>Free vaults:</strong> a vault key (for 1Password a service-account token) that only the service can read. Fills from these vaults need no approval.</li>
 <li><strong>On-request vaults:</strong> the token is sealed to the Secure Enclave key of your iPhone (or your Mac). The server cannot open it. Each use needs your Face ID or Touch ID for that task and site; the opened items stay in memory only, for at most 2 hours.</li>
 <li><strong>Cards:</strong> always on request, one approval for one fill.</li>
 <li><strong>SMS codes:</strong> forwarded from your iPhone only after a Face ID approval, kept 5 minutes, filled once.</li>
 </ul>
-<p>The full threat model is in <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">logins.md</a>.</p>
+<p>The full threat model is in <a href="logins.html">logins.md</a>.</p>
 <h2 id="protected-connectors">Protected connectors</h2>
 <p>A protected connector (Google, Microsoft) keeps its sign-in only in your iPhone's Keychain. Every task that wants to use it needs your Face ID approval (read only, or with writing). The approval mints a short-lived access token that stays in the service's memory and is gone at the end of the approval or on a restart. Every call is logged on the phone.</p>
 <h2 id="sensitive-sites">Sensitive sites</h2>

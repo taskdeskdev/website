@@ -47,7 +47,8 @@ the Taskdesk network (<a href="mesh.html">docs/mesh.md</a>): no Tailscale or oth
 one-time code; the web UI and the API are never on the public internet.</p>
 <p>You need:</p>
 <ul>
-<li>A cloud account (DigitalOcean, AWS, Google Cloud, Vultr, Akamai (Linode), ... any provider with Ubuntu 24.04).</li>
+<li>A cloud account (Hetzner, DigitalOcean, Hostinger, Vultr, Akamai (Linode), Scaleway, OVH, AWS, Google Cloud, ... any
+  provider with Ubuntu 24.04).</li>
 <li>The Taskdesk desktop app (<a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop">Windows, Linux</a>; on a Mac:
   <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>) or the phone app, on the device you open Taskdesk on.</li>
 <li>A model account for the agents: a Claude subscription (recommended), or Codex, OpenRouter, ... The welcome tour
@@ -67,12 +68,19 @@ write_files:
 runcmd:
   - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']
 </code></pre>
+<p>Most providers take it in a "user data" or "cloud-init" field. Where the field wants a shell script instead (or
+when in doubt: cloud-init runs one too), paste <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">deploy/user-data.sh</a>:</p>
+<pre><code class="language-bash">#!/bin/bash
+set -eu
+export TASKDESK_NETWORK=mesh
+curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
+</code></pre>
 <table>
 <thead>
 <tr>
 <th>Provider</th>
-<th>Where</th>
-<th>Size (4 vCPU, 8 GB)</th>
+<th>Where to paste it</th>
+<th>Size</th>
 <th>About</th>
 </tr>
 </thead>
@@ -82,6 +90,54 @@ runcmd:
 <td><a href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb">Create Droplet</a> → Advanced options → Add initialization scripts</td>
 <td><code>s-4vcpu-8gb</code> (Basic, Regular)</td>
 <td>$48 / month</td>
+</tr>
+<tr>
+<td>Hetzner Cloud</td>
+<td><a href="https://console.hetzner.com/">Console</a> → your project → Servers → Add server → Cloud config</td>
+<td>CX33 (4 vCPU, 8 GB)</td>
+<td>about €9 / month</td>
+</tr>
+<tr>
+<td>Vultr</td>
+<td><a href="https://console.vultr.com/deploy/">Deploy</a> → Cloud Compute → Additional features → Enable Cloud-Init User-Data</td>
+<td><code>vc2-4c-8gb</code></td>
+<td>$40 / month</td>
+</tr>
+<tr>
+<td>Akamai (Linode)</td>
+<td><a href="https://cloud.linode.com/linodes/create">Create Linode</a> → Add user data</td>
+<td>Linode 8 GB (<code>g6-standard-4</code>)</td>
+<td>$48 / month</td>
+</tr>
+<tr>
+<td>Scaleway</td>
+<td><a href="https://console.scaleway.com/">Console</a> → Instances → Create instance → Cloud-init (toggle)</td>
+<td>4 vCPU, 8 GB</td>
+<td>about €35 / month</td>
+</tr>
+<tr>
+<td>OVHcloud Public Cloud</td>
+<td><a href="https://www.ovh.com/manager/">Control panel</a> → Public Cloud → Instances → Create → Post-installation script</td>
+<td>4 vCPU, 8 GB</td>
+<td>check OVH</td>
+</tr>
+<tr>
+<td>IONOS Cloud</td>
+<td>Data Center Designer → the server's volume → Inspector → Cloud-Init user data</td>
+<td>4 vCPU, 8 GB</td>
+<td>check IONOS</td>
+</tr>
+<tr>
+<td>UpCloud</td>
+<td><a href="https://hub.upcloud.com/">Hub</a> → Deploy a server → Initialization script (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">user-data.sh</a>)</td>
+<td>4 vCPU, 8 GB</td>
+<td>check UpCloud</td>
+</tr>
+<tr>
+<td>AWS Lightsail</td>
+<td><a href="https://lightsail.aws.amazon.com/">Create instance</a> → Linux, OS Only, Ubuntu 24.04 → Add launch script (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">user-data.sh</a>)</td>
+<td>2 vCPU, 4 GB at least</td>
+<td>from $24 / month</td>
 </tr>
 <tr>
 <td>AWS EC2</td>
@@ -95,22 +151,46 @@ runcmd:
 <td><code>e2-standard-4</code></td>
 <td>~$98 / month</td>
 </tr>
+</tbody>
+</table>
+<p>Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month.</p>
+<p><strong>Without a user data field</strong> (Hostinger VPS, Contabo, IONOS VPS, netcup, Strato, any VPS with Ubuntu 24.04): create
+the server with Ubuntu 24.04, open its terminal (Hostinger: hPanel → VPS → your server → Browser terminal; elsewhere
+the provider's web console or <code>ssh root@&lt;the IP&gt;</code>) and paste the one line from
+<a href="#a-server-you-already-have">A server you already have</a>. On Hostinger, KVM 2 (2 vCPU, 8 GB) is enough for one person,
+KVM 4 (4 vCPU, 16 GB) for a team.</p>
+<p><strong>Firewalls.</strong> A provider firewall in front of the machine must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp, else
+your devices cannot reach the server (the usual sign: the install log says the certificate could not be fetched):</p>
+<table>
+<thead>
 <tr>
-<td>Vultr</td>
-<td><a href="https://my.vultr.com/deploy/">Deploy</a> → Cloud Compute → Additional features → Cloud-init user data</td>
-<td>4 vCPU, 8 GB</td>
-<td>$40–48 / month</td>
+<th>Provider</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hostinger</td>
+<td>hPanel → VPS → your server → Firewall: when a firewall is on, add accept rules for the four ports</td>
 </tr>
 <tr>
-<td>Akamai (Linode)</td>
-<td><a href="https://cloud.linode.com/linodes/create">Create Linode</a> → Add user data</td>
-<td>Linode 8 GB</td>
-<td>$48 / month</td>
+<td>AWS Lightsail</td>
+<td>the instance → Networking → IPv4 (and IPv6) firewall: add 443/tcp, 3478/udp, 41642/udp (22 is open)</td>
+</tr>
+<tr>
+<td>AWS EC2</td>
+<td>the instance's security group → Inbound rules</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td>VPC network → Firewall → a rule for the instance</td>
+</tr>
+<tr>
+<td>Hetzner, DigitalOcean, Vultr, Linode, Scaleway, OVH</td>
+<td>only when you attached a cloud firewall or security group: add the four ports there</td>
 </tr>
 </tbody>
 </table>
-<p>Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month. A provider firewall in front of
-the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.</p>
 <h2 id="2-your-join-code">2. Your join code</h2>
 <p>After 10 to 15 minutes, <code>ssh root@&lt;the machine's IP&gt;</code>. The login message shows a join code (<code>taskdesk://join?…</code>) and
 a QR code: paste the code into the desktop app's start page, or scan the QR code with the phone app. You are in as the

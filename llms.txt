@@ -51,6 +51,10 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [Leftovers](https://taskdesk.dev/docs/leftovers.md): Find and stop the dev servers, containers and worktrees that finished agents left running.
 - [Contributing](https://taskdesk.dev/docs/contributing.md): Report bugs and ideas (with your agent if you like), develop locally and open pull requests.
 - [Support](https://taskdesk.dev/docs/support.md): Where to ask for setup help, report bugs, suggest ideas and report security problems.
+- [iPhone and iPad app](https://taskdesk.dev/docs/iphone.md): Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.
+- [Android app](https://taskdesk.dev/docs/android.md): How the native Android app pairs over the Taskdesk network, gets push through FCM or the push relay, and how to build it yourself.
+- [Voice transcription](https://taskdesk.dev/docs/voice-transcription.md): Which speech models turn voice messages and dictation into text on your server, the backup engine, and the check for cut-off transcripts.
+- [Website logins for agents](https://taskdesk.dev/docs/logins.md): How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.
 
 ## Optional
 

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPhone and iPad app | Taskdesk docs</title>
+<meta name="description" content="Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.">
+<link rel="canonical" href="https://taskdesk.dev/docs/iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="iPhone and iPad app">
+<meta property="og:description" content="Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.">
+<meta property="og:url" content="https://taskdesk.dev/docs/iphone.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / iPhone and iPad app</p>
+    <article class="doc-body">
+<h1 id="the-iphone-and-ipad-app-build-it-with-your-own-apple-team">The iPhone and iPad app: build it with your own Apple team</h1>
+<p>The app is in a public beta on TestFlight: install TestFlight on the iPhone and open https://testflight.apple.com/join/5MjGPRa6. Its first
+screen has Try the demo (sample tasks, nothing leaves the phone) next to the pairing. Paired with your own Taskdesk, it
+gets push notifications through the Taskdesk push relay. They are end-to-end encrypted: the relay and Apple only see
+"A task needs you", and the app decrypts the real text on the phone (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/push-relay/README.md">push-relay/README.md</a>;
+<code>TASKDESK_PUSH_RELAY=off</code> turns it off). The app itself reaches only the Taskdesk you pair it with, over Tailscale or the Taskdesk network (<a href="mesh.html">mesh.md</a>).
+The rest of this page is for building the app yourself on a Mac with Xcode and your own Apple ID. A build of your own
+uses your own push key and never the relay.</p>
+<p>Maintainers: how the TestFlight and App Store builds are made and released, and the app's security review, are in
+<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/iphone.md">maintainers/iphone.md</a>.</p>
+<p>What you get: the task lists, the chat with question and done cards, replies (typed or dictated), new tasks, and the
+approvals (website logins, payments, jobs on your computer) with Face ID. With a paid Apple developer team, push notifications too.</p>
+<h2 id="what-you-need">What you need</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Free Apple ID</th>
+<th>Paid Apple developer team (99 USD / year)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The app on your iPhone and iPad</td>
+<td>yes, runs 7 days, then build again</td>
+<td>yes, a year per build</td>
+</tr>
+<tr>
+<td>Push notifications</td>
+<td>no: open the app to see what needs you</td>
+<td>yes, with an APNs key (below)</td>
+</tr>
+<tr>
+<td>Install without the cable later</td>
+<td>same Wi-Fi as the Mac</td>
+<td>same Wi-Fi, or over the air from your server</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A Mac with Xcode and its iOS platform: <code>xcodebuild -downloadPlatform iOS</code>, and <code>brew install xcodegen</code>.</li>
+<li>Your Apple ID in Xcode › Settings › Accounts (a free one works).</li>
+<li>On the iPhone: Developer Mode on (Settings › Privacy &amp; Security › Developer Mode; it shows after the first cable
+  connection with Xcode).</li>
+<li>Tailscale on the iPhone and where Taskdesk runs, in the same tailnet, or the Taskdesk network (<a href="mesh.html">mesh.md</a>) instead.
+  The app works only over one of these two; there is no other way in.</li>
+<li>This repository on the Mac (<code>~/Source/taskdesk</code>), with <code>pnpm install</code> done.</li>
+</ul>
+<h2 id="build-and-install">Build and install</h2>
+<ol>
+<li>Connect the iPhone by cable and unlock it.</li>
+<li>In the repository:</li>
+</ol>
+<p><code>bash
+   TASKDESK_BUNDLE_ID=com.yourname.taskdesk pnpm mobile:install</code></p>
+<p>Pick any bundle id of your own (reverse domain, e.g. <code>com.yourname.taskdesk</code>); the default one belongs to another
+   team, so Xcode would refuse it. The script finds your team from the "Apple Development" certificate Xcode made
+   (<code>TASKDESK_TEAM=&lt;team id&gt;</code> picks another one), builds, installs on every paired iPhone and iPad it finds, and pairs
+   the app with the Taskdesk on this Mac.
+3. The first start asks for notifications (allow them if your build has push) and to join the local network (allow:
+   that is Tailscale).</p>
+<p>Put the settings into <code>~/.taskdesk/mobile.env</code> once, so later runs need no variables:</p>
+<pre><code class="language-bash">TASKDESK_BUNDLE_ID=com.yourname.taskdesk
+TASKDESK_PAIR=skip
+</code></pre>
+<p>To update the app: <code>git pull</code>, then <code>pnpm mobile:install</code> again. The pairing stays. Without the cable it installs
+when the iPhone is unlocked and on the same Wi-Fi as the Mac.</p>
+<h2 id="pair-it-with-your-taskdesk">Pair it with your Taskdesk</h2>
+<ul>
+<li><strong>Taskdesk on this Mac:</strong> the install pairs it (<code>TASKDESK_PAIR=local</code>, the default). Again later: <code>pnpm mobile:pair</code>
+  shows a QR code; the app's first screen scans it with the camera (or the iPhone's Camera app opens the link).</li>
+<li><strong>Taskdesk on a server:</strong> install with <code>TASKDESK_PAIR=skip</code>, then open the web UI, press <code>⇧I</code> (or ⌘K → "Connect phone",
+  Settings › Phone app) and scan the QR code on the app's first screen, or tap "Open in the app" in Safari on the iPhone. "Enter the
+  details instead" there takes address, port and token (or the pasted link) by hand.</li>
+</ul>
+<p>The QR code holds your token: whoever has it controls your Taskdesk. Never share it or put it in a chat.</p>
+<h2 id="push">Push</h2>
+<p>The TestFlight app needs nothing here: it gets its notifications through the push relay (above). For a build of your
+own, push notifications need two things: a build signed by a <strong>paid</strong> team, and that team's <strong>APNs key</strong> on the
+Taskdesk side. Apple only takes a notification for an app from the key of the team that signed it, so each person or team who
+builds the app uses their own key.</p>
+<ol>
+<li>Build with your paid team: <code>pnpm mobile:install</code> tries a build with push first (<code>TASKDESK_PUSH=auto</code>, the
+   default) and says at the end whether push is in it. A free Apple ID cannot sign push; the script then builds
+   without it by itself. <code>TASKDESK_PUSH=off</code> skips the try.</li>
+<li>At developer.apple.com › Certificates, Identifiers &amp; Profiles › Keys, make a key with "Apple Push Notifications
+   service (APNs)" and download the <code>.p8</code> file (you can download it only once). Note its Key ID and your Team ID.</li>
+<li>Give it to Taskdesk:
+   - <strong>Server:</strong> <code>sudo ./scripts/push-key.sh</code> (asks for the Key ID, the Team ID and the key text, then restarts
+     Taskdesk). Add <code>TASKDESK_APNS_TOPIC=com.yourname.taskdesk</code> (your bundle id) to <code>/etc/taskdesk/env</code>.
+   - <strong>Mac:</strong> <code>TASKDESK_APNS_KEY_FILE=/path/to/AuthKey_XXXXXXXXXX.p8</code>, <code>TASKDESK_APNS_KEY_ID</code>, <code>TASKDESK_APNS_TEAM_ID</code>
+     and <code>TASKDESK_APNS_TOPIC</code> in the service's environment (SETUP.md, "Push notifications").</li>
+<li>In the app: Settings › Notifications › Send a test notification.</li>
+</ol>
+<p>Without push the app still works fully: Settings › Notifications says why there is none ("Not in this build", or
+"Taskdesk cannot reach this phone"), and every question, approval and done card waits in the app until you open it.
+The web UI and the Mac app can notify you too (⌘K → "Notifications in this browser").</p>
+<h2 id="optional-parts">Optional parts</h2>
+<ul>
+<li><strong>Protected connectors</strong> (Settings › Protected: Gmail, Calendar or Microsoft 365 whose sign-in lives only on the
+  iPhone): they need OAuth client ids of your own, made for your bundle id (SETUP.md, "Protected connectors"). Without
+  them the app offers no protected accounts; everything else works.</li>
+<li><strong>Website logins from 1Password</strong> with Face ID approvals: docs/logins.md.</li>
+<li><strong>SMS codes</strong> an agent may fill: a Shortcuts automation on the iPhone, docs/logins.md "SMS codes".</li>
+<li><strong>Share to Taskdesk:</strong> the share sheet of any app (Safari, Photos, Files, Mail) has Taskdesk; it opens New task with
+  the shared text, links and files attached, like the Android app's share target. The share extension
+  (<code>ios/TaskdeskShare</code>) hands them to the app through an App Group (<code>group.&lt;bundle id&gt;</code>, <code>ios/Taskdesk/ShareInbox.swift</code>),
+  which the signed builds (TestFlight, <code>pnpm mobile:install</code> with push) register by themselves; a build without
+  entitlements has no share target.</li>
+</ul>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
+<ul>
+<li><strong>"No Apple Development certificate":</strong> sign in with your Apple ID in Xcode › Settings › Accounts, then run again.</li>
+<li><strong>"No paired iPhone or iPad found":</strong> unlock it and connect the cable; the first time, trust the Mac on the iPhone and
+  open Xcode › Window › Devices once.</li>
+<li><strong>The app says "Offline":</strong> Tailscale is off on the iPhone or on the Taskdesk machine, or they are in different
+  tailnets.</li>
+<li><strong>The app stopped opening after a week:</strong> a free Apple ID signs for 7 days. Run <code>pnpm mobile:install</code> again.</li>
+<li><strong>Two Taskdesk apps on the iPhone:</strong> you installed under two bundle ids. Keep one <code>TASKDESK_BUNDLE_ID</code> and delete
+  the other app.</li>
+</ul>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">docs/iphone.md</a> on GitHub. Plain text: <a href="iphone.md">iphone.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>
