@@ -1,0 +1,50 @@
+/* The setup watch page (setup/index.html). Uses the site's variables from site.css. */
+.su { padding: 48px 0 72px; }
+.su-wrap { max-width: 760px; }
+.su h1 { font-size: var(--fs-h2); margin: 12px 0 8px; letter-spacing: -.02em; }
+.su-body { color: var(--muted); font-size: var(--fs-lede); margin: 0 0 28px; }
+.su h2 { font-size: var(--fs-h3); margin: 0 0 10px; }
+.su-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-card); padding: 20px 22px; margin: 0 0 18px; }
+.su-card p { margin: 0 0 10px; color: var(--muted); }
+.su-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.su-row input { flex: 1 1 280px; min-width: 0; font: inherit; font-family: var(--mono); font-size: var(--fs-small); padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); }
+.su-err { color: #b91c1c; font-size: var(--fs-small); margin: 8px 0 16px; }
+@media (prefers-color-scheme: dark) { .su-err { color: #f87171; } }
+
+.su-steps { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 2px; }
+.su-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 9px 4px; border-bottom: 1px solid var(--line); }
+.su-steps li:last-child { border-bottom: 0; }
+.su-steps i { flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; border: 2px solid var(--line-strong); box-sizing: border-box; }
+.su-steps .done i { background: var(--live); border-color: var(--live); }
+.su-steps .running i { border-color: var(--live); border-top-color: transparent; animation: su-spin 0.9s linear infinite; }
+.su-steps .failed i { background: #dc2626; border-color: #dc2626; }
+.su-steps .pending { color: var(--faint); }
+.su-steps small { display: block; color: var(--muted); font-size: var(--fs-small); margin-top: 2px; overflow-wrap: anywhere; }
+@keyframes su-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .su-steps .running i { animation: none; border-top-color: var(--live); } }
+.su-srv { color: var(--muted); font-family: var(--mono); font-size: var(--fs-xs); margin: 0 0 18px; overflow-wrap: anywhere; }
+
+.su-chk { display: flex; gap: 18px; flex-wrap: wrap; }
+.su-chk span { font-size: var(--fs-small); color: var(--ink); }
+.su-chk span::before { content: "·"; display: inline-block; width: 1.2em; color: var(--faint); font-weight: 700; }
+.su-chk .ok::before { content: "✓"; color: var(--live); }
+.su-chk .fail::before { content: "✕"; color: #dc2626; }
+.su-chk .checking::before { content: "…"; }
+#su-fw.bad { border-color: #dc2626; }
+.su-fixtext { color: var(--ink) !important; background: var(--info-soft); border-radius: var(--r-sm); padding: 10px 12px; }
+
+.su-join { border-color: var(--live); box-shadow: 0 0 0 3px var(--live-halo); }
+.su-joingrid { display: grid; grid-template-columns: 168px 1fr; gap: 20px; align-items: start; }
+.su-qr { width: 168px; height: 168px; background: #fff; border-radius: var(--r-sm); padding: 6px; box-sizing: border-box; }
+.su-qr svg { width: 100%; height: 100%; display: block; }
+.su-btns { margin: 6px 0 12px; }
+.su-code { display: block; font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .su-joingrid { grid-template-columns: 1fr; } }
+
+.su details summary { cursor: pointer; font-weight: 600; }
+.su details[open] summary { margin-bottom: 10px; }
+.su pre { margin: 0; font-family: var(--mono); font-size: var(--fs-xs); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); max-height: 280px; overflow: auto; }
+.su-tabs { display: flex; gap: 6px; margin: 0 0 10px; }
+.su-ud .copy-box code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.su-fine { color: var(--faint); font-size: var(--fs-small); }
+.su-link { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }

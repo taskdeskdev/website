@@ -276,6 +276,12 @@
 .stp .opt h4 { font-size: 17px; letter-spacing: -0.02em; }
 .stp .opt h4 + p { margin-top: 4px; }
 .stp .note2 { margin-top: 12px; font-size: var(--fs-small); color: var(--muted); }
+/* the setup token generator (Without SSH; setup/gen.js) */
+.stp .gen { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); scroll-margin-top: 90px; }
+.stp .gen h4 { font-size: 16px; margin-top: 0; }
+.stp .gen p { margin-top: 8px; }
+.stp .gen .gen-tabs { display: flex; gap: 6px; margin: 12px 0 10px; }
+.stp .gen .copy-box code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .urlbar { margin-top: 16px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg); font: 14px var(--mono); }
 .urlbar::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px var(--live-halo); }
 .term { border-radius: 16px; background: #0e0c0b; border: 1px solid var(--dk-line); overflow: hidden; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .8); }
