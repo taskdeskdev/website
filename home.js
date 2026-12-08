@@ -15,31 +15,31 @@
   const hero = document.getElementById('hero');
   const hist = hero.querySelector('[data-hist]'), q = hero.querySelector('[data-q]'), a = hero.querySelector('[data-a]'), n = hero.querySelector('[data-n]');
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const pace = k => Math.max(0.55, 1 - k * 0.06); // typing and pauses get shorter: impatience
+  const pace = k => Math.max(0.5, 1 - k * 0.1); // typing and pauses get shorter: impatience
   let tok = { dead: true };
   async function type(text, k, me) {
     a.textContent = '';
-    for (const ch of text) { if (me.dead) return; a.textContent += ch; await sleep((36 + Math.random() * 18) * pace(k)); }
+    for (const ch of text) { if (me.dead) return; a.textContent += ch; await sleep((22 + Math.random() * 8) * pace(k)); }
   }
   function finish() { n.textContent = PAIRS.length; hero.classList.add('end'); }
   async function play(byClick) {
     tok.dead = true; tok = { dead: false }; const me = tok;
     hero.classList.remove('end'); hist.innerHTML = ''; q.textContent = ''; a.textContent = ''; n.textContent = 0;
     if (reduce && !byClick) { finish(); return; }
-    await sleep(300);
+    await sleep(150);
     for (let k = 0; k < PAIRS.length; k++) {
       if (me.dead) return;
       const [qq, aa] = PAIRS[k];
       q.textContent = qq; a.textContent = ''; n.textContent = k + 1;
-      await sleep(650 * pace(k));
+      await sleep(300 * pace(k));
       await type(aa, k, me);
-      await sleep(520 * pace(k));
+      await sleep(220 * pace(k));
       if (me.dead) return;
       const d = document.createElement('div'); d.append(qq + ' '); const b = document.createElement('b'); b.textContent = '› ' + aa; d.append(b); hist.append(d);
       while (hist.children.length > 4) hist.firstChild.remove();
       [...hist.children].forEach((c, i, all) => c.style.opacity = (0.3 + 0.7 * (i + 1) / all.length).toFixed(2));
     }
-    await sleep(200);
+    await sleep(100);
     if (!me.dead) finish();
   }
   hero.addEventListener('click', e => { if (!hero.classList.contains('end') && !e.target.closest('a,button')) finish(); });
