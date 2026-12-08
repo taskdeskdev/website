@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Phone app | Taskdesk</title>
-<meta name="description" content="The Taskdesk app for iPhone and Android: your inbox, cards, replies and approvals with your fingerprint or face, reached over your own Tailscale network.">
+<title>Apps | Taskdesk</title>
+<meta name="description" content="Taskdesk on your phone and computer: answer your agents with one tap, approve with Face ID, take over the live browser. iPhone, Android, Windows, Linux and Mac.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -17,55 +18,114 @@
     <a class="logo" href="./" aria-label="Taskdesk home"><img src="icon.png" alt=""><span>Taskdesk</span></a>
     <nav aria-label="Main">
       <a href="bots.html">Bots</a>
-      <a href="mobile.html" aria-current="page">Mobile</a>
+      <a href="mobile.html" aria-current="page">Apps</a>
       <a href="security.html">Security</a>
       <a href="deploy.html">Your server</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost" href="https://github.com/taskdeskdev/taskdesk">GitHub</a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="./#install">Get started</a>
   </div>
 </header>
 <p class="notice" role="note"><b>Alpha.</b> Agents act with your real logins, files and money. Start with accounts you can afford to lose. <a href="security.html">Risks and safeguards</a></p>
-<main class="page">
-  <div class="wrap">
-    <h1>Your inbox, in your pocket. <span class="h-soft">Answer from anywhere.</span></h1>
-    <p class="lede">The phone app shows the same inbox as the desktop. Pick an option, reply by typing or voice, start a task and approve a login or a payment with your fingerprint or face.</p>
-    <div class="prose">
-      <h2>What you get</h2>
-      <ul>
-        <li><b>The same cards.</b> Questions with buttons, finished work with next steps, one open card at a time.</li>
-        <li><b>Approvals.</b> Website logins, payment cards, SMS codes and jobs on your computer, each confirmed with your fingerprint or face. The agent never sees the secret.</li>
-        <li><b>Push notifications</b> when a task needs you or is done, with a switch per kind.</li>
-        <li><b>Voice.</b> Dictate a reply or a new task.</li>
-        <li><b>WhatsApp.</b> Prefer a chat? Link a number of your own and talk to your agent there.</li>
-      </ul>
-      <h2>Get the app</h2>
-      <ul>
-        <li><b>Android:</b> on <a href="https://play.google.com/store/apps/details?id=dev.taskdesk.mobile">Google Play</a>, with every feature of the iPhone app and the server browser's live view. Without Play: the <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/android-preview">APK</a>.</li>
-        <li><b>iPhone and iPad:</b> the public beta on <a href="https://testflight.apple.com/join/5MjGPRa6">TestFlight</a>. Install TestFlight, open the link, and try the app with sample tasks (Try the demo) before you pair it. Push notifications from your own Taskdesk reach it through our push relay, end-to-end encrypted: the relay and Apple only see "A task needs you" (<a href="privacy.html#push-relay">how</a>).</li>
-      </ul>
-      <pre>TASKDESK_BUNDLE_ID=com.yourname.taskdesk pnpm mobile:install</pre>
-      <p>Pair it by scanning the QR code your Taskdesk shows (<kbd>⇧</kbd><kbd>I</kbd> in the app).</p>
-      <h2>Your own network, no service in between</h2>
-      <p>The app talks only to the Taskdesk you pair it with, over Tailscale. Nothing goes through us.</p>
-      <p class="links"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">iPhone guide</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md#6b1-android-app-optional">Android setup</a><a href="privacy.html">Privacy</a></p>
+<main>
+  <section class="phero dk center" aria-label="Apps">
+    <div class="wrap">
+      <p class="kick"><i></i>Apps</p>
+      <h1>Your agents, <span>in your pocket.</span></h1>
+      <p class="lede">The same inbox on your phone, your computer and in the browser. Pick an option, answer by voice, start a task, and approve a login or a payment with Face ID.</p>
+      <div class="stores">
+        <a class="store" href="https://testflight.apple.com/join/5MjGPRa6"><svg aria-hidden="true"><use href="logos.svg#apple"/></svg><span><small>iPhone public beta on</small><b>TestFlight</b></span></a>
+        <a class="store" href="https://github.com/taskdeskdev/taskdesk/releases/tag/android-preview"><svg aria-hidden="true"><use href="logos.svg#android"/></svg><span><small>Android, download the</small><b>APK</b></span></a>
+        <span class="store soon" aria-disabled="true"><svg aria-hidden="true"><use href="logos.svg#googleplay"/></svg><span><small>Coming soon to</small><b>Google Play</b></span></span>
+      </div>
+      <p class="fine3">Free and open source. The app talks only to the Taskdesk you pair it with.</p>
+      <div class="phones" aria-hidden="true">
+        <div class="phone p0"><img src="media/app-tasks.webp" alt="" loading="lazy"></div>
+        <div class="phone p1"><img src="media/app-question.webp" alt=""></div>
+        <div class="phone p2"><img src="media/app-done.webp" alt="" loading="lazy"></div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="sec" id="phone">
+    <div class="wrap">
+      <div class="feat2">
+        <div class="frow" data-in>
+          <div class="ftxt"><p class="kicker">Needs you</p><h3>One card, one tap.</h3><p>When an agent needs you, it asks once, with its recommendation on top. Tap an option and it goes on. Add a note, or just say it.</p><ul><li>Push only when a task needs you or is done</li><li>Voice replies, transcribed on your server</li><li>A switch for every kind of notification</li></ul></div>
+          <div class="phone"><img src="media/app-question.webp" alt="A question card on the phone: where should the new database run, EU Frankfurt recommended" loading="lazy"></div>
+        </div>
+        <div class="frow flip" data-in>
+          <div class="ftxt"><p class="kicker">The live browser</p><h3>When a site wants a person, you take over.</h3><p>A sign-in with a captcha, a payment page, a cookie wall. One tap opens the agent's browser live on your phone. You click, it carries on.</p></div>
+          <div class="phone"><img src="media/app-live.webp" alt="The server browser live on the phone, on a sign-in page" loading="lazy"></div>
+        </div>
+        <div class="frow" data-in>
+          <div class="ftxt"><p class="kicker">Approvals</p><h3>Face ID instead of passwords.</h3><p>Website logins, payment cards, SMS codes and jobs on your computer each wait for your fingerprint or face. Taskdesk types the secret into the page. The agent never sees it.</p></div>
+          <div class="phone"><img src="media/app-browser-card.webp" alt="A card that asks to sign in to the analytics dashboard in the server browser" loading="lazy"></div>
+        </div>
+        <div class="frow flip" data-in>
+          <div class="ftxt"><p class="kicker">Done</p><h3>Done means done.</h3><p>A finished task arrives as a summary with the links that matter, your to-dos and the next steps it suggests. Pick one, or archive it.</p><ul><li>To-dos that stay after you archive</li><li>Bots, usage and every task in one list</li><li>Prefer chat? Talk to your agent on WhatsApp, Telegram, Slack or by email</li></ul></div>
+          <div class="phone"><img src="media/app-done.webp" alt="A done card with to-dos and next steps" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dk" id="desktop">
+    <div class="wrap">
+      <p class="kicker">Desktop</p>
+      <h2 class="h2x">On your computer. <span>Keyboard first.</span></h2>
+      <p class="sec-lede">The desktop app shows your Taskdesk in its own window, with a key for every action. It updates itself.</p>
+      <div class="dl">
+        <div class="dlc">
+          <svg class="os" aria-hidden="true"><use href="logos.svg#windows"/></svg>
+          <h3>Windows</h3><p>Windows 10 and 11, 64-bit. Code-signed, installs per person without admin rights.</p>
+          <div class="btns"><a class="btn btn-primary" href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Download for Windows</a></div>
+          <p class="fine4">Or the <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-win32-x64.zip">zip without installer</a></p>
+        </div>
+        <div class="dlc">
+          <svg class="os" aria-hidden="true"><use href="logos.svg#linux"/></svg>
+          <h3>Linux</h3><p>An AppImage that updates itself, or a package for apt and dnf that adds our signed repository.</p>
+          <div class="btns"><a class="btn btn-primary" href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">AppImage</a><a class="btn btn-ghost" href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/taskdesk_amd64.deb">.deb</a><a class="btn btn-ghost" href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/taskdesk-x86_64.rpm">.rpm</a></div>
+          <p class="fine4">arm64 and the repositories: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md#6b3-linux-desktop-app-optional">SETUP.md</a></p>
+        </div>
+        <div class="dlc">
+          <svg class="os" aria-hidden="true"><use href="logos.svg#apple"/></svg>
+          <h3>Mac</h3><p>The setup builds the app on your Mac and keeps it current. It can also run Taskdesk itself, right on your Mac.</p>
+          <div class="btns"><a class="btn btn-primary" href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">Set up on a Mac</a></div>
+          <p class="fine4">Or open your Taskdesk in any browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="network">
+    <div class="wrap">
+      <p class="kicker">Private by design</p>
+      <h2 class="h2x">Your own network. <span>No service in between.</span></h2>
+      <div class="grid4">
+        <div class="gc"><span class="ic2"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Only your server</h3><p>The app talks only to the Taskdesk you pair it with, over your own private network.</p></div>
+        <div class="gc"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/></svg></span><h3>Sealed pushes</h3><p>Notifications go through our relay end-to-end encrypted. It and Apple only see &ldquo;A task needs you&rdquo;. <a href="privacy.html#push-relay">How</a></p></div>
+        <div class="gc"><span class="ic2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Keys stay on the phone</h3><p>Approvals are signed by your phone's secure chip. A hacked server cannot fake them.</p></div>
+        <div class="gc"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zM9 20h6"/></svg></span><h3>Try it first</h3><p>The app has a demo with sample tasks, so you can look around before you pair it.</p></div>
+      </div>
+      <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">Pairing and the phone apps in detail</a></p>
+    </div>
+  </section>
 </main>
-<footer>
+<footer class="foot dk">
   <div class="wrap">
-    <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
-    <span class="spacer"></span>
-    <a href="bots.html">Bots</a>
-    <a href="mobile.html">Mobile</a>
-    <a href="security.html">Security</a>
-    <a href="deploy.html">Your server</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="https://github.com/taskdeskdev/taskdesk">GitHub</a>
-    <a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a>
-    <a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Also from us: Linedesk</a>
+    <div class="f-brand">
+      <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="bots.html">Bots</a><a href="mobile.html">Apps</a><a href="deploy.html">Your server</a><a href="./#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="https://github.com/taskdeskdev/taskdesk/tree/master/docs">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
   </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Alpha: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
 </footer>
 <script src="site.js"></script>
 <!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->

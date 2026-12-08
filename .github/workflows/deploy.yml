@@ -59,6 +59,9 @@ jobs:
           else
             echo "No rpm-repodata.tar.gz on the release desktop yet: no dnf repository on the site."
           fi
+          # The GitHub button's star count, so the visitor's browser never asks GitHub itself.
+          stars="$(gh api "repos/$APP_REPO" --jq .stargazers_count 2>/dev/null || echo 0)"
+          printf '{"stars":%s}\n' "${stars:-0}" > _site/stars.json
           hash="$(cd _site && find . -type f ! -name build.txt -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-64)"
           echo "$hash" > _site/build.txt
           live="$(curl -fsSL "${BASE_URL%/}/build.txt" 2>/dev/null | head -1 || true)"

@@ -73,11 +73,6 @@
   film.addEventListener('click', e => { if (e.target === film) film.close(); });
   film.addEventListener('close', () => vid.pause());
 
-  // The top bar turns dark over the dark sections.
-  const top = document.getElementById('top'), darks = [...document.querySelectorAll('.dk')];
-  const onDark = () => top.classList.toggle('ondark', darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; }));
-  addEventListener('scroll', onDark, { passive: true }); onDark();
-
   // Your own server: the Tailscale key goes into the user data here in the page, nowhere else.
   const key = document.getElementById('tskey'), ci = document.getElementById('cloudinit');
   if (key && ci) { const base = ci.textContent; key.addEventListener('input', () => { const v = key.value.trim().replace(/[^A-Za-z0-9_-]/g, ''); ci.textContent = v ? base.replace('tskey-auth-REPLACE-ME', v) : base; }); }

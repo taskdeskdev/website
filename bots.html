@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bots | Taskdesk</title>
-<meta name="description" content="Bots are agents with a job, a budget and a level of trust. They wake up, look, and tell you only what is new.">
+<meta name="description" content="Hire a Bot: an AI agent with a job, a schedule, a budget and a level of trust. It wakes up on its own, works to the end and tells you only what is new.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -17,88 +18,290 @@
     <a class="logo" href="./" aria-label="Taskdesk home"><img src="icon.png" alt=""><span>Taskdesk</span></a>
     <nav aria-label="Main">
       <a href="bots.html" aria-current="page">Bots</a>
-      <a href="mobile.html">Mobile</a>
+      <a href="mobile.html">Apps</a>
       <a href="security.html">Security</a>
       <a href="deploy.html">Your server</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost" href="https://github.com/taskdeskdev/taskdesk">GitHub</a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="./#install">Get started</a>
   </div>
 </header>
 <p class="notice" role="note"><b>Alpha.</b> Agents act with your real logins, files and money. Start with accounts you can afford to lose. <a href="security.html">Risks and safeguards</a></p>
-<main class="page">
-  <div class="wrap">
-    <h1>A job, not a to-do. <span class="h-soft">Bots keep watch.</span></h1>
-    <p class="lede">A task is done when you archive it. A Bot has an outcome to protect, like "keep master green" or "triage new errors". It wakes up, checks, does what is needed and tells you only what is new.</p>
-    <div class="prose wide-ex">
-      <h2 id="examples">Bots you could hire tomorrow</h2>
-      <p>Each is a job description, a few connectors and a level. Examples, not a fixed list: a Bot is whatever job you write down.</p>
-      <div class="bot-ex">
-        <div class="bx"><div class="bx-head"><h3>Bookkeeper</h3><span class="r-tools"><svg class="lg sm" style="color:#2CA01C" role="img" aria-label="QuickBooks"><use href="logos.svg#quickbooks"/></svg><svg class="lg sm" style="color:#635BFF" role="img" aria-label="Stripe"><use href="logos.svg#stripe"/></svg><svg class="lg sm" role="img" aria-label="Brex"><use href="logos.svg#brex"/></svg><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg></span></div>
-          <p class="bx-owns">Books closed by the 5th, every receipt matched</p>
-          <dl><dt>Does alone</dt><dd>Match receipts, categorize, reconcile payouts, chase missing invoices</dd><dt>Asks you</dt><dd>Anything it cannot match, a payment</dd><dt>A week</dt><dd>Matched 142 transactions, chased 3 vendors for invoices, asked about 1 charge</dd></dl></div>
-        <div class="bx"><div class="bx-head"><h3>Social media manager</h3><span class="r-tools"><svg class="lg sm" style="color:#FF0069" role="img" aria-label="Instagram"><use href="logos.svg#instagram"/></svg><svg class="lg sm" role="img" aria-label="X"><use href="logos.svg#x"/></svg><svg class="lg sm" style="color:#FF0000" role="img" aria-label="YouTube"><use href="logos.svg#youtube"/></svg><svg class="lg sm" role="img" aria-label="TikTok"><use href="logos.svg#tiktok"/></svg><svg class="lg sm" role="img" aria-label="Buffer"><use href="logos.svg#buffer"/></svg></span></div>
-          <p class="bx-owns">Four posts a week, no comment left unanswered</p>
-          <dl><dt>Does alone</dt><dd>Draft from your notes and launches, schedule from the approved calendar, reply to comments</dd><dt>Asks you</dt><dd>A new campaign idea, anything off-brand</dd><dt>A week</dt><dd>Scheduled 4 posts, answered 37 comments, flagged 1 angry customer to support</dd></dl></div>
-        <div class="bx"><div class="bx-head"><h3>Support agent</h3><span class="r-tools"><svg class="lg sm" role="img" aria-label="Zendesk"><use href="logos.svg#zendesk"/></svg><svg class="lg sm" style="color:#7AB55C" role="img" aria-label="Shopify"><use href="logos.svg#shopify"/></svg><svg class="lg sm" style="color:#635BFF" role="img" aria-label="Stripe"><use href="logos.svg#stripe"/></svg></span></div>
-          <p class="bx-owns">First reply within an hour, around the clock</p>
-          <dl><dt>Does alone</dt><dd>Answer tickets from your docs, look up orders, refund up to $50</dd><dt>Asks you</dt><dd>Larger refunds, legal threats</dd><dt>A week</dt><dd>Closed 88 tickets, refunded 6 orders, wrote 2 new help articles</dd></dl></div>
-        <div class="bx"><div class="bx-head"><h3>Sales assistant</h3><span class="r-tools"><svg class="lg sm" style="color:#FF7A59" role="img" aria-label="HubSpot"><use href="logos.svg#hubspot"/></svg><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg><svg class="lg sm" style="color:#006BFF" role="img" aria-label="Calendly"><use href="logos.svg#calendly"/></svg></span></div>
-          <p class="bx-owns">Every new lead followed up the same day</p>
-          <dl><dt>Does alone</dt><dd>Research the company, write the first mail, book the call, update the CRM</dd><dt>Asks you</dt><dd>Discounts, contracts</dd><dt>A week</dt><dd>Followed up 23 leads, booked 5 calls, cleaned 140 duplicate contacts</dd></dl></div>
-        <div class="bx"><div class="bx-head"><h3>Executive assistant</h3><span class="r-tools"><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg><svg class="lg sm" style="color:#4285F4" role="img" aria-label="Google Calendar"><use href="logos.svg#googlecalendar"/></svg><svg class="lg sm" style="color:#145FE4" role="img" aria-label="1Password"><use href="logos.svg#1password"/></svg></span></div>
-          <p class="bx-owns">Inbox under control, calendar defended</p>
-          <dl><dt>Does alone</dt><dd>Triage mail, draft replies, schedule and move meetings, book travel</dd><dt>Asks you</dt><dd>Anything sent in your name for the first time</dd><dt>A week</dt><dd>Archived 312 mails, drafted 14 replies, moved 3 meetings to protect Friday</dd></dl></div>
-        <div class="bx"><div class="bx-head"><h3>Release engineer</h3><span class="r-tools"><svg class="lg sm" role="img" aria-label="GitHub"><use href="logos.svg#github"/></svg><svg class="lg sm" style="color:#5E6AD2" role="img" aria-label="Linear"><use href="logos.svg#linear"/></svg><svg class="lg sm" role="img" aria-label="Sentry"><use href="logos.svg#sentry"/></svg><svg class="lg sm" role="img" aria-label="Vercel"><use href="logos.svg#vercel"/></svg></span></div>
-          <p class="bx-owns">Main green, new errors triaged within a day</p>
-          <dl><dt>Does alone</dt><dd>Fix flaky tests, triage Sentry, open and merge PRs on green, deploy</dd><dt>Asks you</dt><dd>A risky migration, a red deploy</dd><dt>A week</dt><dd>Merged 11 PRs, fixed 3 flaky tests, rolled back 1 deploy at 2:14</dd></dl></div>
-        <div class="bx"><div class="bx-head"><h3>Store manager</h3><span class="r-tools"><svg class="lg sm" style="color:#7AB55C" role="img" aria-label="Shopify"><use href="logos.svg#shopify"/></svg><svg class="lg sm" role="img" aria-label="MailChimp"><use href="logos.svg#mailchimp"/></svg><svg class="lg sm" style="color:#4285F4" role="img" aria-label="Google Ads"><use href="logos.svg#googleads"/></svg><svg class="lg sm" style="color:#E37400" role="img" aria-label="Google Analytics"><use href="logos.svg#googleanalytics"/></svg></span></div>
-          <p class="bx-owns">Stock, campaigns and ads in good shape</p>
-          <dl><dt>Does alone</dt><dd>Reorder alerts, weekly newsletter, pause ads that burn money</dd><dt>Asks you</dt><dd>More ad budget, price changes</dd><dt>A week</dt><dd>Paused 2 ad sets, sent the newsletter, warned about 1 product running low</dd></dl></div>
-        <div class="bx"><div class="bx-head"><h3>Recruiting coordinator</h3><span class="r-tools"><svg class="lg sm" style="color:#24A47F" role="img" aria-label="Greenhouse"><use href="logos.svg#greenhouse"/></svg><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg><svg class="lg sm" style="color:#006BFF" role="img" aria-label="Calendly"><use href="logos.svg#calendly"/></svg></span></div>
-          <p class="bx-owns">No candidate waits more than two days</p>
-          <dl><dt>Does alone</dt><dd>Screen applications against the role, schedule interviews, send updates</dd><dt>Asks you</dt><dd>Offers and rejections after interviews</dd><dt>A week</dt><dd>Screened 64 applications, scheduled 9 interviews, nudged 2 hiring managers</dd></dl></div>
-      </div>
-      <h2>How a Bot works</h2>
-      <p>A Bot is a task with a face, a folder, a budget and the right to start worker tasks. Its job description is a file, <code>bot.md</code>, that you and the Bot both edit. The Bot proposes changes on a card, you decide.</p>
-      <ul>
-        <li><b>Wake-ups.</b> A schedule with a cheap gate in front: a script that says "nothing new", so a quiet check costs no model call.</li>
-        <li><b>One chat.</b> Talk to it like a colleague: "why did you skip the flaky test?" It keeps a journal and its open threads, and starts a fresh session each day.</li>
-        <li><b>Workers.</b> For real work it starts normal tasks in their own worktree. They report back to the Bot, and you can open any of them.</li>
-        <li><b>Needs you.</b> Anything above its level of trust arrives as a card in your inbox, like every other task.</li>
-      </ul>
-      <h2>Level of trust</h2>
-      <p>Every Bot has a level, and you raise it when it has earned it. The level is enforced, not just a suggestion.</p>
-      <div class="levels">
-        <div><b>0</b><span>Watch</span><p>It looks and tells you.</p></div>
-        <div><b>1</b><span>Propose</span><p>It opens pull requests and drafts.</p></div>
-        <div><b>2</b><span>Merge</span><p>It merges when checks are green.</p></div>
-        <div><b>3</b><span>Deploy</span><p>It may ship.</p></div>
-      </div>
-      <h2>Budget</h2>
-      <p>A monthly budget in dollars for real company spend, like domains, mailboxes and tools. Within what is left the Bot may start a payment (the card still needs your approval). Above it, a card asks first. Claude use is shown on the Bot's page, never capped.</p>
-      <h2>Teams</h2>
-      <p>On a shared server a Bot can have a manager and a team. They see it and write in its thread like a group chat, and its questions go to whoever you choose.</p>
-      <p class="links"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md">Read the full concept on GitHub</a></p>
+<main>
+  <section class="phero dk" aria-label="Bots">
+    <div class="wrap">
+      <p class="kick"><i></i>Bots</p>
+      <h1>Hire a Bot. <span>It keeps the job done.</span></h1>
+      <p class="lede">A task ends when it is done. A Bot owns an outcome: books closed by the 5th, main stays green, no lead goes cold. It wakes up on its own, works to the end and tells you only what is new.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="./#install">Hire your first Bot</a><a class="btn btn-ghost btn-lg" href="#night">One night of a Bot</a></div>
+      <div class="crewwall" id="crewwall" aria-label="Twelve example Bots, each waking up at its own time"></div>
     </div>
-  </div>
+  </section>
+
+  <section class="sec" id="job">
+    <div class="wrap">
+      <p class="kicker">Task or Bot</p>
+      <h2 class="h2x">A task ends. <span>A job does not.</span></h2>
+      <p class="sec-lede">Use a task for one thing: you write it, it gets done, you archive it. Hire a Bot for something that has to stay true every day. It is the same agent with the same tools, plus a schedule, a memory and a level of trust.</p>
+      <div class="vs" data-in>
+        <div class="vs-card">
+          <div class="vs-head"><span class="tk">T</span><div><h3>Task</h3><p class="sub">&ldquo;Upgrade the database to Postgres 17&rdquo;</p></div></div>
+          <ol class="vs-steps">
+            <li><time>10:02</time><span>You write it.</span></li>
+            <li><time>10:40</time><span>It tests the upgrade on a copy and asks where the new database should run.</span></li>
+            <li><time>10:41</time><span>You pick EU, one tap.</span></li>
+            <li><time>11:15</time><span>Done, with a summary and next steps.</span></li>
+            <li><time></time><span class="end">You archive it. It is over.</span></li>
+          </ol>
+        </div>
+        <div class="vs-card bot-side">
+          <div class="vs-head"><span class="f" data-face="release"></span><div><h3>Bot</h3><p class="sub">Release engineer &middot; &ldquo;Main stays green&rdquo;</p></div></div>
+          <ol class="vs-steps">
+            <li><time>09:00</time><span>Wakes up and looks at CI, Sentry and open pull requests.</span></li>
+            <li><time>09:01</time><span>A flaky test. It starts a worker task that fixes it.</span></li>
+            <li><time>09:24</time><span>Checks are green: it merges, as its level allows.</span></li>
+            <li><time>09:25</time><span>Writes one line in its journal. Nothing for you.</span></li>
+            <li><time></time><span class="end"><span class="loop">&#8635; tomorrow 09:00</span> and every day after.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dk" id="night">
+    <div class="wrap">
+      <p class="kicker">One night</p>
+      <h2 class="h2x">You sleep. <span>It handles the night shift.</span></h2>
+      <p class="sec-lede">What a Release engineer at level 2 does while nobody is watching, and the one thing it leaves for you.</p>
+      <div class="night">
+        <ol class="tl2" data-in>
+          <li><time>23:00</time><div><b>Wakes up, nothing new</b><p>A small script checks first. Nothing changed, so it goes back to sleep.</p><span class="cost">cost: no model call</span></div></li>
+          <li class="hot"><time>02:14</time><div><b>A new error on checkout</b><p>Sentry reports 41 failed payments. It finds the commit that caused them.</p></div></li>
+          <li class="hot"><time>02:16</time><div><b>Starts a worker</b><p>A normal task in its own worktree: fix, test, open pull request <code>#412</code>.</p></div></li>
+          <li class="hot"><time>02:31</time><div><b>Merges on green</b><p>Level 2 lets it merge when every check passes. It does.</p></div></li>
+          <li><time>02:32</time><div><b>Stops at its level</b><p>Deploying is level 3. So it does not deploy. It writes you one card instead.</p></div></li>
+          <li><time>07:30</time><div><b>You wake up to one card</b><p>Not a log, not twelve questions. One decision with its recommendation.</p></div></li>
+        </ol>
+        <div class="night-card" data-in>
+          <div class="dcard">
+            <div class="who"><span class="f" data-face="release"></span><div><b>Release engineer</b><span>02:32 &middot; Needs you</span></div><span class="pill">1 decision</span></div>
+            <h4>Fixed the checkout error overnight. Deploy now?</h4>
+            <p>41 payments failed between 01:58 and 02:14. The fix is merged in #412, all 214 tests pass. The deploy takes 4 minutes, no migration.</p>
+            <ul><li class="best"><kbd>1</kbd>Deploy now<em>recommended</em></li><li><kbd>2</kbd>Wait, I'll look first</li><li><kbd>3</kbd>Raise its level to Deploy</li></ul>
+          </div>
+          <p class="cap2">The card on your phone, with Face ID for anything that pays.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="hire">
+    <div class="wrap">
+      <p class="kicker">Hire</p>
+      <h2 class="h2x">Bots you could hire tomorrow.</h2>
+      <p class="sec-lede">Each is one job description, a few connectors, a level and a budget. These are examples: a Bot is whatever job you write down.</p>
+      <div class="filters" role="group" aria-label="Filter the Bots">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="money" aria-pressed="false">Money</button>
+        <button type="button" data-f="eng" aria-pressed="false">Engineering</button>
+        <button type="button" data-f="cust" aria-pressed="false">Customers</button>
+        <button type="button" data-f="grow" aria-pressed="false">Growth</button>
+        <button type="button" data-f="ops" aria-pressed="false">You and your team</button>
+      </div>
+      <div class="cat" id="cat">
+        <article class="hb" data-g="money">
+          <div class="hb-head"><span class="av" data-face="bookkeeper"></span><div><h3>Bookkeeper</h3><p class="own">Books closed by the 5th, every receipt matched</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Match receipts, categorize, reconcile payouts, chase missing invoices</dd></div><div><dt>Asks you</dt><dd>Anything it cannot match, a payment</dd></div></dl>
+          <div class="wk"><div>Matched 142 transactions, chased 3 vendors, asked about 1 charge</div></div>
+          <div class="hb-foot"><span class="lvl">Level 2</span><span class="lvl">$40 / month</span><span class="r-tools"><svg class="lg sm" style="color:#2CA01C" role="img" aria-label="QuickBooks"><use href="logos.svg#quickbooks"/></svg><svg class="lg sm" style="color:#635BFF" role="img" aria-label="Stripe"><use href="logos.svg#stripe"/></svg><svg class="lg sm" role="img" aria-label="Brex"><use href="logos.svg#brex"/></svg><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="eng">
+          <div class="hb-head"><span class="av" data-face="release"></span><div><h3>Release engineer</h3><p class="own">Main stays green, new errors triaged within a day</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Fix flaky tests, triage Sentry, open and merge pull requests on green</dd></div><div><dt>Asks you</dt><dd>A risky migration, every deploy</dd></div></dl>
+          <div class="wk"><div>Merged 11 PRs, fixed 3 flaky tests, rolled back 1 deploy at 2:14</div></div>
+          <div class="hb-foot"><span class="lvl">Level 2</span><span class="lvl">$20 / month</span><span class="r-tools"><svg class="lg sm" role="img" aria-label="GitHub"><use href="logos.svg#github"/></svg><svg class="lg sm" style="color:#5E6AD2" role="img" aria-label="Linear"><use href="logos.svg#linear"/></svg><svg class="lg sm" style="color:#7a5bc7" role="img" aria-label="Sentry"><use href="logos.svg#sentry"/></svg><svg class="lg sm" role="img" aria-label="Vercel"><use href="logos.svg#vercel"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="eng">
+          <div class="hb-head"><span class="av" data-face="errors"></span><div><h3>Error watch</h3><p class="own">Knows before your users do</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Group new errors, find the commit that caused them, open a fix</dd></div><div><dt>Asks you</dt><dd>Anything that touches customer data</dd></div></dl>
+          <div class="wk"><div>Caught 3 new errors, fixed 2, one waits for your OK</div></div>
+          <div class="hb-foot"><span class="lvl">Level 1</span><span class="lvl">$0 / month</span><span class="r-tools"><svg class="lg sm" style="color:#7a5bc7" role="img" aria-label="Sentry"><use href="logos.svg#sentry"/></svg><svg class="lg sm" role="img" aria-label="GitHub"><use href="logos.svg#github"/></svg><svg class="lg sm" style="color:#F54E00" role="img" aria-label="PostHog"><use href="logos.svg#posthog"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="eng">
+          <div class="hb-head"><span class="av" data-face="security"></span><div><h3>Security watch</h3><p class="own">Nothing exposed overnight</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Check open ports, dependencies, certificates and leaked keys every night</dd></div><div><dt>Asks you</dt><dd>A restart, a key rotation</dd></div></dl>
+          <div class="wk"><div>212 checks passed, renewed 1 certificate, flagged 1 old package</div></div>
+          <div class="hb-foot"><span class="lvl">Level 1</span><span class="lvl">$0 / month</span><span class="r-tools"><svg class="lg sm" style="color:#F38020" role="img" aria-label="Cloudflare"><use href="logos.svg#cloudflare"/></svg><svg class="lg sm" role="img" aria-label="GitHub"><use href="logos.svg#github"/></svg><svg class="lg sm" style="color:#2496ED" role="img" aria-label="Docker"><use href="logos.svg#docker"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="cust">
+          <div class="hb-head"><span class="av" data-face="support"></span><div><h3>Support</h3><p class="own">First reply within the hour, around the clock</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Answer tickets from your docs, look up orders, refund up to $50</dd></div><div><dt>Asks you</dt><dd>Larger refunds, legal threats</dd></div></dl>
+          <div class="wk"><div>Closed 88 tickets, refunded 6 orders, wrote 2 help articles</div></div>
+          <div class="hb-foot"><span class="lvl">Level 3</span><span class="lvl">$150 / month</span><span class="r-tools"><svg class="lg sm" role="img" aria-label="Zendesk"><use href="logos.svg#zendesk"/></svg><svg class="lg sm" style="color:#7AB55C" role="img" aria-label="Shopify"><use href="logos.svg#shopify"/></svg><svg class="lg sm" style="color:#635BFF" role="img" aria-label="Stripe"><use href="logos.svg#stripe"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="cust">
+          <div class="hb-head"><span class="av" data-face="inbox"></span><div><h3>Inbox triage</h3><p class="own">Inbox at zero by nine</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Sort, label and archive, draft replies in your voice, unsubscribe</dd></div><div><dt>Asks you</dt><dd>Anything sent in your name the first time</dd></div></dl>
+          <div class="wk"><div>Sorted 312 mails, drafted 14 replies, 3 wait for you</div></div>
+          <div class="hb-foot"><span class="lvl">Level 1</span><span class="lvl">$0 / month</span><span class="r-tools"><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg><svg class="lg sm" style="color:#4285F4" role="img" aria-label="Google Calendar"><use href="logos.svg#googlecalendar"/></svg><svg class="lg sm" role="img" aria-label="Notion"><use href="logos.svg#notion"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="grow">
+          <div class="hb-head"><span class="av" data-face="sales"></span><div><h3>Sales follow-up</h3><p class="own">No lead goes cold</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Research the company, write the first mail, book the call, update the CRM</dd></div><div><dt>Asks you</dt><dd>Discounts, contracts</dd></div></dl>
+          <div class="wk"><div>Followed up 23 leads, booked 5 calls, cleaned 140 duplicates</div></div>
+          <div class="hb-foot"><span class="lvl">Level 2</span><span class="lvl">$30 / month</span><span class="r-tools"><svg class="lg sm" style="color:#FF7A59" role="img" aria-label="HubSpot"><use href="logos.svg#hubspot"/></svg><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg><svg class="lg sm" style="color:#006BFF" role="img" aria-label="Calendly"><use href="logos.svg#calendly"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="grow">
+          <div class="hb-head"><span class="av" data-face="social"></span><div><h3>Social manager</h3><p class="own">Four posts a week, no comment unanswered</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Draft posts from your notes, schedule the approved calendar, answer comments</dd></div><div><dt>Asks you</dt><dd>A new campaign, anything off-brand</dd></div></dl>
+          <div class="wk"><div>Scheduled 4 posts, answered 37 comments, flagged 1 angry customer</div></div>
+          <div class="hb-foot"><span class="lvl">Level 2</span><span class="lvl">$25 / month</span><span class="r-tools"><svg class="lg sm" style="color:#E4405F" role="img" aria-label="Instagram"><use href="logos.svg#instagram"/></svg><svg class="lg sm" role="img" aria-label="X"><use href="logos.svg#x"/></svg><svg class="lg sm" style="color:#FF0000" role="img" aria-label="YouTube"><use href="logos.svg#youtube"/></svg><svg class="lg sm" role="img" aria-label="TikTok"><use href="logos.svg#tiktok"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="grow">
+          <div class="hb-head"><span class="av" data-face="seo"></span><div><h3>Store manager</h3><p class="own">Stock, campaigns and ads in good shape</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Reorder alerts, the weekly newsletter, pause ads that burn money</dd></div><div><dt>Asks you</dt><dd>More ad budget, price changes</dd></div></dl>
+          <div class="wk"><div>Paused 2 ad sets, sent the newsletter, warned about 1 low product</div></div>
+          <div class="hb-foot"><span class="lvl">Level 2</span><span class="lvl">$200 / month</span><span class="r-tools"><svg class="lg sm" style="color:#7AB55C" role="img" aria-label="Shopify"><use href="logos.svg#shopify"/></svg><svg class="lg sm" role="img" aria-label="Mailchimp"><use href="logos.svg#mailchimp"/></svg><svg class="lg sm" style="color:#4285F4" role="img" aria-label="Google Ads"><use href="logos.svg#googleads"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="ops">
+          <div class="hb-head"><span class="av" data-face="recruiter"></span><div><h3>Recruiter</h3><p class="own">Every applicant hears back within two days</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Screen applications against the role, schedule interviews, send updates</dd></div><div><dt>Asks you</dt><dd>Offers and rejections after interviews</dd></div></dl>
+          <div class="wk"><div>Screened 64 applications, scheduled 9 interviews, nudged 2 managers</div></div>
+          <div class="hb-foot"><span class="lvl">Level 1</span><span class="lvl">$0 / month</span><span class="r-tools"><svg class="lg sm" style="color:#24A47F" role="img" aria-label="Greenhouse"><use href="logos.svg#greenhouse"/></svg><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg><svg class="lg sm" style="color:#006BFF" role="img" aria-label="Calendly"><use href="logos.svg#calendly"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="ops">
+          <div class="hb-head"><span class="av" data-face="assistant"></span><div><h3>Personal assistant</h3><p class="own">Your day in one WhatsApp</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Defend your calendar, move meetings, prepare each one, remind you</dd></div><div><dt>Asks you</dt><dd>Anything that costs money</dd></div></dl>
+          <div class="wk"><div>Moved 6 meetings, prepared 11 briefs, kept Friday free</div></div>
+          <div class="hb-foot"><span class="lvl">Level 2</span><span class="lvl">$0 / month</span><span class="r-tools"><svg class="lg sm" style="color:#25D366" role="img" aria-label="WhatsApp"><use href="logos.svg#whatsapp"/></svg><svg class="lg sm" style="color:#4285F4" role="img" aria-label="Google Calendar"><use href="logos.svg#googlecalendar"/></svg><svg class="lg sm" style="color:#EA4335" role="img" aria-label="Gmail"><use href="logos.svg#gmail"/></svg></span></div>
+        </article>
+        <article class="hb" data-g="ops">
+          <div class="hb-head"><span class="av" data-face="travel"></span><div><h3>Travel planner</h3><p class="own">Trips booked, plans kept</p></div></div>
+          <dl><div><dt>Does alone</dt><dd>Find flights and hotels for what is in your calendar, check in, watch for delays</dd></div><div><dt>Asks you</dt><dd>Every booking (one Face ID)</dd></div></dl>
+          <div class="wk"><div>Planned 2 trips, checked in 3 flights, rebooked 1 delay</div></div>
+          <div class="hb-foot"><span class="lvl">Level 1</span><span class="lvl">$2,000 / month</span><span class="r-tools"><svg class="lg sm" style="color:#0033A0" role="img" aria-label="United"><use href="logos.svg#unitedairlines"/></svg><svg class="lg sm" style="color:#FF5A5F" role="img" aria-label="Airbnb"><use href="logos.svg#airbnb"/></svg><svg class="lg sm" style="color:#4285F4" role="img" aria-label="Google Calendar"><use href="logos.svg#googlecalendar"/></svg></span></div>
+        </article>
+      </div>
+      <p class="cat-note">The budget is company spend the Bot may use (domains, ads, refunds), never your model use. Logos are trademarks of their owners.</p>
+    </div>
+  </section>
+
+  <section class="sec dk" id="trust">
+    <div class="wrap">
+      <p class="kicker">Level of trust</p>
+      <h2 class="h2x">Trust it step by step. <span>Raise the level when it earned it.</span></h2>
+      <p class="sec-lede">Every Bot starts low. Pick a level and see what the Release engineer does alone and what it still asks you.</p>
+      <div class="levels2">
+        <div class="lv-pick" role="group" aria-label="Level">
+          <button type="button" data-lv="0" aria-pressed="false"><b>0</b><span>Watch</span><em>It looks and tells you</em></button>
+          <button type="button" data-lv="1" aria-pressed="false"><b>1</b><span>Propose</span><em>Drafts and pull requests</em></button>
+          <button type="button" data-lv="2" aria-pressed="true"><b>2</b><span>Merge</span><em>Merges when checks are green</em></button>
+          <button type="button" data-lv="3" aria-pressed="false"><b>3</b><span>Deploy</span><em>It may ship</em></button>
+        </div>
+        <div>
+          <div class="lv-show">
+            <div class="lv-top"><span class="f" data-face="release"></span><div><b>Release engineer</b><span id="lv-name">Level 2 &middot; Merge</span></div><div class="lv-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+            <div class="lv-cols"><div><h4>Does alone</h4><ul id="lv-alone"></ul></div><div class="ask"><h4>Asks you</h4><ul id="lv-ask"></ul></div></div>
+          </div>
+          <p class="lv-note">Taskdesk enforces the level. It is not a line in the prompt the agent could talk itself out of.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="budget">
+    <div class="wrap">
+      <p class="kicker">Budget and team</p>
+      <h2 class="h2x">A budget it cannot overspend. <span>A team it answers to.</span></h2>
+      <div class="pair">
+        <div class="pane" data-in>
+          <div class="pane-txt"><h3>Budget</h3><p>Dollars a month for real company spend. Within what is left it may start a payment, the card still asks for your Face ID. Above it, it asks first.</p></div>
+          <figure class="ui" role="img" aria-label="The Bot's budget: 38 of 100 dollars spent this month">
+            <div class="ui-bar"><b>Support &middot; budget</b><span class="ui-meta">December</span></div>
+            <div class="budget">
+              <div class="row"><span>Spent</span><span>$38 of $100</span></div>
+              <div class="bar"><i></i></div>
+              <div class="row muted"><span>Refund, order #1043</span><span>$24.00</span></div>
+              <div class="row muted"><span>Refund, order #1051</span><span>$14.00</span></div>
+              <div class="hold">Refund of $80 for order #1066 is above what is left. It waits on a card for you.</div>
+            </div>
+          </figure>
+        </div>
+        <div class="pane" data-in>
+          <div class="pane-txt"><h3>Team</h3><p>On a shared server a Bot has a manager and a team. They write in its thread like a group chat, and its questions go to whoever you choose.</p></div>
+          <figure class="ui" role="img" aria-label="The Bot's thread with two teammates">
+            <div class="ui-bar"><b>Sales follow-up</b><span class="ui-meta">3 people</span></div>
+            <div class="team">
+              <div class="ppl"><i style="background:#fde68a">A</i><i style="background:#bae6fd">S</i><i style="background:#fbcfe8">J</i><span>Manager: you &middot; Questions go to: the team</span></div>
+              <div class="msg"><i style="background:#bae6fd">S</i><div><b>Sam</b><p>Skip the leads from the fair, I call them myself.</p></div></div>
+              <div class="msg"><span class="bf" data-face="sales"></span><div><b>Sales follow-up</b><p>Done. 14 fair leads are marked for Sam, the other 9 get their first mail at 9:00.</p></div></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="hood">
+    <div class="wrap">
+      <p class="kicker">Under the hood</p>
+      <h2 class="h2x">A job description in one file.</h2>
+      <div class="hood">
+        <div class="file" data-in>
+          <div class="file-bar"><i></i><i></i><i></i><span>bot.md</span></div>
+<pre><span class="h"># Bookkeeper</span>
+<span class="c">Outcome:</span> books closed by the 5th, every receipt matched.
+
+<span class="h">## Wakes up</span>
+Every weekday at 08:00, and when a new invoice arrives.
+
+<span class="h">## Does alone</span>
+- Match receipts to bank transactions
+- Chase vendors for missing invoices (one reminder a week)
+
+<span class="h">## Asks first</span>
+- Any payment, anything it cannot match
+
+<span class="c">Level 2 &middot; Budget $40 / month &middot; Manager: you</span></pre>
+        </div>
+        <div class="parts">
+          <div><h3>You and the Bot both edit it</h3><p>You write the job in plain words. The Bot proposes changes to it on a card, like &ldquo;also match PayPal&rdquo;, and you decide.</p></div>
+          <div><h3>Wake-ups that cost nothing when quiet</h3><p>A schedule with a small check in front. Nothing new means no model call.</p></div>
+          <div><h3>Workers for the real work</h3><p>It starts normal tasks in their own worktree. They report back, and you can open any of them.</p></div>
+          <div><h3>One chat, like a colleague</h3><p>&ldquo;Why did you skip the flaky test?&rdquo; It keeps a journal and its open threads, and starts fresh each day.</p></div>
+        </div>
+      </div>
+      <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md">The full concept on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="endcta dk">
+    <div class="wrap">
+      <div class="faces" id="endfaces" aria-hidden="true"></div>
+      <h2>Hire your first Bot tonight.</h2>
+      <p>Tell Taskdesk the job in one sentence. It writes the bot.md, you set the level and the budget, and tomorrow it wakes up on its own.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="./#install">Get started</a><a class="btn btn-ghost btn-lg" href="https://github.com/taskdeskdev/taskdesk">Read the code</a></div>
+    </div>
+  </section>
 </main>
-<footer>
+<footer class="foot dk">
   <div class="wrap">
-    <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
-    <span class="spacer"></span>
-    <a href="bots.html">Bots</a>
-    <a href="mobile.html">Mobile</a>
-    <a href="security.html">Security</a>
-    <a href="deploy.html">Your server</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="https://github.com/taskdeskdev/taskdesk">GitHub</a>
-    <a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a>
-    <a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Also from us: Linedesk</a>
+    <div class="f-brand">
+      <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="bots.html">Bots</a><a href="mobile.html">Apps</a><a href="deploy.html">Your server</a><a href="./#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="https://github.com/taskdeskdev/taskdesk/tree/master/docs">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
   </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Alpha: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
 </footer>
 <script src="site.js"></script>
+<script src="film/bots-data.js"></script>
+<script src="bots.js"></script>
 <!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
 </body>

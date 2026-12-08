@@ -1,14 +1,5 @@
 /* The home page (launch, 12.2026): the typed hero that ends on the line, the film's two animations in the page,
    the ring-head Bots and the one-click server setup. Only index.html loads this; everything shared stays in site.css. */
-.dk { --dk: #141210; --dk-2: #0e0c0b; --dk-s: #1c1917; --dk-line: #2f2b28; --dk-muted: #a8a29e; --dk-faint: #6b645e; --dk-ink: #fafaf8; --go: #4ade80;
-  background: var(--dk); color: var(--dk-ink); }
-.dk + .dk, .dk + section, .band + .dk { border-top: 0 !important; }
-.top.ondark { background: color-mix(in srgb, #141210 86%, transparent); color: #fafaf8; border-bottom-color: transparent; }
-.top.ondark nav { color: #a8a29e; }
-.top.ondark nav a:hover { color: #fafaf8; }
-.top.ondark .btn-primary { background: #fafaf8; color: #141210; }
-.top.ondark .btn-ghost { border-color: #3d3834; }
-.top.ondark .btn-ghost:hover { background: #1c1917; }
 
 /* Hero: the AI asks, you type, faster and faster, until the line. A click replays it. */
 .hero2 { position: relative; min-height: calc(100svh - var(--top-h) - 33px); display: grid; place-items: center; overflow: hidden; padding: 40px 20px 14vh; cursor: pointer; }
@@ -29,11 +20,6 @@
 .hero2 .sign i { width: 10px; height: 10px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 5px rgb(74 222 128 / .15); flex: none; }
 .hero2 .lede { margin: 22px auto 0; max-width: 620px; font-size: clamp(17px, 1.5vw, 19px); color: var(--dk-muted); }
 .hero2 .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
-.dk .btn-lg { height: 48px; padding: 0 22px; font-size: 15px; }
-.dk .btn-primary { background: var(--dk-ink); color: var(--dk); }
-.dk .btn-ghost { color: var(--dk-ink); border-color: var(--dk-line); background: none; }
-.dk .btn-ghost:hover { background: var(--dk-s); }
-.dk .btn svg { fill: currentColor; }
 .hero2 .sign, .hero2 .lede, .hero2 .cta, .hero2 .fine2 { opacity: 0; transition: opacity .6s; }
 .hero2.end { cursor: auto; }
 .hero2.end .payoff { opacity: 1; pointer-events: auto; }
@@ -49,9 +35,6 @@
 .hero2 .foot button:hover { color: var(--dk-ink); border-color: #3d3834; }
 
 /* The film's animations, live in the page */
-.dk .big-h { font-size: clamp(32px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -0.045em; max-width: 980px; }
-.dk .big-h span { color: var(--dk-faint); }
-.dk .sec-lede { color: var(--dk-muted); max-width: 680px; }
 .reel { padding: 110px 0 100px; }
 .reel + .reel { padding-top: 30px; }
 .frame { position: relative; margin-top: 44px; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid var(--dk-line); background: #141210; }
@@ -68,10 +51,6 @@
 .mate span { font-size: var(--fs-small); color: var(--dk-muted); line-height: 1.35; }
 .reel .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
 /* The Bot faces (the film's bot.css, without its stage rules) */
-.bot { --line: #fafaf8; --paper: #fafaf8; --bg: #141210; overflow: visible; display: block; }
-.bot .sl { stroke: var(--line); } .bot .sk { stroke: #1c1917; } .bot .fk { fill: #1c1917; } .bot .fp { fill: var(--paper); }
-.bot .ko * { stroke: var(--bg) !important; fill: var(--bg) !important; stroke-width: 11px; }
-.bot .live { fill: #4ade80; } .bot .halo { opacity: 0; } .bot .ec, .bot .zz { display: none; }
 
 /* The film in a dialog */
 .film { padding: 0; border: 0; background: #000; width: min(92vw, 1280px); border-radius: 14px; overflow: visible; }

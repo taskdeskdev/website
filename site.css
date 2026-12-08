@@ -277,3 +277,52 @@ footer a:hover { color: var(--ink); }
 .pm-logos { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
 .pm-logos .lg-item { height: 30px; font-size: var(--fs-xs); padding: 0 10px 0 8px; }
 .pm-logos img.lg { border-radius: 4px; }
+
+/* Dark sections (home and every page hero), the top bar over them and the Bot faces */
+.dk { --dk: #141210; --dk-2: #0e0c0b; --dk-s: #1c1917; --dk-line: #2f2b28; --dk-muted: #a8a29e; --dk-faint: #6b645e; --dk-ink: #fafaf8; --go: #4ade80;
+  background: var(--dk); color: var(--dk-ink); }
+.dk + .dk, .dk + section, .band + .dk { border-top: 0 !important; }
+.top.ondark { background: color-mix(in srgb, #141210 86%, transparent); color: #fafaf8; border-bottom-color: transparent; }
+.top.ondark nav { color: #a8a29e; }
+.top.ondark nav a:hover { color: #fafaf8; }
+.top.ondark .btn-primary { background: #fafaf8; color: #141210; }
+.top.ondark .btn-ghost { border-color: #3d3834; }
+.top.ondark .btn-ghost:hover { background: #1c1917; }
+.dk .btn-lg { height: 48px; padding: 0 22px; font-size: 15px; }
+.dk .btn-primary { background: var(--dk-ink); color: var(--dk); }
+.dk .btn-ghost { color: var(--dk-ink); border-color: var(--dk-line); background: none; }
+.dk .btn-ghost:hover { background: var(--dk-s); }
+.dk .btn svg { fill: currentColor; }
+.dk .big-h { font-size: clamp(32px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -0.045em; max-width: 980px; }
+.dk .big-h span { color: var(--dk-faint); }
+.dk .sec-lede { color: var(--dk-muted); max-width: 680px; }
+.bot { --line: #fafaf8; --paper: #fafaf8; --bg: #141210; overflow: visible; display: block; }
+.bot .sl { stroke: var(--line); } .bot .sk { stroke: #1c1917; } .bot .fk { fill: #1c1917; } .bot .fp { fill: var(--paper); }
+.bot .ko * { stroke: var(--bg) !important; fill: var(--bg) !important; stroke-width: 11px; }
+.bot .live { fill: #4ade80; } .bot .halo { opacity: 0; } .bot .ec, .bot .zz { display: none; }
+
+/* Top bar: GitHub with its logo and the star count (stars.json, written at deploy) */
+.gh .lg { width: 16px; height: 16px; color: currentColor; }
+.gh .stars { margin-left: 2px; padding-left: 9px; border-left: 1px solid var(--line-strong); font-variant-numeric: tabular-nums; color: var(--muted); }
+.top.ondark .gh .stars { border-left-color: #3d3834; color: #a8a29e; }
+.dk .gh .stars { border-left-color: var(--dk-line); color: var(--dk-muted); }
+
+/* Footer: dark, in columns, the same on every page */
+footer.foot { padding: 64px 0 40px; font-size: var(--fs-small); color: var(--dk-muted); border-top: 1px solid var(--dk-line); }
+footer.foot .wrap { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; align-items: start; }
+footer.foot .f-brand p { margin-top: 12px; color: var(--dk-muted); }
+footer.foot .f-brand .btn { margin-top: 20px; }
+footer.foot .f-col { display: grid; gap: 10px; }
+footer.foot .f-col b { color: var(--dk-ink); font-weight: 550; margin-bottom: 2px; }
+footer.foot a { text-decoration: none; }
+footer.foot .f-col a:hover { color: var(--dk-ink); }
+footer.foot .f-fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--dk-line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--dk-faint); }
+@media (max-width: 900px) { footer.foot .wrap { grid-template-columns: 1fr 1fr; } footer.foot .f-brand { grid-column: 1 / -1; } }
+.bot.off .eo, .bot.off .aw { display: none; }
+.bot.off .ec, .bot.off .zz { display: inline; }
+.bot.off .live { fill: #57534e; }
+/* Reveal on scroll (site.js) */
+[data-in].pre { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+[data-in].pre.in { opacity: 1; transform: none; }
+.top.ondark nav a[aria-current] { color: #fafaf8; }
+footer.foot .logo { color: var(--dk-ink); }

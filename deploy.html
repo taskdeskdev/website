@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your own server | Taskdesk</title>
-<meta name="description" content="Taskdesk on your own cloud server in one step: DigitalOcean, Hetzner, Vultr, Linode, AWS or any Ubuntu 24.04 machine.">
+<meta name="description" content="Run Taskdesk on your own Ubuntu server at any cloud: agents keep working while your laptop sleeps, reached only over your private network.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -17,28 +18,57 @@
     <a class="logo" href="./" aria-label="Taskdesk home"><img src="icon.png" alt=""><span>Taskdesk</span></a>
     <nav aria-label="Main">
       <a href="bots.html">Bots</a>
-      <a href="mobile.html">Mobile</a>
+      <a href="mobile.html">Apps</a>
       <a href="security.html">Security</a>
       <a href="deploy.html" aria-current="page">Your server</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost" href="https://github.com/taskdeskdev/taskdesk">GitHub</a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="./#install">Get started</a>
   </div>
 </header>
 <p class="notice" role="note"><b>Alpha.</b> Agents act with your real logins, files and money. Start with accounts you can afford to lose. <a href="security.html">Risks and safeguards</a></p>
-<main class="page">
-  <div class="wrap">
-    <h1>Your own server. <span class="h-soft">One step.</span></h1>
-    <p class="lede">A Taskdesk server keeps your agents working while your laptop sleeps. It runs on any cloud machine with Ubuntu 24.04 and is reached only through your own Tailscale network: nothing of it is on the public internet.</p>
-    <div class="prose">
-      <h2>1. A Tailscale auth key</h2>
-      <p>A free <a href="https://tailscale.com">Tailscale</a> account, with Tailscale on the laptop or phone you will open Taskdesk on. Then <a href="https://login.tailscale.com/admin/settings/keys">Settings › Keys › Generate auth key</a>: "Pre-approved" on, "Reusable" and "Ephemeral" off, no tags. The key works once, for this one server.</p>
+<main>
+  <section class="phero dk">
+    <div class="wrap hero-split">
+      <div>
+        <span class="kick"><i></i>Your server</span>
+        <h1>Agents that work <span>while your laptop sleeps.</span></h1>
+        <p class="lede">One Ubuntu machine at any cloud, about 15 minutes, most of it waiting. Reached only over your own private network: nothing of it is on the public internet.</p>
+        <div class="cta"><a class="btn btn-primary btn-lg" href="#steps">Set it up</a><a class="btn btn-ghost btn-lg" href="#ssh">I have a server</a></div>
+        <p class="fine3">Open source, MIT · From about €6 a month at the cloud · Your data stays on it</p>
+      </div>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><b>taskdesk install</b>
+<span class="ok">✓</span> Joined your private network as <b>taskdesk</b>
+<span class="ok">✓</span> Firewall on, automatic security updates on
+<span class="ok">✓</span> Node and Claude Code
+<span class="ok">✓</span> Chrome for the server browser
+<span class="ok">✓</span> Docker
+<span class="ok">✓</span> Taskdesk service started
+<span class="ok">✓</span> HTTPS on your network only
 
-      <h2>2. The machine</h2>
-      <p>Create an <b>Ubuntu 24.04</b> machine with <b>4 vCPU and 8 GB RAM</b> (2 vCPU and 4 GB at least) and paste this into its user data field, with your key in place of <code>tskey-auth-REPLACE-ME</code>:</p>
-      <div class="copy-box">
-        <code id="cloudinit">#cloud-config
+Open <b>https://taskdesk.your-network.ts.net</b>
+You are its first person and its admin.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="steps">
+    <div class="wrap">
+      <div class="kicker">Three steps</div>
+      <h2 class="h2x">Paste one block. <span>Come back to a server.</span></h2>
+      <div class="steps4">
+        <div class="stp"><b>1</b><div>
+          <h3>A Tailscale auth key</h3>
+          <p>The private network the server lives in. A free <a href="https://tailscale.com">Tailscale</a> account, with Tailscale on the laptop or phone you will open Taskdesk on. Then <a href="https://login.tailscale.com/admin/settings/keys">Settings › Keys › Generate auth key</a>: &ldquo;Pre-approved&rdquo; on, &ldquo;Reusable&rdquo; and &ldquo;Ephemeral&rdquo; off, no tags. The key works once, for this one server.</p>
+        </div></div>
+        <div class="stp"><b>2</b><div>
+          <h3>A machine with this as its user data</h3>
+          <p><b>Ubuntu 24.04</b>, <b>4 vCPU and 8 GB RAM</b> (2 vCPU and 4 GB at least). Put your key in place of <code>tskey-auth-REPLACE-ME</code>:</p>
+          <div class="copy-box">
+            <code id="cloudinit">#cloud-config
 write_files:
   - path: /root/.taskdesk-bootstrap.env
     permissions: '0600'
@@ -47,44 +77,80 @@ write_files:
       TASKDESK_HOSTNAME=taskdesk
 runcmd:
   - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']</code>
-        <button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button>
+            <button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button>
+          </div>
+          <div class="hosts">
+            <a class="host" href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a>
+            <a class="host" href="https://console.hetzner.cloud/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
+            <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
+            <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Linode</a>
+            <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
+          </div>
+          <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · Hetzner › Cloud config (CX33 or CPX31) · Vultr › Cloud-init user data · Linode › Add user data (Linode 8 GB) · AWS › Advanced details › User data (<code>t3.large</code>).</p>
+        </div></div>
+        <div class="stp"><b>3</b><div>
+          <h3>Open it</h3>
+          <p>After 10 to 15 minutes the machine shows up in your Tailscale machines as <code>taskdesk</code>. Open this on a device in your network. The welcome tour connects your model account (Claude, Codex, OpenRouter, ...) and the rest.</p>
+          <div class="urlbar">https://taskdesk.&lt;your network&gt;.ts.net/</div>
+        </div></div>
       </div>
-      <ul>
-        <li><b>DigitalOcean:</b> <a href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb">Create Droplet</a> › Advanced options › Add initialization scripts. Size <code>s-4vcpu-8gb</code>.</li>
-        <li><b>Hetzner:</b> <a href="https://console.hetzner.cloud/">Cloud console</a> › Add server › Cloud config. CX33 or CPX31.</li>
-        <li><b>Vultr:</b> <a href="https://my.vultr.com/deploy/">Deploy</a> › Cloud Compute › Cloud-init user data.</li>
-        <li><b>Linode:</b> <a href="https://cloud.linode.com/linodes/create">Create Linode</a> › Add user data. Linode 8 GB.</li>
-        <li><b>AWS EC2:</b> Launch instance › Advanced details › User data. <code>t3.large</code> or bigger.</li>
-      </ul>
+    </div>
+  </section>
 
-      <h2>3. Open it</h2>
-      <p>After 10 to 15 minutes the machine appears in your Tailscale machines as <code>taskdesk</code>. Open <b>https://taskdesk.&lt;your tailnet&gt;.ts.net/</b> on a device in your tailnet. You are its first person and its admin; the welcome tour connects your model account (Claude, Codex, OpenRouter, ...) and the rest.</p>
-
-      <h2>A server you already have</h2>
-      <p>On a fresh Ubuntu 24.04 machine, over SSH. It shows a Tailscale sign-in link, installs, and prints the address to open:</p>
-      <div class="copy-box">
+  <section class="sec" id="ssh">
+    <div class="wrap">
+      <div class="kicker">Already have one</div>
+      <h2 class="h2x">One line over SSH.</h2>
+      <p class="sec-lede">On a fresh Ubuntu 24.04 machine. It shows a Tailscale sign-in link, installs, and prints the address to open.</p>
+      <div class="copy-box" style="margin-top:24px;max-width:720px">
         <code id="oneliner">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code>
         <button class="copy-btn" type="button" data-copy="#oneliner">Copy</button>
       </div>
-      <p>Read it first if you like: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">scripts/bootstrap.sh</a>. It clones Taskdesk to <code>/opt/taskdesk-deploy</code>, joins your tailnet, installs Node, Claude Code, Chrome for the server browser and Docker, turns on automatic security updates and a firewall, and puts the web UI on your tailnet over HTTPS.</p>
-
-      <p class="links"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">The full guide</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">Every step by hand</a><a href="security.html">Security</a></p>
+      <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Read the script first</a></p>
     </div>
-  </div>
+  </section>
+
+  <section class="sec dk">
+    <div class="wrap">
+      <div class="kicker">What you get</div>
+      <h2 class="h2x">A server that looks after itself.</h2>
+      <div class="checks">
+        <div><h3>Private by default</h3><p>The web UI only on your network, over HTTPS. A firewall and automatic security updates from the start.</p></div>
+        <div><h3>Updates itself</h3><p>New versions arrive every few minutes, and a restart waits until no task is working, or you press Update now.</p></div>
+        <div><h3>Tasks survive restarts</h3><p>A deploy reattaches running sessions instead of ending them, and the server browser keeps its tabs.</p></div>
+        <div><h3>Room for a team</h3><p>Add people later. Each gets their own Linux user, logins, memory and tasks.</p></div>
+        <div><h3>A real browser</h3><p>Chrome with your sign-ins, which you can watch and use live from your phone.</p></div>
+        <div><h3>Your computer too</h3><p>Pair your laptop and a task can run there when the server is busy, or use apps only it has.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Questions</div>
+      <h2 class="h2x">Before you start.</h2>
+      <div class="faq">
+        <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. You pay the cloud for the machine (4 vCPU and 8 GB: about €6 a month at Hetzner, $48 at DigitalOcean) and your model provider as usual, for example your Claude subscription.</p></details>
+        <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the server never listens on a public address: only devices in your own network reach it, and the phone apps talk to it the same way.</p></details>
+        <details><summary>Can I run it on my computer instead?</summary><p>Yes, on a Mac, with one command. Agents then stop while it sleeps. You can add a server later and keep both. <a href="./#install">Get started</a></p></details>
+        <details><summary>What if I want everything by hand?</summary><p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>
+<footer class="foot dk">
   <div class="wrap">
-    <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
-    <span class="spacer"></span>
-    <a href="bots.html">Bots</a>
-    <a href="mobile.html">Mobile</a>
-    <a href="security.html">Security</a>
-    <a href="deploy.html">Your server</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="https://github.com/taskdeskdev/taskdesk">GitHub</a>
-    <a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a>
-    <a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Also from us: Linedesk</a>
+    <div class="f-brand">
+      <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="bots.html">Bots</a><a href="mobile.html">Apps</a><a href="deploy.html">Your server</a><a href="./#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="https://github.com/taskdeskdev/taskdesk/tree/master/docs">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
   </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Alpha: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
 </footer>
 <script src="site.js"></script>
 <!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->

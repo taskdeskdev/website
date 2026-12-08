@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Security | Taskdesk</title>
-<meta name="description" content="What Taskdesk protects, what it does not, and what leaves your machine.">
+<meta name="description" content="What Taskdesk protects, how, and the one thing it does not: agents act as you. No telemetry, secrets typed by Taskdesk, never seen by the agent.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -17,53 +18,141 @@
     <a class="logo" href="./" aria-label="Taskdesk home"><img src="icon.png" alt=""><span>Taskdesk</span></a>
     <nav aria-label="Main">
       <a href="bots.html">Bots</a>
-      <a href="mobile.html">Mobile</a>
+      <a href="mobile.html">Apps</a>
       <a href="security.html" aria-current="page">Security</a>
       <a href="deploy.html">Your server</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost" href="https://github.com/taskdeskdev/taskdesk">GitHub</a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="./#install">Get started</a>
   </div>
 </header>
 <p class="notice" role="note"><b>Alpha.</b> Agents act with your real logins, files and money. Start with accounts you can afford to lose. <a href="security.html">Risks and safeguards</a></p>
-<main class="page">
-  <div class="wrap">
-    <h1>Honest about the boundary. <span class="h-soft">Agents can do what you can do.</span></h1>
-    <p class="lede">Taskdesk sends no telemetry and has no service in between. Here is what it protects, and the one thing it does not.</p>
-    <div class="prose">
-      <h2>The one rule first</h2>
-      <p>Agents run their engine (Claude Code, Codex, Antigravity or another) in its full-access mode. An agent reads and changes files and runs commands as the user it runs as, without asking. Taskdesk does not sandbox normal tasks, so give it only a machine, accounts and keys you trust an agent with.</p>
-      <h2>Who can reach it</h2>
-      <ul>
-        <li><b>On your computer:</b> only that computer, with a host check and a header that stops web pages from calling it.</li>
-        <li><b>On a server:</b> only your Tailscale network. It never listens on a public address.</li>
-        <li><b>For a team:</b> one Linux user per person, so one person's agents cannot read another's home.</li>
-        <li><b>Incognito tasks</b> run in a box of their own with an empty home, no tailnet and no connectors.</li>
-      </ul>
-      <h2>Passwords, cards and codes</h2>
-      <p>Logins come from your password manager: 1Password, Bitwarden (or a self-hosted Vaultwarden) or a KeePass database. Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself, only on the item's own site, and checks the address again right before it types. Vaults you mark as on request need your fingerprint or face for each task and site. A payment card is one approval for one fill.</p>
-      <h2>Your computer stays yours</h2>
-      <p>When a server can run commands on your computer, the Mac guard refuses every job unless you approved it with Face ID on your paired phone or Touch ID on the computer. Private accounts like Google and Microsoft can live only in your phone's Keychain, with an approval per task.</p>
-      <h2>What leaves your machine</h2>
-      <p>Only what you turn on: your model provider, GitHub for updates, Tailscale, and the services your connectors use. No telemetry, no analytics, no crash reports.</p>
-      <p class="links"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/security-model.md">The full security model</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md">Report a problem</a></p>
+<main>
+  <section class="phero dk">
+    <div class="wrap">
+      <span class="kick"><i></i>Security</span>
+      <h1>Honest about the boundary. <span>Agents can do what you can do.</span></h1>
+      <p class="lede">Taskdesk runs on your own machine, sends no telemetry and has no service in between. Here is what it protects, how, and the one thing it does not.</p>
     </div>
-  </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">The one rule first</div>
+      <h2 class="h2x">Give it only what you would give an agent. <span>It acts as you.</span></h2>
+      <div class="rule1">
+        <div class="ic" aria-hidden="true">!</div>
+        <div>
+          <h3>Agents run in full-access mode</h3>
+          <p>Each agent runs its engine (Claude Code, Codex, Antigravity or another) in its full-access mode. It reads and changes files and runs commands as the user it runs as, without asking. Taskdesk does not sandbox normal tasks. So give it a machine, accounts and keys you trust an agent with, and start with accounts you can afford to lose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dk">
+    <div class="wrap">
+      <div class="kicker">Secrets</div>
+      <h2 class="h2x">The agent asks. Taskdesk types. <span>The agent never sees it.</span></h2>
+      <p class="sec-lede">Passwords, one-time codes and card numbers stay in your password manager: Taskdesk's own vaults, 1Password, Bitwarden (or Vaultwarden) or a KeePass file.</p>
+      <div class="flowd">
+        <div class="fn">
+          <div class="lbl">1 · The agent</div>
+          <h3>Asks for a login</h3>
+          <p>It names the site, never the password.</p>
+          <div class="say">login_fill <em>· site: stripe.com</em></div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="fn mid">
+          <div class="lbl">2 · You, if the vault says so</div>
+          <h3>Approve once</h3>
+          <p>Face ID on your phone or Touch ID on your computer, for this task and this site. A card is one approval for one payment.</p>
+          <div class="say">Approve stripe.com <em>· this task</em></div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="fn">
+          <div class="lbl">3 · Taskdesk</div>
+          <h3>Types it into the page</h3>
+          <p>Only on the item's own site, after checking the address again right before it types.</p>
+          <div class="say">Signed in <em>· secret not in the chat</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Who can reach it</div>
+      <h2 class="h2x">Not on the public internet. <span>Not even for a moment.</span></h2>
+      <div class="grid4">
+        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>On your computer</h3><p>Only that computer, with a host check and a header that stops web pages from calling it.</p></div>
+        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>On a server</h3><p>Only over your private network. It never listens on a public address.</p></div>
+        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/></svg></div><h3>For a team</h3><p>One Linux user per person, so one person's agents cannot read another's home.</p></div>
+        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div><h3>Incognito tasks</h3><p>A box of their own: an empty home, no private network, no connectors, nothing about you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Your computer and your phone</div>
+      <h2 class="h2x">A hacked server cannot fake your yes.</h2>
+      <div class="out2">
+        <div>
+          <h3>Computer guard</h3>
+          <p style="margin-top:8px;color:var(--muted)">When a server may run commands on your computer, the guard refuses every job you did not approve with Face ID on your paired phone or Touch ID on the computer. Approvals are signed by the device's secure chip.</p>
+        </div>
+        <div>
+          <h3>Protected accounts</h3>
+          <p style="margin-top:8px;color:var(--muted)">Private Google and Microsoft accounts can live only in your phone's keychain. A task gets them after your approval, for as long as you allow, and every call is logged on the phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">What leaves your machine</div>
+      <h2 class="h2x">Only what you turn on.</h2>
+      <div class="out2">
+        <div class="yes">
+          <h3>Goes out, because you set it up</h3>
+          <ul>
+            <li>Your model provider (Claude, Codex, OpenRouter, ...)</li>
+            <li>GitHub, for updates</li>
+            <li>The services your connectors use</li>
+            <li>A sealed push: Apple and Google see only &ldquo;A task needs you&rdquo;</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>Never</h3>
+          <ul>
+            <li>Telemetry</li>
+            <li>Analytics in the app</li>
+            <li>Crash reports without your click</li>
+            <li>A Taskdesk cloud your tasks pass through</li>
+          </ul>
+        </div>
+      </div>
+      <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/security-model.md">The full security model</a></p>
+      <p class="more" style="margin-top:10px"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md">Report a security problem</a></p>
+    </div>
+  </section>
 </main>
-<footer>
+<footer class="foot dk">
   <div class="wrap">
-    <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
-    <span class="spacer"></span>
-    <a href="bots.html">Bots</a>
-    <a href="mobile.html">Mobile</a>
-    <a href="security.html">Security</a>
-    <a href="deploy.html">Your server</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="https://github.com/taskdeskdev/taskdesk">GitHub</a>
-    <a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a>
-    <a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Also from us: Linedesk</a>
+    <div class="f-brand">
+      <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="bots.html">Bots</a><a href="mobile.html">Apps</a><a href="deploy.html">Your server</a><a href="./#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="https://github.com/taskdeskdev/taskdesk/tree/master/docs">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
   </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Alpha: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
 </footer>
 <script src="site.js"></script>
 <!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
