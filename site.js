@@ -73,3 +73,54 @@
   var seen = false; try { seen = sessionStorage.getItem('hb-seen'); } catch (e) {}
   if (!seen) setTimeout(function () { if (card.hidden) wrap.classList.add('nudge'); setTimeout(function () { wrap.classList.remove('nudge'); }, 6000); }, 9000);
 })();
+
+// Downloads: the visitor's own computer system first and big, the other two smaller as "also for"; the phone apps
+// always side by side, equal. [data-dl] gets the block (or "line": one sentence); [data-os-group] orders its
+// [data-os] children (the desktop cards) the same way.
+(function () {
+  var R = 'https://github.com/taskdeskdev/taskdesk/releases/download/desktop/';
+  var OS = {
+    windows: { name: 'Windows', logo: 'windows', label: 'Download for Windows', href: R + 'TaskdeskSetup.exe' },
+    mac: { name: 'Mac', logo: 'apple', label: 'Set up on a Mac', href: 'https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md' },
+    linux: { name: 'Linux', logo: 'linux', label: 'Download for Linux', href: R + 'Taskdesk-x86_64.AppImage', more: [['.deb', R + 'taskdesk_amd64.deb'], ['.rpm', R + 'taskdesk-x86_64.rpm']] }
+  };
+  var PHONES = [
+    { logo: 'apple', small: 'iPhone public beta on', big: 'TestFlight', href: 'https://testflight.apple.com/join/5MjGPRa6' },
+    { logo: 'android', small: 'Android, download the', big: 'APK', href: 'https://github.com/taskdeskdev/taskdesk/releases/tag/android-preview' }
+  ];
+  var ORDER = ['windows', 'mac', 'linux'];
+  var ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var phone = /iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1);
+  var mine = phone ? null : /Win/i.test(pf + ua) ? 'windows' : /Mac/i.test(pf + ua) ? 'mac' : /Linux|X11|CrOS/i.test(pf + ua) ? 'linux' : null;
+  var rest = ORDER.filter(function (k) { return k !== mine; });
+  function icon(l) { return '<svg aria-hidden="true"><use href="logos.svg#' + l + '"/></svg>'; }
+  function btn(k) {
+    var o = OS[k];
+    return '<a class="dl-btn" href="' + o.href + '">' + icon(o.logo) + '<span>' + o.label + '</span></a>';
+  }
+  [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) {
+    var html;
+    if (el.getAttribute('data-dl') === 'line') {
+      html = (mine ? '<a class="dl-main" href="' + OS[mine].href + '">' + icon(OS[mine].logo) + OS[mine].label + '</a> · Also for ' : 'Desktop app for ') +
+        rest.map(function (k) { return '<a href="' + OS[k].href + '">' + OS[k].name + '</a>'; }).join(' and ') +
+        ', and the phone apps for <a href="' + PHONES[0].href + '">iPhone</a> and <a href="' + PHONES[1].href + '">Android</a>.';
+    } else {
+      html = '<div class="dl-big">' + (mine ? btn(mine) + (OS[mine].more || []).map(function (m) { return '<a class="dl-more" href="' + m[1] + '">' + m[0] + '</a>'; }).join('') : ORDER.map(btn).join('')) + '</div>';
+      if (mine) html += '<p class="dl-also">Also for ' + rest.map(function (k) { return '<a href="' + OS[k].href + '">' + icon(OS[k].logo) + OS[k].name + '</a>'; }).join(' ') + '</p>';
+      var stores = '<div class="stores dl-phones">' + PHONES.map(function (p) {
+        return '<a class="store" href="' + p.href + '">' + icon(p.logo) + '<span><small>' + p.small + '</small><b>' + p.big + '</b></span></a>';
+      }).join('') + '</div>';
+      // On a phone, the phone apps come first (still both, side by side).
+      html = phone ? stores + '<p class="dl-also">Desktop app for ' + ORDER.map(function (k) { return '<a href="' + OS[k].href + '">' + icon(OS[k].logo) + OS[k].name + '</a>'; }).join(' ') + '</p>' : html + stores;
+    }
+    el.innerHTML = html;
+  });
+  if (!mine) return;
+  [].forEach.call(document.querySelectorAll('[data-os-group]'), function (g) {
+    var items = [].slice.call(g.children).filter(function (i) { return i.hasAttribute('data-os'); });
+    var me = items.filter(function (i) { return i.getAttribute('data-os') === mine; })[0];
+    if (!me) return;
+    g.insertBefore(me, g.firstChild); g.classList.add('has-mine');
+    items.forEach(function (i) { i.classList.toggle('mine', i === me); i.classList.toggle('other', i !== me); });
+  });
+})();
