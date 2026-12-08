@@ -1,0 +1,16 @@
+{
+  "name": "taskdesk-help",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "deploy": "wrangler d1 migrations apply taskdesk-help --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  },
+  "packageManager": "pnpm@12.21.0"
+}

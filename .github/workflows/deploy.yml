@@ -1,12 +1,13 @@
 name: Deploy
-# The website at https://taskdesk.dev on GitHub Pages. Besides this repository's own files the site serves three
-# things that live in the app repository (taskdeskdev/taskdesk):
+# The website at https://taskdesk.dev on GitHub Pages. Besides this repository's own files the site serves four
+# things built from the app repository (taskdeskdev/taskdesk):
 #   /install.sh  the one-step server install, scripts/bootstrap.sh there (docs/deploy.md)
 #   /linux/      the Linux desktop app's repository key and repository files, deploy/linux there (SETUP.md 6b3)
 #   /rpm/        dnf's signed repodata of the newest desktop release (rpm-repodata.tar.gz on its release `desktop`)
 #   /setup/setupclaim.js  the setup token's crypto and view rules, electron/setupclaim.cjs there (docs/deploy.md
 #                "Without SSH"); the watch page setup/ and the deploy page's token generator load it
 #   /changelog/  the page and RSS feed of its GitHub releases (scripts/changelog.py, built again on every run)
+#   /help-index.json  the app's public docs (README, SETUP, docs/) in pieces for the support chat (help/, scripts/help-index.py)
 # A push here deploys at once. The app repository cannot start this workflow (no token across repositories), so a
 # run every 10 minutes builds the site and deploys only when something changed (build.txt on the site holds the hash).
 on:
@@ -49,6 +50,9 @@ jobs:
             scripts/bootstrap.sh
             deploy/linux
             electron/setupclaim.cjs
+            README.md
+            SETUP.md
+            docs
           sparse-checkout-cone-mode: false
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -60,7 +64,7 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir _site
-          tar -C site --exclude='./.*' --exclude=./README.md --exclude=./LICENSE -cf - . | tar -C _site -xf -
+          tar -C site --exclude='./.*' --exclude=./README.md --exclude=./LICENSE --exclude=./help -cf - . | tar -C _site -xf -
           cp app/scripts/bootstrap.sh _site/install.sh
           mkdir -p _site/linux _site/rpm
           cp app/deploy/linux/taskdesk.asc app/deploy/linux/taskdesk.repo app/deploy/linux/taskdesk.sources _site/linux/
@@ -80,6 +84,8 @@ jobs:
           python3 site/scripts/changelog.py --out _site || echo "::warning title=changelog::Not rebuilt, the committed copy goes out."
           # Every page's CSS and JS links carry the file's hash, so a cached page never meets a stale stylesheet.
           python3 site/scripts/stamp.py _site
+          # The support chat's knowledge (help/): the app's public docs in small pieces.
+          python3 site/scripts/help-index.py app _site/help-index.json
           rm -rf _site/scripts
           # The GitHub button's star count, so the visitor's browser never asks GitHub itself.
           stars="$(gh api "repos/$APP_REPO" --jq .stargazers_count 2>/dev/null || echo 0)"
