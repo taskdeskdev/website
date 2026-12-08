@@ -75,7 +75,7 @@
 <p>More about each:</p>
 <ul>
 <li><strong>Tailscale only.</strong> A server never listens on a public address. The web UI and the API go through <code>tailscale serve</code>; a request that starts on the server itself (no forwarded Tailscale login, or one of the server's own addresses) acts as nobody and gets 403, so a local process cannot act as a person. Agents reach Taskdesk only through their own task's MCP endpoint on <code>127.0.0.1</code> with a token per task. Do not use Tailscale Funnel for Taskdesk.</li>
-<li><strong>The Taskdesk network</strong> (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/mesh.md">mesh.md</a>, optional) replaces the Tailscale account with the server's own Headscale. Then the server does listen publicly, but only Headscale (control and relay, 443/tcp, 3478/udp); the web UI and the API stay behind the network's node and its <code>tailscale serve</code>, with the same identity rule. People's devices reach only the server, never each other; a join code is one device for 30 minutes, made only by the person's own click or by root.</li>
+<li><strong>The Taskdesk network</strong> (<a href="mesh.html">mesh.md</a>, optional) replaces the Tailscale account with the server's own Headscale. Then the server does listen publicly, but only Headscale (control and relay, 443/tcp, 3478/udp); the web UI and the API stay behind the network's node and its <code>tailscale serve</code>, with the same identity rule. People's devices reach only the server, never each other; a join code is one device for 30 minutes, made only by the person's own click or by root.</li>
 <li><strong>Incognito tasks</strong> (multiplayer server) run in a box of their own: an empty home, their own uid, no <code>/home</code>, <code>/opt</code>, <code>/var</code>, <code>/run</code>, <code>/usr/local</code>, no localhost and no tailnet, no connectors, no Taskdesk tools, no memory or CLAUDE.md. Deleting the task deletes the box.</li>
 <li><strong>The iPhone listener</strong> binds to the Tailscale address only, needs a bearer token and allows a fixed list of calls (no terminals, commands, accounts or settings).</li>
 <li><strong>A single-user server is not a multi-user boundary.</strong> All agents there share one Unix user. Use the multiplayer setup when more than one person uses the server.</li>
@@ -89,7 +89,7 @@
 <h2 id="the-mac-guard">The Mac guard</h2>
 <p>When a server can run commands on your Mac (<code>run_on_mac</code>, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a>, "Mac guard".</p>
 <h2 id="website-logins-and-payment-cards">Website logins and payment cards</h2>
-<p>Taskdesk's own vaults (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/passwords.md">passwords.md</a>) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">logins.md</a>). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (<code>login_fill</code>, <code>login_otp</code>, <code>card_fill</code>), only on the item's own site, and checks the page's address again just before it types.</p>
+<p>Taskdesk's own vaults (<a href="passwords.html">passwords.md</a>) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">logins.md</a>). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (<code>login_fill</code>, <code>login_otp</code>, <code>card_fill</code>), only on the item's own site, and checks the page's address again just before it types.</p>
 <ul>
 <li><strong>Free vaults:</strong> a vault key (for 1Password a service-account token) that only the service can read. Fills from these vaults need no approval.</li>
 <li><strong>On-request vaults:</strong> the token is sealed to the Secure Enclave key of your iPhone (or your Mac). The server cannot open it. Each use needs your Face ID or Touch ID for that task and site; the opened items stay in memory only, for at most 2 hours.</li>
@@ -121,7 +121,7 @@
 </tr>
 <tr>
 <td>Tailscale</td>
-<td>the server, the iPhone app and the Mac channel use your tailnet; Tailscale's coordination server sees the devices, not the traffic. Not with the Taskdesk network (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/mesh.md">mesh.md</a>): its coordination and relay run on your server</td>
+<td>the server, the iPhone app and the Mac channel use your tailnet; Tailscale's coordination server sees the devices, not the traffic. Not with the Taskdesk network (<a href="mesh.html">mesh.md</a>): its coordination and relay run on your server</td>
 </tr>
 <tr>
 <td>Let's Encrypt, sslip.io</td>

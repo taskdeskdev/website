@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connectors on your server | Taskdesk docs</title>
+<meta name="description" content="The same Claude setup on a Taskdesk server: one Linux user per person and a connector gateway that owns every key and login.">
+<link rel="canonical" href="https://taskdesk.dev/docs/connector-gateway.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Connectors on your server">
+<meta property="og:description" content="The same Claude setup on a Taskdesk server: one Linux user per person and a connector gateway that owns every key and login.">
+<meta property="og:url" content="https://taskdesk.dev/docs/connector-gateway.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Connectors on your server</p>
+    <article class="doc-body">
+<p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/README.md">← README</a></p>
+<h1 id="server-linux">Server / Linux</h1>
+<p>The same Claude setup on a Taskdesk server, for each person's own Linux user <code>td-&lt;person&gt;</code> (the agents of <a href="https://github.com/taskdeskdev/taskdesk">Taskdesk</a> on your server), and the server as the <strong>one owner of every connector</strong>: its keys and logins live there, and the Mac reaches the connectors through the server's <strong>connector gateway</strong>. So only the server ever renews a login; no refresh token is used in two places.</p>
+<pre><code class="language-bash">taskdesk export-to myserver --use-server    # into td-&lt;your login name&gt;: copy everything once, start the gateway, switch this Mac to it
+taskdesk export-to myserver --user td-alice --use-server   # the same, with the user named
+taskdesk export-to myserver --dry-run       # what would go, without reading a key or login
+taskdesk use-local                        # this Mac back to its own connectors
+</code></pre>
+<h2 id="what-export-to-does">What <code>export-to</code> does</h2>
+<p>Into the person's own user <code>td-&lt;person&gt;</code> (<a href="#one-linux-user-per-person">One Linux user per person</a>): <code>--user td-&lt;person&gt;</code>, else <code>td-&lt;--person&gt;</code>, else <code>td-&lt;this Mac's login name&gt;</code>. The server needs Taskdesk (<code>scripts/install-server.sh</code>), which brings the kit and the gateway unit.</p>
+<ol>
+<li><strong>Kit:</strong> <code>taskdesk</code> on the user's PATH points to the server's kit <code>/opt/taskdesk/kit</code> (<a href="#on-a-taskdesk-server-since-20112026">below</a>); nothing is copied. uv too, when a connector needs <code>uvx</code> (Google).</li>
+<li><strong>Your folder on the server</strong> (see <a href="#one-linux-user-per-person">One Linux user per person</a>), one JSON stream over ssh's stdin, never as an argument and never on the screen:
+   - <code>connectors.json</code>, plus HTTP connectors registered in Claude Code by hand (e.g. a second Stripe login).
+   - Every key the connectors need, from the Keychain into <code>secrets.json</code> (600), and the gateway key <code>TASKDESK_KIT_GATEWAY_TOKEN</code> (made on the Mac once, kept in its Keychain and on the server).
+   - The Google logins (<code>google/&lt;address&gt;.json</code>).
+   - Claude Code's connector logins (<code>mcpOAuth</code> from the Keychain item "Claude Code-credentials") into the gateway's <code>gateway-logins.json</code>.
+   - A login or Google file the server has already is <strong>kept</strong>: the server renews them, the Mac's copies are older (<code>--force</code> overwrites).</li>
+<li><strong>Your agents on the server</strong> (<code>--no-agents</code> skips this): <code>~/.claude/CLAUDE.md</code> = the Mac's plus the line <code>@/opt/taskdesk/kit/assets/server-claude.md</code> (an import of <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/assets/server-claude.md"><code>assets/server-claude.md</code></a> from the server's kit, so a kit update reaches it without an export); <code>settings.json</code> gets <code>permissions</code>, <code>enabledPlugins</code>, <code>extraKnownMarketplaces</code> and <code>autoMemoryDirectory: ~/.taskdesk/memory</code> (hooks are not copied: focus and awake are macOS-only); the plugins; the skills from <code>~/.claude/skills</code> (not <code>synced</code>, the desktop app's, and not <code>ui-walkthrough</code>, Taskdesk's): the kit's own skills (links into the kit on the Mac) become links into the server's kit, the others are copied; the computer's Taskdesk memory (<code>~/.taskdesk/memory</code>, with Claude Code's own memory imported first; or <code>--memory &lt;dir&gt;</code>) <strong>merged</strong> with the server's <code>~/.taskdesk/memory</code>, the one folder every session there uses and the main copy (<a href="#memory-the-server-is-the-main-copy">Memory</a>): nothing there is overwritten blindly, and from then on the Mac's sync job keeps both the same; and every connector in <code>~/.claude.json</code>, through the gateway on 127.0.0.1. Taskdesk reads <code>~/.claude.json</code> for each new session, so it needs no restart (<code>--restart</code> restarts it anyway).</li>
+<li><strong>Gateway:</strong> <code>taskdesk-gateway@td-&lt;person&gt;</code> (Taskdesk's unit, <a href="#on-a-taskdesk-server-since-20112026">below</a>), enabled and restarted; it prints where it listens.</li>
+<li><strong><code>--use-server</code>:</strong> the Mac switches to it (below).</li>
+</ol>
+<p>Connectors with no login on the Mac to copy are listed at the end. Sign in to those once on the server, in a Taskdesk terminal (or <code>ssh myserver</code>, <code>sudo -u td-&lt;you&gt; -i</code>): <code>taskdesk gateway login &lt;name&gt;</code>. It prints a link; sign in, and paste the address the browser ends on (a <code>localhost</code> page that does not load). <code>taskdesk gateway status</code> lists the logins and until when their tokens run (no values).</p>
+<h3 id="logins-from-an-app-no-terminal">Logins from an app (no terminal)</h3>
+<pre><code class="language-bash">taskdesk gateway login &lt;name&gt; --start --redirect https://&lt;host&gt;/oauth/cb/&lt;person&gt;/&lt;name&gt;
+# {&quot;connector&quot;:&quot;…&quot;,&quot;url&quot;:&quot;https://…/authorize?…&quot;,&quot;redirectUri&quot;:&quot;…&quot;,&quot;state&quot;:&quot;…&quot;,&quot;expiresAt&quot;:&quot;…&quot;}
+taskdesk gateway login &lt;name&gt; --finish '&lt;the address the browser was sent to&gt;'
+# {&quot;connector&quot;:&quot;…&quot;,&quot;ok&quot;:true}    on failure: {&quot;ok&quot;:false,&quot;error&quot;:&quot;…&quot;} and exit 1
+</code></pre>
+<p><code>--start</code> registers a client for that redirect when needed (dynamic client registration; reused for the same redirect), keeps the PKCE verifier in <code>gateway-pending.json</code> (600, 15 minutes, by <code>state</code>) and prints only what the browser needs. <code>--redirect</code> must be <code>https</code>, or <code>http</code> on <code>localhost</code>/<code>127.0.0.1</code>; without it the redirect is <code>http://localhost:53682/callback</code>. The app sends the browser to <code>url</code>, receives the redirect, and passes its full address to <code>--finish</code>, which checks the state, exchanges the code and saves the login for the gateway. No token or verifier is ever printed.</p>
+<h3 id="json-for-tools">JSON for tools</h3>
+<p><code>taskdesk list --json</code>, <code>taskdesk gateway status --json</code> and <code>taskdesk secret list --json</code> print names and states only, never a key or token:</p>
+<pre><code class="language-bash">taskdesk list --json            # {&quot;connectors&quot;:[{&quot;name&quot;,&quot;type&quot;,&quot;kind&quot;:&quot;local|key|login&quot;,&quot;state&quot;:&quot;registered|not registered|waiting&quot;,&quot;waitsFor&quot;:[],&quot;describe&quot;}]}
+taskdesk gateway status --json  # {&quot;person&quot;,&quot;port&quot;,&quot;connectors&quot;:[{&quot;name&quot;,&quot;kind&quot;,&quot;signedIn&quot;,&quot;expiresAt&quot;,&quot;renews&quot;,&quot;refreshedAt&quot;}]}
+taskdesk secret list --json     # {&quot;backend&quot;:&quot;file|keychain&quot;,&quot;names&quot;:[…],&quot;items&quot;:[{&quot;service&quot;,&quot;name&quot;,&quot;updatedAt&quot;,&quot;check&quot;:{&quot;ok&quot;,&quot;at&quot;,&quot;detail&quot;}}]}
+taskdesk gateway check &lt;name&gt; --json   # {&quot;name&quot;,&quot;ok&quot;,&quot;error&quot;}: one initialize through this user's own gateway
+taskdesk secret check &lt;NAME&gt; [--service s] --json   # {&quot;ok&quot;:true|false|null,&quot;detail&quot;,&quot;status&quot;,&quot;at&quot;}
+</code></pre>
+<p><code>gateway status --json</code> also gives each login connector a <code>state</code> (<code>ok</code>, <code>error</code>: the last renewal or call failed, <code>expired</code>, <code>needs-login</code>) and the last <code>error</code> (no token). The gateway keeps that error on the login until a renewal, a call or a new login works.</p>
+<p>Keys of other services (the Keychain style <code>service</code>/<code>account</code> of the Mac, e.g. a deploy token) live in the same store: <code>taskdesk secret set &lt;account&gt; --service &lt;service&gt; --stdin</code>, read with <code>"$(taskdesk secret get &lt;account&gt; --service &lt;service&gt;)"</code> (refuses to print on a terminal without <code>--show</code>). <code>secret-checks.json</code> next to the store says how to check a key that has no well-known prefix: <code>{ "&lt;service&gt;/&lt;account&gt;": { "url": "https://…", "auth": "bearer|basic|raw|header:&lt;name&gt;", "method": "GET|POST" } }</code> (https only; the value only goes into that header). Built in: Stripe, GitHub, Linear, Slack, Resend by prefix.</p>
+<h2 id="memory-the-server-is-the-main-copy">Memory: the server is the main copy</h2>
+<p>The agents on the server write memory all day, so the server's Taskdesk memory (<code>~/.taskdesk/memory</code>, <a href="memory.html">docs/memory.md</a>) is the main copy and the computer's own Taskdesk memory (<code>~/.taskdesk/memory</code> there) follows it. Before each run, Claude Code's own memory folders on the computer are imported into it and Claude Code there is pointed at it (<code>autoMemoryDirectory</code>), so a terminal session writes into the same store. <code>taskdesk memory sync</code> keeps the two the same, in both directions, and the computer's background sync job (<code>com.taskdesk.kit.sync</code>, every 10 minutes) runs it. A saved setting from before (<code>~/.claude/memory</code> on the server) now means the store.</p>
+<ul>
+<li><strong>Per file, the newer one wins</strong> (mtime; a tie goes to the server). The one it replaces is copied first to <code>~/.claude/backups/memory-sync/&lt;time&gt;/</code> on its side (last 30 runs kept). A file is only written while it is still what the sync saw (sha1), so a note an agent writes at that moment is left for the next run.</li>
+<li><strong><code>MEMORY.md</code> is merged</strong>, not copied: the server's lines in the server's order (for a file whose line differs, the newer side's line), then the lines only the Mac has, appended. No line twice for the same file.</li>
+<li><strong>A forgotten note goes on both sides.</strong> A note forgotten in Taskdesk (Settings › Memory, <code>memory_forget</code>, the nightly run) leaves a tombstone; the sync moves the other side's copy to its trash too, unless that copy changed after the forget (then it is copied back, so no edit is lost). A file deleted by hand without a tombstone is only logged once (<code>deleted on the Mac, NOT deleted on the other side …</code>) and stays on the other side.</li>
+<li><strong>Server not reachable</strong> (no network, Tailscale off): skipped quietly; the next run catches up.</li>
+<li>The server side needs no kit update: memsync sends <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/lib/memory-io.mjs"><code>lib/memory-io.mjs</code></a> to <code>node -e</code> over ssh, as the server user (<code>sudo -u</code>).</li>
+<li>State (known files, last sync, deletions already logged) in <code>~/.config/taskdesk/memory-sync-state.json</code> on the Mac; the log is the sync job's (<code>~/Library/Logs/taskdesk-sync.log</code>, lines <code>memory: …</code>).</li>
+</ul>
+<pre><code class="language-bash">taskdesk memory                                        # where it syncs to
+taskdesk memory setup myserver --user td-alice          # export-to --user td-&lt;person&gt; sets this itself
+taskdesk memory sync --dry-run                         # what would change
+taskdesk memory sync                                   # now
+taskdesk memory off                                    # stop (nothing deleted)
+</code></pre>
+<h2 id="on-a-taskdesk-server-since-20112026">On a Taskdesk server (since 20.11.2026)</h2>
+<p>The kit is part of Taskdesk (<code>kit/</code> in taskdeskdev/taskdesk). Taskdesk's <code>scripts/install-server.sh</code> (every deploy, <code>sudo /opt/taskdesk-deploy/scripts/update-server.sh</code>) copies it to <strong><code>/opt/taskdesk/kit</code></strong> (root-owned, readable for every person's user), links <code>/usr/local/bin/taskdesk</code> to it, installs the gateway unit <strong><code>taskdesk-gateway@.service</code></strong> (Taskdesk's <code>deploy/</code>) and restarts the running gateways when the kit changed.</p>
+<p>Each person is set up with <code>sudo scripts/person-gateway.sh td-&lt;person&gt;</code> (<code>add-person.sh</code> runs it and adds a line <code>td-&lt;person&gt;</code> to <code>/etc/taskdesk/kit.people</code>; every deploy runs it again for each line):</p>
+<ul>
+<li>settings from an older layout move to <code>~/.config/taskdesk</code> (<code>taskdesk _migrate</code>);</li>
+<li><code>~/.local/bin/taskdesk</code> points to the kit;</li>
+<li><code>taskdesk-gateway@td-&lt;person&gt;</code> is on once the person has a <code>gateway.json</code> (from <code>export-to</code>).</li>
+</ul>
+<p>On a single-person server the agents run as the service's own user <code>taskdesk</code> and use its gateway. Once <code>/home/taskdesk/.config/taskdesk/gateway.json</code> exists, every deploy runs the same script for that user, so <code>taskdesk-gateway@taskdesk</code> is enabled and comes back after a restart or a reboot.</p>
+<h2 id="the-gateway">The gateway</h2>
+<p><code>taskdesk gateway serve</code> (lib/gateway.mjs, no dependencies) serves <code>http://&lt;server&gt;:&lt;port&gt;/u/&lt;person&gt;/mcp/&lt;connector&gt;</code> as a streamable-HTTP MCP server, for each connector of that person:</p>
+<table>
+<thead>
+<tr>
+<th>Connector</th>
+<th>On the server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local (Google, Slack, Cal.com, HubSpot …)</td>
+<td>runs once (<code>taskdesk run</code> with the person's folder), shared by every client; each client's <code>initialize</code> is answered from the one upstream start, request ids are mapped per client; stopped after 30 min idle</td>
+</tr>
+<tr>
+<td>HTTP with a key (Linear, GitHub)</td>
+<td>passed through, headers filled in from the person's keys</td>
+</tr>
+<tr>
+<td>HTTP with a login (Notion, Vercel, Stripe, Canva, Lovable, Supabase, Qonto …)</td>
+<td>passed through with the server's login; renewed by the gateway only (a rotated refresh token is saved at once); a login the service refuses comes back as an error naming <code>taskdesk gateway login</code>, never as a 401 (that would start a login against the gateway)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Port:</strong> <code>--port</code>, else <code>TASKDESK_KIT_GATEWAY_PORT</code> (e.g. in <code>~/.config/taskdesk/gateway.env</code>, which the template unit reads), else <code>port</code> in <code>~/.config/taskdesk/gateway.json</code>, else 7391.</p>
+<p><strong>Access:</strong> it listens on <code>127.0.0.1</code> and the Tailscale address (100.64.0.0/10) only, never on a public address; check with <code>ss -ltn 'sport = :&lt;port&gt;'</code>. Every request needs <code>Authorization: Bearer &lt;that person's TASKDESK_KIT_GATEWAY_TOKEN&gt;</code>; a wrong key, an unknown person and a wrong path all get the same 403. <code>/health</code> answers without a key and says nothing else.</p>
+<h2 id="the-mac-in-server-mode">The Mac in server mode</h2>
+<p><code>taskdesk use-server myserver [--person p] [--port n]</code> (or <code>export-to … --use-server</code>) checks that the gateway answers with this Mac's key, then registers every connector in Claude Code as <code>http</code> to the gateway, with <code>taskdesk headers &lt;name&gt;</code> as <code>headersHelper</code> (it prints the bearer key from the Keychain). <code>~/.config/taskdesk/server.json</code> remembers it, so <code>apply</code> and setup keep it that way. This covers the terminal, the desktop app's Code sessions and Taskdesk on the Mac: they all read <code>~/.claude.json</code>. Restart open sessions and the desktop app after the switch; a session that was already running keeps its old connection until then.</p>
+<p>Connectors that drive the Mac itself (<code>chrome-devtools</code> to the Mac's Chrome, <code>cua-driver</code> to its apps; recipe field <code>thisMachine</code>) never switch: they stay local on the Mac, also in server mode.</p>
+<p>Nothing on the Mac is deleted. The old logins stay in the Keychain, unused; <code>use-server</code> lists what can go once the server works (keys: <code>taskdesk secret rm NAME</code>; the Google folder; the connector logins). Keep them if you want <code>use-local</code> to work without signing in again, but a login the server has renewed since may ask once.</p>
+<h2 id="one-linux-user-per-person">One Linux user per person</h2>
+<p>Taskdesk multiplayer: each person has a Linux user <code>td-&lt;person&gt;</code> on the server, and everything of theirs runs as that user, the gateway too. <code>taskdesk export-to myserver --user td-alice</code> (the person follows from the user; <code>--person</code> must match it). There is no shared user for several people:</p>
+<pre><code>/home/td-&lt;person&gt;/                       0750, the person's user
+  .local/bin/taskdesk                    the kit's command (/opt/taskdesk/kit)
+  .config/taskdesk/                    700, the kit's normal folder
+    gateway.json                         {&quot;person&quot;: &quot;&lt;person&gt;&quot;, &quot;port&quot;: &lt;n&gt;}: whose gateway this user runs
+    gateway.env                          optional, e.g. TASKDESK_KIT_GATEWAY_PORT=7392 (wins over gateway.json)
+    connectors.json                      their connectors (no keys)
+    secrets.json                         600: their keys and TASKDESK_KIT_GATEWAY_TOKEN
+    gateway-logins.json                  600: their OAuth logins, renewed by their gateway only
+    gateway-pending.json                 600: logins started with --start, not finished yet
+    google/                              700: their Google logins
+    server.json                          http://127.0.0.1:&lt;port&gt;/u/&lt;person&gt;: their own Claude Code uses their gateway
+  .claude/                               their CLAUDE.md, settings, skills, memory, plugins
+  .claude.json                           their connectors, through their gateway
+</code></pre>
+<ul>
+<li><strong>Gateway:</strong> <code>taskdesk-gateway@td-&lt;person&gt;.service</code> (Taskdesk's <code>deploy/</code>, <a href="#on-a-taskdesk-server-since-20112026">above</a>), home <code>/home/&lt;user&gt;</code> (export-to checks it). It serves only <code>/u/&lt;person&gt;/…</code> from that folder; any other person gets 403.</li>
+<li><strong>Port:</strong> one per person. <code>--port n</code>, else the port in their <code>gateway.json</code>, else the first free one from 7391 (export-to asks the server with <code>ss</code>). Taskdesk keeps the same number in <code>people.json</code> (<code>gateway.port</code>).</li>
+<li><strong>Kit commands</strong> as that user need no <code>--person</code> and no <code>TASKDESK_KIT_HOME</code> (<code>sudo -u td-alice taskdesk gateway status --json</code>); <code>--person</code> for someone else is refused.</li>
+<li><strong>The agents</strong> of that user are always that person's; skills and memory always go there.</li>
+<li><strong>Taskdesk</strong> manages a person by running the kit as their user (its <code>kit</code> mode) or by writing these files; the gateway reads them on every request.</li>
+</ul>
+<h2 id="keys-on-linux">Keys on Linux</h2>
+<p>On Linux (or with <code>TASKDESK_KIT_SECRETS=file</code>) every <code>secret</code> command uses the file store instead of the Keychain: <code>secrets.json</code> (600) in the kit's folder; <code>taskdesk headers</code>, <code>run</code> and <code>apply</code> read it the same way.</p>
+<pre><code class="language-bash">taskdesk secret where                     # where the keys are
+printf %s &quot;$KEY&quot; | taskdesk secret set NAME --stdin
+</code></pre>
+    </article>
+    <p class="doc-meta">Updated 2026-12-07. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/server.md">kit/docs/server.md</a> on GitHub. Plain text: <a href="connector-gateway.md">connector-gateway.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leftovers | Taskdesk docs</title>
+<meta name="description" content="Find and stop the dev servers, containers and worktrees that finished agents left running.">
+<link rel="canonical" href="https://taskdesk.dev/docs/leftovers.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Leftovers">
+<meta property="og:description" content="Find and stop the dev servers, containers and worktrees that finished agents left running.">
+<meta property="og:url" content="https://taskdesk.dev/docs/leftovers.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Leftovers</p>
+    <article class="doc-body">
+<p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/README.md">← README</a></p>
+<h1 id="leftovers-orphaned-dev-servers-containers-and-worktrees">Leftovers: orphaned dev servers, containers and worktrees</h1>
+<p>Finished subagents sometimes leave things running: a vite or <code>tsx</code> server from a worktree whose PR is merged, a docker container named after that worktree, a small <code>python -m http.server</code> or a headless browser started from a session scratchpad, and the worktree itself. They hold ports and memory, and their background tasks show as "running" or "failed" in the app for hours.</p>
+<p>Two layers stop that:</p>
+<ol>
+<li><strong>Rules.</strong> Every subagent records the PIDs, ports, containers, databases and worktrees it starts, stops them itself (by PID or exact name, never by pattern) and ends its report with <code>Left running: none</code> or a list with reasons. The coordinator checks that line and runs the check below after every agent. Rules: <code>profiles/team/CLAUDE.md</code> and the <code>subagents</code> skill.</li>
+<li><strong><code>taskdesk leftovers</code>.</strong> The check that catches what the rules missed.</li>
+</ol>
+<pre><code class="language-console">$ taskdesk leftovers
+taskdesk leftovers (dry run): 3 orphaned (2 processes, 1 container), 1 to check manually
+
+Orphaned, safe to clean (3)
+  process    pids 4410,4412 :5290  vite  ~/Source/app-wt-translate  (alice/translate: PR #812 merged)
+  process    pid 5120 :8000  python3  &lt;scratchpad 88fb529c&gt;  (scratchpad process, running 6 h 2 min (over 4 h))
+  container  app-translate-electric  Up 5 hours  (alice/translate: PR #812 merged)
+
+Check manually (1)
+  worktree   ~/Source/app-wt-old  (alice/old: PR #790 merged, but it has uncommitted changes)
+
+In use: 4 worktree(s) with work in progress (--all lists them)
+
+Protected, never touched: 6 item(s); ports 3240, 5240, 5250 (--all lists them)
+
+Stop the orphaned items: taskdesk leftovers --clean
+</code></pre>
+<p>It is a dry run unless you pass <code>--clean</code>. <code>--all</code> also lists what is in use and what is protected, <code>--json</code> prints everything as JSON.</p>
+<h2 id="what-it-looks-at">What it looks at</h2>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Candidates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processes</td>
+<td>Listening TCP ports of dev tools (<code>node</code>, <code>python</code>, <code>vite</code>, <code>tsx</code>, <code>esbuild</code>, <code>bun</code>, <code>deno</code>) whose cwd or command line is inside a git worktree. Also every process (headless browsers too) started from a Claude session scratchpad (<code>/tmp/claude-&lt;uid&gt;/…/scratchpad</code>).</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>Running docker containers whose compose folder is a worktree, or whose name matches a pattern from the config (<code>containers</code>, with a <code>slug</code> group that names the worktree).</td>
+</tr>
+<tr>
+<td>Worktrees</td>
+<td>The linked worktrees of the configured repos, and of the repos that the dev servers above run in. The main checkout is never a candidate.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="orphaned-check-manually-in-use">Orphaned, check manually, in use</h2>
+<p><strong>Orphaned</strong> (only these are stopped by <code>--clean</code>):
+- the worktree folder is gone, or the process's folder is gone;
+- the worktree's branch has a merged or closed PR (<code>gh</code>), or its remote branch was deleted (<code>[gone]</code> upstream);
+- a container whose slug names no worktree any more;
+- a scratchpad process older than <code>scratchpadHours</code> (default 4).</p>
+<p>A worktree is only removed when it is clean and no other process still runs inside it.</p>
+<p><strong>Check manually</strong>: a merged worktree with uncommitted changes, one that still has a process running in it, a branch whose commits are all on the trunk but that has no merged PR (a fresh branch looks the same, so it is never cleaned), a container that matches a pattern without a slug.</p>
+<p><strong>In use</strong>: open PR or unmerged work, the main checkout, a scratchpad process younger than <code>scratchpadHours</code>.</p>
+<p><strong>Protected</strong>, never touched: the ports, container names and paths from <code>protect</code>, every launchd job and its child processes, and the process tree of the command itself.</p>
+<h2 id="what-clean-does">What <code>--clean</code> does</h2>
+<ol>
+<li>Processes: by PID only. It checks first that the PID still runs the same command line (no reused PID), sends SIGTERM, and SIGKILL after <code>stopTimeoutSec</code> (default 5). A dev server's wrappers in the same worktree (<code>pnpm dev</code>, <code>tsx watch</code>) are stopped with it, parent first.</li>
+<li>Containers: <code>docker stop &lt;name&gt;</code>. No <code>rm</code>; volumes stay.</li>
+<li>Worktrees: <code>git worktree remove &lt;path&gt;</code> without <code>--force</code> (git refuses a dirty one; the branch stays) and <code>git worktree prune</code> for missing folders.</li>
+</ol>
+<p>It never kills by name or pattern (<code>pkill</code>, <code>killall</code>).</p>
+<h2 id="config">Config</h2>
+<p><code>"leftovers"</code> in the <code>profile.json</code> of an active profile, or in <code>~/.config/taskdesk/config.json</code> for one Mac. Lists from all of them are merged; for numbers the last one wins. No <code>setup</code> needed: the command reads it every time.</p>
+<pre><code class="language-json">{
+  &quot;leftovers&quot;: {
+    &quot;repos&quot;: [{ &quot;path&quot;: &quot;~/Source/app&quot;, &quot;defaultBranch&quot;: &quot;main-dev&quot; }, &quot;~/Source/website&quot;],
+    &quot;containers&quot;: [&quot;^app-(?&lt;slug&gt;[a-z0-9-]+?)-(?:electric|postgres|redis)(?:-\\d+)?$&quot;],
+    &quot;scratchpadHours&quot;: 4,
+    &quot;stopTimeoutSec&quot;: 5,
+    &quot;protect&quot;: {
+      &quot;ports&quot;: [3240, 5240, 5250],
+      &quot;containers&quot;: [&quot;app-postgres-1&quot;, &quot;app-review-electric&quot;, &quot;app-livekit-*&quot;],
+      &quot;paths&quot;: [&quot;~/Source/app-review&quot;]
+    }
+  }
+}
+</code></pre>
+<ul>
+<li><code>repos</code>: where to look for worktrees. <code>defaultBranch</code> when <code>origin/HEAD</code> is not set (otherwise it asks the remote once and caches the answer).</li>
+<li><code>containers</code>: regular expressions for container names; the <code>slug</code> group is compared with worktree folder names (<code>app-wt-&lt;slug&gt;</code>) and branch names (<code>…/&lt;slug&gt;</code>).</li>
+<li><code>processes</code>, <code>wrappers</code>: other dev tools to look for, if the defaults miss one.</li>
+<li><code>protect.containers</code> takes <code>*</code> as a wildcard.</li>
+</ul>
+<h2 id="reminder-and-doctor">Reminder and doctor</h2>
+<p>The <code>leftovers-reminder</code> hook (team profile) runs on Stop in a coordinator session: an offline scan (no <code>gh</code>, PR states from the last online scan) at most every 5 minutes, and when it finds orphaned items, one line for you at most every 30 minutes, which the next prompt also gives to Claude. It never blocks and never cleans. <code>taskdesk doctor</code> shows the count in its <code>Leftovers</code> section.</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-06. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/leftovers.md">kit/docs/leftovers.md</a> on GitHub. Plain text: <a href="leftovers.md">leftovers.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Issues and to-dos | Taskdesk docs</title>
+<meta name="description" content="Your to-dos grown into issues: a board, groups, reminders on your phone, and an agent that takes over with one click.">
+<link rel="canonical" href="https://taskdesk.dev/docs/todos.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Issues and to-dos">
+<meta property="og:description" content="Your to-dos grown into issues: a board, groups, reminders on your phone, and an agent that takes over with one click.">
+<meta property="og:url" content="https://taskdesk.dev/docs/todos.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Issues and to-dos</p>
+    <article class="doc-body">
+<h1 id="issues-and-to-dos">Issues and to-dos</h1>
+<p>Taskdesk's issue tracker: the person's to-dos grown into issues like Linear's, shared with the team, and linked to the agents' tasks. One store, <code>server/issues.ts</code> (<code>&lt;data&gt;/issues.json</code>); the old to-do calls (<code>/api/todos</code>, the phone apps) read and write the same issues.</p>
+<h2 id="issues">Issues</h2>
+<ul>
+<li><strong>Fields.</strong> Key (<code>TAS-12</code>: the group's key and a number; old keys stay as <code>aliases</code> after a key change), title (<code>text</code>), notes, status (Backlog, Todo, In progress, In review, Done, Canceled), priority (0 none, 1 urgent … 4 low), labels, group, who does it (<code>assignee</code>: a person, <code>"agent"</code>, or nobody), due date and reminders (below), the task an agent does it in (<code>agentTask</code>), the task it came from (<code>taskId</code>), and an activity log (who changed what: a person, <code>agent</code> or <code>taskdesk</code>).</li>
+<li><strong>Groups.</strong> One list for to-do groups and Bots' companies: a Bot's company is a group (made at start and when a Bot gets a new company; "Personal" is not). A group is shared with everyone of the server or only its owner's (<code>shared</code>); without a group only the maker and the assignee see an issue. The single person sees everything.</li>
+<li><strong>Board</strong> (the default) and <strong>List</strong> (V). The board's lanes: Backlog (nobody does it), You do it (a person does it, by due date), Agents (an agent does it, with its task live: Working with the Now line, Needs you, Idle), Done (last 14 days, older on a click). Drag between lanes: into Agents starts an agent's task on it, into Backlog takes it from whoever had it. The list groups by status or by who. The open to-dos of done cards show in You do it too. Rules in <code>web/issues.ts</code> (tested in <code>server/issues.test.ts</code>), the page in <code>web/Issues.tsx</code>.</li>
+<li><strong>Quick add.</strong> One line: ↵ to the backlog, ⇧↵ for me, ⌘↵ an agent starts now. A small model then names, files and labels it in the background (<code>server/issuetidy.ts</code>, <code>tidy: true</code>; it changes nothing the person changed since; <code>TASKDESK_ISSUE_TIDY=off</code>).</li>
+<li><strong>Add in place.</strong> Each board column and each list section has a + at the top right: it opens one line right there, and the new to-do lands in that column or section (<code>addFieldsFor</code> in <code>web/issues.ts</code>: Todo = backlog and nobody, I do it = me, Agent does it starts an agent, Done = done; in the list by status or by who). Esc or an empty line closes it.</li>
+<li><strong>Tasks are issues.</strong> A task a person starts gets its own issue (<code>issueForTask</code>: In progress, done by an agent, <code>auto</code>; not for WhatsApp, incognito, Bots, workflows). The issue follows its task: title, group from the folder, <code>report_done</code> sets Done, Archive too; deleting the task deletes an <code>auto</code> issue and puts a handed-over one back into the backlog. The agent keeps it tidy through <code>api</code> (<code>GET /api/issues?task=self</code>, <code>POST /api/issues/&lt;key&gt;</code>; <code>agentAppend</code> in <code>server/prompts.ts</code>).</li>
+<li><strong>Import from Linear.</strong> ⋯ › Import from Linear (<code>POST /api/issues/import/linear</code>, a person only): the open issues of every team the server's Linear key sees, with their keys, priorities, labels and assignees (matched by login or git email); again later adds only new ones (<code>server/issueimport.ts</code>).</li>
+<li><strong>API.</strong> <code>GET/POST /api/issues</code>, <code>GET/POST/DELETE /api/issues/:idOrKey</code>, <code>POST /api/issues/restore</code> (Undo), groups and labels (<code>server/routes/issues.ts</code>, the header lists every call).</li>
+<li><strong>Beside a task.</strong> ⇧J shows the whole To-dos page right of the open task's chat; ⇧J again hides it. In its head ↗ opens the page on its own and × hides it. The To-dos page has a "Beside the task" button (⇧J). Beside a task the To-dos page is always the list, and its keys (J/K, C, S, …) work only after a click into it, so they do not take the chat's keys. The divider drags the side between 30 and 70 % (double-click: half and half); the details panel steps aside while it shows (⌘\ brings it back and hides the side). The choice and the width stay on this device across tasks and reloads (<code>side</code>, <code>sideWidth</code> in local storage). Under 1180 px the sidebar steps aside, under 760 px the side takes the chat's place. Rules in <code>web/side.ts</code> (tested), the head and divider in <code>web/Side.tsx</code>. Not on the phone.</li>
+</ul>
+<h2 id="to-dos-the-phone-apps-reminders">To-dos (the phone apps, reminders)</h2>
+<p>A to-do is an issue the person does themselves (<code>assignee</code> = them). <code>/api/todos</code> lists exactly those, so the phone apps' To-dos tab keeps working.</p>
+<ul>
+<li><strong>Fields.</strong> Text, notes (own to-dos), a group, a due date (<code>"YYYY-MM-DD"</code> or <code>"YYYY-MM-DDTHH:MM"</code>, local time; a day without a time is due at 09:00) and reminder steps (<code>remind</code>: minutes before the due time). The due time itself always reminds.</li>
+<li><strong>Order.</strong> Overdue, Today, Next 7 days, Later, No date; inside a heading by due time. The rules are pure in <code>web/todos.ts</code> (tested in <code>server/todos.test.ts</code>), shared by the server and the web.</li>
+<li><strong>Reminders.</strong> <code>server/todos.ts</code> checks every 30 s. A due reminder goes as a push to the person's phones (<code>notifyTodo</code> in <code>push.ts</code>, <code>open: "todos"</code>; the one at the due time is time-sensitive), and the open web app shows a note (<code>todo-due</code>). Each reminder fires once; ones already past when a due date is set never fire late; after a long downtime only the latest goes out. The phone apps set the due time and the steps in their editors (iPhone <code>TodoEditor</code> in <code>Todos.swift</code>; Android <code>DueAndReminders</code> in <code>ui/TodosScreen.kt</code>, in the to-do and the issue editor) and show a bell on a row with reminders; a tap on the notification opens the to-do list.</li>
+<li><strong>Storage.</strong> <code>&lt;data&gt;/issues.json</code> (the old <code>todos.json</code> files move in once at start and stay as they were). Card to-dos keep their fields on the done card (<code>todo</code> action with <code>due</code>, <code>remind</code>, <code>group</code>, <code>text</code>).</li>
+<li><strong>API.</strong> <code>GET/POST /api/todos</code>, <code>POST/DELETE /api/todos/:id</code>, <code>POST /api/todos/groups</code>, <code>POST/DELETE /api/todos/groups/:id</code> (<code>server/routes/todos.ts</code>; also on the phone listener). Agents reach it with the <code>api</code> tool (<code>addTodo</code> etc. in <code>web/api.ts</code>); a group can be given by its name.</li>
+<li><strong>Let an agent do it.</strong> A to-do an agent could do goes to a new task: the ▷ button on a row (on hover) or "Let an agent do it" in the editor (⌘⇧↵; the notes typed there go along). <code>POST /api/tasks</code> with <code>todo: { id }</code> (own) or <code>todo: { task, index }</code> (a done card's), the person's text as <code>prompt</code> (a note): the server writes the task's first message (<code>todoTaskPrompt</code> in <code>server/prompts.ts</code>: the to-do, its notes and due date, the task it came from, the <code>api</code> call that ticks it), runs it in the folder of the task it came from (else Auto) and marks the to-do with <code>agentTask</code>. The row then says "Agent on it" and its button opens that task; the agent ticks the to-do when it is done. The phone apps do the same: iPhone (<code>ios/Taskdesk/Todos.swift</code>, <code>handTodoToAgent</code>) and Android (<code>TodosScreen.kt</code>, <code>Store.todoToAgent</code>) show ▷ on a row and "Let an agent do it" in the editor, then open the new task; the phone listener already allows <code>POST /api/tasks</code>.</li>
+<li><strong>Web.</strong> The sidebar's Issues row (<code>web/Todos.tsx</code>, with the counts of my to-dos; ⇧T outside the page opens its editor) opens the Issues page (<code>#/todos</code>, G T). The phone's To-dos tab shows my to-dos.</li>
+</ul>
+<h2 id="what-goes-where-no-new-features-to-dos-later-workflows">What goes where (no new features: to-dos, Later, Workflows)</h2>
+<ul>
+<li><strong>To-do</strong> (an issue for me): only what the person must do themselves (pay, decide, sign, a personal message, an appointment in person). One-off, with a due date and reminders when there is a deadline.</li>
+<li><strong>Done by an agent at once</strong>: anything an agent can do (check a mailbox, look up a status, draft or send a reply, fill a form). Drafts in the person's name go on one approval card, never into the to-dos.</li>
+<li><strong>Later</strong>: an agent's task that must wait until a time (a reply, a payout, a date) gets a reminder (H, or a <code>remind</code> step with a <code>reply</code>), and the agent goes on by itself when it is due.</li>
+<li><strong>Workflow</strong>: everything that repeats (the daily mail check, a weekly digest, a quarterly deadline). A workflow that needs the person creates the next to-do itself, with its due date; to-dos have no repeat of their own.</li>
+</ul>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/todos.md">docs/todos.md</a> on GitHub. Plain text: <a href="todos.md">todos.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

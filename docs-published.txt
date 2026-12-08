@@ -9,3 +9,18 @@ memory | docs/memory.md | Memory | One memory per person that every model shares
 inbox | docs/inbox.md | The Inbox | One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.
 messengers | docs/channels.md | Messengers | Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.
 whatsapp | docs/whatsapp.md | WhatsApp | Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.
+
+# Wave 2 (2026-12-08)
+overview | docs/README.md | Overview and concepts | Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.
+mesh | docs/mesh.md | The Taskdesk network | A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.
+passwords | docs/passwords.md | Password manager | Taskdesk's own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.
+todos | docs/todos.md | Issues and to-dos | Your to-dos grown into issues: a board, groups, reminders on your phone, and an agent that takes over with one click.
+care | docs/care.md | Care: self-repair and updates | How Taskdesk keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.
+chrome | docs/chrome.md | Chrome and the agents | How agents check their work in your real Chrome with the Chrome DevTools MCP and auto-connect.
+connectors | kit/docs/connectors.md | Connectors | Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.
+accounts | kit/docs/accounts.md | Claude accounts | Save several Claude logins and switch the terminal, the desktop app and Claude in Chrome in one step; what is shared across accounts.
+connector-gateway | kit/docs/server.md | Connectors on your server | The same Claude setup on a Taskdesk server: one Linux user per person and a connector gateway that owns every key and login.
+coordinator | kit/docs/coordinator.md | Coordinator mode | One session plans and delegates work to parallel subagents, with a local status page and a handoff file for the next session.
+leftovers | kit/docs/leftovers.md | Leftovers | Find and stop the dev servers, containers and worktrees that finished agents left running.
+contributing | CONTRIBUTING.md | Contributing | Report bugs and ideas (with your agent if you like), develop locally and open pull requests.
+support | SUPPORT.md | Support | Where to ask for setup help, report bugs, suggest ideas and report security problems.
