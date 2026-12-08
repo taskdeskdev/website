@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run Taskdesk on your own server | Taskdesk docs</title>
+<meta name="description" content="Your own Taskdesk server in one step: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine, never on the public internet.">
+<link rel="canonical" href="https://taskdesk.dev/docs/self-host.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Run Taskdesk on your own server">
+<meta property="og:description" content="Your own Taskdesk server in one step: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine, never on the public internet.">
+<meta property="og:url" content="https://taskdesk.dev/docs/self-host.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Run Taskdesk on your own server</p>
+    <article class="doc-body">
+<h1 id="taskdesk-on-your-own-server-in-one-step">Taskdesk on your own server, in one step</h1>
+<p>Your own Taskdesk server works around the clock: agents keep going while your laptop sleeps, and you answer them from
+the desktop app or your phone. It runs on any cloud machine with Ubuntu 24.04 and brings its own private network,
+the Taskdesk network (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/mesh.md">docs/mesh.md</a>): no Tailscale or other account, no VPN. Your devices join it with a
+one-time code; the web UI and the API are never on the public internet.</p>
+<p>You need:</p>
+<ul>
+<li>A cloud account (DigitalOcean, AWS, Google Cloud, Vultr, Akamai (Linode), ... any provider with Ubuntu 24.04).</li>
+<li>The Taskdesk desktop app (<a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop">Windows, Linux</a>; on a Mac:
+  <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>) or the phone app, on the device you open Taskdesk on.</li>
+<li>A model account for the agents: a Claude subscription (recommended), or Codex, OpenRouter, ... The welcome tour
+  connects it after the install.</li>
+</ul>
+<p>About 15 minutes, most of it waiting.</p>
+<h2 id="1-the-machine">1. The machine</h2>
+<p>Pick a size with <strong>4 vCPU and 8 GB RAM</strong> (2 vCPU / 4 GB is the least; a team wants 8 vCPU / 16 GB), <strong>Ubuntu 24.04</strong>,
+any region near you, add your SSH key as usual, and paste <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/cloud-init.yaml">deploy/cloud-init.yaml</a> into the
+user data field as it is:</p>
+<pre><code class="language-yaml">#cloud-config
+write_files:
+  - path: /root/.taskdesk-bootstrap.env
+    permissions: '0600'
+    content: |
+      TASKDESK_NETWORK=mesh
+runcmd:
+  - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Where</th>
+<th>Size (4 vCPU, 8 GB)</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DigitalOcean</td>
+<td><a href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb">Create Droplet</a> → Advanced options → Add initialization scripts</td>
+<td><code>s-4vcpu-8gb</code> (Basic, Regular)</td>
+<td>$48 / month</td>
+</tr>
+<tr>
+<td>AWS EC2</td>
+<td><a href="https://console.aws.amazon.com/ec2/home#LaunchInstances:">Launch instance</a> → Advanced details → User data</td>
+<td><code>t3.large</code> or bigger</td>
+<td>~$60 / month</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td><a href="https://console.cloud.google.com/compute/instancesAdd">Create instance</a> → Advanced → Management → Metadata, key <code>user-data</code></td>
+<td><code>e2-standard-4</code></td>
+<td>~$98 / month</td>
+</tr>
+<tr>
+<td>Vultr</td>
+<td><a href="https://my.vultr.com/deploy/">Deploy</a> → Cloud Compute → Additional features → Cloud-init user data</td>
+<td>4 vCPU, 8 GB</td>
+<td>$40–48 / month</td>
+</tr>
+<tr>
+<td>Akamai (Linode)</td>
+<td><a href="https://cloud.linode.com/linodes/create">Create Linode</a> → Add user data</td>
+<td>Linode 8 GB</td>
+<td>$48 / month</td>
+</tr>
+</tbody>
+</table>
+<p>Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month. A provider firewall in front of
+the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.</p>
+<h2 id="2-your-join-code">2. Your join code</h2>
+<p>After 10 to 15 minutes, <code>ssh root@&lt;the machine's IP&gt;</code>. The login message shows a join code (<code>taskdesk://join?…</code>) and
+a QR code: paste the code into the desktop app's start page, or scan the QR code with the phone app. You are in as the
+server's first person and its admin. The welcome tour connects your model account and walks you through the rest:
+GitHub for your repos, the server browser for sign-ins, passwords, the phone app.</p>
+<p>A code is good for one device for 30 minutes. Every SSH login shows a fresh one until your first device joined, and
+<code>sudo taskdesk-join</code> makes one any time. Your next devices: Settings › Taskdesk network in the app (C a computer, P a
+phone). Someone else joins as their own person:
+<code>sudo /srv/taskdesk/app/scripts/add-person.sh &lt;id&gt; --login &lt;id&gt;@taskdesk.invalid</code>, then <code>sudo taskdesk-join &lt;id&gt;</code>
+(<a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Several people").</p>
+<p>Watching the install: the same SSH, <code>tail -f /var/log/taskdesk-bootstrap.log</code>.</p>
+<h2 id="a-server-you-already-have">A server you already have</h2>
+<p>On a fresh Ubuntu 24.04 machine, over SSH:</p>
+<pre><code class="language-bash">curl -fsSL https://taskdesk.dev/install.sh | sudo bash
+</code></pre>
+<p>It asks nothing, installs, and prints your join code with a QR code at the end.</p>
+<p>Before you run a script from the internet as root, read it:
+<a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">scripts/bootstrap.sh</a> (it clones this repository to <code>/opt/taskdesk-deploy</code> and runs
+<a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/install-server.sh">scripts/install-server.sh</a> and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/mesh-first.sh">scripts/server/mesh-first.sh</a>).</p>
+<h2 id="your-own-name">Your own name</h2>
+<p>The network's public name is <code>&lt;the IP with dashes&gt;.sslip.io</code> (a public DNS name for any address, so no domain is
+needed; the certificate comes from Let's Encrypt). With a domain of yours, point an A record at the machine and add
+<code>TASKDESK_MESH_HOST=taskdesk.example.com</code> to the user data's env lines (or to the one-liner:
+<code>… | sudo TASKDESK_MESH_HOST=taskdesk.example.com bash</code>).</p>
+<h2 id="with-tailscale-instead">With Tailscale instead</h2>
+<p>If you already use Tailscale, the server can live on your tailnet instead: generate an auth key at
+<a href="https://login.tailscale.com/admin/settings/keys">Tailscale › Settings › Keys</a> ("Pre-approved" on, "Reusable" and
+"Ephemeral" off, no tags) and put <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> into the user data's env
+lines (or <code>curl -fsSL https://taskdesk.dev/install.sh | sudo TS_AUTHKEY=tskey-auth-… bash</code>; with
+<code>TASKDESK_NETWORK=tailscale</code> and no key, in a terminal, it prints a sign-in link). The web UI is then at
+<code>https://taskdesk.&lt;your tailnet&gt;.ts.net/</code>, the tailnet's owner is the first person, and SSH goes over Tailscale SSH
+(<a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/tailnet.sh">scripts/server/tailnet.sh</a>). With Tailnet Lock on, sign the new machine afterwards. A
+server keeps the network it was set up with; both can run side by side
+(<code>sudo /opt/taskdesk-deploy/scripts/server/mesh.sh</code> adds the Taskdesk network to a tailnet server).</p>
+<h2 id="what-the-install-does">What the install does</h2>
+<ol>
+<li>Clones Taskdesk to <code>/opt/taskdesk-deploy</code>, on the newest release (<code>TASKDESK_UPDATE_CHANNEL=beta</code> takes betas a few
+   days before a release, <code>TASKDESK_UPDATE_CHANNEL=edge</code> every merge).</li>
+<li>Runs <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/install-server.sh">scripts/install-server.sh</a>: Node, Claude Code, Google Chrome for the server
+   browser, Docker, the systemd units, each person's agents as their own Linux user; and the base hardening
+   (automatic security updates; a firewall that lets in only SSH and the network's ports 443/tcp, 3478/udp and
+   41642/udp; SSH with keys only when root has an authorized key, which cloud providers put there, root keeping its
+   key login; with no key at all SSH stays as it was and the install says so).</li>
+<li>Runs <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/mesh-first.sh">scripts/server/mesh-first.sh</a>: Headscale (the network's coordination server
+   and relay, public on 443/tcp and 3478/udp), the server's own node that serves the web UI to the network only, you
+   as the first person (id <code>admin</code>; <code>TASKDESK_OWNER_ID</code> picks another), the login message and your join code.</li>
+</ol>
+<p>Afterwards:</p>
+<ul>
+<li><strong>Updates come by themselves.</strong> A timer checks every 5 minutes and installs the newest version of your channel
+  (stable: releases, beta: tested builds a few days before a release, edge: every merge). A new version that restarts the service is bundled: while tasks work, at most one
+  restart every 45 minutes (also for a deploy run by hand; Update now goes at once); working tasks resume after the restart. An admin changes it in the app, no root shell:
+  Settings › Care › Server updates (Update now, ⇧U; the channel; pause). Agents can do the same through
+  <code>POST /api/server-update</code>. By hand: <code>sudo /opt/taskdesk-deploy/scripts/update-server.sh</code>.</li>
+<li><strong>Check:</strong> <code>sudo /srv/taskdesk/app/scripts/doctor-server.sh</code>.</li>
+<li><strong>Backups, memory limits, quiet reboots:</strong> <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Optional server scripts".</li>
+</ul>
+<h2 id="updates-how-it-fits-together">Updates: how it fits together</h2>
+<p>The service runs as the unprivileged user <code>taskdesk</code> and never gets root, so it cannot update itself. Root does it:
+<code>install-server.sh</code> installs <code>taskdesk-update.timer</code> (every 5 minutes), <code>taskdesk-update.path</code> and
+<code>taskdesk-update.service</code>, which runs <code>scripts/update-server.sh --auto</code> in the root-owned deploy checkout
+(<code>/opt/taskdesk-deploy</code>; a server installed from a person's own clone gets a clone of its origin there). The app only
+leaves a request in <code>/srv/taskdesk/data/update/</code> (update now, channel, on/off); the path unit starts the update at once,
+and the script writes its result to <code>/var/lib/taskdesk-update/status.json</code> (shown in Settings) and the last run's output
+to <code>last.log</code> next to it. Nothing in the request can choose what gets installed: only merged code of the channel, never
+an older commit.</p>
+<p>A server set up before this existed has no timer yet: run <code>sudo /opt/taskdesk-deploy/scripts/update-server.sh</code> (or the
+<code>update-server.sh</code> of the checkout you installed from) once. It sets the timer up even when Taskdesk is already up to
+date; after that every update goes through Taskdesk. <code>TASKDESK_AUTO_UPDATE=0</code> when you run <code>install-server.sh</code> leaves
+the timer off.</p>
+<h2 id="when-something-is-off">When something is off</h2>
+<ul>
+<li><strong>No join code in the login message:</strong> the install is still running or stopped. <code>tail /var/log/taskdesk-bootstrap.log</code>;
+  running the one-liner again is safe, it goes on where it stopped. <code>sudo /opt/taskdesk-deploy/scripts/server/mesh-first.sh</code>
+  repeats only the network part.</li>
+<li><strong>The app says the code does not work:</strong> it was used or is older than 30 minutes: <code>sudo taskdesk-join</code> for a new one.
+  It cannot reach the server: 443/tcp and 3478/udp must be open (a provider firewall), and <code>&lt;ip&gt;.sslip.io</code> must get its
+  certificate (<code>journalctl -u taskdesk-headscale -n 50</code>).</li>
+<li><strong>Install errors:</strong> <code>/var/log/taskdesk-bootstrap.log</code>. Running the one-liner again is safe.</li>
+<li><strong>Tailscale:</strong> the machine is not in your tailnet after 15 minutes: the key was used, expired or needs approval (device
+  approval or Tailnet Lock). SSH in with the public address and run <code>sudo /opt/taskdesk-deploy/scripts/server/tailnet.sh</code>:
+  it prints a sign-in link instead. A tagged machine (an auth key with tags) has no owner: run
+  <code>sudo TASKDESK_OWNER_LOGIN=&lt;your Tailscale login&gt; /opt/taskdesk-deploy/scripts/server/tailnet.sh</code>.</li>
+</ul>
+<p>Every step by hand, with all options: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Server".</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">docs/deploy.md</a> on GitHub. Plain text: <a href="self-host.md">self-host.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memory | Taskdesk docs</title>
+<meta name="description" content="One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.">
+<link rel="canonical" href="https://taskdesk.dev/docs/memory.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Memory">
+<meta property="og:description" content="One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.">
+<meta property="og:url" content="https://taskdesk.dev/docs/memory.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Memory</p>
+    <article class="doc-body">
+<h1 id="memory">Memory</h1>
+<p>Taskdesk keeps one memory per person that every model shares: Claude Code, OpenAI Codex, Google Antigravity, OpenRouter and local models. A note one model saves, the next one reads, also when a task switches model in the middle or a new task starts on another one.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>A folder of plain Markdown files in the person's home, by default <code>~/.taskdesk/memory</code>:</p>
+<ul>
+<li>one fact per file, <code>&lt;name&gt;.md</code>, with frontmatter:</li>
+</ul>
+<p>```markdown</p>
+<hr />
+<p>name: merge-without-asking
+  description: Taskdesk PRs Tim asked for: merge and deploy after green CI, no card
+  metadata:
+    type: feedback          # user | feedback | project | reference
+    updated: 2026-12-07
+    source: task:abc123     # who wrote it: a task, the person, claude-code (imported)
+    project: /home/alice/Source/app   # optional: the note only matters in this folder</p>
+<hr />
+<p>Merge and deploy after CI is green.</p>
+<p><strong>Why:</strong> Tim said so on 2026-12-01.
+  ```</p>
+<ul>
+<li><code>MEMORY.md</code>, the index: one line per note, <code>- [Title](https://github.com/taskdeskdev/taskdesk/blob/master/docs/name.md) — hook</code>.</li>
+</ul>
+<p>This is exactly the format of Claude Code's own auto memory, so Claude Code uses the folder natively and nothing has to be converted.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>user</td>
+<td>who the person is: role, preferences, people</td>
+</tr>
+<tr>
+<td>feedback</td>
+<td>how agents should work (with the why)</td>
+</tr>
+<tr>
+<td>project</td>
+<td>ongoing work, goals, decisions, dates (with the why)</td>
+</tr>
+<tr>
+<td>reference</td>
+<td>where something is: a URL, a dashboard, a ticket</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-each-model-uses-it">How each model uses it</h2>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Reads</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code on this server or computer</td>
+<td>natively: its sessions get <code>autoMemoryDirectory</code> = the store, so Claude Code loads <code>MEMORY.md</code> and its own memory rules as usual</td>
+<td>natively, or with <code>memory_save</code></td>
+</tr>
+<tr>
+<td>Codex, Antigravity, Claude Code on another place (SSH, the person's computer)</td>
+<td>the index at the start of every turn (<code>memoryNote</code> in <code>server/prompts.ts</code>, at most 4 KB: notes of the task's folder first, then feedback and user notes, then the newest) and <code>memory_search</code> / <code>memory_read</code></td>
+<td><code>memory_save</code>, <code>memory_forget</code></td>
+</tr>
+</tbody>
+</table>
+<p>The four tools are taskdesk tools (<code>server/tools.ts</code>), so every engine has them, also after a switch. <code>memory_save</code> checks what a note may hold:</p>
+<ul>
+<li>a type, a one-line description (≤ 200 characters), the fact (≤ 4 KB);</li>
+<li>a why for feedback and project notes;</li>
+<li>no secrets (private keys, API keys and tokens, a password written out);</li>
+<li>no near duplicate: a note that says nearly the same is refused with its name, so the agent updates that one (same name = update), unless it says <code>new: true</code>;</li>
+<li>at most 300 notes.</li>
+</ul>
+<p>A forgotten note goes to <code>.trash/</code> (restore in Settings › Memory; the last 200 for 180 days) and leaves a tombstone in <code>.tombstones.json</code>. A restored note gets a time newer than its tombstone, so the sync keeps it and brings it back on the other side too.</p>
+<h2 id="claude-codes-own-memory-comes-in">Claude Code's own memory comes in</h2>
+<p>Claude Code keeps memory of its own in <code>~/.claude/memory</code>, in <code>autoMemoryDirectory</code> and in every project's <code>~/.claude/projects/&lt;project&gt;/memory</code>. Taskdesk imports them into the store at start, every 6 hours, before every sync from the person's computer, and with Import from Claude Code (Settings › Memory, <code>POST /api/memory/import</code>):</p>
+<ul>
+<li>a note that is new or changed since the last import comes in (<code>.imported.json</code> keeps what came in and which file each note came from); a note from a project's folder says which project in its <code>source</code> and is scoped to that folder (<code>project</code>, when the folder still exists), so it only shows there;</li>
+<li>two folders with a note of the same name (two projects' <code>user_role.md</code>) keep both: the second one comes in as <code>&lt;name&gt;--&lt;project&gt;</code>;</li>
+<li>the newer copy wins when the store has the same name from the same place (the older one goes to the trash); a note the store forgot after it last changed stays forgotten;</li>
+<li>a note with a secret (a key, token or password written out) never comes in: the store goes to every model, Claude Code's own folder only to Anthropic. <code>lint.secrets</code> names such notes in the store (Claude Code can write them natively), and the nightly run takes the secret out;</li>
+<li>Claude Code outside Taskdesk (a terminal) is pointed at the store too: <code>~/.claude/settings.json</code> gets <code>autoMemoryDirectory: ~/.taskdesk/memory</code> (or <code>TASKDESK_MEMORY_DIR</code>), only when it was unset or one of Claude Code's own folders (never a folder the person chose; the file before is kept as <code>settings.json.before-taskdesk-memory</code>; a settings file that is a link stays a link, the change goes to the file it points at). Only the service does this, by the person's mode; the sync from the computer only imports.</li>
+</ul>
+<h2 id="modes">Modes</h2>
+<p>Settings › Memory (⇧J, ⌘K "Memory"; agents: <code>POST /api/settings</code> with <code>{memory}</code>), each person's own:</p>
+<ul>
+<li><strong>Taskdesk memory</strong> (default): as above.</li>
+<li><strong>Each model its own</strong>: Claude Code keeps its own memory; the other models get none from Taskdesk; no memory tools.</li>
+<li><strong>Off</strong>: no memory, also Claude Code's own is off (<code>CLAUDE_CODE_DISABLE_AUTO_MEMORY=1</code>).</li>
+</ul>
+<p>Picking "each model its own" or "off" gives Claude Code its own folder back at once (<code>autoMemoryDirectory</code> as it was before, or unset; only while it still points at the store). Picking Taskdesk memory again imports and points it at the store again.</p>
+<p><code>TASKDESK_MEMORY=off|native</code> sets it for everyone of a service; <code>TASKDESK_MEMORY_DIR</code> moves the store (single user only); <code>TASKDESK_MEMORY_IMPORT=off</code> stops the import timer.</p>
+<p>Private sessions (the computer's private side) keep their own folder (<code>&lt;data&gt;/private-memory</code>) and never touch the store: Settings › Memory there shows that folder, and the private side neither imports nor points Claude Code anywhere. Incognito tasks have no memory.</p>
+<h2 id="the-nightly-run-keeps-it-right">The nightly run keeps it right</h2>
+<p>The nightly retro (server mode, <code>kit/retro/NIGHTLY.md</code> step 5) works on the memory every night, with the same tools on any model:</p>
+<ol>
+<li>reads <code>GET /api/memory</code> (notes, <code>lint</code>: duplicates, notes over the limits, missing types or index lines, paths that are gone, the index size) and imports Claude Code's memory;</li>
+<li>captures: <code>GET /api/memory/day?since=</code> gives the person's messages of the day across their tasks, each with the agent's text before it; corrections, confirmed ways of working, preferences, decisions and lasting facts become notes (an existing note is updated, not doubled);</li>
+<li>cleans up: merges duplicates, fixes contradictions (the newer fact wins), removes stale notes (a path or tool that is gone, a finished one-off), splits notes over the limits; a rule for every project goes to the morning card as a proposal for the person's rules;</li>
+<li>keeps the index under 4 KB;</li>
+<li>says on the morning card what changed. Every change can be undone (the trash).</li>
+</ol>
+<h2 id="sync-between-the-persons-computer-and-the-server">Sync between the person's computer and the server</h2>
+<p><code>taskdesk memory sync</code> (kit, every 10 minutes from the computer's sync job; <code>kit/docs/server.md</code> "Memory") keeps the computer's store and the server's the same: the newer file wins, <code>MEMORY.md</code> is merged, and a forgotten note goes to the trash on the other side too (its tombstone).</p>
+<h2 id="where-it-is-in-the-code">Where it is in the code</h2>
+<ul>
+<li><code>kit/lib/memstore.mjs</code>: the store and its rules (no dependencies; also the command <code>taskdesk memory list|get|search|brief|save|forget|restore|reindex|lint|import --json</code>). Tests <code>kit/test/memstore.test.mjs</code>.</li>
+<li><code>server/memory.ts</code>: the mode, what a Claude Code session gets, the index for other engines, the import timer; on a shared server every operation runs as the person (<code>taskdesk memory &lt;op&gt; --json</code> through the wrapper), since only they may read their home. Tests <code>server/memory.test.ts</code>.</li>
+<li><code>server/routes/memory.ts</code>: <code>/api/memory</code> (list, search, notes, day, import, reindex), the person's own or their agents'.</li>
+<li><code>server/memoryday.ts</code>: the day's messages for the curator.</li>
+<li><code>web/Memory.tsx</code>: Settings › Memory.</li>
+<li><code>kit/lib/memsync.mjs</code>, <code>kit/lib/memory-io.mjs</code>: the sync, with tombstones.</li>
+</ul>
+    </article>
+    <p class="doc-meta">Updated 2026-12-07. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/memory.md">docs/memory.md</a> on GitHub. Plain text: <a href="memory.md">memory.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

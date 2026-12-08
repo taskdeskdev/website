@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhatsApp | Taskdesk docs</title>
+<meta name="description" content="Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.">
+<link rel="canonical" href="https://taskdesk.dev/docs/whatsapp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="WhatsApp">
+<meta property="og:description" content="Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.">
+<meta property="og:url" content="https://taskdesk.dev/docs/whatsapp.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / WhatsApp</p>
+    <article class="doc-body">
+<h1 id="whatsapp">WhatsApp</h1>
+<p>Talk to your Taskdesk agent from WhatsApp, like to an assistant in a chat. You write (or send a voice note) to a WhatsApp number, and your agent answers there. It has the same access as your other Taskdesk tasks: the same connectors, the browser, schedules and files.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>A WhatsApp number of its own for Taskdesk: a second SIM, an eSIM, or a WhatsApp Business number. Do not use your main number (see "Risks").</li>
+<li>A phone with WhatsApp on that number, for the link step only.</li>
+<li><code>ffmpeg</code> on the machine that runs Taskdesk, for voice notes.</li>
+</ul>
+<h2 id="link-a-number">Link a number</h2>
+<ol>
+<li>Open Taskdesk › Settings › Personal assistant › WhatsApp (key <code>⇧H</code>, or ⌘K › "Add WhatsApp").</li>
+<li>Choose <strong>QR code</strong> (or <strong>Code by phone number</strong> when you cannot scan this screen).</li>
+<li>On the phone with the Taskdesk number: WhatsApp › Settings › Linked devices › Link a device. Scan the QR code, or tap "Link with phone number instead" and type the 8-character code.</li>
+<li>The page turns to <strong>Linked</strong>, and the WhatsApp row in Settings shows the same state.</li>
+<li>Under <strong>Who may write to the assistant</strong>, add your own WhatsApp number with its country code (e.g. <code>+1 555 0100</code>).</li>
+</ol>
+<p>Now write to the Taskdesk number from your own WhatsApp.</p>
+<h2 id="in-the-chat">In the chat</h2>
+<ul>
+<li>Write or speak as in any chat. Voice notes are transcribed; photos and files reach the agent.</li>
+<li>Questions come with numbered choices: answer <code>2</code>, or <code>1, 3</code>, or in words.</li>
+<li><code>/new</code> starts a fresh chat, <code>/stop</code> stops the agent, <code>/help</code> lists the commands.</li>
+<li>The agent can set up routines with you (a morning briefing, reminders before appointments). They are ordinary Taskdesk schedules of the chat task; you can end them there.</li>
+<li>The chat task does not show in the task lists or in Needs you. In the app it is the Personal Assistant under Bots (the sidebar's Bots list and All Bots); a click opens its chat, and what you type there goes to WhatsApp too.</li>
+</ul>
+<h2 id="who-can-reach-your-agent">Who can reach your agent</h2>
+<p>Only the numbers on your allowlist. Every other sender, every group, status and channel is ignored without an answer. Only you change the allowlist, in the app (Settings › WhatsApp); an agent can only suggest a number to you on a card. On a shared server another person can share your number: you make a one-time code in Settings › WhatsApp › Share this number (<code>POST /api/whatsapp/invite {person}</code>, valid 24 h; only you, never an agent) that they send from their WhatsApp; from then on their messages go to their own agent, never to yours.</p>
+<h2 id="where-the-data-is">Where the data is</h2>
+<ul>
+<li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/config.json</code>: the allowlist, the chat task, settings.</li>
+<li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/auth/</code>: the linked-device keys (folder mode 0700). Whoever has these can read the number's chats.</li>
+<li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/chat/YYYY-MM.jsonl</code>: every message in and out, so the agent can look up older messages.</li>
+<li>The chat's own folder in your home (default <code>~/.claude/wa</code>): the agent's notes for the chat (<code>threads.md</code>, reminder lists). To use another folder, set <code>"notes": "assistant/wa"</code> (relative to your home, or <code>~/…</code>) in <code>config.json</code>. A path outside your home is ignored.</li>
+</ul>
+<p><code>&lt;data&gt;</code> is <code>~/.taskdesk</code> on a Mac, or the server's <code>TASKDESK_DATA</code>.</p>
+<h2 id="risks">Risks</h2>
+<ul>
+<li>Taskdesk links through the WhatsApp Web protocol with an open-source library (<a href="https://github.com/WhiskeySockets/Baileys">Baileys</a>). This is not WhatsApp's official Business API, and WhatsApp's terms do not allow automated clients. WhatsApp may limit or ban a number that acts like a bot. Use a number you can lose.</li>
+<li>The linked device can read every chat of that number. Taskdesk passes on only the allowlisted 1:1 chats, but the keys on disk give full access: keep the data folder private.</li>
+<li>Your agent acts with your access. Anyone who can write from an allowlisted number (for example with your unlocked phone) can ask your agent to do things.</li>
+</ul>
+<h2 id="unlink-or-turn-it-off">Unlink or turn it off</h2>
+<ul>
+<li>Unlink: Settings › WhatsApp › Unlink. Or on the phone: WhatsApp › Settings › Linked devices › Taskdesk › Log out. Taskdesk then forgets the keys.</li>
+<li>Turn it off for everyone on a server: start the service with <code>TASKDESK_WHATSAPP=off</code>. The app then hides WhatsApp, and no link connects.</li>
+</ul>
+<h2 id="api">API</h2>
+<ul>
+<li><code>GET /api/whatsapp</code>: the cheap state, <code>{ available, linked, state, number, allowed }</code>. <code>number</code> is masked (<code>+15 ••• 100</code>), <code>allowed</code> is the count of allowed numbers, <code>state</code> is <code>off</code>, <code>linking</code>, <code>connecting</code> or <code>connected</code>.</li>
+<li><code>GET /api/whatsapp/status</code>: the whole state for the settings page (the allowlist, the QR code while linking).</li>
+<li><code>POST /api/whatsapp/link {phone?}</code>, <code>/unlink</code>, <code>/allow {numbers}</code>, <code>/new</code>, <code>/send {text}</code>, <code>/react {emoji, to?}</code>, <code>/invite {person}</code>: see <code>server/routes/whatsapp.ts</code>.</li>
+</ul>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/whatsapp.md">docs/whatsapp.md</a> on GitHub. Plain text: <a href="whatsapp.md">whatsapp.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

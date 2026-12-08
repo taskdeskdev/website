@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security model | Taskdesk docs</title>
+<meta name="description" content="What Taskdesk protects, what it does not, and what leaves your machine.">
+<link rel="canonical" href="https://taskdesk.dev/docs/security-model.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Security model">
+<meta property="og:description" content="What Taskdesk protects, what it does not, and what leaves your machine.">
+<meta property="og:url" content="https://taskdesk.dev/docs/security-model.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Security model</p>
+    <article class="doc-body">
+<h1 id="security-model">Security model</h1>
+<p>What Taskdesk protects, what it does not, and what leaves your machine. To report a problem, see <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md">SECURITY.md</a>.</p>
+<h2 id="the-one-rule-first-agents-can-do-what-you-can-do">The one rule first: agents can do what you can do</h2>
+<p>Agents run Claude Code (or Codex) in <strong>bypass-permissions mode</strong>. An agent reads and changes files and runs commands as the Unix user it runs as, without asking. Taskdesk does not sandbox normal tasks. Give Taskdesk only a machine, accounts and keys that you trust an agent with. A prompt injection (a web page, an email, a file that tells the agent to do something) can make an agent act against you; Taskdesk limits where secrets go, but it cannot stop an agent from misusing what it can reach.</p>
+<p>Everything below is the boundary around the agents: who can reach Taskdesk, and which secrets an agent can and cannot see.</p>
+<h2 id="three-ways-to-run-it">Three ways to run it</h2>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Who the agents run as</th>
+<th>Who can reach the UI and API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single-user Mac</strong> (path A)</td>
+<td>your own macOS user</td>
+<td>only this Mac: <code>127.0.0.1:5270</code>, <code>Host</code> check and an <code>x-taskdesk</code> header, so web pages cannot call it</td>
+</tr>
+<tr>
+<td><strong>Single-user server</strong> (path B, one person)</td>
+<td>the service's Unix user <code>taskdesk</code>; all agents share it, its files and its keys</td>
+<td>only your tailnet, through <code>tailscale serve</code> on a unix socket (or the Taskdesk network, same rule)</td>
+</tr>
+<tr>
+<td><strong>Multiplayer server</strong> (<code>people.json</code>)</td>
+<td>one Linux user per person (<code>td-&lt;person&gt;</code>), started through the root wrapper <code>taskdesk-as</code>; a person's agents cannot read another person's home</td>
+<td>only the tailnet or the Taskdesk network; each request acts as the login that <code>tailscale serve</code> names</td>
+</tr>
+</tbody>
+</table>
+<p>More about each:</p>
+<ul>
+<li><strong>Tailscale only.</strong> A server never listens on a public address. The web UI and the API go through <code>tailscale serve</code>; a request that starts on the server itself (no forwarded Tailscale login, or one of the server's own addresses) acts as nobody and gets 403, so a local process cannot act as a person. Agents reach Taskdesk only through their own task's MCP endpoint on <code>127.0.0.1</code> with a token per task. Do not use Tailscale Funnel for Taskdesk.</li>
+<li><strong>The Taskdesk network</strong> (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/mesh.md">mesh.md</a>, optional) replaces the Tailscale account with the server's own Headscale. Then the server does listen publicly, but only Headscale (control and relay, 443/tcp, 3478/udp); the web UI and the API stay behind the network's node and its <code>tailscale serve</code>, with the same identity rule. People's devices reach only the server, never each other; a join code is one device for 30 minutes, made only by the person's own click or by root.</li>
+<li><strong>Incognito tasks</strong> (multiplayer server) run in a box of their own: an empty home, their own uid, no <code>/home</code>, <code>/opt</code>, <code>/var</code>, <code>/run</code>, <code>/usr/local</code>, no localhost and no tailnet, no connectors, no Taskdesk tools, no memory or CLAUDE.md. Deleting the task deletes the box.</li>
+<li><strong>The iPhone listener</strong> binds to the Tailscale address only, needs a bearer token and allows a fixed list of calls (no terminals, commands, accounts or settings).</li>
+<li><strong>A single-user server is not a multi-user boundary.</strong> All agents there share one Unix user. Use the multiplayer setup when more than one person uses the server.</li>
+</ul>
+<h2 id="keys-and-tokens">Keys and tokens</h2>
+<ul>
+<li>On a Mac, keys stay in the macOS Keychain; on a server in <code>/etc/taskdesk/env</code> (root only) or the per-person token store (readable by the service only). Taskdesk stores only their names and never puts a key into a session's environment, a task event or an API response.</li>
+<li>Provider keys reach Claude Code through an <code>apiKeyHelper</code>, not through the environment.</li>
+<li>Connector keys and logins (on a server) live in the person's connector gateway (<code>taskdesk-gateway@&lt;user&gt;</code>), which runs the connectors; sessions talk to the gateway, not to the keys.</li>
+</ul>
+<h2 id="the-mac-guard">The Mac guard</h2>
+<p>When a server can run commands on your Mac (<code>run_on_mac</code>, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a>, "Mac guard".</p>
+<h2 id="website-logins-and-payment-cards">Website logins and payment cards</h2>
+<p>Taskdesk's own vaults (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/passwords.md">passwords.md</a>) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">logins.md</a>). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (<code>login_fill</code>, <code>login_otp</code>, <code>card_fill</code>), only on the item's own site, and checks the page's address again just before it types.</p>
+<ul>
+<li><strong>Free vaults:</strong> a vault key (for 1Password a service-account token) that only the service can read. Fills from these vaults need no approval.</li>
+<li><strong>On-request vaults:</strong> the token is sealed to the Secure Enclave key of your iPhone (or your Mac). The server cannot open it. Each use needs your Face ID or Touch ID for that task and site; the opened items stay in memory only, for at most 2 hours.</li>
+<li><strong>Cards:</strong> always on request, one approval for one fill.</li>
+<li><strong>SMS codes:</strong> forwarded from your iPhone only after a Face ID approval, kept 5 minutes, filled once.</li>
+</ul>
+<p>The full threat model is in <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">logins.md</a>.</p>
+<h2 id="protected-connectors">Protected connectors</h2>
+<p>A protected connector (Google, Microsoft) keeps its sign-in only in your iPhone's Keychain. Every task that wants to use it needs your Face ID approval (read only, or with writing). The approval mints a short-lived access token that stays in the service's memory and is gone at the end of the approval or on a restart. Every call is logged on the phone.</p>
+<h2 id="sensitive-sites">Sensitive sites</h2>
+<p>The server browser forgets its cookies and storage for production dashboards (Cloudflare, Stripe, cloud providers, Tailscale, admin consoles; the list is in <code>&lt;data&gt;/browser/sensitive-sites.json</code>) at the end of each agent turn and after 30 minutes without a tab on the site. A sign-in there never outlives the task that needed it.</p>
+<h2 id="what-leaves-the-machine">What leaves the machine</h2>
+<p>Taskdesk itself sends <strong>no telemetry</strong> and no analytics. The desktop app does not start Electron's crash reporter; nothing is uploaded when it crashes. On Windows and Linux it updates itself from GitHub Releases (on a Mac the update job does it). Taskdesk connects to: </p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your model provider: Anthropic (Claude), OpenAI (Codex), OpenRouter, or the endpoint you added</td>
+<td>every agent turn and every orchestrator decision. Ollama and LM Studio stay on your machine.</td>
+</tr>
+<tr>
+<td>GitHub (or wherever your clone points)</td>
+<td>the update job: <code>git fetch</code> every 5 minutes on a Mac, on each <code>update-server.sh</code> on a server</td>
+</tr>
+<tr>
+<td>Tailscale</td>
+<td>the server, the iPhone app and the Mac channel use your tailnet; Tailscale's coordination server sees the devices, not the traffic. Not with the Taskdesk network (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/mesh.md">mesh.md</a>): its coordination and relay run on your server</td>
+</tr>
+<tr>
+<td>Let's Encrypt, sslip.io</td>
+<td>only with the Taskdesk network: the certificate for its public name, and (without a name of your own) the DNS name of the server's address</td>
+</tr>
+<tr>
+<td>1Password, Bitwarden, KeePassXC</td>
+<td>only when you connect one for website logins: the <code>op</code> CLI, the 1Password SDK, <code>bw</code> or <code>keepassxc-cli</code> reads the vaults you chose. Taskdesk's own vaults call nobody.</td>
+</tr>
+<tr>
+<td>Apple Push Notification service</td>
+<td>only with a paired iPhone and your own APNs key: a push when a task needs you (the task title and up to 240 characters of the question or summary, through Apple). Without your own key the public app goes through the Taskdesk push relay instead: end-to-end sealed, it sees only "A task needs you" and a blob (<code>TASKDESK_PUSH_RELAY=off</code> turns it off; <a href="https://github.com/taskdeskdev/taskdesk/blob/master/push-relay/README.md">push-relay/README.md</a>). The Android app uses Firebase the same way.</td>
+</tr>
+<tr>
+<td>The browser's push service (Google for Chrome and Edge on Android, Mozilla, Apple, Microsoft)</td>
+<td>only when you allow notifications in a browser (Web Push, <code>server/webpush.ts</code>): a push when a task needs you, end-to-end encrypted to that browser (RFC 8291), so the push service sees only a blob, its size and the time. The server sends only to the known push services' hosts. Settings › Notifications › With no tab open › Turn off ends it for that browser</td>
+</tr>
+<tr>
+<td>The Taskdesk team's bug-report endpoint</td>
+<td>only when you press Send on a bug report (never an agent, never by itself); the report is masked first, and you can see it before it leaves (<code>TASKDESK_REPORT_URL=off</code> keeps reports on this machine; <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bug-reports.md">bug-reports.md</a>)</td>
+</tr>
+<tr>
+<td>GitHub's public API</td>
+<td>the version check: how far the running code is behind the newest release (at most twice an hour; <code>TASKDESK_VERSION_CHECK=off</code>). Also the star prompt: only when you click Star, with your own <code>gh</code> login</td>
+</tr>
+<tr>
+<td>OpenRouter, Anthropic, OpenAI, Google (public pages and lists)</td>
+<td>price lists for the Usage page: OpenRouter's public model list and the vendors' public pricing pages, every 12 hours (<code>TASKDESK_PRICES=off</code>). No account data is sent</td>
+</tr>
+<tr>
+<td>OpenRouter, OpenAI</td>
+<td>voice messages: the audio goes to the transcription models with the person's own OpenRouter key (Voxtral) and an OpenAI key; turn voice input off in Settings › Behavior</td>
+</tr>
+<tr>
+<td>Google, Microsoft</td>
+<td>only for protected connectors: the token exchange at sign-in and approval</td>
+</tr>
+<tr>
+<td>WhatsApp</td>
+<td>only when you link a WhatsApp number (the WhatsApp chat). It uses the unofficial Baileys library, which WhatsApp does not allow: a linked number can be banned. Use a number you can lose.</td>
+</tr>
+<tr>
+<td>Hugging Face, npm, Homebrew, apt</td>
+<td>at install time: the dictation models, packages</td>
+</tr>
+</tbody>
+</table>
+<p>The agents themselves reach whatever their task needs: the connectors you set up, websites, package registries, your servers. Claude Code and Codex may send their own usage and error reports to their vendors under their own settings; see their documentation (for Claude Code, <code>DISABLE_TELEMETRY=1</code> or <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code> in your environment turns them off). Sessions on other providers already run with <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code>.</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/security-model.md">docs/security-model.md</a> on GitHub. Plain text: <a href="security-model.md">security-model.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>
