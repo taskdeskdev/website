@@ -168,17 +168,15 @@
       <div class="ways">
         <div class="way">
           <h3>Your own server <span class="rec">Recommended</span></h3>
-          <p>Agents keep working while your laptop sleeps. Reached only over your own Tailscale network, nothing of it on the public internet. About 15 minutes, most of it waiting.</p>
+          <p>Agents keep working while your laptop sleeps. The server brings its own private network: no other account, and nothing of it on the public internet. About 15 minutes, most of it waiting.</p>
           <ol class="steps3">
-            <li><span>A <a href="https://login.tailscale.com/admin/settings/keys">Tailscale auth key</a> ("Pre-approved" on, nothing else). It stays in this page.<input class="keyin" id="tskey" type="text" autocomplete="off" spellcheck="false" placeholder="tskey-auth-…" aria-label="Your Tailscale auth key"></span></li>
-            <li><span>Copy this into the new machine's user data field.
+            <li><span>Copy this into the new machine's user data field, as it is.
               <span class="copy-box"><code id="cloudinit">#cloud-config
 write_files:
   - path: /root/.taskdesk-bootstrap.env
     permissions: '0600'
     content: |
-      TS_AUTHKEY=tskey-auth-REPLACE-ME
-      TASKDESK_HOSTNAME=taskdesk
+      TASKDESK_NETWORK=mesh
 runcmd:
   - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']</code><button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button></span></span></li>
             <li><span>Create an Ubuntu 24.04 machine with 4 vCPU and 8 GB:
@@ -190,8 +188,9 @@ runcmd:
                 <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
               </span>
               <span class="host-note">The user data field: DigitalOcean › Advanced options › Add initialization scripts · Hetzner › Cloud config · Vultr › Cloud-init user data · Linode › Add user data · AWS › Advanced details › User data. <a href="deploy.html">Step by step</a></span></span></li>
+            <li><span>After 10 to 15 minutes, <code>ssh root@&lt;its IP&gt;</code> shows a join code and a QR code. Paste it into the <a href="mobile.html">desktop app</a> or scan it with the phone app: you are in as its admin.</span></li>
           </ol>
-          <div class="or">A server you already have? One line over SSH:
+          <div class="or">A server you already have? One line over SSH, it asks nothing and prints your join code:
             <div class="copy-box"><code id="oneline">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code><button class="copy-btn" type="button" data-copy="#oneline">Copy</button></div>
           </div>
         </div>

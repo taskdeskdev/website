@@ -72,6 +72,4 @@
   film.addEventListener('close', () => vid.pause());
 
   // Your own server: the Tailscale key goes into the user data here in the page, nowhere else.
-  const key = document.getElementById('tskey'), ci = document.getElementById('cloudinit');
-  if (key && ci) { const base = ci.textContent; key.addEventListener('input', () => { const v = key.value.trim().replace(/[^A-Za-z0-9_-]/g, ''); ci.textContent = v ? base.replace('tskey-auth-REPLACE-ME', v) : base; }); }
 })();

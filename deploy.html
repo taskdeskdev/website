@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your own server | Taskdesk</title>
-<meta name="description" content="Run Taskdesk on your own Ubuntu server at any cloud: agents keep working while your laptop sleeps, reached only over your private network.">
+<meta name="description" content="Run Taskdesk on your own Ubuntu server at any cloud: agents keep working while your laptop sleeps, on the server's own private network, no other account needed.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png" type="image/png">
@@ -34,23 +34,24 @@
       <div>
         <span class="kick"><i></i>Your server</span>
         <h1>Agents that work <span>while your laptop sleeps.</span></h1>
-        <p class="lede">One Ubuntu machine at any cloud, about 15 minutes, most of it waiting. Reached only over your own private network: nothing of it is on the public internet.</p>
+        <p class="lede">One Ubuntu machine at any cloud, about 15 minutes, most of it waiting. It brings its own private network: no Tailscale or other account, no VPN, and nothing of it on the public internet.</p>
         <div class="cta"><a class="btn btn-primary btn-lg" href="#steps">Set it up</a><a class="btn btn-ghost btn-lg" href="#ssh">I have a server</a></div>
         <p class="fine3">Open source, MIT · From about €6 a month at the cloud · Your data stays on it</p>
       </div>
       <div class="term" aria-hidden="true">
         <div class="term-bar"><i></i><i></i><i></i></div>
 <pre><b>taskdesk install</b>
-<span class="ok">✓</span> Joined your private network as <b>taskdesk</b>
+<span class="ok">✓</span> Its own private network, the Taskdesk network
 <span class="ok">✓</span> Firewall on, automatic security updates on
 <span class="ok">✓</span> Node and Claude Code
 <span class="ok">✓</span> Chrome for the server browser
 <span class="ok">✓</span> Docker
 <span class="ok">✓</span> Taskdesk service started
-<span class="ok">✓</span> HTTPS on your network only
+<span class="ok">✓</span> Web UI on your network only
 
-Open <b>https://taskdesk.tailXXXX.ts.net</b>
-You are its first person and its admin.</pre>
+Your join code, good for one device:
+<b>taskdesk://join?…</b>
+Paste it into the app. You are its admin.</pre>
       </div>
     </div>
   </section>
@@ -58,23 +59,22 @@ You are its first person and its admin.</pre>
   <section class="sec" id="steps">
     <div class="wrap">
       <div class="kicker">Three steps</div>
-      <h2 class="h2x">Paste one block. <span>Come back to a server.</span></h2>
+      <h2 class="h2x">Paste one block. <span>Come back to a join code.</span></h2>
       <div class="steps4">
         <div class="stp"><b>1</b><div>
-          <h3>A Tailscale auth key</h3>
-          <p>The private network the server lives in. A free <a href="https://tailscale.com">Tailscale</a> account, with Tailscale on the laptop or phone you will open Taskdesk on. Then <a href="https://login.tailscale.com/admin/settings/keys">Settings › Keys › Generate auth key</a>: &ldquo;Pre-approved&rdquo; on, &ldquo;Reusable&rdquo; and &ldquo;Ephemeral&rdquo; off, no tags. The key works once, for this one server.</p>
+          <h3>The app on your device</h3>
+          <p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a> (on a Mac: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">the setup</a>), or <a href="mobile.html">the phone app</a>. Your devices join the server's private network with it. No other account needed.</p>
         </div></div>
         <div class="stp"><b>2</b><div>
           <h3>A machine with this as its user data</h3>
-          <p><b>Ubuntu 24.04</b>, <b>4 vCPU and 8 GB RAM</b> (2 vCPU and 4 GB at least). Put your key in place of <code>tskey-auth-REPLACE-ME</code>:</p>
+          <p><b>Ubuntu 24.04</b>, <b>4 vCPU and 8 GB RAM</b> (2 vCPU and 4 GB at least), your SSH key as usual. Paste this as it is:</p>
           <div class="copy-box">
             <code id="cloudinit">#cloud-config
 write_files:
   - path: /root/.taskdesk-bootstrap.env
     permissions: '0600'
     content: |
-      TS_AUTHKEY=tskey-auth-REPLACE-ME
-      TASKDESK_HOSTNAME=taskdesk
+      TASKDESK_NETWORK=mesh
 runcmd:
   - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']</code>
             <button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button>
@@ -87,11 +87,13 @@ runcmd:
             <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
           </div>
           <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · Hetzner › Cloud config (CX33 or CPX31) · Vultr › Cloud-init user data · Linode › Add user data (Linode 8 GB) · AWS › Advanced details › User data (<code>t3.large</code>).</p>
+          <p class="note2">A provider firewall in front of the machine (AWS security groups, Hetzner's cloud firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.</p>
         </div></div>
         <div class="stp"><b>3</b><div>
-          <h3>Open it</h3>
-          <p>After 10 to 15 minutes the machine shows up in your Tailscale machines as <code>taskdesk</code>. Open this on a device in your network. The welcome tour connects your model account (Claude, Codex, OpenRouter, ...) and the rest.</p>
-          <div class="urlbar">https://taskdesk.&lt;your network&gt;.ts.net/</div>
+          <h3>Your join code</h3>
+          <p>After 10 to 15 minutes, SSH into the machine. It shows a join code and a QR code: paste the code on the desktop app's start page or scan the QR code with the phone app. You are in as the server's admin, and the welcome tour connects your model account (Claude, Codex, OpenRouter, ...) and the rest.</p>
+          <div class="urlbar">ssh root@&lt;the machine's IP&gt;</div>
+          <p class="note2">A code is good for one device for 30 minutes. A new one any time: <code>sudo taskdesk-join</code>. Your next devices join from Settings › Taskdesk network in the app.</p>
         </div></div>
       </div>
     </div>
@@ -101,7 +103,7 @@ runcmd:
     <div class="wrap">
       <div class="kicker">Already have one</div>
       <h2 class="h2x">One line over SSH.</h2>
-      <p class="sec-lede">On a fresh Ubuntu 24.04 machine. It shows a Tailscale sign-in link, installs, and prints the address to open.</p>
+      <p class="sec-lede">On a fresh Ubuntu 24.04 machine. It asks nothing, installs, and prints your join code with a QR code at the end.</p>
       <div class="copy-box" style="margin-top:24px;max-width:720px">
         <code id="oneliner">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code>
         <button class="copy-btn" type="button" data-copy="#oneliner">Copy</button>
@@ -131,7 +133,8 @@ runcmd:
       <h2 class="h2x">Before you start.</h2>
       <div class="faq">
         <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. You pay the cloud for the machine (4 vCPU and 8 GB: about €6 a month at Hetzner, $48 at DigitalOcean) and your model provider as usual, for example your Claude subscription.</p></details>
-        <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the server never listens on a public address: only devices in your own network reach it, and the phone apps talk to it the same way.</p></details>
+        <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the web UI and the API are never on the public internet: only devices that joined the server's own network with a code reach it. The server runs that network itself; there is no Taskdesk service or account in between.</p></details>
+        <details><summary>Already on Tailscale?</summary><p>The server can live on your tailnet instead: add <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> (a pre-approved key) to the user data's env lines. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#with-tailscale-instead">How</a></p></details>
         <details><summary>Can I run it on my computer instead?</summary><p>Yes, on a Mac today, with one command (the desktop app for Windows and Linux connects to a server). Agents then stop while it sleeps. You can add a server later and keep both. <a href="./#install">Get started</a></p></details>
         <details><summary>What if I want everything by hand?</summary><p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
       </div>
