@@ -16,6 +16,8 @@
   "allow": [
     "jobs@taskdesk.dev",
     "security@linedesk.ai",
+    "privacy@taskdesk.dev",
+    "legal@taskdesk.dev",
     "conduct@linedesk.ai",
     "noreply@anthropic.com",
     "/^100\\.64\\.0\\.\\d{1,3}$/",
