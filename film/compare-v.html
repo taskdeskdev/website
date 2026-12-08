@@ -4,49 +4,48 @@
 <link rel="stylesheet" href="./stage-v.css">
 <style>
 /* portrait: the two sides stack, Your AI today on top, Taskdesk below. 1080 x 1920 stage, body text >= 36 px */
-.half { position: absolute; left: 0; width: 1080px; height: 960px; }
-.half.l { top: 0; } .half.r { top: 960px; }
-.divider { position: absolute; left: 56px; right: 56px; top: 959px; height: 2px; background: var(--line); }
+.half { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.divider { display: none; }
 .lab { display: flex; align-items: center; gap: 16px; font: 500 30px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); height: 56px; }
 .lab .sp { flex: 1; }
 .lab .clk { letter-spacing: 0; font-size: 44px; color: #e7e5e4; text-transform: none; }
 .lab img { width: 56px; height: 56px; }
 .lab .wmk { font: 550 48px var(--sans); letter-spacing: -0.035em; text-transform: none; color: var(--bg); }
-.task { margin-top: 24px; font-size: 56px; font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; }
-.st { margin-top: 10px; font: 32px var(--mono); color: var(--muted); height: 44px; }
+.task { margin-top: 60px; font-size: 76px; font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; }
+.st { margin-top: 18px; font: 38px var(--mono); color: var(--muted); height: 54px; }
 .st.wait { color: var(--amber); }
-.bar { position: relative; height: 10px; border-radius: 5px; background: var(--line); margin-top: 16px; overflow: hidden; }
+.bar { position: relative; height: 14px; border-radius: 7px; background: var(--line); margin-top: 24px; overflow: hidden; }
 .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--live); }
 .l .bar i { background: #a8a29e; }
-.rows { margin-top: 12px; }
-.row { display: flex; align-items: center; height: 82px; border-top: 1px solid var(--line); gap: 22px; }
-.row .nm { font-size: 44px; font-weight: 500; flex: 1; }
+.rows { margin-top: 36px; }
+.row { display: flex; align-items: center; height: 124px; border-top: 1px solid var(--line); gap: 22px; }
+.row .nm { font-size: 58px; font-weight: 500; flex: 1; }
 .row .pr, .row .info { display: none; }
-.row .stt { font: 32px var(--mono); color: var(--faint); text-align: right; }
+.row .stt { font: 38px var(--mono); color: var(--faint); text-align: right; }
 .row .stt.ok { color: var(--live); } .row .stt.w { color: var(--amber); } .row .stt.go { color: #e7e5e4; }
-.met { position: absolute; left: 56px; right: 56px; bottom: 34px; display: flex; gap: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
+.met { position: absolute; left: 56px; right: 56px; bottom: 90px; display: flex; gap: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
 .met > div { flex: 1; } .met > div:first-child { flex: 1.5; }
 .met .k { font: 500 28px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
-.met .v { font: 600 96px/1.05 var(--sans); letter-spacing: -0.04em; margin-top: 4px; white-space: nowrap; transform-origin: 0 100%; }
+.met .v { font: 600 150px/1.05 var(--sans); letter-spacing: -0.04em; margin-top: 4px; white-space: nowrap; transform-origin: 0 100%; }
 .l .met .v { color: var(--amber); } .r .met .v { color: var(--live); }
 .shake { position: absolute; inset: 0; }
-.modal { position: absolute; left: 50%; top: 470px; transform-origin: 50% 50%; }
-.reply { position: absolute; left: 56px; top: 672px; font: 36px var(--mono); color: #e7e5e4; background: #0b0a09; border: 1px solid var(--line2); border-radius: 14px; padding: 12px 24px; z-index: 5; }
+.modal { position: absolute; left: 50%; top: 1000px; transform-origin: 50% 50%; }
+.reply { position: absolute; left: 56px; top: 1330px; font: 44px var(--mono); color: #e7e5e4; background: #0b0a09; border: 1px solid var(--line2); border-radius: 14px; padding: 12px 24px; z-index: 5; }
 .reply .who { color: var(--faint); margin-right: 14px; }
 .win .h { font-size: 34px; } .win .s { font-size: 25px; } .win .btns span { font-size: 22px; height: 52px; }
 .win .tb .url { font-size: 17px; } .term { font-size: 27px; } .bubble { font-size: 34px; } .bubble .who { font-size: 20px; }
-.ask { position: absolute; left: 56px; right: 56px; top: 330px; background: var(--surface); border: 1px solid var(--line2); border-radius: 24px; padding: 28px 34px 26px; box-shadow: 0 30px 60px -20px #000; z-index: 5; }
-.ask .q { font-size: 50px; font-weight: 550; letter-spacing: -0.02em; }
+.ask { position: absolute; left: 56px; right: 56px; top: 700px; background: var(--surface); border: 1px solid var(--line2); border-radius: 28px; padding: 40px 44px 36px; box-shadow: 0 30px 60px -20px #000; z-index: 5; }
+.ask .q { font-size: 72px; font-weight: 550; letter-spacing: -0.02em; }
 .ask .s { display: none; }
-.ask .o { display: flex; align-items: center; gap: 18px; font-size: 38px; padding: 18px 18px; margin-top: 14px; border-radius: 14px; border: 1px solid var(--line); }
+.ask .o { display: flex; align-items: center; gap: 18px; font-size: 52px; padding: 26px 24px; margin-top: 20px; border-radius: 14px; border: 1px solid var(--line); }
 .ask .o.on { border-color: rgb(74 222 128 / .55); background: rgb(74 222 128 / .08); }
-.ask kbd { font-size: 28px; min-width: 50px; height: 50px; }
-.done { position: absolute; left: 56px; right: 56px; top: 250px; background: var(--surface); border: 1px solid var(--line2); border-radius: 26px; padding: 38px 40px; box-shadow: 0 30px 80px -20px #000; z-index: 5; }
-.done .hd { display: flex; align-items: center; gap: 16px; font-size: 32px; color: var(--muted); }
-.done .hd .chip { margin-left: auto; height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgb(74 222 128 / .45); color: #bbf7d0; background: rgb(74 222 128 / .08); display: inline-flex; align-items: center; font-size: 30px; }
-.done .big { font-size: 88px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin-top: 26px; }
+.ask kbd { font-size: 36px; min-width: 64px; height: 64px; }
+.done { position: absolute; left: 56px; right: 56px; top: 640px; background: var(--surface); border: 1px solid var(--line2); border-radius: 30px; padding: 48px 48px; box-shadow: 0 30px 80px -20px #000; z-index: 5; }
+.done .hd { display: flex; align-items: center; gap: 16px; font-size: 38px; color: var(--muted); }
+.done .hd .chip { margin-left: auto; height: 58px; padding: 0 24px; border-radius: 999px; border: 1px solid rgb(74 222 128 / .45); color: #bbf7d0; background: rgb(74 222 128 / .08); display: inline-flex; align-items: center; font-size: 36px; }
+.done .big { font-size: 128px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin-top: 26px; }
 .done .sum, .done .ft { display: none; }
-.verdict { position: absolute; left: 0; right: 0; top: 725px; text-align: center; font: 600 118px/1.08 var(--sans); letter-spacing: -0.045em; opacity: 0; }
+.verdict { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font: 600 130px/1.08 var(--sans); letter-spacing: -0.045em; opacity: 0; }
 .verdict .soft { color: var(--muted); }
 </style>
 </head>
@@ -56,9 +55,9 @@
 // Film v5 · the comparison after the drop. Local time 0 = the drop.
 const D = 17.5;
 window.TASK = 'Cancel unused subscriptions';
-const R0 = 6.9;          // the right pane (Taskdesk) starts here
-const L_END = 15.6;      // the left side stops asking here (still stuck)
-const VERDICT = 14.6;
+const R0 = 6.8;          // the right screen (Taskdesk) takes over here
+const L_END = 6.5;      // the left side stops asking here (still stuck)
+const VERDICT = 14.4;
 const divider = el(stage, 'divider');
 function half(side) {
   const h = el(stage, 'half ' + side);
@@ -77,7 +76,7 @@ function half(side) {
   return { h, sh, clk: lab.querySelector('.clk'), st, bar: bar.firstChild, R, A: met.querySelector('[data-a]'), N: met.querySelector('[data-n]') };
 }
 const L = half('l'), Rt = half('r');
-const vband = el(stage, 'abs'); css(vband, { left: '0', right: '0', top: '650px', height: '620px', background: 'linear-gradient(#14121000, #141210 18%, #141210 82%, #14121000)', opacity: '0' });
+const vband = el(stage, 'abs'); css(vband, { left: '0', right: '0', top: '700px', height: '700px', background: 'linear-gradient(#14121000, #141210 18%, #141210 82%, #14121000)', opacity: '0' });
 const verdict = el(stage, 'verdict', 'Same task.<br><span class="soft">8 seconds of you.</span>');
 
 const MODALS = {
@@ -97,8 +96,8 @@ const SEQ = [
   ['cont', 'continue', 1], ['denied', 'ok, I\'ll do it myself', 1], ['otp', '771 042', 1], ['sure', 'yes', 1],
   ['ctx', 'continue', 2], ['cont', 'yes, continue', 2], ['refuse', 'pls just do it', 2], ['check', 'refresh', 2], ['perm', '2', 2], ['cont', 'continue', 2], ['otp', '…', 2], ['cont', 'continue', 2]];
 // Alone: slow, readable hits (each one lands). Once Taskdesk runs beside it, they keep coming, quicker.
-const WALLS = []; { let t = 0.7, d = 1.35, i = 0; while (t < L_END - 0.35) { const s = SEQ[i % SEQ.length]; WALLS.push({ t, d: d * 0.84, kind: s[0], rep: s[1], row: Math.min(2, s[2]), i }); t += d; d = t < R0 ? Math.max(1.0, d * 0.93) : Math.max(0.55, d * 0.9); i++; } }
-const ROW_DONE_L = [WALLS[3].t + WALLS[3].d, WALLS[7] ? WALLS[7].t + WALLS[7].d : 99, 99];
+const WALLS = []; { let t = 0.6, d = 1.15, i = 0; while (t < L_END - 0.35) { const s = SEQ[i % SEQ.length]; WALLS.push({ t, d: d * 0.84, kind: s[0], rep: s[1], row: Math.min(2, s[2]), i }); t += d; d = Math.max(0.7, d * 0.9); i++; } }
+const ROW_DONE_L = [WALLS[3].t + WALLS[3].d, 99, 99];
 const ATT_TOTAL = 112 * 60;
 const ATT_EACH = WALLS.map((w, i) => 0.6 + rnd(i * 3) * 0.8); const ATT_SUM = ATT_EACH.reduce((a, b) => a + b, 0);
 const modalBox = el(L.sh.firstChild, 'modal'); const reply = el(L.sh.firstChild, 'reply');
@@ -115,12 +114,12 @@ const left = t => {
   if (w) {
     if (curKind !== w.kind + w.i) { curKind = w.kind + w.i; modalBox.innerHTML = MODALS[w.kind].h; css(modalBox, { width: MODALS[w.kind].w + 'px', marginLeft: -MODALS[w.kind].w / 2 + 'px' }); }
     const k = P(te, w.t, w.t + 0.18), out = P(te, w.t + w.d - 0.12, w.t + w.d);
-    css(modalBox, { display: '', opacity: k * (1 - out), transform: `translateY(-50%) scale(${lerp(0.9, 1, back(k)) * 1.3}) rotate(${(rnd(w.i) - .5) * 3}deg)` });
+    css(modalBox, { display: '', opacity: k * (1 - out), transform: `translateY(-50%) scale(${lerp(0.9, 1, back(k)) * 1.42}) rotate(${(rnd(w.i) - .5) * 3}deg)` });
     const sp = modalBox.querySelector('[data-spin]'); if (sp) sp.style.transform = `rotate(${t * 400}deg)`;
     const rt = typed(w.rep, te, w.t + w.d * 0.45, 30);
     css(reply, { display: rt ? '' : 'none' }); reply.innerHTML = `<span class="who">you ›</span>${rt}`;
   } else { css(modalBox, { display: 'none' }); css(reply, { display: 'none' }); }
-  L.st.className = 'st' + (w || te >= L_END ? ' wait' : ''); L.st.textContent = te >= L_END ? 'Waiting for you · 3 still to go' : w ? 'Waiting for you' : 'Working…';
+  L.st.className = 'st' + (w || te >= L_END ? ' wait' : ''); L.st.textContent = te >= L_END ? 'Waiting for you' : w ? 'Waiting for you' : 'Working…';
   let prog = 0;
   L.R.forEach((r, i) => {
     const done = te >= ROW_DONE_L[i];
@@ -166,15 +165,13 @@ const right = t => {
 const fadeAll = el(stage, 'abs'); css(fadeAll, { inset: '0', background: '#141210', pointerEvents: 'none' });
 function render(t) {
   // left alone and centered first, then it moves over and Taskdesk slides in beside it
-  const m = eio(P(t, R0 - 0.9, R0 - 0.1));
-  css(L.h, { transform: `translateY(${lerp(480, 0, m)}px)` });
-  css(Rt.h, { opacity: m, transform: `translateY(${lerp(260, 0, eo(m))}px)` });
-  css(divider, { opacity: m });
-  left(t); right(Math.max(0, t - R0));
+  const m = P(t, R0 - 0.25, R0);
+  css(L.h, { display: t < R0 ? '' : 'none' });
+  css(Rt.h, { display: t >= R0 - 0.01 ? '' : 'none', transform: `translateY(${lerp(30, 0, eo(P(t, R0, R0 + 0.35)))}px)` });
+  left(t); right(Math.max(0, t - R0) / 0.85);
   // the verdict: both scores grow, the pains dim
   const v = eo(P(t, VERDICT, VERDICT + 0.6));
   [L, Rt].forEach(S => css(S.sh, { opacity: lerp(1, 0.03, v) }));
-  css(divider, { opacity: m * lerp(1, 0.4, v) });
   css(vband, { opacity: v });
   css(verdict, { opacity: v, transform: `translateY(${lerp(24, 0, v)}px)` });
   css(fadeAll, { opacity: Math.max(1 - P(t, 0, 0.08), P(t, D - 0.35, D)) });
