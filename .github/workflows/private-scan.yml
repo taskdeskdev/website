@@ -1,0 +1,54 @@
+name: Private data scan
+
+# Keeps private and infra data out of this public repository, with the same scanner as the app repository
+# (kit/lib/privatescan.mjs in taskdeskdev/taskdesk) and the same PRIVATE_DENYLIST secret (hashes only).
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Private data scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: taskdeskdev/taskdesk
+          path: .app
+          sparse-checkout: kit/lib/privatescan.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+      - name: Private denylist
+        env:
+          PRIVATE_DENYLIST: ${{ secrets.PRIVATE_DENYLIST }}
+        run: |
+          if [ -n "$PRIVATE_DENYLIST" ]; then
+            printf '%s\n' "$PRIVATE_DENYLIST" > "$RUNNER_TEMP/private-denylist.txt"
+            echo "TASKDESK_PRIVATE_DENYLIST=$RUNNER_TEMP/private-denylist.txt" >> "$GITHUB_ENV"
+          fi
+      - name: Scan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          mv .app/kit/lib/privatescan.mjs "$RUNNER_TEMP/" && rm -rf .app
+          node "$RUNNER_TEMP/privatescan.mjs" ci

@@ -1,0 +1,76 @@
+name: Deploy
+# The website at https://taskdesk.dev on GitHub Pages. Besides this repository's own files the site serves three
+# things that live in the app repository (taskdeskdev/taskdesk):
+#   /install.sh  the one-step server install, scripts/bootstrap.sh there (docs/deploy.md)
+#   /linux/      the Linux desktop app's repository key and repository files, deploy/linux there (SETUP.md 6b3)
+#   /rpm/        dnf's signed repodata of the newest desktop release (rpm-repodata.tar.gz on its release `desktop`)
+# A push here deploys at once. The app repository cannot start this workflow (no token across repositories), so a
+# run every 10 minutes builds the site and deploys only when something changed (build.txt on the site holds the hash).
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  APP_REPO: taskdeskdev/taskdesk
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: site
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ${{ env.APP_REPO }}
+          path: app
+          sparse-checkout: |
+            scripts/bootstrap.sh
+            deploy/linux
+          sparse-checkout-cone-mode: false
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Build
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir _site
+          tar -C site --exclude='./.*' --exclude=./README.md --exclude=./LICENSE -cf - . | tar -C _site -xf -
+          cp app/scripts/bootstrap.sh _site/install.sh
+          mkdir -p _site/linux _site/rpm
+          cp app/deploy/linux/taskdesk.asc app/deploy/linux/taskdesk.repo app/deploy/linux/taskdesk.sources _site/linux/
+          if gh release download desktop -R "$APP_REPO" --pattern rpm-repodata.tar.gz --dir "$RUNNER_TEMP"; then
+            tar -xzf "$RUNNER_TEMP/rpm-repodata.tar.gz" -C _site/rpm
+            test -f _site/rpm/repodata/repomd.xml.asc
+          else
+            echo "No rpm-repodata.tar.gz on the release desktop yet: no dnf repository on the site."
+          fi
+          hash="$(cd _site && find . -type f ! -name build.txt -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-64)"
+          echo "$hash" > _site/build.txt
+          live="$(curl -fsSL "${BASE_URL%/}/build.txt" 2>/dev/null | head -1 || true)"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$live" = "$hash" ]; then
+            echo "Nothing changed ($hash)."; echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Deploying $hash (live: ${live:-none})." | tee -a "$GITHUB_STEP_SUMMARY"; echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.build.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - if: steps.build.outputs.deploy == 'true'
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
