@@ -25,6 +25,19 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [The Inbox](https://taskdesk.dev/docs/inbox.md): One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.
 - [Messengers](https://taskdesk.dev/docs/messengers.md): Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.
 - [WhatsApp](https://taskdesk.dev/docs/whatsapp.md): Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.
+- [Overview and concepts](https://taskdesk.dev/docs/overview.md): Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.
+- [The Taskdesk network](https://taskdesk.dev/docs/mesh.md): A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.
+- [Password manager](https://taskdesk.dev/docs/passwords.md): Taskdesk's own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.
+- [Issues and to-dos](https://taskdesk.dev/docs/todos.md): Your to-dos grown into issues: a board, groups, reminders on your phone, and an agent that takes over with one click.
+- [Care: self-repair and updates](https://taskdesk.dev/docs/care.md): How Taskdesk keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.
+- [Chrome and the agents](https://taskdesk.dev/docs/chrome.md): How agents check their work in your real Chrome with the Chrome DevTools MCP and auto-connect.
+- [Connectors](https://taskdesk.dev/docs/connectors.md): Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.
+- [Claude accounts](https://taskdesk.dev/docs/accounts.md): Save several Claude logins and switch the terminal, the desktop app and Claude in Chrome in one step; what is shared across accounts.
+- [Connectors on your server](https://taskdesk.dev/docs/connector-gateway.md): The same Claude setup on a Taskdesk server: one Linux user per person and a connector gateway that owns every key and login.
+- [Coordinator mode](https://taskdesk.dev/docs/coordinator.md): One session plans and delegates work to parallel subagents, with a local status page and a handoff file for the next session.
+- [Leftovers](https://taskdesk.dev/docs/leftovers.md): Find and stop the dev servers, containers and worktrees that finished agents left running.
+- [Contributing](https://taskdesk.dev/docs/contributing.md): Report bugs and ideas (with your agent if you like), develop locally and open pull requests.
+- [Support](https://taskdesk.dev/docs/support.md): Where to ask for setup help, report bugs, suggest ideas and report security problems.
 
 ## Optional
 

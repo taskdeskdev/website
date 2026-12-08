@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overview and concepts | Taskdesk docs</title>
+<meta name="description" content="Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.">
+<link rel="canonical" href="https://taskdesk.dev/docs/overview.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Overview and concepts">
+<meta property="og:description" content="Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.">
+<meta property="og:url" content="https://taskdesk.dev/docs/overview.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Overview and concepts</p>
+    <article class="doc-body">
+<h1 id="taskdesk-documentation">Taskdesk documentation</h1>
+<h2 id="install">Install</h2>
+<p>Pick one:</p>
+<ul>
+<li><strong>Your own server (recommended).</strong> Taskdesk runs on a Linux server (Ubuntu 24.04) in your tailnet, agents keep working while your computer sleeps, and you use it from the web, the desktop app and your phone. One line or a cloud-init file: <a href="self-host.html">deploy.md</a>. Every detail: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Server".</li>
+<li><strong>This Mac only (not recommended).</strong> Taskdesk, its agents and your browser all run on your Mac. We strongly advise against it: far more knobs to turn than you will want, agents stop when the Mac sleeps, and passwords, payments, protected mail and SMS codes need a server. For the full experience, use a server. Needs macOS, Node 22.18+, pnpm and one engine (Claude Code, Codex, Antigravity, an OpenRouter key or a local model): <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>.</li>
+</ul>
+<p>Let a coding agent do either from one prompt: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md">AGENTS-SETUP.md</a>. How each setup is protected: <a href="security-model.html">security-model.md</a>.</p>
+<h2 id="concepts">Concepts</h2>
+<ul>
+<li><strong>Task:</strong> one agent session (Claude Code, Codex, Antigravity, or a model through OpenRouter or a local server) with one goal. It runs in the background until it is done or needs you, and survives restarts.</li>
+<li><strong>Card:</strong> how an agent stops. A <strong>question card</strong> asks you something (options, a text field, commands, an approval); a <strong>done card</strong> gives a summary, links, screenshots or a video, and next steps. Spec: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/cards.md">cards.md</a>.</li>
+<li><strong>Needs you:</strong> the list of tasks waiting for you. Everything else works without you; the orchestrator answers the simple stops itself.</li>
+<li><strong>Scheduled</strong> (formerly Workflows): tasks that run on a schedule, for example a daily check. They show a card only when something needs you. Set one up without an agent: turn on <strong>Repeat</strong> on the New task screen (⇧⌘E: every day, weekday, week, month, or your own cron, at most once an hour); the first run is now. The Scheduled page (G F) lists every schedule with its next and last run, and Run now (R), Pause/Resume (P), Edit schedule (S) and Delete (⌫ twice).</li>
+<li><strong>Places:</strong> where an agent runs: this machine, another machine over SSH, or (from a server) your own computer (Mac, Windows or Linux). "Auto" picks one per task.</li>
+<li><strong>Connectors:</strong> MCP servers that give agents access to other services (GitHub, Linear, Google, ...). Taskdesk's kit adds and signs them in; protected connectors need your Face ID per task.</li>
+<li><strong>Server browser:</strong> on a server, a Chrome that agents use for web work, with a live view you can watch and click in. Website logins come from your password manager: 1Password, Bitwarden or KeePassXC (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">logins.md</a>); Chrome on a Mac: <a href="chrome.html">chrome.md</a>.</li>
+<li><strong>To-dos:</strong> your own list, plus what done cards left for you (<a href="todos.html">todos.md</a>).</li>
+</ul>
+<h2 id="more">More</h2>
+<ul>
+<li><a href="self-host.html">deploy.md</a>: your own server in one step (cloud-init or one command), with the providers and sizes</li>
+<li><a href="security-model.html">security-model.md</a>: who can reach Taskdesk, what agents can see, what leaves the machine</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/server-parity.md">server-parity.md</a>: what works on a server compared with a local install</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">iphone.md</a>: build the iPhone and iPad app with your own Apple ID, pair it, push (optional)</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/android.md">android.md</a>: the Android app (on Google Play, all phases built)</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">logins.md</a>: website logins, payment cards and SMS codes for agents</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md">bots.md</a>, <a href="whatsapp.html">whatsapp.md</a>, <a href="todos.html">todos.md</a></li>
+<li><a href="care.html">care.md</a>: how Taskdesk keeps itself healthy: updates, failures repaired at once, the nightly care run, reports to the Taskdesk project</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/RELEASING.md">RELEASING.md</a>: versions, update channels, releases</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a>: the map of the code (written for coding agents, useful for people too)</li>
+<li><a href="contributing.html">CONTRIBUTING.md</a>, <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md">SECURITY.md</a></li>
+</ul>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/README.md">docs/README.md</a> on GitHub. Plain text: <a href="overview.md">overview.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

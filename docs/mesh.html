@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Taskdesk network | Taskdesk docs</title>
+<meta name="description" content="A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.">
+<link rel="canonical" href="https://taskdesk.dev/docs/mesh.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="The Taskdesk network">
+<meta property="og:description" content="A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.">
+<meta property="og:url" content="https://taskdesk.dev/docs/mesh.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / The Taskdesk network</p>
+    <article class="doc-body">
+<h1 id="the-taskdesk-network">The Taskdesk network</h1>
+<p>Taskdesk's own replacement for a Tailscale account. A Taskdesk server can run its own private network for its people's computers and phones: nobody needs a Tailscale account, the Tailscale app or a VPN profile. The desktop app and the phone apps carry the network inside them, and a device joins with a one-time code from Settings › Places › Taskdesk network.</p>
+<p>It is an option next to Tailscale, not instead of it. A server can run both; a person's devices can be on either.</p>
+<h2 id="how-it-works">How it works</h2>
+<pre><code> desktop app / phone app                         Taskdesk server
+ ┌──────────────────────────┐                    ┌─────────────────────────────────────────────────────┐
+ │ page / native calls      │                    │ taskdesk-headscale  (public 443/tcp, 3478/udp)      │
+ │   → http://127.0.0.1:N   │   WireGuard        │   coordination + relay (DERP), Let's Encrypt cert   │
+ │ taskdesk-net (mesh/, Go) │ ═════════════════► │ taskdesk-mesh  (tailscaled, userspace, tag:taskdesk)│
+ │   userspace node + proxy │   direct or relay  │   serve :80   → /run/taskdesk/http.sock (web + API) │
+ └──────────────────────────┘                    │   serve :5272 → 127.0.0.1:5272 (phone listener)     │
+                                                 └─────────────────────────────────────────────────────┘
+</code></pre>
+<ul>
+<li><strong>Coordination server:</strong> <a href="https://github.com/juanfont/headscale">Headscale</a> (BSD-3), one pinned version (<code>scripts/install-headscale.sh</code>, SHA-256 checked), run as <code>taskdesk-headscale.service</code>. Its own relay (DERP) and STUN; no outside relay map, so no traffic or metadata goes to Tailscale's servers. Public on 443/tcp of the public address (control and relay over HTTPS, the certificate from Let's Encrypt by TLS-ALPN-01; a <code>tailscale serve</code> on 443 of the tailnet address keeps working) and 3478/udp; the server's node takes direct connections on 41642/udp. The name is <code>TASKDESK_MESH_HOST</code>, by default <code>&lt;public IPv4 with dashes&gt;.sslip.io</code> (no domain needed).</li>
+<li><strong>The server's node:</strong> a second <code>tailscaled</code> in userspace (<code>taskdesk-mesh.service</code>, socket <code>/run/taskdesk-mesh/tailscaled.sock</code>). It has no network interface, so the system's own Tailscale (if any) is untouched. <code>tailscale serve</code> there forwards port 80 to Taskdesk's unix socket and names the caller's person in <code>Tailscale-User-Login</code>, exactly as <code>tailscale serve</code> on a tailnet does: <code>identity.ts</code> needs no change.</li>
+<li><strong>People:</strong> each person is one Headscale user <code>&lt;person id&gt;@taskdesk.invalid</code>. Only Taskdesk makes these users (through Headscale's CLI socket, root and group <code>headscale</code> only), so the name is the person: <code>personByLogin</code> (<code>people.ts</code>) maps it while <code>TASKDESK_MESH_CONTROL</code> is set. <code>.invalid</code> can never be a real email domain, so no Tailscale login can look like one.</li>
+<li><strong>Access rule:</strong> every person's devices may reach only the server (<code>tag:taskdesk</code>), never each other's devices (<code>/etc/headscale/policy.hujson</code>).</li>
+<li><strong>Devices:</strong> <code>mesh/</code> (Go module, <code>tailscale.com/tsnet</code>): a userspace node and a local proxy on <code>127.0.0.1</code>. No system VPN, no VPN entitlement on iOS, no root: it carries only the app's own traffic.</li>
+</ul>
+<h2 id="joining">Joining</h2>
+<p>Settings › Places › Taskdesk network (server only, <code>caps.mesh</code>) lists the person's devices and makes join codes: <strong>C</strong> a computer, <strong>P</strong> a phone (<code>POST /api/mesh/join</code>, the person's own click only, never an agent). The phone apps have the same on Settings › Places, with the places themselves (list, Add a computer as text to copy or send, Add a phone as a QR code, Remove; the phone listener allows <code>GET /api/mesh</code>, <code>POST /api/mesh/join</code> and <code>DELETE /api/mesh/devices/:id</code>, the phone being the person's own; for places also adding an SSH place, removing one and the default, which <code>routes/places.ts</code> lets only an admin do). A code is good for one device for 30 minutes:</p>
+<pre><code>taskdesk://join?control=https%3A%2F%2Fmesh.example.com&amp;target=taskdesk.mesh.internal%3A80&amp;key=hskey-auth-…
+</code></pre>
+<p>The phone's code also carries the person's phone-listener token (<code>&amp;token=…</code>), so one scan does both. The very first device of a server without any other way in: <code>sudo scripts/server/mesh.sh --join &lt;person id&gt;</code> prints a code (and a QR code with <code>qrencode</code>).</p>
+<p>A device leaves with Remove on that page (<code>DELETE /api/mesh/devices/:id</code>, own devices only).</p>
+<p><strong>A computer that joins is paired at once.</strong> The channel to the person's computer (<code>server/macchannel.ts</code>, "Run on my computer") asks for the person's OK the first time a device connects. A computer that joined with a desktop code the person made needs no second OK: the code was it. <code>joinCode</code> keeps the id of each key it made (<code>&lt;data&gt;/mesh-keys.json</code>: key id, user, kind, time; never the key), and <code>joinedWithOwnCode</code> checks that the node's Headscale user is the person's and that it registered with one of their desktop keys; then the channel pairs it without a question. A phone code, another person's key or a key made outside Taskdesk never counts. When the computer was paired before on Tailscale under its host name, the two are linked (<code>sameAs</code>): the old pairing stays, so going back to Tailscale works without a new OK, and whichever of the two is online is the default computer. Any other computer still asks: the request shows in the sidebar, ⇧D and the phone apps' Your computer page (with a push), and a refused computer is listed there with Allow and Forget.</p>
+<h2 id="the-client-contract-desktop-and-phone-apps">The client contract (desktop and phone apps)</h2>
+<p>All apps use the same Go code (<code>mesh/meshclient</code>):</p>
+<ol>
+<li>Keep one state folder per server (the node's keys; the join key is needed only the first time).</li>
+<li>Start the node: the desktop app runs <code>taskdesk-net --control &lt;control&gt; --state &lt;dir&gt; --target &lt;target&gt; --hostname &lt;device&gt; --authkey-stdin</code> and writes the key as the first line of its stdin; the phone apps call <code>mobile.Start(control, key, stateDir, hostname, target)</code> (gomobile). Both answer <code>{"listen":"127.0.0.1:&lt;port&gt;","secret":"&lt;hex&gt;","ip":"100.x.y.z"}</code>.</li>
+<li>Talk to <code>http://127.0.0.1:&lt;port&gt;</code>. Every request carries the secret: the header <code>X-Taskdesk-Net</code>, or for the desktop app's page a cookie the proxy sets once the app opens <code>/?taskdesk-net=&lt;secret&gt;</code>. Without it the proxy answers 403, with another <code>Host</code> 421: another program on the device or a web page in the browser cannot use the person's identity. <code>http://127.0.0.1</code> is a secure context, so passkeys, the microphone and notifications work in the desktop app without a certificate.</li>
+<li>The proxy rewrites <code>Host</code>, an <code>Origin</code>/<code>Referer</code> of its own address and <code>Location</code> headers to the server's name, drops any <code>Tailscale-*</code> header and the secret, and streams (server-sent events, WebSockets).</li>
+</ol>
+<p>What each app still needs (separate pieces of work):</p>
+<ul>
+<li><strong>Desktop app (done, <code>electron/mesh.cjs</code>):</strong> the helper is built into the app on every platform (<code>scripts/build-desktop.mjs --require-net</code> for Windows and Linux, <code>install.sh</code> on a Mac with Go; signed with the app). A join code goes in on the start page (paste; File › Change Server… on every computer), as a <code>taskdesk://join</code> link (asks once before it switches the server), or as <code>TASKDESK_JOIN</code> in the environment (scripted installs, the CI check). The app joins once with the key (never saved), keeps the node's state in <code>&lt;user data&gt;/mesh/&lt;control host&gt;/</code> and saves <code>{url, mesh: {control, target, port}}</code> in <code>server.json</code>: the proxy's port stays the same per server, so the page's own storage (drafts, this device's settings) survives a restart. On every start it runs the helper, loads <code>/?taskdesk-net=&lt;secret&gt;</code> and adds <code>X-Taskdesk-Net</code> to its own requests to the proxy (window, dictation, the computer channel of Windows and Linux, <code>computeragent.cjs</code>); the helper ends with the app. On a Mac the local service's computer channel (<code>server/macagent.ts</code>) goes through the app's proxy too: the app writes <code>mesh-live.json</code> (address and secret, 0600) next to <code>server.json</code> while it runs (<code>meshHeaders</code> in <code>server/private.ts</code>). The check: <code>scripts/mesh-desktop-check.sh</code> (CI "Desktop app (Linux)": a whole network on the runner, <code>mesh/internal/desktopcheck</code>, the packaged app joins, opens the server as the person who joined, and refuses a used code).</li>
+<li><strong>iPhone app (done):</strong> <code>scripts/mesh-ios.sh</code> builds <code>mesh/mobile</code> with gomobile into <code>ios/TaskdeskNet.xcframework</code> (Go of <code>mesh/go.mod</code>, downloaded and checked by SHA-256; gomobile and gobind are tool dependencies of <code>mesh/go.mod</code>; run before xcodegen in CI, Xcode Cloud and <code>mobile-install.sh</code>). The pairing screen and the <code>taskdesk://</code> handler take <code>taskdesk://join?control&amp;target&amp;key&amp;token</code> (Settings › Places › Taskdesk network › Add a phone); the key stays in the Keychain only until the first start. <code>ios/Taskdesk/MeshNet.swift</code> runs the node (state in Application Support, not backed up): every API call, picture and the live view's WebSocket go to <code>http://127.0.0.1:&lt;port&gt;</code> with <code>X-Taskdesk-Net</code> (ATS exception for 127.0.0.1); it stops in the background and the next request starts it again (also a notification button's). Push goes through the relay as before. A change of the phone's network (<code>NWPathMonitor</code>: Wi-Fi to mobile data, another Wi-Fi) starts a running node again at once, and so does a request that got no answer through it (no answer or 502, at most every 15 s; a read then goes out once more, a change never): a node that lives through such a change can hang on the path that is gone, which only an app restart fixed before (<code>MeshNet.restart</code>).</li>
+<li><strong>Android app (done):</strong> the <code>.aar</code> (<code>scripts/mesh-android.sh</code>), the pairing screen takes the join code, <code>Api</code> goes to the proxy with the header, the node runs while the app is in front (docs/android.md, "The Taskdesk network"). It starts again on a change of the default network (<code>registerDefaultNetworkCallback</code>) and after a request without an answer, the same rules as the iPhone (<code>MeshNode.restart</code>).</li>
+</ul>
+<h2 id="server-setup">Server setup</h2>
+<pre><code class="language-bash">sudo ./scripts/server/mesh.sh                       # public name &lt;ip&gt;.sslip.io
+sudo TASKDESK_MESH_HOST=mesh.example.com ./scripts/server/mesh.sh
+sudo ./scripts/server/mesh.sh --join alice          # first device of a person
+</code></pre>
+<p>It also writes <code>TASKDESK_MESH_CONTROL</code>, <code>TASKDESK_MESH_NAME</code>, the mesh name in <code>TASKDESK_PUBLIC_HOSTS</code>, and <code>TASKDESK_TAILSCALE_BIN=/usr/local/bin/taskdesk-tailscale</code> (a shim: <code>whois</code> asks both networks and refuses an address both know, since both pick from 100.64.0.0/10; <code>ip</code>/<code>status</code> prefer the system Tailscale) into <code>/etc/taskdesk/env</code>, adds the service to group <code>headscale</code> (a drop-in) and opens the ports in ufw.</p>
+<h2 id="security">Security</h2>
+<ul>
+<li>The server is no longer tailnet-only: Headscale listens publicly. It serves only the control protocol (Noise, inside TLS), the relay (WireGuard packets it cannot read) and STUN; its admin API is only on its unix socket. The web UI and the API stay behind the mesh node (<code>serve</code>), never public.</li>
+<li>A join key is one device, 30 minutes, made only by the person's own click or by root. The key is never logged or put into a task event.</li>
+<li>Devices see only the server. Another person's device cannot reach yours.</li>
+<li>On the device, the proxy listens on loopback only and requires the per-start secret on every request.</li>
+<li>What changes against Tailscale: you trust this server's Headscale instead of Tailscale's coordination server. Whoever is root on the server can add nodes; they can already read everything Taskdesk has.</li>
+</ul>
+<p>Tests: <code>server/mesh.test.ts</code> (join codes, devices, logins), <code>mesh/meshclient/e2e_test.go</code> (a real Headscale, a server node, a client: identity, the secret, Host, forged headers, the access rule; CI job "Taskdesk network (Go)").</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/mesh.md">docs/mesh.md</a> on GitHub. Plain text: <a href="mesh.md">mesh.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

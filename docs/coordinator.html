@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coordinator mode | Taskdesk docs</title>
+<meta name="description" content="One session plans and delegates work to parallel subagents, with a local status page and a handoff file for the next session.">
+<link rel="canonical" href="https://taskdesk.dev/docs/coordinator.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Coordinator mode">
+<meta property="og:description" content="One session plans and delegates work to parallel subagents, with a local status page and a handoff file for the next session.">
+<meta property="og:url" content="https://taskdesk.dev/docs/coordinator.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Coordinator mode</p>
+    <article class="doc-body">
+<p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/README.md">← README</a></p>
+<h1 id="coordinator-optional">Coordinator (optional)</h1>
+<p>One Claude Code session acts as the coordinator: it plans, hands every piece of work to parallel subagents, watches and checks them, and reports. You follow along on a small local status page and can hand the whole thing to a new session (or another account) at any time through a handoff file.</p>
+<pre><code class="language-bash">taskdesk setup --coordinator
+</code></pre>
+<p>Then, in a session: <code>/subagents</code> (or "work in coordinator mode") and describe the goal.</p>
+<h2 id="what-setup-does">What setup does</h2>
+<ol>
+<li><strong>Skill.</strong> Links <code>coordinator/skills/subagents</code> into <code>~/.claude/skills/subagents</code>, the same way profile skills are linked, so <code>git pull</code> updates it. If you already have your own <code>~/.claude/skills/subagents</code> (a folder or a link elsewhere), setup moves it to <code>~/.config/taskdesk/backups/skills/subagents-&lt;time&gt;</code> first, so Claude Code never sees two. <code>--no-coordinator</code> puts it back.</li>
+<li><strong>State folder.</strong> <code>~/.config/taskdesk/coordinator/</code> with <code>STATUS.json</code> (and later <code>HANDOFF.md</code>). Another folder: <code>--coordinator-dir &lt;path&gt;</code>.</li>
+<li><strong>Status page.</strong> A LaunchAgent (<code>com.taskdesk.kit.dashboard</code>, log <code>~/Library/Logs/taskdesk-dashboard.log</code>) serves the page at <strong>http://status.localhost:5250</strong>, on 127.0.0.1 only. Another port: <code>--coordinator-port &lt;n&gt;</code>. If the port is taken by another program, setup says so and leaves the page off.</li>
+<li><strong>Writing style.</strong> Plain by default. <code>--ste</code> makes the coordinator write to you in ASD-STE100 Simplified Technical English (short active sentences, one idea each); <code>--no-ste</code> switches back.</li>
+</ol>
+<p><code>taskdesk doctor</code> shows the state in its <code>Coordinator:</code> line. Setup is safe to repeat; the options are remembered.</p>
+<h2 id="what-the-skill-does">What the skill does</h2>
+<ul>
+<li><strong>Delegates everything.</strong> It never edits files or runs builds itself; it sends independent tasks as one wave of up to 10 subagents, one writer per file, one builder at a time, and checks every result before it believes it.</li>
+<li><strong>Keeps agents apart.</strong> Each brief names a unique scratch-file prefix, its own ports, databases and worktree, and forbids killing processes by name (only by the PID the agent started). Parallel agents once overwrote each other's logs and stopped another session's server that way.</li>
+<li><strong>Watches for silent stops.</strong> Agents can stop without a report. The coordinator runs <code>taskdesk agents</code> before status updates and relaunches stopped ones.</li>
+<li><strong>Reviews sensitive changes.</strong> Anything touching sign-in, permissions, secrets, payments, data deletion or outside input gets an independent read-only review agent before the merge.</li>
+<li><strong>Merges cleanly.</strong> Between merges it waits for that PR's CI only and checks the main branch once at the end; it retargets stacked PRs before their base branch goes, and keeps task documents (<code>TASKS.md</code>, a decisions log) current if the project has them.</li>
+<li><strong>Nothing left running.</strong> Every brief makes the agent record the PIDs, ports, containers, databases and worktrees it starts, stop them itself and end its report with <code>Left running: none</code> (or a list with reasons). After every agent the coordinator checks that line and runs <code>taskdesk leftovers</code>, and cleans up the orphaned items (<a href="leftovers.html">Leftovers</a>). The <code>leftovers-reminder</code> hook reminds it at most every 30 minutes.</li>
+<li><strong>No loose ends.</strong> After each merge round it lists open PRs, PRs closed without merge, stray branches and worktrees, and issues that an integration closed although work remains.</li>
+<li><strong>Status.</strong> It keeps the status page current and answers "status?" with exactly one table: ✓ | PR | What | State | Where to check.</li>
+<li><strong>Partner check.</strong> Every 30 minutes it looks for new Slack messages from your team partner and works them in; silent when nothing is new (<a href="#partner-check">below</a>).</li>
+<li><strong>Handoff.</strong> Before big steps and when the usage limit is near it writes <code>HANDOFF.md</code> (see below). At the grace notice or at 98% usage it refreshes the handoff file first, finishes only the current step and then asks you to click the switch dialog. It never switches the account itself.</li>
+</ul>
+<p>The project's own <code>CLAUDE.md</code> and your instructions win over the skill.</p>
+<h2 id="the-status-page">The status page</h2>
+<p>One calm page: what waits for you, what is ready to check, what is in progress, what comes next; notes and the handoff link small at the bottom. Empty sections are hidden. It refreshes every 15 seconds without flicker, follows the system's light or dark mode, works on a phone and needs no internet. With <code>repos</code> set, items with a PR number show a small CI dot and the page lists the PRs merged in the last 24 hours (via the GitHub CLI, <code>gh</code>).</p>
+<p>Sessions change it with <code>taskdesk status</code>, never by editing JSON:</p>
+<pre><code class="language-bash">taskdesk status add progress &quot;Fix login redirect&quot; --pr 42 --where &quot;worktree ~/src/app-wt-login&quot;
+taskdesk status move progress login check      # ready for you to check
+taskdesk status add waiting &quot;Approve the release&quot; --note &quot;all checks green&quot;
+taskdesk status done check 1
+taskdesk status set repos owner/name
+taskdesk status                                 # print it
+</code></pre>
+<p>For long coordinator sessions see <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/token-budget.md">Token budget</a>: earlier compaction, a status snapshot before each one, and a fresh session (<code>taskdesk handoff --brief</code>) at natural boundaries; the coordinator starts it by itself only with <code>taskdesk setup --rotate</code> (opt-in per person, off by default).</p>
+<p>With the <code>team</code> profile, the <code>status-reminder</code> hook nudges the coordinator when the page is more than 10 minutes old while work is in progress, or still shows a merged or closed PR as in progress (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/profiles.md#hooks">Profiles › Hooks</a>).</p>
+<p>Sections: <code>waiting</code>, <code>check</code>, <code>progress</code>, <code>next</code>, <code>notes</code>. Items are picked by number or by a piece of their title. Every change sets <code>updatedAt</code> and <code>updatedBy</code> (<code>--by &lt;session name&gt;</code>, default <code>coordinator</code>). Parallel writers wait for each other (lock file), so agents can update it too.</p>
+<h3 id="statusjson">STATUS.json</h3>
+<pre><code class="language-json">{
+  &quot;updatedAt&quot;: &quot;2026-11-15T10:00:00Z&quot;,
+  &quot;updatedBy&quot;: &quot;coordinator&quot;,
+  &quot;title&quot;: &quot;My project&quot;,
+  &quot;waitingForYou&quot;: [{ &quot;title&quot;: &quot;Approve the release PR&quot;, &quot;pr&quot;: 12, &quot;note&quot;: &quot;all checks green&quot; }],
+  &quot;checkNow&quot;: [{ &quot;title&quot;: &quot;New sign-in screen&quot;, &quot;pr&quot;: 11, &quot;where&quot;: &quot;http://localhost:3000/login&quot; }],
+  &quot;inProgress&quot;: [{ &quot;title&quot;: &quot;Fix login redirect&quot;, &quot;pr&quot;: 14, &quot;where&quot;: &quot;worktree ~/src/app-wt-login&quot;, &quot;since&quot;: &quot;2026-11-15T09:40:00Z&quot; }],
+  &quot;nextUp&quot;: [&quot;Release notes&quot;],
+  &quot;notes&quot;: [&quot;Staging is green at abc1234&quot;],
+  &quot;handoff&quot;: &quot;/Users/you/.config/taskdesk/coordinator/HANDOFF.md&quot;,
+  &quot;repos&quot;: [&quot;owner/name&quot;],
+  &quot;links&quot;: [{ &quot;title&quot;: &quot;Staging&quot;, &quot;url&quot;: &quot;https://staging.example.com&quot; }]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>updatedAt</code>, <code>updatedBy</code></td>
+<td>When and by which session; the page shows "Updated 3 min ago by …" and turns amber after 2 hours</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Page title (default "Status")</td>
+</tr>
+<tr>
+<td><code>waitingForYou</code></td>
+<td>Decisions or actions only you can take; shown first and highlighted</td>
+</tr>
+<tr>
+<td><code>checkNow</code></td>
+<td>Work that is ready for you to look at</td>
+</tr>
+<tr>
+<td><code>inProgress</code></td>
+<td>Running work; <code>since</code> is shown as a relative time</td>
+</tr>
+<tr>
+<td><code>nextUp</code></td>
+<td>The next steps, in order</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>Small notes at the bottom</td>
+</tr>
+<tr>
+<td><code>handoff</code></td>
+<td>Absolute path of the handoff file; the page links it (only files named <code>HANDOFF*.md</code> are served)</td>
+</tr>
+<tr>
+<td><code>repos</code></td>
+<td>GitHub repos (<code>owner/name</code>, up to 5) for CI dots and "Merged today"; the first is the default for <code>pr</code></td>
+</tr>
+<tr>
+<td><code>links</code></td>
+<td>Optional links in the footer</td>
+</tr>
+</tbody>
+</table>
+<p>An item is a string or an object with <code>title</code> and optional <code>note</code>, <code>where</code> (text or URL), <code>url</code> (makes the title a link), <code>pr</code> (number), <code>repo</code> (overrides <code>repos[0]</code>) and <code>since</code>. No secrets in this file: it is plain text on your Mac.</p>
+<h2 id="handoff-to-a-new-session">Handoff to a new session</h2>
+<p>A usage limit or an account switch can end the coordinator in the middle of a task. The skill keeps a handoff file so a new session can take over:</p>
+<pre><code class="language-bash">taskdesk status handoff
+</code></pre>
+<p>creates <code>HANDOFF.md</code> in the state folder from <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/coordinator/HANDOFF.template.md"><code>coordinator/HANDOFF.template.md</code></a> (goal and approvals in your words, done, running now, next steps, rules to keep, open questions, log) and links it on the page. Pass a path to keep it elsewhere (the name must start with <code>HANDOFF</code> and end in <code>.md</code>). The coordinator refreshes it before big steps and when the limit is near. In the new session, the whole prompt is:</p>
+<pre><code class="language-text">continue from ~/.config/taskdesk/coordinator/HANDOFF.md
+</code></pre>
+<h3 id="near-the-limit">Near the limit</h3>
+<p>With <a href="accounts.html#early-warning-at-98-optional"><code>taskdesk setup --usage</code></a> the terminal status line records the 5-hour and weekly usage. <code>taskdesk status</code> then prints a <code>Usage:</code> line, the page shows it in the footer, and at 98% (<code>--usage-threshold n</code>) both show "Usage 98% of the 5-hour limit: switch account" under <em>Waiting for you</em>. That item comes from <code>~/.config/taskdesk/usage.json</code> and is never written to <code>STATUS.json</code>, so it goes away by itself after the switch or the reset. At the same moment the watcher shows the switch dialog.</p>
+<p>In the terminal the usage comes from the status line. In the desktop app, which never runs the status line, the coordinator reads it with its <code>get_usage</code> tool at the start of each turn and after each merge or agent notification and passes it on with <code>taskdesk usage report</code> (see <a href="accounts.html#early-warning-at-98-optional">accounts</a>); the watcher then shows the app's switch dialog.</p>
+<p>The coordinator reads the usage with <code>taskdesk status</code> (or the output of <code>usage report</code>). At that item, or at the grace notice ("Usage limit reached; a short grace allowance remains"), it refreshes the handoff file, finishes only the current step and tells you to click the dialog. It never switches the account itself. Then continue in a new session with the prompt above.</p>
+<h2 id="partner-check">Partner check</h2>
+<p>Two people who work together (Alice and Bob) each run a coordinator. Each one watches the other's Slack messages, so a question or a task does not wait until its owner looks:</p>
+<ul>
+<li>Alice's coordinator checks Bob's messages, Bob's coordinator checks Alice's.</li>
+<li>At the start of every coordinator session the skill creates a recurring session job (<code>CronCreate</code>, default <code>7,37 * * * *</code>). Session jobs expire after 7 days or with the session, so the skill checks <code>CronList</code> and creates it again when it is gone.</li>
+<li>Each run reads only Slack: the DM with the partner including thread replies, and a search for the partner's messages in all channels since the last check. GitHub comments and PRs are left out on purpose; you see those anyway.</li>
+<li>Nothing new: the coordinator says nothing (no status report, no tokens spent on it).</li>
+<li>Something new: one short table for you. Factual questions it can answer from the work it knows get one Slack message per topic, in your own Slack style from your instructions. Decisions that are yours are only reported (and go under "Waiting for you"), never answered. Tasks go into the workflow: agents, <code>TASKS.md</code>, the handoff file, a memory note. If your own rules say to ask before writing to the partner, it drafts the answer and asks.</li>
+</ul>
+<p>It uses the Slack connector the kit registered (<code>slack</code> or <code>slack-&lt;account&gt;</code>, e.g. <code>slack-acme</code>); the tool names follow it (<code>mcp__slack-acme__…</code>).</p>
+<h3 id="set-your-partner">Set your partner</h3>
+<p>Put a <code>partner</code> into your personal profile (it holds ids, no secrets):</p>
+<pre><code class="language-json">{ &quot;partner&quot;: { &quot;name&quot;: &quot;Bob&quot;, &quot;slackUser&quot;: &quot;U00000001&quot;, &quot;slackDm&quot;: &quot;D00000001&quot;, &quot;everyMinutes&quot;: 30 } }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>How the coordinator calls your partner</td>
+</tr>
+<tr>
+<td><code>slackUser</code></td>
+<td>Your partner's Slack user id (profile → ⋯ → Copy member ID)</td>
+</tr>
+<tr>
+<td><code>slackDm</code></td>
+<td>The channel id of your DM with them (open the DM → channel name → bottom of the dialog); the same id from both sides</td>
+</tr>
+<tr>
+<td><code>everyMinutes</code></td>
+<td>Interval, default 30; a divisor of 60 or whole hours that divide a day</td>
+</tr>
+</tbody>
+</table>
+<p>Alice's profile names Bob, Bob's names Alice. Personal profiles usually live in a private profile folder (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/profiles.md#private-profile-folders">Profiles</a>); a profile only counts when it is active (<code>taskdesk setup --profile team,alice</code>).</p>
+<p>Per Mac, without a profile (wins over the profiles, kept like the other choices):</p>
+<pre><code class="language-bash">taskdesk setup --partner-name Bob --partner-slack U00000001 --partner-dm D00000001 --partner-interval 30
+taskdesk setup --no-partner-check     # off on this Mac; --partner-check turns it on again
+</code></pre>
+<p><code>taskdesk doctor</code> shows it in its <code>Partner:</code> line, <code>taskdesk status</code> in one line. <code>taskdesk partner</code> prints what a check needs (partner, Slack connector, cron expression, the window since the last check, the job prompt); <code>taskdesk partner seen --at &lt;time&gt;</code> records a finished check in <code>partner-check.json</code> in the state folder. The first check looks back 24 hours, later ones never more than 7 days.</p>
+<h2 id="silent-stops-taskdesk-agents">Silent stops: <code>taskdesk agents</code></h2>
+<pre><code class="language-console">$ taskdesk agents
+! a3f19c02   58m  Search filters for the inbox    STOPPED without a report
+… a71be4d9   now  Fix login redirect              running
+✓ ac05e8b1    6m  Translate settings page         done
+</code></pre>
+<p>It reads the subagent transcripts of the current session (<code>~/.claude/projects/&lt;project&gt;/&lt;session&gt;/subagents/</code>): <code>!</code> stopped (the transcript ends with "Request interrupted"), <code>?</code> no activity for 15 minutes (<code>--minutes</code>), <code>…</code> running, <code>✓</code> done. Finished agents older than 3 hours are left out unless <code>--all</code>. Outside a session: <code>--session &lt;id&gt;</code>.</p>
+<h2 id="turn-it-off">Turn it off</h2>
+<pre><code class="language-bash">taskdesk setup --no-coordinator
+</code></pre>
+<p>Stops the page, removes its LaunchAgent, unlinks the skill and brings back your own earlier <code>subagents</code> skill if setup had moved it aside. The state folder stays; delete it by hand if you want.</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-06. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/coordinator.md">kit/docs/coordinator.md</a> on GitHub. Plain text: <a href="coordinator.md">coordinator.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

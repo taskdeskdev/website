@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connectors | Taskdesk docs</title>
+<meta name="description" content="Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.">
+<link rel="canonical" href="https://taskdesk.dev/docs/connectors.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Connectors">
+<meta property="og:description" content="Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.">
+<meta property="og:url" content="https://taskdesk.dev/docs/connectors.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Connectors</p>
+    <article class="doc-body">
+<p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/README.md">← README</a></p>
+<h1 id="connectors">Connectors</h1>
+<h2 id="find-and-add">Find and add</h2>
+<pre><code class="language-bash">taskdesk search notion
+</code></pre>
+<pre><code class="language-bash">taskdesk add granola
+</code></pre>
+<pre><code class="language-bash">taskdesk add https://mcp.example.com/mcp --name example
+</code></pre>
+<p><code>search</code> looks in three places, best first, and labels each hit:</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Source</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tested</code></td>
+<td><strong>Recipes</strong> in <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/recipes.json"><code>recipes.json</code></a></td>
+<td>Tested by us. For services whose vendor publishes no usable server (Slack, HubSpot, Cal.com, Qonto, Google Workspace), or where the vendor's server works better with a key (Linear)</td>
+</tr>
+<tr>
+<td><code>vendor</code></td>
+<td>Anthropic's directory or the <strong>official MCP Registry</strong></td>
+<td>Published by the service itself. The registry only accepts <code>com.notion/…</code> from whoever controls notion.com, and <code>io.github.github/…</code> from the GitHub org "github"</td>
+</tr>
+<tr>
+<td><code>anthropic</code></td>
+<td><strong>Anthropic's connector directory</strong></td>
+<td>The list claude.ai shows, vetted by Anthropic, published by someone other than the service</td>
+</tr>
+<tr>
+<td><code>community</code>, <code>proxy</code></td>
+<td>Official MCP Registry, only with <code>--all</code></td>
+<td>Anyone's server, or a third party relaying the service through its own servers and key</td>
+</tr>
+</tbody>
+</table>
+<p>The second column says how it connects: <code>login</code> (a remote server), <code>local</code> (a package that runs on your Mac) or <code>recipe</code>. A service never shows up twice: when the vendor publishes a server, there is no recipe for it.</p>
+<p>When you add a remote server, taskdesk reads its public OAuth metadata and tells you which login it needs:</p>
+<ul>
+<li><strong>browser login:</strong> run <code>/mcp</code> in Claude Code, pick the server, Authenticate. The login is stored on this Mac, not in the claude.ai account.</li>
+<li><strong>needs an OAuth app of your own:</strong> the service doesn't let apps register themselves (Slack, HubSpot, GitHub, DocuSign). Use the recipe if there is one, or see <a href="#own-oauth-app">Own OAuth app</a>.
+  GitHub is easier: <code>taskdesk add github --account acme</code> uses a token, and <code>taskdesk secret set GITHUB_TOKEN --from-gh</code> takes it from your GitHub CLI login (<code>gh auth login</code>), so you don't create one.</li>
+<li><strong>key:</strong> <code>add</code> asks for it with hidden input and stores it in the Keychain.</li>
+</ul>
+<p>Local packages from the registry declare the keys they need; <code>add</code> asks for exactly those.</p>
+<p>Any other MCP server URL works too.</p>
+<h2 id="several-accounts-of-one-service">Several accounts of one service</h2>
+<p>A personal Microsoft mailbox (outlook.com, live.de, hotmail) works the same way: <code>taskdesk add ms365 --account private --email &lt;your-address&gt;</code>, then <code>taskdesk login ms365-private</code> (a device code: open the link, enter the code, sign in). The protected variant on the iPhone is the other way to connect it.</p>
+<p><code>--account</code> works for every connector, not just Google: a second Slack workspace, another Linear team, a client's Notion.</p>
+<pre><code class="language-bash">taskdesk add linear --account acme
+</code></pre>
+<p>This adds <code>linear-acme</code> next to <code>linear</code>. To give the first one a matching name, so they sort together: <code>taskdesk rename linear linear-work</code> (the login stays). Recipes ask for their own key, stored as <code>LINEAR_API_KEY_ACME</code>; OAuth connectors get their own login under <code>/mcp</code>.</p>
+<h2 id="manage">Manage</h2>
+<pre><code class="language-bash">taskdesk list
+</code></pre>
+<pre><code class="language-bash">taskdesk remove granola
+</code></pre>
+<pre><code class="language-bash">taskdesk secret set NOTION_TOKEN
+</code></pre>
+<pre><code class="language-bash">taskdesk apply
+</code></pre>
+<p>After setting a key, <code>apply</code> connects everything that was waiting for it. Your choices live in <code>~/.config/taskdesk/connectors.json</code>. Keys never go into a file:</p>
+<ul>
+<li>HTTP servers get them through Claude Code's <code>headersHelper</code> (<code>taskdesk headers &lt;name&gt;</code>) each time they connect.</li>
+<li>Local servers are started by <code>taskdesk run &lt;name&gt;</code> with the keys in their environment.</li>
+<li>On a Taskdesk server, <code>taskdesk headers &lt;name&gt; --gateway</code> prints the person's gateway key instead, for any kind of connector: the server uses it when it points a session at the gateway itself (a folder limit, a fresh scheduled run).</li>
+</ul>
+<h2 id="recipes">Recipes</h2>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>Key</th>
+<th>Where to get it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>linear</code></td>
+<td><code>LINEAR_API_KEY</code></td>
+<td>Linear → Settings → Security &amp; access → Personal API keys. Runs on Linear's own server, with the key instead of the browser login</td>
+</tr>
+<tr>
+<td><code>slack</code></td>
+<td><code>SLACK_USER_TOKEN</code></td>
+<td>api.slack.com/apps → Create New App → <strong>From a manifest</strong> → paste <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/assets/slack-app-manifest.json"><code>assets/slack-app-manifest.json</code></a> → Install to Workspace → copy the User OAuth Token (<code>xoxp-…</code>). One app per workspace; more workspaces with <code>--account</code>. Details: <a href="#slack">Slack</a></td>
+</tr>
+<tr>
+<td><code>google</code></td>
+<td><code>GOOGLE_OAUTH_CLIENT_ID</code>, <code>GOOGLE_OAUTH_CLIENT_SECRET</code></td>
+<td>see <a href="#google">Google</a></td>
+</tr>
+<tr>
+<td><code>hubspot</code></td>
+<td><code>HUBSPOT_PRIVATE_APP_TOKEN</code></td>
+<td>HubSpot → Settings → Integrations → <strong>Service keys</strong> (they replace private apps). Scopes: see <a href="#hubspot">HubSpot</a></td>
+</tr>
+<tr>
+<td><code>calcom</code></td>
+<td><code>CAL_API_KEY</code></td>
+<td>cal.com → Settings → Developer → API Keys</td>
+</tr>
+<tr>
+<td><code>qonto</code></td>
+<td>none</td>
+<td>Qonto's official server with a browser login; one connector per Qonto organisation (<code>--account</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Each key is created by you, in your own account at that service. Don't share keys between people.</p>
+<p>The recipes' packages are pinned to a tested version (<code>slack-mcp-server@1.3.0</code>, <code>@hubspot/mcp-server@0.4.0</code>, <code>@calcom/cal-mcp@0.0.6</code>), so a broken or tampered release never reaches anyone by itself. To update one: raise the version in <code>recipes.json</code>, test it, merge it to master; every Mac gets it within about 10 minutes (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/same-setup.md">Same setup on every Mac</a>).</p>
+<h3 id="slack">Slack</h3>
+<p>The manifest asks for every user scope Claude could need: read and write in channels, private channels, DMs and group DMs (also starting new DMs), search, reactions, files, pins, bookmarks, saved items, reminders, canvases, lists, user groups, profiles, emoji and DND status. Claude acts as you and sees only what you can see.</p>
+<p>The server (<a href="https://github.com/korotovsky/slack-mcp-server">slack-mcp-server</a>) has all its write tools switched on: posting, reactions, reading file contents and marking as read. For what it has no tool for (uploading a file, a reminder, a canvas), Claude can call the Slack API with the same key.</p>
+<p><strong>App icon:</strong> Slack can't take the icon from the manifest. Under <strong>Basic Information</strong> → <strong>Display Information</strong> → <strong>App icon</strong>, upload <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/assets/slack-app-icon.png"><code>assets/slack-app-icon.png</code></a>, then Save Changes.</p>
+<p><strong>Already have the app?</strong> api.slack.com/apps → your app → <strong>App Manifest</strong> → paste the current manifest → Save → <strong>Reinstall to Workspace</strong>. The token usually stays the same; if Slack shows a new one, store it again with <code>taskdesk secret set</code>.</p>
+<h3 id="hubspot">HubSpot</h3>
+<p><code>@hubspot/mcp-server</code> covers the whole CRM: search, read, create and update any object, associations, notes, tasks, calls and meetings, properties, schemas and workflows. What it may touch is decided by the service key's scopes. In the scope picker, add these (read <strong>and</strong> write wherever both exist):</p>
+<ul>
+<li>CRM objects: <code>crm.objects.contacts</code>, <code>crm.objects.companies</code>, <code>crm.objects.deals</code>, <code>crm.objects.line_items</code>, <code>crm.objects.quotes</code>, <code>crm.objects.products</code>, <code>crm.objects.leads</code>, <code>crm.objects.custom</code>, <code>crm.objects.owners</code>, <code>crm.objects.users</code>, <code>crm.objects.goals</code>, <code>tickets</code>, <code>e-commerce</code></li>
+<li>Schemas and lists: <code>crm.schemas.contacts</code>, <code>crm.schemas.companies</code>, <code>crm.schemas.deals</code>, <code>crm.schemas.line_items</code>, <code>crm.schemas.quotes</code>, <code>crm.schemas.custom</code>, <code>crm.lists</code></li>
+<li>Everything else the server uses: <code>automation</code> (workflows), <code>forms</code>, <code>files</code>, <code>sales-email-read</code> (email bodies on the timeline), <code>timeline</code></li>
+</ul>
+<p>The <em>sensitive</em> and <em>highly sensitive</em> variants only unlock properties marked as sensitive (health or financial data); add them only if you keep such data in HubSpot.</p>
+<p><strong>Already have the key?</strong> Edit it, add the scopes and save. If HubSpot shows a new key, store it again with <code>taskdesk secret set</code>.</p>
+<h3 id="google">Google</h3>
+<p>One local server (<code>workspace-mcp</code>) covers Gmail, Calendar, Drive, Docs, Sheets and Slides, for as many Google accounts as you like. It needs <code>uv</code> (<code>brew install uv</code>) and one OAuth client per team.</p>
+<p>It runs with the full tool set (<code>--tool-tier complete</code>), so Claude can do what you do in Gmail: archive, label, mark read, draft, read threads and attachments, manage filters. The same goes for Calendar, Drive and the rest.</p>
+<p><strong>Make the team's client (once, by an admin):</strong></p>
+<ol>
+<li>Go to console.cloud.google.com and create a project, e.g. "Taskdesk".</li>
+<li>Enable these APIs: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, Google Slides.</li>
+<li>Under Google Auth Platform:
+   - <strong>Branding:</strong> app name, support email, home page and privacy policy link; the privacy link's domain goes under Authorized domains. Don't upload a logo: an external app with a logo needs Google's verification first.
+   - <strong>Audience:</strong> External, then <strong>Publish app</strong>. While it says "Testing", Google expires every login after 7 days.</li>
+<li>Under Clients, create a client of type <strong>Desktop app</strong>, tick "AI-powered agent", and download the JSON.</li>
+</ol>
+<p><strong>Everyone on the team</strong> then imports that file and applies:</p>
+<pre><code class="language-bash">taskdesk secret import ~/Downloads/client_secret_….json
+</code></pre>
+<pre><code class="language-bash">taskdesk apply
+</code></pre>
+<p>Keep the file in a password manager and delete it from Downloads.</p>
+<p><strong>One connector per Google account.</strong> Give each account a short name and its address:</p>
+<pre><code class="language-bash">taskdesk add google --account work --email you@example.com
+</code></pre>
+<pre><code class="language-bash">taskdesk add google --account private --email &lt;your-address&gt;
+</code></pre>
+<p>That makes <code>google-work</code> and <code>google-private</code>, each pinned to its address, so Claude always knows which mailbox or calendar it is using. Log each one in right away (or let Claude ask on first use):</p>
+<pre><code class="language-bash">taskdesk login google-work
+</code></pre>
+<p>Because the app is not verified by Google, the login shows a warning once: click <strong>Advanced</strong>, then <strong>Go to taskdesk</strong>. The tokens stay in <code>~/.config/taskdesk/google</code>. Up to 100 people can use one unverified client.</p>
+<p><strong>Signed in for at most N days.</strong> <code>taskdesk max-age google-work 7</code> keeps an account signed in for 7 days at a time (<code>off</code> removes the limit; <code>--signed-in-at &lt;time&gt;</code> sets when the last sign-in was). The kit notes each browser sign-in of <code>taskdesk login</code> in <code>~/.config/taskdesk/signins.json</code> (the token file's date is no use: the server rewrites it at every token refresh). After N days it deletes the token file (never a revoke at Google: the same OAuth project holds the iPhone's protected sign-ins, and a revoke would end those too), the gateway stops the running server, and <code>gateway status --json</code> says <code>signedIn: false</code> with <code>signedInAt</code> and <code>expiresAt</code> (every Google account row has <code>loginable: true</code>). A token without a noted sign-in (copied by <code>export-to</code>) starts its clock when the kit first sees it. Taskdesk then tells the person (notice, push, WhatsApp) and its Connectors page signs in again: it runs <code>taskdesk login &lt;name&gt; --fresh</code> and clicks through Google's pages in the person's server browser. <code>--fresh</code> signs in through the browser although the token still works; the old token comes back when the new sign-in does not finish.</p>
+<h3 id="own-oauth-app">Own OAuth app</h3>
+<p>Some vendors (Asana, Box, Zoom, MongoDB, PagerDuty, ElevenLabs, DocuSign) only accept OAuth apps registered with them. Create an app in their developer console with the redirect URL of your sign-in (on a Taskdesk server: <code>https://&lt;server&gt;/oauth/cb/&lt;your person id&gt;/&lt;connector name&gt;</code>; on your own computer: <code>http://localhost:8765/callback</code>), keep its client secret in the key store, then add the connector with the app's id:</p>
+<pre><code class="language-bash">taskdesk secret set ZOOM_OAUTH_CLIENT_SECRET
+taskdesk add https://mcp.zoom.us/mcp/meeting/streamable --name zoom --client-id YOUR_ID --client-secret-key ZOOM_OAUTH_CLIENT_SECRET
+</code></pre>
+<p>The gateway then signs in with that app instead of registering one. In Taskdesk, Connect on such a service starts a task that does all of this for you.</p>
+<h2 id="plugins-that-bring-their-own-connector">Plugins that bring their own connector</h2>
+<p>Some Claude Code plugins come with an MCP server of their own: the Vercel plugin, for example, adds <code>plugin:vercel:vercel</code> (https://mcp.vercel.com). If one of your connectors already covers that service (<code>vercel-acme</code>), the plugin's copy only asks for a second login in every session. So <code>apply</code>, <code>setup</code>, <code>add</code>, <code>remove</code> and the server side of <code>export-to</code> switch such a plugin server off: they list it under <code>deniedMcpServers</code> in <code>~/.claude/settings.json</code>. The plugin's skills and agents keep working, and the entry survives plugin updates and reinstalls. A plugin server counts as covered when its URL has the same host as one of your connectors, or when its name (or the plugin's name) is the service of a connector (<code>vercel</code> for <code>vercel</code> or <code>vercel-&lt;account&gt;</code>). Without such a connector nothing changes. When the connector goes, the plugin server comes back. The kit keeps track of the names it added in <code>plugin-mcp-denied.json</code> and leaves your own entries alone. To keep a plugin's server on anyway, add <code>"keepPluginServers": ["plugin:vercel:vercel"]</code> to <code>~/.config/taskdesk/config.json</code>.</p>
+<h2 id="strict-mode">Strict mode</h2>
+<p>While you move over, the claude.ai connectors of the account you're logged in to stay visible in Claude Code next to yours. Once your keys are set, switch them off so nothing account-bound is left:</p>
+<pre><code class="language-bash">taskdesk setup --strict
+</code></pre>
+<p>This turns off every claude.ai connector of the account except Anthropic's own: <strong>Claude Docs, Meetings and Claude Data</strong> stay, because nothing on your Mac replaces them, so old docs stay readable and editable. taskdesk lists them by name under <code>deniedMcpServers</code> in <code>~/.claude/settings.json</code>; the background job adds connectors that show up in the account later (once a day, and after <code>taskdesk switch</code>). Your own entries in that list are left alone.</p>
+<p><strong>Desktop app (Code tab): one more step.</strong> The desktop app loads the account's connectors itself and ignores <code>deniedMcpServers</code>, so in a desktop session they would still show up next to yours. Switch them off once per Claude account: in any Code session, open the <strong>+</strong> menu → <strong>Connectors</strong> and turn off everything except Claude Docs, Meetings and Claude Data (or ask Claude: "turn off all claude.ai connectors except Claude Docs, Meetings and Claude Data"). That choice is the default for every new session of that account. Repeat it after logging in to a new account.</p>
+<p>To switch off Anthropic's own too:</p>
+<pre><code class="language-bash">taskdesk setup --strict=all
+</code></pre>
+<p>To undo it:</p>
+<pre><code class="language-bash">taskdesk setup --no-strict
+</code></pre>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/connectors.md">kit/docs/connectors.md</a> on GitHub. Plain text: <a href="connectors.md">connectors.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

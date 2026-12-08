@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contributing | Taskdesk docs</title>
+<meta name="description" content="Report bugs and ideas (with your agent if you like), develop locally and open pull requests.">
+<link rel="canonical" href="https://taskdesk.dev/docs/contributing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Contributing">
+<meta property="og:description" content="Report bugs and ideas (with your agent if you like), develop locally and open pull requests.">
+<meta property="og:url" content="https://taskdesk.dev/docs/contributing.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Contributing</p>
+    <article class="doc-body">
+<h1 id="contributing-to-taskdesk">Contributing to Taskdesk</h1>
+<p>Thanks for your interest. Bug reports, ideas and pull requests are welcome.</p>
+<p>You do not need to write code to help: <strong>an issue is enough.</strong> The Taskdesk team reads every issue and fixes the bugs and builds the ideas we agree on. A pull request is welcome when you (or your agent) can make the change, but never required.</p>
+<ul>
+<li><strong>Questions and setup help:</strong> <a href="https://github.com/taskdeskdev/taskdesk/discussions">Discussions</a>.</li>
+<li><strong>Bugs and ideas:</strong> open an issue with the templates.</li>
+<li><strong>Security issues:</strong> do not open a public issue. See <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md">SECURITY.md</a>.</li>
+<li><strong>Bigger changes:</strong> open an issue first, so we can agree on the approach before you spend time on it.</li>
+</ul>
+<h2 id="report-with-your-agent-the-preferred-way">Report with your agent (the preferred way)</h2>
+<p>Taskdesk is built with coding agents, and the easiest way to report a bug or an idea is to let one do it. In Taskdesk, Report a bug (⇧Q) › Take it to GitHub, or Report it on an error card, starts a task that does the steps below with your GitHub login. Any other agent can follow them too:</p>
+<ol>
+<li>Search open and closed issues and pull requests first. Already there: add what is new as a comment instead of a new issue.</li>
+<li>Open the issue with the matching template (bug report or feature request), with the error, the stack trace and the versions.</li>
+<li>Post nothing private: issues are public. No names, emails, hosts, IP addresses, home paths, tokens, chat text or customer data.</li>
+<li>Optional, when you can fix it: a branch with the change and a test, <code>pnpm typecheck</code> and <code>pnpm test</code>, and a pull request that says <code>Fixes #&lt;issue&gt;</code>. Ideas bigger than a small change: the issue first.</li>
+<li>Leave the merge to the maintainers.</li>
+</ol>
+<p>Taskdesk can also send a report privately to the team (Send privately); use that for anything you do not want in public.</p>
+<h2 id="develop">Develop</h2>
+<p>You need Node 22.18 or newer and pnpm (<code>pnpm install</code>, then <code>pnpm typecheck</code> and <code>pnpm test</code> work on Linux and macOS alike). For the full app with live reload you need macOS and Claude Code with a login. Set up once with <code>./scripts/install.sh</code> (see <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>). Taskdesk itself then runs its own copy of the trunk (<code>~/.taskdesk/app</code>, updated within minutes of a merge), so your checkout never changes what runs. To develop with live reload, run your checkout instead with <code>TASKDESK_INSTALL_HERE=1 ./scripts/install.sh</code> (back to the copy: <code>./scripts/update-mac.sh</code>), then:</p>
+<table>
+<thead>
+<tr>
+<th>You changed</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web/</code></td>
+<td>keep <code>pnpm watch</code> running: every save rebuilds <code>dist/</code> and the open app reloads</td>
+</tr>
+<tr>
+<td><code>server/</code></td>
+<td><code>pnpm restart</code> (working tasks resume by themselves)</td>
+</tr>
+<tr>
+<td><code>electron/</code> or the app icon</td>
+<td><code>./scripts/install.sh</code></td>
+</tr>
+</tbody>
+</table>
+<p>Try things without touching your real tasks on a second instance:</p>
+<pre><code class="language-bash">env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-test TASKDESK_PORT=5271 node server/index.ts   # then open http://127.0.0.1:5271
+</code></pre>
+<p><code>env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET</code> keeps a second instance off the running service's unix sockets (on a server they are in the service's environment). A test instance must never use them; give it socket paths of its own under a fresh tmp dir when you test the sockets.</p>
+<p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a> explains the files and the rules of the code base. It is written for coding agents, but it is the best map for people too.</p>
+<h2 id="pull-requests">Pull requests</h2>
+<ul>
+<li>One topic per pull request. Describe what changes for the person who uses Taskdesk, and how you checked it.</li>
+<li>Before you push: <code>pnpm typecheck</code> and <code>pnpm test</code>. CI runs both and a build.</li>
+<li>UI changes: add a screenshot or a short video.</li>
+<li>Keyboard first: every new action gets a key, shows it in its tooltip and is listed in the <code>?</code> help and the ⌘K palette.</li>
+<li>No keys, tokens or personal data in code, tests or fixtures.</li>
+<li>Pull requests are squash-merged.</li>
+</ul>
+<h2 id="license-of-contributions">License of contributions</h2>
+<p>Taskdesk is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the same <a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a>, as GitHub's terms already say (<a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license">section D.6</a>). You keep the copyright to your work, and you only submit code you have the right to submit. We ask for no contributor license agreement and no sign-off.</p>
+<h2 id="conduct">Conduct</h2>
+<p>Be kind and assume good intent. The <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CODE_OF_CONDUCT.md">Code of Conduct</a> applies everywhere in the project.</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

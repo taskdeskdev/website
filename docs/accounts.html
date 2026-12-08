@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude accounts | Taskdesk docs</title>
+<meta name="description" content="Save several Claude logins and switch the terminal, the desktop app and Claude in Chrome in one step; what is shared across accounts.">
+<link rel="canonical" href="https://taskdesk.dev/docs/accounts.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Claude accounts">
+<meta property="og:description" content="Save several Claude logins and switch the terminal, the desktop app and Claude in Chrome in one step; what is shared across accounts.">
+<meta property="og:url" content="https://taskdesk.dev/docs/accounts.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+      <a href="./">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Claude accounts</p>
+    <article class="doc-body">
+<p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/README.md">← README</a></p>
+<h1 id="accounts">Accounts</h1>
+<p>Switching is always a step you take; taskdesk makes it one click or one command.</p>
+<h2 id="terminal-app-claude">Terminal app (<code>claude</code>)</h2>
+<p>Log in to each account once and the login is saved in the Keychain. After that a switch needs no new login:</p>
+<pre><code class="language-bash">taskdesk account add
+</code></pre>
+<pre><code class="language-bash">taskdesk accounts
+</code></pre>
+<pre><code class="language-bash">taskdesk use 2
+</code></pre>
+<ul>
+<li><strong><code>account add</code></strong> saves the current login, then opens the browser login (<code>claude auth login</code>) for the next account and saves that too. Pass <code>--email you@example.com</code> to fill in the address.</li>
+<li><strong><code>use</code></strong> takes the email, its start, or the number from <code>accounts</code>.</li>
+<li>Only the Claude login is swapped. MCP logins, settings, sessions and connectors stay as they are.</li>
+<li>Before a switch, the previous login item is kept in the Keychain (<code>taskdesk-login-backup</code>), and the result is checked.</li>
+<li>Running <code>claude</code> sessions keep their old login until you restart them. <code>claude --continue</code> resumes the conversation.</li>
+<li>Saved logins stay fresh: every 15 minutes the watcher renews each saved login whose access token ends within 2 hours, the same way Claude Code does (new access and refresh token). Only accounts you are not on are renewed; the active one is Claude Code's own to refresh, and it is saved fresh when you switch away. <code>taskdesk account renew</code> does it now. If a renewal is refused (for example after a password change), a notification says so once; add that account again.</li>
+</ul>
+<h2 id="desktop-app">Desktop app</h2>
+<p><code>taskdesk use &lt;account&gt;</code> switches the desktop app too: it merges everything, quits the app, puts in the login saved for that account and starts the app again. No new login. <code>--terminal</code> leaves the app alone.</p>
+<ul>
+<li>The app's login is its claude.ai cookies plus three entries in <em>App folder</em>/<code>config.json</code> (<code>oauth:tokenCache</code>, <code>oauth:tokenCacheV2</code>, <code>lastKnownAccountUuid</code>). On every switch the login of the account you leave is saved first (Keychain service <code>taskdesk-app</code>, one item per account), so it is always the freshest.</li>
+<li>An account never logged in to the app on this Mac opens at the sign-in page once. Log in there; from then on <code>use</code> switches it without a login. After that login, taskdesk copies your sessions into the new account and asks once whether to restart the app, since the app shows copied sessions only after a start (log: <code>~/.config/taskdesk/first-login.log</code>).</li>
+<li>Before each switch <em>App folder</em>/<code>Cookies</code> and <code>config.json</code> are copied to <code>~/.claude/backups/taskdesk-app-&lt;time&gt;/</code> (last 5 kept). If putting a login in fails, the previous one is put back.</li>
+<li>Run it from the terminal: the app restarts, so a desktop session that runs the command ends with it (it is still there afterwards). If the app asks before it quits ("Claude is still working"), click <em>Quit anyway</em>; <code>use</code> waits up to 10 minutes for that, then starts the app again (and tries again if the first start comes too early). From a Claude session, use <code>taskdesk use &lt;account&gt; --detached</code>: it opens a Terminal window that runs the switch about 8 seconds later, outside the app.</li>
+</ul>
+<h2 id="claude-in-chrome">Claude in Chrome</h2>
+<p><code>taskdesk use &lt;account&gt;</code> switches the Claude in Chrome extension too: in every Chrome profile where it is signed in to one of your saved accounts, it quits Chrome, puts in the login saved for the target account and starts Chrome again with its windows and tabs. No new login. The desktop app and Claude Code only pair with an extension that is signed in to their own account, so without this the extension stays unusable after a switch. <code>--no-chrome</code> leaves Chrome alone; <code>taskdesk chrome use &lt;account&gt;</code> switches only Chrome.</p>
+<ul>
+<li>The extension keeps its tokens only in memory. What stays on disk is the account it belongs to (<code>accountUuid</code>, <code>tokenOrg</code> and a few more keys in the profile's <code>Local Extension Settings/fcoeoabgfenejglbffodgkkbkcdhcgfn</code>, a LevelDB). When Chrome starts, it signs in again by itself with the claude.ai login of that Chrome profile. So a switch swaps two things per profile: its claude.ai cookies and those account keys. The account you leave is saved first (Keychain service <code>taskdesk-chrome</code>, one item per profile and account). Nothing else in the extension changes (permissions, saved prompts, schedules).</li>
+<li>An account never used in a profile gets only its account id there and no claude.ai login: Chrome opens claude.ai logged out. Log in to claude.ai in that profile once; the extension then signs in by itself (or click Sign in in its panel). From then on <code>use</code> switches it without a login.</li>
+<li>Before each switch the profile's <code>Cookies</code> and the extension storage are copied to <code>~/.claude/backups/taskdesk-chrome-&lt;time&gt;/</code> (last 5 kept). If a step fails, they are put back and that profile stays as it was.</li>
+<li>Chrome must quit for it. If it does not (a "leave site?" or download dialog), nothing changes in Chrome and <code>use</code> says so: close Chrome and run <code>taskdesk chrome use &lt;account&gt;</code>.</li>
+<li>macOS may block the app that runs taskdesk (Terminal, or the Claude app's terminal) from reading Chrome's data. Then <code>use</code> leaves Chrome alone, says "Chrome: not switched" and still finishes the rest of the switch; <code>taskdesk chrome</code> says the same instead of listing profiles. Give that app Full Disk Access (System Settings › Privacy &amp; Security › Full Disk Access) and run <code>taskdesk use &lt;account&gt;</code> again. If access ends in the middle of a switch, every profile changed so far is put back from the backup.</li>
+<li>Profiles signed out of the extension, or signed in to an account the kit does not know, are left alone. To limit the switch to some profiles: <code>taskdesk chrome profiles "acme.example"</code> (names or folders; <code>all</code> again for every one). <code>taskdesk chrome</code> shows each profile's account.</li>
+<li>Cookie and token values are never decrypted or printed; a saved claude.ai login only goes back into the profile it came from.</li>
+<li>The claude.ai login of a profile is saved for the account its extension is signed in to. Logged in to claude.ai there as another account by hand? Then the kit does not save it (it skips it when the extension's last sign-in failed), but it cannot see whose cookies they are: keep claude.ai and the extension on the same account in a profile, or let <code>use</code> do the switching.</li>
+</ul>
+<p>Logged in to another account in the app by hand? Run <code>taskdesk switch</code>: it merges everything and restarts the app, so every session shows. The background job does the same merge every 10 minutes.</p>
+<h2 id="when-a-limit-is-hit">When a limit is hit</h2>
+<p>The watcher (<code>taskdesk watch</code>, started by setup) notices when Claude hits a usage limit, also when it first comes as the grace notice ("Usage limit reached; a short grace allowance remains"). It then asks you what to do; nothing happens until you click.</p>
+<ul>
+<li><strong>Terminal:</strong> the dialog offers the next saved account. One click switches the terminal.</li>
+<li><strong>Desktop app:</strong> the dialog offers the next saved account too. One click opens a Terminal window that runs <code>taskdesk use &lt;account&gt;</code>: it switches the terminal and restarts the app on that account (sessions and connectors stay), and Claude in Chrome too. The window shows each step and the result; the output is also kept in <code>~/.config/taskdesk/last-switch.log</code>.</li>
+<li>At the limit Claude is often still working (the grace notice and the 98% warning come in the middle of a turn), so the app asks before it quits: <strong>"Claude is still working"</strong>, <em>Quit anyway</em> / <em>Wait for Claude</em> / <em>Cancel</em>. Click <em>Quit anyway</em> (or <em>Wait for Claude</em>, then the switch goes on when the turn ends). The switch waits up to 10 minutes for that answer and then starts the app again by itself. <em>Cancel</em> leaves the app on the old account.</li>
+<li>The window runs outside the watcher, so a restart of the watcher (an update) cannot end a switch halfway, and it quits the app with Terminal's Automation permission (the one <code>use --detached</code> already uses). If Terminal does not open, the switch runs in the background instead.</li>
+</ul>
+<h3 id="only-free-accounts-are-offered">Only free accounts are offered</h3>
+<p>The kit remembers each limit for the account it hit, until the reset time in Claude's message ("resets 7:30am (Europe/Berlin)"), in <code>~/.config/taskdesk/limits.json</code>. A window at 100% in the stored usage counts too; the grace notice alone blocks until the fullest known window resets (else for 5 hours), and Claude's "earlier usage-limit notes no longer apply" frees the account again.</p>
+<ul>
+<li>Every 5 minutes the watcher also reads each account's live usage with that account's own login (what Claude's <code>/usage</code> shows): the 5-hour window when the plan has one (Team plans do, for example), the weekly window and the weekly Opus/Sonnet windows. A window at 100% blocks the account until it resets; when none is full any more, the block ends, also when a limit was reset early. Extra usage that is on and has budget left keeps an account usable. <code>taskdesk account usage</code> shows it now, <code>taskdesk accounts</code> shows it next to each account (<code>[5h 40% · week 93%]</code>).</li>
+<li>The dialog offers the next saved account that is <strong>not</strong> blocked, and skips the others.</li>
+<li>If every saved account is blocked, the dialog has no switch button. It says so and names the account that is free first, with its reset time in local time: <em>All 3 saved accounts are at their usage limit. The next one is free again on Thu 20 Nov, 03:00 (a@example.com).</em></li>
+<li><code>taskdesk accounts</code> shows "(usage limit until …)" next to a blocked account. <code>taskdesk use</code> refuses a blocked account and names a free one; <code>--force</code> switches anyway.</li>
+<li>Limits are sometimes reset early (by Anthropic, or after you raise a spend limit). The kit only knows the time from Claude's message, so the dialog, <code>use</code> and <code>accounts</code> all say so: check claude.ai/settings/usage in that account, and if it is free, <code>taskdesk use &lt;account&gt; --force</code>.</li>
+</ul>
+<p>Each one asks at most once every 15 minutes. Limit lines older than 10 minutes are ignored: a session file that sync copies or merges in brings its old limits along, and those used to bring the dialog for a limit long past.</p>
+<p>If a switch from the dialog did not work, these show what happened:</p>
+<pre><code class="language-bash">tail -n 30 ~/Library/Logs/taskdesk-watch.log      # did the dialog run, and what did the click start?
+cat ~/.config/taskdesk/last-switch.log            # the switch itself (from this version on)
+taskdesk accounts; taskdesk chrome               # which account terminal and Chrome are on now
+</code></pre>
+<h3 id="early-warning-at-98-optional">Early warning at 98% (optional)</h3>
+<pre><code class="language-bash">taskdesk setup --usage
+</code></pre>
+<p>The dialog then comes a little before the limit: at 98% of the 5-hour or the weekly limit, so a running task (or the coordinator's handoff file) can still be wrapped up. Another threshold: <code>--usage-threshold 95</code>. Off again: <code>--no-usage</code>.</p>
+<ul>
+<li>Setup sets Claude Code's status line (<code>statusLine</code> in <code>~/.claude/settings.json</code>) to <code>taskdesk statusline</code>, re-run every 60 seconds. Claude Code passes it the account's usage (<code>rate_limits</code> in the status line input, there for claude.ai subscribers after the first answer of a session). The line shows <code>5h 87% · week 41%</code> and the values go to <code>~/.config/taskdesk/usage.json</code>, per session.</li>
+<li>Already have a status line? Setup keeps it: it moves your command to <code>~/.config/taskdesk/config.json</code> (<code>usageChained</code>), runs it with the same input and prints its output before the usage part. <code>--no-usage</code> puts your own status line back.</li>
+<li>The watcher reads <code>usage.json</code> and shows the terminal dialog once per window (keyed by the reset time), with the same 15-minute cooldown and never while another dialog is open. <code>taskdesk status</code>, the status page and <code>doctor</code> show the usage too.</li>
+<li>After a switch with <code>taskdesk use</code>, <code>usage.json</code> is cleared, because its values belonged to the account you left.</li>
+<li><strong>Terminal: the status line. Desktop app: the coordinator's report.</strong> The desktop app's Code tab runs Claude Code in stream-json mode, which never runs the status line (tested with Claude Code 2.1.325: 6 runs in 12 seconds in a terminal, none in 25 seconds with the app's flags). There the <a href="coordinator.html#near-the-limit">coordinator</a> reads the usage with its <code>get_usage</code> tool and passes it on with <code>taskdesk usage report</code>. That writes the same entry to <code>usage.json</code> (source <code>desktop</code>), and the watcher then shows the app's dialog (a click switches the terminal and the app). <code>report</code> works without <code>--usage</code>. Without a coordinator in the app, the dialog at the limit itself (or at the grace notice) is the signal there.</li>
+</ul>
+<pre><code class="language-bash">taskdesk usage                                                     # what is known now
+taskdesk usage report &quot;Weekly · all models&quot; 68 2026-11-20T13:00:00Z
+echo '{&quot;plan&quot;:{&quot;windows&quot;:[…]}}' | taskdesk usage report            # get_usage's JSON
+</code></pre>
+<p>Labels with "5-hour" count for the 5-hour limit, labels with "Weekly" for the weekly one; several windows of one kind (per model) keep the highest. Other windows are ignored. It never logs in or switches by itself. Anthropic's terms forbid automated access and bypassing product restrictions, so the decision stays with you. If you regularly need more, extra usage or an API key for the terminal app are the cleaner options.</p>
+<h2 id="what-gets-merged-across-accounts">What gets merged across accounts</h2>
+<p>Every account and org folder of the desktop app is merged:</p>
+<ul>
+<li><strong>Sessions:</strong> the newest copy of each session wins.</li>
+<li><strong>Deleted sessions</strong> stay deleted everywhere. <strong>Archive state</strong> follows the account the app is on: what you archive or un-archive there is copied to every other account and org, and on a switch the account you leave wins, so you always take one set of open sessions with you.</li>
+<li><strong>Scheduled tasks, scratch workspaces with their transcripts, folder trust and session presets</strong> are copied to every account.</li>
+<li><strong>Nothing is ever deleted.</strong> Before the first change of a run, a backup goes to <code>~/.claude/backups/claude-sync-&lt;time&gt;/</code>, and the last 3 backups are kept.</li>
+</ul>
+<p>To see what would change, or to run the merge yourself:</p>
+<pre><code class="language-bash">taskdesk sync
+</code></pre>
+<pre><code class="language-bash">taskdesk sync --apply
+</code></pre>
+<h2 id="settings">Settings</h2>
+<p>What happens to each setting when you switch accounts. <code>~/Library/Application Support/Claude</code> is shortened to <em>App folder</em>.</p>
+<p><strong>The same for every account</strong> (stored on your Mac, nothing to do):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code settings: permissions and allow list, default permission mode (yours: bypass), model, effort and fast mode if set, output style, env, hooks, status line, enabled plugins, the strict-mode deny list</td>
+<td><code>~/.claude/settings.json</code></td>
+</tr>
+<tr>
+<td>Instructions and memory: global <code>CLAUDE.md</code>, auto-memory per folder, a repo's own <code>CLAUDE.md</code></td>
+<td><code>~/.claude/CLAUDE.md</code>, <code>~/.claude/projects/*/memory</code>, the repo</td>
+</tr>
+<tr>
+<td>Your own skills, subagents, slash commands, output styles, keyboard shortcuts</td>
+<td><code>~/.claude/skills</code>, <code>agents</code>, <code>commands</code>, <code>output-styles</code>, <code>keybindings.json</code></td>
+</tr>
+<tr>
+<td>Plugins and marketplaces installed in Claude Code</td>
+<td><code>~/.claude/plugins</code></td>
+</tr>
+<tr>
+<td>Your connectors, their logins and keys</td>
+<td><code>~/.claude.json</code> and the macOS Keychain</td>
+</tr>
+<tr>
+<td>Terminal prompt history and session transcripts</td>
+<td><code>~/.claude/history.jsonl</code>, <code>~/.claude/projects</code></td>
+</tr>
+<tr>
+<td>Desktop app: language, theme, sidebar style, window and pane layout, pinned sessions and section order</td>
+<td>App folder: <code>config.json</code>, <code>claude_desktop_config.json</code>, <code>window-state.json</code></td>
+</tr>
+<tr>
+<td>Desktop notifications: permission requests, questions, task complete, sound, Dock bounce</td>
+<td>the app's local storage</td>
+</tr>
+<tr>
+<td>Keep awake while Claude works (also on battery), prompt suggestions, archive inactive sessions after N days, worktree location</td>
+<td>the app's local storage</td>
+</tr>
+<tr>
+<td>Remote Control default for new sessions, this Mac's device name</td>
+<td><code>claude_desktop_config.json</code></td>
+</tr>
+<tr>
+<td>Browser: Claude in Chrome on/off, preferred browser, browser-pane tools on/off, allowed sites, sign-ins in the pane</td>
+<td><code>claude_desktop_config.json</code>, the pane's own storage</td>
+</tr>
+<tr>
+<td>Scheduled tasks on/off (Code and Cowork), Cowork web search, Cowork files folder</td>
+<td><code>claude_desktop_config.json</code></td>
+</tr>
+<tr>
+<td>Dev-server configs for the preview</td>
+<td><code>.claude/launch.json</code> in each project</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kept per account on your Mac, carried over by <code>taskdesk sync</code></strong> (runs in the background; by hand: <code>taskdesk sync --apply</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code sessions, archive, deleted sessions, scratch workspaces with their transcripts</td>
+<td>App folder <code>claude-code-sessions/&lt;account&gt;/&lt;org&gt;</code>, <code>scratch-workspaces/…</code></td>
+</tr>
+<tr>
+<td>Local scheduled tasks</td>
+<td><code>scheduled-tasks.json</code> in the same folder</td>
+</tr>
+<tr>
+<td>Folder trust</td>
+<td><code>~/.claude.json</code></td>
+</tr>
+<tr>
+<td>Session presets (start folders)</td>
+<td><code>ccd-session-presets.json</code></td>
+</tr>
+<tr>
+<td>Bypass-permissions opt-in, model auto-fallback</td>
+<td><code>claude_desktop_config.json</code> (<code>…ByAccount</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Per account, not carried over:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Why, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which claude.ai connectors are on, and their per-tool switches</td>
+<td>The connectors belong to the account. With strict mode, switch them off once per account (+ → Connectors), see <a href="connectors.html#strict-mode">connectors</a>.</td>
+</tr>
+<tr>
+<td>Skills and plugins from claude.ai or your organization (e.g. inbox-sweep)</td>
+<td>Come from that account's organization (App folder <code>local-agent-mode-sessions/skills-plugin/&lt;org&gt;</code>). To keep one everywhere, put it in <code>~/.claude/skills</code> or install it as a Claude Code plugin.</td>
+</tr>
+<tr>
+<td>Cowork sessions</td>
+<td>App folder <code>local-agent-mode-sessions/&lt;account&gt;</code>; they stay with that account.</td>
+</tr>
+<tr>
+<td>Branch prefix, auto-archive when a PR closes</td>
+<td>Stored in the claude.ai account: set once per account (Settings → Claude Code).</td>
+</tr>
+<tr>
+<td>claude.ai chats, projects, styles, profile instructions, chat memory, Artifacts, Claude Docs</td>
+<td>Stored in the claude.ai account. Make documents that should outlive an account as Google Docs or DOCX.</td>
+</tr>
+<tr>
+<td>Cloud sessions and cloud routines (<code>/schedule</code>), Remote Control device list</td>
+<td>Stored in the claude.ai account.</td>
+</tr>
+<tr>
+<td>Plan, usage limits, billing</td>
+<td>Stored in the claude.ai account.</td>
+</tr>
+<tr>
+<td>One-time hints and notices</td>
+<td>Cosmetic; you see them once more.</td>
+</tr>
+</tbody>
+</table>
+    </article>
+    <p class="doc-meta">Updated 2026-12-06. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/accounts.md">kit/docs/accounts.md</a> on GitHub. Plain text: <a href="accounts.md">accounts.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>
