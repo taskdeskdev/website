@@ -196,7 +196,7 @@ def main():
         f'<span>{r["hours"]} · {r["pay"]} · remote, US or worldwide</span></a></li>' for r in ROLES)
     hub = f'''    <h1>Work on Taskdesk</h1>
     <div class="lede">{about_taskdesk()}</div>
-    <p style="margin-top:20px">We are a small company based in Germany, we build Taskdesk in the open, and we use it for our own work every day. {CONTRACT}</p>
+    <p style="margin-top:20px">We are a small, fully remote team. We build Taskdesk in the open and use it for our own work every day. {CONTRACT}</p>
     <ul class="doc-list">
 {items}
     </ul>
