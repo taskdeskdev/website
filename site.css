@@ -74,7 +74,7 @@ code, pre, kbd { font-family: var(--mono); }
   .top.open.ondark { background: #141210; }
 }
 
-/* Alpha notice: one quiet line on every page */
+/* Beta notice: one quiet line on every page */
 .notice { margin: 0; padding: 8px 20px; text-align: center; text-wrap: balance; font-size: var(--fs-xs); color: var(--muted); background: var(--info-soft); }
 .notice b { color: var(--ink); font-weight: 600; }
 
