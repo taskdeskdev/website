@@ -70,7 +70,7 @@ runcmd:
   - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']
 </code></pre>
 <p>Most providers take it in a "user data" or "cloud-init" field. Where the field wants a shell script instead (or
-when in doubt: cloud-init runs one too), paste <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">deploy/user-data.sh</a>:</p>
+when in doubt: cloud-init runs one too), paste this script:</p>
 <pre><code class="language-bash">#!/bin/bash
 set -eu
 export TASKDESK_NETWORK=mesh
@@ -130,13 +130,13 @@ curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
 </tr>
 <tr>
 <td>UpCloud</td>
-<td><a href="https://hub.upcloud.com/">Hub</a> → Deploy a server → Initialization script (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">user-data.sh</a>)</td>
+<td><a href="https://hub.upcloud.com/">Hub</a> → Deploy a server → Initialization script (the script above)</td>
 <td>4 vCPU, 8 GB</td>
 <td>check UpCloud</td>
 </tr>
 <tr>
 <td>AWS Lightsail</td>
-<td><a href="https://lightsail.aws.amazon.com/">Create instance</a> → Linux, OS Only, Ubuntu 24.04 → Add launch script (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">user-data.sh</a>)</td>
+<td><a href="https://lightsail.aws.amazon.com/">Create instance</a> → Linux, OS Only, Ubuntu 24.04 → Add launch script (the script above)</td>
 <td>2 vCPU, 4 GB at least</td>
 <td>from $24 / month</td>
 </tr>
@@ -155,7 +155,6 @@ curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
 </tbody>
 </table>
 <p>Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month.</p>
-<p>One-click listings in provider marketplaces (DigitalOcean, Vultr, Akamai, Hetzner) and why others are not possible: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/marketplace/README.md">deploy/marketplace/README.md</a>.</p>
 <p><strong>Without a user data field</strong> (Hostinger VPS, Contabo, IONOS VPS, netcup, Strato, any VPS with Ubuntu 24.04): create
 the server with Ubuntu 24.04, open its terminal (Hostinger: hPanel → VPS → your server → Browser terminal; elsewhere
 the provider's web console or <code>ssh root@&lt;the IP&gt;</code>) and paste the one line from
