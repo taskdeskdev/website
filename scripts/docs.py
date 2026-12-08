@@ -28,6 +28,12 @@ PAGES = [
     ('careers-open-source-developer-advocate.html', 'Open Source Developer Advocate', 'Part-time role, remote, worldwide.'),
 ]
 
+# The comparison pages (scripts/compare.py keeps their list).
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(root / 'scripts'))
+import compare  # noqa: E402
+COMPARE = compare.site_pages()
+
 
 def read_list():
     """docs-published.txt: `slug | source path in the app repo | title | description`, # for comments."""
@@ -125,7 +131,7 @@ def page(title, desc, path, body, current=''):
       <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
       <p>You decide. It does the rest.</p>
     </div>
-    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
     <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="{REPO}">Source code</a><a href="{REPO}/releases">Releases</a><a href="../changelog/">Changelog</a><a href="./">Docs</a><a href="{REPO}/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
     <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="{REPO}/blob/master/LICENSE">MIT license</a></nav>
   </div>
@@ -179,6 +185,7 @@ def main():
 
     today = datetime.date.today().isoformat()
     urls = [(f'{SITE}/{p}', today) for p, _, _ in PAGES] + [(f'{SITE}/docs/', today)]
+    urls += [(f'{SITE}/{p}', compare.CHECKED) for p, _, _ in COMPARE]
     urls += [(f'{SITE}/docs/{e["slug"]}.html', e['date']) for e in entries]
     sm = ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls)
     (root / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
@@ -189,6 +196,8 @@ def main():
             'OpenRouter, local models), with web, desktop, iPhone and Android apps. Open source, MIT license.', '',
             f'Source code: {REPO}', '', '## Pages', '']
     llms += [f'- [{t}]({SITE}/{p}): {d}' for p, t, d in PAGES]
+    llms += ['', '## Compare', '']
+    llms += [f'- [{t}]({SITE}/{p}): {d}' for p, t, d in COMPARE]
     llms += ['', '## Docs', '']
     llms += [f'- [{e["title"]}]({SITE}/docs/{e["slug"]}.md): {e["desc"]}' for e in entries]
     llms += ['', '## Optional', '', f'- [All docs on GitHub]({REPO}/tree/master/docs): the full docs folder, including developer notes',

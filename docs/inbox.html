@@ -74,6 +74,7 @@
 <li>A new message from someone else opens a Done or Handled thread again (Needs you, unread).</li>
 <li>Answered: a conversation whose newest message is the person's own (sent from here, from Gmail or from Slack) goes to Done at the next sync and is archived in Gmail (Slack: marked read), like Superhuman (<code>answeredToDone</code> in <code>server/inbox.ts</code>). The other side's next message brings it back.</li>
 <li>A conversation's session is hidden from the task lists until the person writes in it there; then it shows in Active like any task (<code>Task.listed</code>, <code>isHiddenTask</code> in <code>server/store.ts</code>).</li>
+<li>A whole Slack DM (not one sub-thread) opens on the newest message from the other side, marked as the message the reply goes to; everything before it folds into one "Show N earlier messages" line (<code>focusDm</code> in <code>web/inbox-rules.ts</code>). Its agent drafts only for that message, as a reply in its thread, and names an older message that still needs an answer in its reasoning.</li>
 <li>Each conversation's agent works only on its own thread (<code>inboxThreadNote</code>): other messages it finds have their own conversation and agent.</li>
 <li>States: <code>needs</code> (the person must decide), <code>draft</code> (a reply waits), <code>handled</code> (the agent did it), <code>fyi</code>, <code>done</code>. Snooze: <code>snoozeUntil</code>; it comes back by itself.</li>
 <li>The Inbox mirrors the real mailbox, both ways (like Superhuman):</li>
@@ -120,7 +121,7 @@
       <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
       <p>You decide. It does the rest.</p>
     </div>
-    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
     <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="./">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
     <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
   </div>
