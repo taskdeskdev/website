@@ -49,7 +49,7 @@
         <a href="#the-short-version">The short version</a>
         <a href="#what-the-apps-store-and-send">What the apps store and send</a>
         <a href="#push-relay">Push relay for the iPhone and Android apps</a>
-        <a href="#setup-relay">Setup relay for new servers</a>
+        <a href="#setup-relay">Setup relay for a new server</a>
         <a href="#chrome-extension">Chrome extension</a>
         <a href="#bug-reports">Bug reports</a>
         <a href="#this-website">This website</a>
@@ -78,12 +78,13 @@
       <li><strong>Your choice:</strong> whoever runs the server can turn the relay off (<code>TASKDESK_PUSH_RELAY=off</code>). The app then still shows everything when you open it. A build of the app you sign yourself, or a server with its own Apple or Firebase key for the app, never uses the relay. The relay's code is public: <a href="https://github.com/taskdeskdev/taskdesk/tree/master/push-relay">push-relay</a>.</li>
     </ul>
 
-    <h2 id="setup-relay">Setup relay for new servers</h2>
-    <p>When you set up a new Taskdesk server without SSH (the desktop app's "Set up a new server" or this website's setup page), the server reports how its install goes, and at the end a join code for your first device, through a small relay that we run on Cloudflare (setup-relay.taskdesk.dev). Your desktop app or this website's setup page reads it from there. It works like this:</p>
+    <h2 id="setup-relay">Setup relay for a new server</h2>
+    <p>When you set up a new server without SSH (the desktop app's "Set up a new server" or <a href="setup/">the setup page</a>), the new server reports its install steps and, at the end, its join code through a small relay that we run on Cloudflare (setup-relay.taskdesk.dev), so the desktop app or <a href="setup/">the watch page</a> can show them. It works like this:</p>
     <ul>
-      <li><strong>End-to-end encrypted:</strong> your device makes a random key and puts it only into your new server's setup data. The server encrypts every report with it: the install steps, the server's address, the end of the log of a failed step and the join code. The relay only sees a sealed blob it cannot read, and nobody without the key can put their own report in its place.</li>
-      <li><strong>What the relay keeps:</strong> per setup, a random id, a hash of the write secret, the newest sealed report and when it was made and last written. It is deleted 48 hours after the first report, or as soon as your first device joined the server; then only the id stays, marked as ended, for 30 days. For the abuse limits it counts setups, writes and reads per network address (hashed with a secret); the counts are deleted within two hours. It writes no request logs.</li>
-      <li><strong>Your choice:</strong> setting up a server over SSH never uses the relay, and whoever runs the server can turn it off (<code>TASKDESK_SETUP_RELAY=off</code>). The relay's code is public: <a href="https://github.com/taskdeskdev/taskdesk/tree/master/setup-relay">setup-relay</a>.</li>
+      <li><strong>End-to-end encrypted:</strong> your browser or the desktop app makes a random setup token, and it goes only into your new server's user data. Your server encrypts every report with a key made from that token (AES-256-GCM). The relay sees only a sealed blob and an id made from the token's write secret (a hash, which tells nothing about the key). The token itself never reaches the relay: the watch page keeps it after the <code>#</code> of its address, which browsers never send.</li>
+      <li><strong>What the relay keeps:</strong> per setup, the id, the sealed report (at most 16 KB, only the newest), a hash of a write secret made from the token, and when it was made and last changed. Your server deletes it once your first device joined; else the relay deletes it after 48 hours. After that the relay keeps only the id and its end date for 30 days, so the ended setup cannot be reported again. For the abuse limits it counts new setups, reports and reads per network address, keyed by a keyed hash (HMAC) of the address with a secret only the relay has. The counts are deleted within two hours. It writes no request logs.</li>
+      <li><strong>What the sealed report holds:</strong> the install steps and their last log lines (keys and tokens masked on the server), the server's public IP address, its network address and, at the end, its join code. Anyone who has the token can read it, so keep the watch link to yourself. Your cloud provider also keeps the user data with the token.</li>
+      <li><strong>Your choice:</strong> set <code>TASKDESK_SETUP_RELAY=off</code> in the user data, or install over SSH as before, and nothing goes through the relay. The relay's code is public: <a href="https://github.com/taskdeskdev/taskdesk/tree/master/setup-relay">setup-relay</a>.</li>
     </ul>
 
     <h2 id="chrome-extension">Chrome extension</h2>
@@ -102,7 +103,7 @@
     <p>This website is hosted on GitHub Pages; GitHub receives your IP address when your browser loads it, as with any website, and its privacy statement applies to that. To know how many people visit, the website uses Cloudflare Web Analytics. It sets no cookies, uses no fingerprinting and does not store your IP address; it records the page you visited, the page you came from, your country, browser, operating system and type of device, and how fast the page loaded. We only see these numbers added up, never single visitors. Cloudflare processes them for us under its data processing terms. The apps contain none of this.</p>
 
     <h2 id="what-we-do-not-do">What we do not do</h2>
-    <p>We keep no user accounts and do not collect, sell or share personal data beyond the bug reports above, the push relay's delivery data and the setup relay's sealed reports. The only servers we run for the apps are these two relays, and they cannot read your notifications or setup reports. There are no third-party SDKs for analytics or advertising in the apps.</p>
+    <p>We keep no user accounts and do not collect, sell or share personal data beyond the bug reports above, the push relay's delivery data and the setup relay's sealed reports. The only servers we run for the apps are these two relays, and they cannot read your notifications or your setup reports. There are no third-party SDKs for analytics or advertising in the apps.</p>
 
     <h2 id="deleting-your-data">Deleting your data</h2>
     <p>Unpair or uninstall the app (or remove the Chrome extension) to remove its data from the device. Data on your Taskdesk server is under your control and can be deleted there.</p>
