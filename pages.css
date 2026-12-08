@@ -271,6 +271,9 @@
 .stp .host:hover { border-color: var(--ink); }
 .stp .host svg { width: 18px; height: 18px; fill: currentColor; }
 .stp .host::after { content: "↗"; color: var(--muted); font-size: 12px; }
+.stp .opt { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.stp .opt h4 { font-size: 17px; letter-spacing: -0.02em; }
+.stp .opt h4 + p { margin-top: 4px; }
 .stp .note2 { margin-top: 12px; font-size: var(--fs-small); color: var(--muted); }
 .urlbar { margin-top: 16px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg); font: 14px var(--mono); }
 .urlbar::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px var(--live-halo); }

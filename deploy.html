@@ -59,17 +59,29 @@ Paste it into the app. You are its admin.</pre>
   <section class="sec" id="steps">
     <div class="wrap">
       <div class="kicker">Three steps</div>
-      <h2 class="h2x">Paste one block. <span>Come back to a join code.</span></h2>
+      <h2 class="h2x">The app, the server, <span>one join code.</span></h2>
       <div class="steps4">
         <div class="stp"><b>1</b><div>
-          <h3>The app on your device</h3>
-          <p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a> (on a Mac: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">the setup</a>), or <a href="mobile.html">the phone app</a>. Your devices join the server's private network with it. No other account needed.</p>
+          <h3>Install the app on your devices</h3>
+          <p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a> (on a Mac: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">the setup</a>), and <a href="mobile.html">the phone app</a>. Your devices join the server's private network with it. No other account needed.</p>
         </div></div>
         <div class="stp"><b>2</b><div>
-          <h3>A machine with this as its user data</h3>
-          <p><b>Ubuntu 24.04</b>, <b>4 vCPU and 8 GB RAM</b> (2 vCPU and 4 GB at least), your SSH key as usual. Paste this as it is:</p>
-          <div class="copy-box">
-            <code id="cloudinit">#cloud-config
+          <h3>Install Taskdesk on a server</h3>
+          <p><b>Ubuntu 24.04</b>, <b>4 vCPU and 8 GB RAM</b> (2 vCPU and 4 GB at least). It installs everything by itself and asks nothing.</p>
+          <div class="opt" id="ssh">
+            <h4>You have a server</h4>
+            <p>On a fresh machine, over SSH:</p>
+            <div class="copy-box">
+              <code id="oneliner">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code>
+              <button class="copy-btn" type="button" data-copy="#oneliner">Copy</button>
+            </div>
+            <p class="note2"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Read the script first</a></p>
+          </div>
+          <div class="opt" id="new">
+            <h4>You don't have one yet</h4>
+            <p>Create a machine at any cloud, with your SSH key as usual, and paste this as its user data:</p>
+            <div class="copy-box">
+              <code id="cloudinit">#cloud-config
 write_files:
   - path: /root/.taskdesk-bootstrap.env
     permissions: '0600'
@@ -77,38 +89,26 @@ write_files:
       TASKDESK_NETWORK=mesh
 runcmd:
   - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']</code>
-            <button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button>
+              <button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button>
+            </div>
+            <div class="hosts">
+              <a class="host" href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a>
+              <a class="host" href="https://console.hetzner.cloud/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
+              <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
+              <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Linode</a>
+              <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
+            </div>
+            <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · Hetzner › Cloud config (CX33 or CPX31) · Vultr › Cloud-init user data · Linode › Add user data (Linode 8 GB) · AWS › Advanced details › User data (<code>t3.large</code>).</p>
           </div>
-          <div class="hosts">
-            <a class="host" href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a>
-            <a class="host" href="https://console.hetzner.cloud/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
-            <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
-            <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Linode</a>
-            <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
-          </div>
-          <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · Hetzner › Cloud config (CX33 or CPX31) · Vultr › Cloud-init user data · Linode › Add user data (Linode 8 GB) · AWS › Advanced details › User data (<code>t3.large</code>).</p>
-          <p class="note2">A provider firewall in front of the machine (AWS security groups, Hetzner's cloud firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.</p>
+          <p class="note2">Either way: a provider firewall in front of the machine (AWS security groups, Hetzner's cloud firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.</p>
         </div></div>
         <div class="stp"><b>3</b><div>
-          <h3>Your join code</h3>
-          <p>After 10 to 15 minutes, SSH into the machine. It shows a join code and a QR code: paste the code on the desktop app's start page or scan the QR code with the phone app. You are in as the server's admin, and the welcome tour connects your model account (Claude, Codex, OpenRouter, ...) and the rest.</p>
+          <h3>Connect the app with your join code</h3>
+          <p>The install ends with a join code and a QR code: over SSH you see them at the end, on a new cloud machine SSH in after 10 to 15 minutes. Paste the code on the desktop app's start page or scan the QR code with the phone app. You are in as the server's admin, and the welcome tour connects your model account (Claude, Codex, OpenRouter, ...) and the rest.</p>
           <div class="urlbar">ssh root@&lt;the machine's IP&gt;</div>
           <p class="note2">A code is good for one device for 30 minutes. A new one any time: <code>sudo taskdesk-join</code>. Your next devices join from Settings › Taskdesk network in the app.</p>
         </div></div>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" id="ssh">
-    <div class="wrap">
-      <div class="kicker">Already have one</div>
-      <h2 class="h2x">One line over SSH.</h2>
-      <p class="sec-lede">On a fresh Ubuntu 24.04 machine. It asks nothing, installs, and prints your join code with a QR code at the end.</p>
-      <div class="copy-box" style="margin-top:24px;max-width:720px">
-        <code id="oneliner">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code>
-        <button class="copy-btn" type="button" data-copy="#oneliner">Copy</button>
-      </div>
-      <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Read the script first</a></p>
     </div>
   </section>
 
