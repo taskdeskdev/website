@@ -35,7 +35,7 @@ runcmd:
 ```
 
 Most providers take it in a "user data" or "cloud-init" field. Where the field wants a shell script instead (or
-when in doubt: cloud-init runs one too), paste [deploy/user-data.sh](https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh):
+when in doubt: cloud-init runs one too), paste this script:
 
 ```bash
 #!/bin/bash
@@ -53,14 +53,12 @@ curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
 | Scaleway | [Console](https://console.scaleway.com/) → Instances → Create instance → Cloud-init (toggle) | 4 vCPU, 8 GB | about €35 / month |
 | OVHcloud Public Cloud | [Control panel](https://www.ovh.com/manager/) → Public Cloud → Instances → Create → Post-installation script | 4 vCPU, 8 GB | check OVH |
 | IONOS Cloud | Data Center Designer → the server's volume → Inspector → Cloud-Init user data | 4 vCPU, 8 GB | check IONOS |
-| UpCloud | [Hub](https://hub.upcloud.com/) → Deploy a server → Initialization script ([user-data.sh](https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh)) | 4 vCPU, 8 GB | check UpCloud |
-| AWS Lightsail | [Create instance](https://lightsail.aws.amazon.com/) → Linux, OS Only, Ubuntu 24.04 → Add launch script ([user-data.sh](https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh)) | 2 vCPU, 4 GB at least | from $24 / month |
+| UpCloud | [Hub](https://hub.upcloud.com/) → Deploy a server → Initialization script (the script above) | 4 vCPU, 8 GB | check UpCloud |
+| AWS Lightsail | [Create instance](https://lightsail.aws.amazon.com/) → Linux, OS Only, Ubuntu 24.04 → Add launch script (the script above) | 2 vCPU, 4 GB at least | from $24 / month |
 | AWS EC2 | [Launch instance](https://console.aws.amazon.com/ec2/home#LaunchInstances:) → Advanced details → User data | `t3.large` or bigger | ~$60 / month |
 | Google Cloud | [Create instance](https://console.cloud.google.com/compute/instancesAdd) → Advanced → Management → Metadata, key `user-data` | `e2-standard-4` | ~$98 / month |
 
 Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month.
-
-One-click listings in provider marketplaces (DigitalOcean, Vultr, Akamai, Hetzner) and why others are not possible: [deploy/marketplace/README.md](https://github.com/taskdeskdev/taskdesk/blob/master/deploy/marketplace/README.md).
 
 **Without a user data field** (Hostinger VPS, Contabo, IONOS VPS, netcup, Strato, any VPS with Ubuntu 24.04): create
 the server with Ubuntu 24.04, open its terminal (Hostinger: hPanel → VPS → your server → Browser terminal; elsewhere
