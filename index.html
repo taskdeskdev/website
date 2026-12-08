@@ -60,17 +60,7 @@ h1 { font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: 0; t
 .sec-h { text-align: center; padding-top: clamp(72px, 10vw, 128px); }
 .sec-h h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.04em; margin: 0 auto 14px; font-weight: 600; max-width: 760px; }
 .sec-h p { color: var(--muted); max-width: 620px; margin: 0 auto; line-height: 1.55; }
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 980px; margin: 40px auto 0; }
-.plan { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
-.plan.pop { border-color: var(--ink); }
-.plan h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
-.plan .price { font-size: 34px; font-weight: 600; letter-spacing: -0.04em; }
-.plan .price small { font-size: 14px; color: var(--muted); font-weight: 450; letter-spacing: 0; }
-.plan ul { list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; flex: 1; }
-.plan .btn { justify-content: center; }
-.plan-note { text-align: center; color: var(--muted); font-size: var(--fs-small); margin-top: 18px; }
-@media (max-width: 760px) { .facts2, .plans { grid-template-columns: 1fr; gap: 20px; } }
-</style>
+@media (max-width: 760px) { .facts2, </style>
 </head>
 <body>
 
@@ -133,24 +123,13 @@ h1 { font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: 0; t
     </div>
   </section>
 
-  <section id="hosting">
-    <div class="wrap">
-      <div class="sec-h"><h2>Or let us run it for you.</h2><p>Taskdesk hosting: your own private server, set up and kept running by us. Sign in with Google or GitHub, pick a plan, and the app connects by itself. You only connect your model account.</p></div>
-      <div class="plans">
-        <div class="plan"><h3>Solo</h3><div class="price">&euro;19.99<small> / month</small></div><ul><li>8 GB memory</li><li>Your own private server</li><li>Set up and updated by us</li></ul><a class="btn btn-ghost" href="#hosting" aria-disabled="true">Coming soon</a></div>
-        <div class="plan pop"><h3>Pro</h3><div class="price">&euro;39.99<small> / month</small></div><ul><li>16 GB memory</li><li>More agents at once</li><li>Set up and updated by us</li></ul><a class="btn btn-primary" href="#hosting" aria-disabled="true">Coming soon</a></div>
-        <div class="plan"><h3>Max</h3><div class="price">&euro;59.99<small> / month</small></div><ul><li>24 GB memory</li><li>For teams and heavy use</li><li>Set up and updated by us</li></ul><a class="btn btn-ghost" href="#hosting" aria-disabled="true">Coming soon</a></div>
-      </div>
-      <p class="plan-note">7 days free. Cancel any time. Your model account (Claude, Codex and others) is separate. Prefer your own server? <a href="deploy.html">It is free and open source</a>.</p>
-    </div>
-  </section>
 
   <section class="closing">
     <div class="wrap">
       <h2>Try it on your next task.</h2>
       <a class="dl-main" data-dl-main href="#install"><span>Download</span></a>
       <p class="dl-others" data-dl-others></p>
-      <p class="srv">Want agents to keep working while your laptop sleeps? <a href="#hosting">Let us host it</a> or <a href="deploy.html">run your own server</a>. The app helps you pick one.</p>
+      <p class="srv">Want agents to keep working while your laptop sleeps? <a href="deploy.html">Run your own server</a>. The app helps you set it up.</p>
     </div>
   </section>
 </main>
