@@ -32,10 +32,11 @@ TASKDESK = {
     'models': 'Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible '
               'endpoint, per task. When one runs out of quota, the task moves to the next.',
     'price': 'Free. You bring your own model account (a subscription, an API key or a local model) and pay for the '
-             'server, about $10 to $50 a month.',
+             'server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.',
     'selfhost': 'Yes, that is the only way it runs. There is no hosted Taskdesk service.',
     'source': 'Yes, MIT license.',
-    'reach': 'Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.',
+    'reach': 'Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android, and chat on '
+             'WhatsApp, Telegram, Slack, Discord or email.',
     'beyond': 'A browser with your saved sign-ins, logins and payment cards from your password manager (approved by '
               'you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.',
 }
@@ -51,8 +52,8 @@ TASKDESK_COSTS = [
 PRODUCTS = [
     dict(
         slug='devin', name='Devin', full='Devin',
-        desc='Taskdesk vs Devin: a self-hosted, open-source agent desk next to a hosted AI software engineer. '
-             'Where each runs, models, pricing and when to pick which, with sources.',
+        desc='Taskdesk vs Devin: self-hosted, open-source agents next to a hosted AI software engineer. Where each '
+             'runs, models, pricing, with sources.',
         intro='Devin is a hosted AI software engineer: you hand it tickets from Slack, Teams, Linear or Jira and it '
               'works in its own cloud workspace. Taskdesk runs agents on a server you own, with the model accounts you '
               'already have, and also handles work outside code.',
@@ -124,8 +125,8 @@ PRODUCTS = [
     ),
     dict(
         slug='claude-code-web', name='Claude Code on the web', full='Claude Code on the web',
-        desc='Taskdesk vs Claude Code on the web (cloud sessions): where sessions run, plans, self-hosted environments, '
-             'and how Taskdesk runs Claude Code on your own server. With sources.',
+        desc='Taskdesk vs Claude Code on the web: where sessions run, plans, self-hosted environments, and how '
+             'Taskdesk runs Claude Code on your own server.',
         intro='Claude Code on the web runs Claude Code sessions on Anthropic\'s infrastructure, started from the '
               'browser, the Claude apps or the terminal. Taskdesk runs Claude Code too, through the Claude Agent SDK '
               'with your own Claude account, but on your server and with more engines to pick from.',
@@ -165,8 +166,8 @@ PRODUCTS = [
     ),
     dict(
         slug='cursor-background-agents', name='Cursor background agents', full='Cursor cloud agents',
-        desc='Taskdesk vs Cursor background agents (now cloud agents): isolated cloud VMs, models, plans and '
-             'self-hosted machines, next to a self-hosted open-source agent desk. With sources.',
+        desc='Taskdesk vs Cursor background agents (now cloud agents): cloud VMs, models, plans and self-hosted '
+             'machines, next to self-hosted Taskdesk.',
         intro='Cursor\'s background agents are now called cloud agents. They run in isolated cloud VMs and you start '
               'them from the desktop app, cursor.com/agents, Slack, GitHub, Linear or the API. Cursor\'s docs now '
               'live under the Grok Build name at docs.grok.com. Taskdesk runs agents on your own server instead.',
@@ -202,11 +203,11 @@ PRODUCTS = [
     ),
     dict(
         slug='manus', name='Manus', full='Manus',
-        desc='Taskdesk vs Manus: a general AI agent in a hosted sandbox next to a self-hosted, open-source agent desk. '
-             'Where each runs, models, credits and when to pick which, with sources.',
+        desc='Taskdesk vs Manus: a general AI agent in a hosted sandbox next to self-hosted, open-source Taskdesk. '
+             'Where each runs, models, credits, with sources.',
         intro='Manus is a general AI agent: it works in a cloud sandbox with its own virtual computer and delivers '
-              'research, websites, slides and more. Taskdesk is closer to a control room for coding agents such as '
-              'Claude Code and Codex, running on your own server, that also handle your browser, logins and mail.',
+              'research, websites, slides and more. Taskdesk runs agents such as Claude Code and Codex on your own server '
+              'and lets them work in your browser, mail and accounts too, for code, admin and business jobs alike.',
         cells={
             'what': ('An autonomous general AI agent with its own computer that plans, executes and delivers work '
                      'products.', ['welcome']),
@@ -231,8 +232,8 @@ PRODUCTS = [
         ],
         pick_them='You want finished documents, sites and media without touching a terminal, and you are happy for '
                   'the work to run in Manus\'s cloud on credits.',
-        pick_us='Your work centers on code and on agents like Claude Code or Codex, you want them on your own '
-                'server with your subscriptions, and you want the source.',
+        pick_us='You want agents like Claude Code or Codex on your own server with your subscriptions, working in '
+                'your own browser, logins and mail, and you want the source.',
         sources={
             'pricing': ('Manus pricing', 'https://manus.im/pricing'),
             'welcome': ('Manus docs: welcome', 'https://manus.im/docs/introduction/welcome'),
@@ -245,7 +246,7 @@ PRODUCTS = [
     dict(
         slug='conductor', name='Conductor', full='Conductor',
         desc='Taskdesk vs Conductor: two ways to run Claude Code, Codex and other agents in parallel with your own '
-             'subscriptions. Where they run, cloud, pricing and when to pick which, with sources.',
+             'subscriptions. Where they run, cloud, pricing.',
         intro='Conductor and Taskdesk are the closest pair on this list: both run first-party agents such as Claude '
               'Code and Codex with your own subscriptions and keys. Conductor is a Mac app built around parallel '
               'workspaces, diffs and merges, with an optional cloud. Taskdesk is a self-hosted service built around '
@@ -347,14 +348,16 @@ def lc(s):
 
 
 def faq(p):
-    """Two questions, shown on the page and repeated in the FAQPage data word for word."""
+    """Two questions the sections above do not answer, shown on the page and repeated in the FAQPage data word for word."""
     return [
-        (f'Is Taskdesk a replacement for {p["full"]}?',
-         f'Not always. {p["full"]} is the better fit when {lc(p["pick_them"]).rstrip(".")}. '
-         f'Taskdesk fits when {lc(p["pick_us"])}'),
         ('What does Taskdesk cost?',
          'Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it '
-         'on your own server, which costs about $10 to $50 a month depending on the provider and size.'),
+         'on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on '
+         'the provider.'),
+        ('What does it take to try Taskdesk?',
+         'An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine\'s '
+         'user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects '
+         f'your model account. Nothing about your {p["full"]} setup has to change.'),
     ]
 
 
@@ -379,7 +382,7 @@ def product_body(p):
 {rows}
     </tbody>
     </table>
-    <h2>Where {html.escape(p["full"])} is better</h2>
+    <h2>Where {html.escape(p["full"])} {"are" if p["full"].endswith("agents") else "is"} better</h2>
     <ul>{better}</ul>
     <h2>What Taskdesk asks of you</h2>
     <ul>{costs}</ul>
@@ -394,7 +397,7 @@ def product_body(p):
     </ol>
     <p id="src-td">T: the Taskdesk column is from the <a href="{README}">Taskdesk README</a> on GitHub.</p>
     </article>
-    <p class="doc-meta">Checked {CHECKED}. Something wrong or out of date? <a href="{REPO}/issues">Open an issue</a> and we fix it.</p>'''
+    <p class="doc-meta">Checked {CHECKED}. Something wrong or out of date? <a href="{REPO}/issues">Open an issue</a> and we'll fix it.</p>'''
 
 
 def faq_ld(p):
@@ -413,7 +416,7 @@ def short(p):
 
 def site_pages():
     """For scripts/docs.py: (path, title, one line) of every comparison page, the hub first."""
-    out = [('compare/', 'Compare', 'Honest comparisons of Taskdesk with Devin, Codex cloud, Claude Code on the web, '
+    out = [('compare/', 'Compare', 'Taskdesk compared with Devin, Codex cloud, Claude Code on the web, '
                                    'Cursor background agents, Manus and Conductor, with sources.')]
     out += [(f'compare/taskdesk-vs-{p["slug"]}.html', f'Taskdesk vs {p["name"]}', short(p)) for p in PRODUCTS]
     return out
@@ -454,8 +457,8 @@ def main():
     </ul>
     <p class="doc-meta">Checked {CHECKED}. Each page lists its sources. Something wrong or out of date? <a href="{REPO}/issues">Open an issue</a>.</p>'''
     (out / 'index.html').write_text(page('compare/', 'Compare Taskdesk',
-        'Honest comparisons of Taskdesk with Devin, OpenAI Codex cloud, Claude Code on the web, Cursor background '
-        'agents, Manus and Conductor: where each runs, models, pricing, self-hosting, with sources.', hub))
+        'Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor, Manus and Conductor: where each '
+        'runs, models, pricing, self-hosting. With sources.', hub))
     print(f'{len(PRODUCTS)} comparison pages')
 
 

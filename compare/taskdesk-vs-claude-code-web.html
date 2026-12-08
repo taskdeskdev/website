@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taskdesk vs Claude Code on the web | Taskdesk</title>
-<meta name="description" content="Taskdesk vs Claude Code on the web (cloud sessions): where sessions run, plans, self-hosted environments, and how Taskdesk runs Claude Code on your own server. With sources.">
+<meta name="description" content="Taskdesk vs Claude Code on the web: where sessions run, plans, self-hosted environments, and how Taskdesk runs Claude Code on your own server.">
 <link rel="canonical" href="https://taskdesk.dev/compare/taskdesk-vs-claude-code-web.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="Taskdesk vs Claude Code on the web">
-<meta property="og:description" content="Taskdesk vs Claude Code on the web (cloud sessions): where sessions run, plans, self-hosted environments, and how Taskdesk runs Claude Code on your own server. With sources.">
+<meta property="og:description" content="Taskdesk vs Claude Code on the web: where sessions run, plans, self-hosted environments, and how Taskdesk runs Claude Code on your own server.">
 <meta property="og:url" content="https://taskdesk.dev/compare/taskdesk-vs-claude-code-web.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="twitter:card" content="summary">
@@ -27,18 +27,18 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Is Taskdesk a replacement for Claude Code on the web?",
+   "name": "What does Taskdesk cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not always. Claude Code on the web is the better fit when you use Claude only, your code is on GitHub, and you want a managed sandbox per session with nothing to operate. Taskdesk fits when you want Claude Code plus other engines that take over when one runs out of quota, your own CLAUDE.md files, skills and MCP servers on your own machine, and agents that also handle sign-ins, mail and payments."
+    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider."
    }
   },
   {
    "@type": "Question",
-   "name": "What does Taskdesk cost?",
+   "name": "What does it take to try Taskdesk?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size."
+    "text": "An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your Claude Code on the web setup has to change."
    }
   }
  ]
@@ -74,10 +74,10 @@
     <tr><th scope="row">What it is</th><td>Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons.<sup><a href="#src-td">T</a></sup></td><td>Claude Code sessions that run in the cloud and keep running after you close your laptop.<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Where the agent runs</th><td>Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server.<sup><a href="#src-td">T</a></sup></td><td>An isolated VM managed by Anthropic, or your organization's self-hosted environment.<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Models</th><td>Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next.<sup><a href="#src-td">T</a></sup></td><td>Claude models.<sup><a href="#src-1">1</a></sup></td></tr>
-    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server, about $10 to $50 a month.<sup><a href="#src-td">T</a></sup></td><td>Part of Pro, Max, Ultra and Team plans (and some Enterprise seats); counts toward your plan's usage, no separate VM charge. Pro is $20 a month ($17 billed yearly), Max from $100 a month.<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup></td></tr>
+    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.<sup><a href="#src-td">T</a></sup></td><td>Part of Pro, Max, Ultra and Team plans (and some Enterprise seats); counts toward your plan's usage, no separate VM charge. Pro is $20 a month ($17 billed yearly), Max from $100 a month.<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup></td></tr>
     <tr><th scope="row">Self-hosting</th><td>Yes, that is the only way it runs. There is no hosted Taskdesk service.<sup><a href="#src-td">T</a></sup></td><td>Self-hosted environments are in public beta on Team and Enterprise. Sessions then run on your hosts, while the control plane and the conversation stay with Anthropic.<sup><a href="#src-2">2</a></sup></td></tr>
     <tr><th scope="row">Open source</th><td>Yes, MIT license.<sup><a href="#src-td">T</a></sup></td><td>Claude Code is proprietary; use is subject to Anthropic's Commercial Terms.<sup><a href="#src-4">4</a></sup></td></tr>
-    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.<sup><a href="#src-td">T</a></sup></td><td>Browser, the Claude mobile and desktop apps, and the terminal.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android, and chat on WhatsApp, Telegram, Slack, Discord or email.<sup><a href="#src-td">T</a></sup></td><td>Browser, the Claude mobile and desktop apps, and the terminal.<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Beyond code</th><td>A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.<sup><a href="#src-td">T</a></sup></td><td>Focused on code. Cloning repositories and creating pull requests in Anthropic-hosted environments require GitHub.<sup><a href="#src-1">1</a></sup></td></tr>
     </tbody>
     </table>
@@ -89,10 +89,10 @@
     <p class="cmp-pick"><b>Pick Claude Code on the web</b> when you use Claude only, your code is on GitHub, and you want a managed sandbox per session with nothing to operate.</p>
     <p class="cmp-pick"><b>Pick Taskdesk</b> when you want Claude Code plus other engines that take over when one runs out of quota, your own CLAUDE.md files, skills and MCP servers on your own machine, and agents that also handle sign-ins, mail and payments.</p>
     <h2>Questions</h2>
-    <h3>Is Taskdesk a replacement for Claude Code on the web?</h3>
-    <p>Not always. Claude Code on the web is the better fit when you use Claude only, your code is on GitHub, and you want a managed sandbox per session with nothing to operate. Taskdesk fits when you want Claude Code plus other engines that take over when one runs out of quota, your own CLAUDE.md files, skills and MCP servers on your own machine, and agents that also handle sign-ins, mail and payments.</p>
     <h3>What does Taskdesk cost?</h3>
-    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size.</p>
+    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider.</p>
+    <h3>What does it take to try Taskdesk?</h3>
+    <p>An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your Claude Code on the web setup has to change.</p>
     <h2>Sources</h2>
     <ol class="cmp-src">
       <li id="src-1"><a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code docs: use Claude Code in the cloud</a></li>
@@ -102,7 +102,7 @@
     </ol>
     <p id="src-td">T: the Taskdesk column is from the <a href="https://github.com/taskdeskdev/taskdesk#readme">Taskdesk README</a> on GitHub.</p>
     </article>
-    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we fix it.</p>
+    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we'll fix it.</p>
   </div>
 </main>
 <footer class="foot dk">

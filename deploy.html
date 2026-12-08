@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your own server | Taskdesk</title>
-<meta name="description" content="Run Taskdesk on your own Ubuntu server at any cloud: agents keep working while your laptop sleeps, on the server's own private network, no other account needed.">
+<title>Run Taskdesk on your own server: setup in about 15 minutes | Taskdesk</title>
+<meta name="description" content="Run Taskdesk on your own Ubuntu server with any cloud provider: agents keep working while your laptop sleeps, on the server's own private network.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png" type="image/png">
@@ -34,9 +34,9 @@
       <div>
         <span class="kick"><i></i>Your server</span>
         <h1>Agents that work <span>while your laptop sleeps.</span></h1>
-        <p class="lede">One Ubuntu machine at any cloud, about 15 minutes, most of it waiting. It brings its own private network: no Tailscale or other account, no VPN, and nothing of it on the public internet.</p>
+        <p class="lede">One Ubuntu machine with any cloud provider, about 15 minutes, most of it waiting. It runs its own private network, so there is no Tailscale account or VPN app to set up, and the app is never on the public internet.</p>
         <div class="cta"><a class="btn btn-primary btn-lg" href="#steps">Set it up</a><a class="btn btn-ghost btn-lg" href="#ssh">I have a server</a></div>
-        <p class="fine3">Open source, MIT · From about $24 a month at the cloud · Your data stays on it</p>
+        <p class="fine3">Open source, MIT · Servers from about $24 a month · Your data stays on it</p>
       </div>
       <div class="term" aria-hidden="true">
         <div class="term-bar"><i></i><i></i><i></i></div>
@@ -59,11 +59,11 @@ Paste it into the app. You are its admin.</pre>
   <section class="sec" id="steps">
     <div class="wrap">
       <div class="kicker">Three steps</div>
-      <h2 class="h2x">The app, the server, <span>one join code.</span></h2>
+      <h2 class="h2x">The app, the server, one join code</h2>
       <div class="steps4">
         <div class="stp"><b>1</b><div>
           <h3>Install the app on your devices</h3>
-          <p>On your computer and your phone. Your devices join the server's private network with it. No other account needed.</p>
+          <p>On your computer and your phone.</p>
           <div class="dlbox" data-dl><p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a> (on a Mac: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">the setup</a>), and <a href="mobile.html">the phone app</a>. Your devices join the server's private network with it. No other account needed.</p></div>
         </div></div>
         <div class="stp"><b>2</b><div>
@@ -80,7 +80,7 @@ Paste it into the app. You are its admin.</pre>
           </div>
           <div class="opt" id="new">
             <h4>You don't have one yet</h4>
-            <p>Create a machine at any cloud, with your SSH key as usual, and paste this as its user data:</p>
+            <p>Create a machine with any cloud provider, with your SSH key as usual, and paste this as its user data:</p>
             <div class="copy-box">
               <code id="cloudinit">#cloud-config
 write_files:
@@ -101,7 +101,7 @@ runcmd:
             </div>
             <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · AWS EC2 › Advanced details › User data (<code>t3.large</code>) · Google Cloud › Advanced › Management › Metadata, key <code>user-data</code> (<code>e2-standard-4</code>) · Vultr › Cloud-init user data · Akamai (Linode) › Add user data (Linode 8 GB).</p>
           </div>
-          <p class="note2">Either way: a provider firewall in front of the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.</p>
+          <p class="note2">Either way: a provider firewall in front of the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp (SSH), 443/tcp (network coordination and relay) and 3478/udp and 41642/udp (direct connections between your devices and the server). The app itself stays private.</p>
         </div></div>
         <div class="stp"><b>3</b><div>
           <h3>Connect the app with your join code</h3>
@@ -116,10 +116,10 @@ runcmd:
   <section class="sec dk">
     <div class="wrap">
       <div class="kicker">What you get</div>
-      <h2 class="h2x">A server that looks after itself.</h2>
+      <h2 class="h2x">A server that looks after itself</h2>
       <div class="checks">
         <div><h3>Private by default</h3><p>The web UI only on your network, over HTTPS. A firewall and automatic security updates from the start.</p></div>
-        <div><h3>Updates itself</h3><p>New versions arrive every few minutes, and a restart waits until no task is working, or you press Update now.</p></div>
+        <div><h3>Updates itself</h3><p>It checks for new versions every 5 minutes. A restart waits until no task is working, or you press Update now.</p></div>
         <div><h3>Tasks survive restarts</h3><p>A deploy reattaches running sessions instead of ending them, and the server browser keeps its tabs.</p></div>
         <div><h3>Room for a team</h3><p>Add people later. Each gets their own Linux user, logins, memory and tasks.</p></div>
         <div><h3>A real browser</h3><p>Chrome with your sign-ins, which you can watch and use live from your phone.</p></div>
@@ -131,10 +131,10 @@ runcmd:
   <section class="sec">
     <div class="wrap">
       <div class="kicker">Questions</div>
-      <h2 class="h2x">Before you start.</h2>
+      <h2 class="h2x">Before you start</h2>
       <div class="faq">
         <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. You pay the cloud for the machine (4 vCPU and 8 GB: about $48 a month at DigitalOcean or Akamai; 2 vCPU and 4 GB, the minimum, from about $24) and your model provider as usual, for example your Claude subscription.</p></details>
-        <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the web UI and the API are never on the public internet: only devices that joined the server's own network with a code reach it. The server runs that network itself; there is no Taskdesk service or account in between.</p></details>
+        <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the web UI and the API are never on the public internet: only devices that joined the server's own network with a code reach it. The server runs that network itself (WireGuard, coordinated by Headscale on the server); there is no Taskdesk service or account in between. Only the network's own ports are public, never the app.</p></details>
         <details><summary>Already on Tailscale?</summary><p>The server can live on your tailnet instead: add <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> (a pre-approved key) to the user data's env lines. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#with-tailscale-instead">How</a></p></details>
         <details><summary>Can I run it on my computer instead?</summary><p>Yes, on a Mac today, with one command (the desktop app for Windows and Linux connects to a server). Agents then stop while it sleeps. You can add a server later and keep both. <a href="./#install">Get started</a></p></details>
         <details><summary>What if I want everything by hand?</summary><p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>

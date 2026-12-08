@@ -45,234 +45,249 @@
     <section class="cl-entry" id="v0.3.1-beta.1">
     <h2><a href="#v0.3.1-beta.1">0.3.1-beta.1</a> <span class="cl-beta">Beta</span></h2>
     <p class="cl-date"><time datetime="2026-12-08">December 8, 2026</time> · <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.1-beta.1">Release on GitHub</a></p>
-<details class="cl-more"><summary>All 224 changes</summary>
+<h4>Highlights</h4>
 <ul>
-<li>Antigravity sign-in error names the task&#x27;s owner, no bug offer for it (<a href="https://github.com/taskdeskdev/taskdesk/issues/246">#246</a>)</li>
-<li>Push for the public Android app through the encrypted relay (<a href="https://github.com/taskdeskdev/taskdesk/issues/247">#247</a>)</li>
-<li>Web: list calls refuse a reply that is not a list, so a restart cannot crash the window (<a href="https://github.com/taskdeskdev/taskdesk/issues/259">#259</a>)</li>
-<li>Preview: Reload waits for the webview&#x27;s dom-ready (<a href="https://github.com/taskdeskdev/taskdesk/issues/258">#258</a>)</li>
-<li>Placement: the server&#x27;s memory limit scales with its total memory (<a href="https://github.com/taskdeskdev/taskdesk/issues/260">#260</a>)</li>
-<li>End processes the service leaves behind at a restart (<a href="https://github.com/taskdeskdev/taskdesk/issues/249">#249</a>) (<a href="https://github.com/taskdeskdev/taskdesk/issues/262">#262</a>)</li>
-<li>Keep the reason when the run-as wrapper refuses to start a session (<a href="https://github.com/taskdeskdev/taskdesk/issues/265">#265</a>)</li>
-<li>Website logins: agents can ask the Mac to read the item vaults&#x27; lists now (<a href="https://github.com/taskdeskdev/taskdesk/issues/266">#266</a>)</li>
-<li>Push extension: ignore malformed sealed blobs and empty texts (<a href="https://github.com/taskdeskdev/taskdesk/issues/263">#263</a>)</li>
-<li>Nightly retro: move a person&#x27;s retro task into their home (<a href="https://github.com/taskdeskdev/taskdesk/issues/267">#267</a>)</li>
-<li>Follow-ups to <a href="https://github.com/taskdeskdev/taskdesk/issues/262">#262</a>: sweep stale op folders, end op daemons on macOS too, fix the memory text of the Auto place (<a href="https://github.com/taskdeskdev/taskdesk/issues/269">#269</a>)</li>
-<li>Expired Antigravity or Codex sign-in: the task moves on like at a quota limit (<a href="https://github.com/taskdeskdev/taskdesk/issues/268">#268</a>)</li>
-<li>New app icon: the working ring (<a href="https://github.com/taskdeskdev/taskdesk/issues/270">#270</a>)</li>
-<li>Task list: load it again until it works, every minute and when the window shows; select_task shows a note (<a href="https://github.com/taskdeskdev/taskdesk/issues/271">#271</a>)</li>
-<li>Agents offer to take Taskdesk bugs and ideas to GitHub; an issue is enough (<a href="https://github.com/taskdeskdev/taskdesk/issues/274">#274</a>)</li>
-<li>New task: Enter or R puts the cursor back into its text field (<a href="https://github.com/taskdeskdev/taskdesk/issues/273">#273</a>)</li>
-<li>Shortcut hints: a mouse click on a main action shows its key for a moment, rarely (<a href="https://github.com/taskdeskdev/taskdesk/issues/275">#275</a>)</li>
-<li>Hire a Bot: attach files and record a voice message, like a new task (<a href="https://github.com/taskdeskdev/taskdesk/issues/277">#277</a>)</li>
 <li>Taskdesk network: the server&#x27;s own network instead of a Tailscale account (<a href="https://github.com/taskdeskdev/taskdesk/issues/272">#272</a>)</li>
-<li>Shortcut hints: test that every hint keeps its buttons (mic, both Stop buttons, Archive) (<a href="https://github.com/taskdeskdev/taskdesk/issues/279">#279</a>)</li>
-<li>Archive only when the work is shipped (<a href="https://github.com/taskdeskdev/taskdesk/issues/261">#261</a>)</li>
 <li>Taskdesk&#x27;s own password manager: vaults with levels, import from every common manager (<a href="https://github.com/taskdeskdev/taskdesk/issues/281">#281</a>)</li>
-<li>Taskdesk network: Headscale binds the public address, firewall first, direct port open (<a href="https://github.com/taskdeskdev/taskdesk/issues/282">#282</a>)</li>
-<li>Usage: month view (<a href="https://github.com/taskdeskdev/taskdesk/issues/280">#280</a>)</li>
-<li>strays test: wait longer for the fake op daemon&#x27;s pid under CI load (<a href="https://github.com/taskdeskdev/taskdesk/issues/283">#283</a>)</li>
-<li>iPhone app: the Taskdesk network without Tailscale (<a href="https://github.com/taskdeskdev/taskdesk/issues/285">#285</a>)</li>
-<li>Messages keep the order they were sent: a voice message or files are never overtaken (<a href="https://github.com/taskdeskdev/taskdesk/issues/276">#276</a>)</li>
-<li>Connectors: the services&#x27; own logos instead of letters (<a href="https://github.com/taskdeskdev/taskdesk/issues/291">#291</a>)</li>
-<li>Toast: same pill as the shortcut hint, below the head bar; undo leaves its own row; phone back bar on an empty view (<a href="https://github.com/taskdeskdev/taskdesk/issues/286">#286</a>)</li>
-<li>Reply to one message, like WhatsApp: the message carries a quote the agent reads (<a href="https://github.com/taskdeskdev/taskdesk/issues/288">#288</a>)</li>
-<li>iPhone: Taskdesk vaults on the Protected page, AutoFill password provider (<a href="https://github.com/taskdeskdev/taskdesk/issues/294">#294</a>)</li>
-<li>Bot work list: one list per Bot of its work and routines (<a href="https://github.com/taskdeskdev/taskdesk/issues/289">#289</a>)</li>
-<li>strays test: the startup case checks the stray is gone, not the sweep&#x27;s count (<a href="https://github.com/taskdeskdev/taskdesk/issues/298">#298</a>)</li>
-<li>Android: Taskdesk&#x27;s own password vaults, autofill and Credential Manager (<a href="https://github.com/taskdeskdev/taskdesk/issues/296">#296</a>)</li>
-<li>Composer: drag an image chip to move it in the text (<a href="https://github.com/taskdeskdev/taskdesk/issues/292">#292</a>)</li>
+<li>Passkeys in Taskdesk&#x27;s vaults; both phones as passkey providers (<a href="https://github.com/taskdeskdev/taskdesk/issues/436">#436</a>)</li>
 <li>Issues: the to-dos grow into an issue tracker with board and list (<a href="https://github.com/taskdeskdev/taskdesk/issues/297">#297</a>)</li>
-<li>Taskdesk network: Add a computer shows the code as text to copy, no QR code (<a href="https://github.com/taskdeskdev/taskdesk/issues/300">#300</a>)</li>
-<li>Passwords: close the agent gaps found in the <a href="https://github.com/taskdeskdev/taskdesk/issues/281">#281</a> review (<a href="https://github.com/taskdeskdev/taskdesk/issues/290">#290</a>)</li>
-<li>Connectors: 56 services with logos, one search box and a group dropdown (<a href="https://github.com/taskdeskdev/taskdesk/issues/307">#307</a>)</li>
-<li>Hire a Bot: template catalog on wide screens, two steps on narrow ones (<a href="https://github.com/taskdeskdev/taskdesk/issues/312">#312</a>)</li>
-<li>strays test: wait until the helper&#x27;s environment reads, not only its pid (<a href="https://github.com/taskdeskdev/taskdesk/issues/315">#315</a>)</li>
-<li>Kit: keep the old claude-kit command and config folder working as links (<a href="https://github.com/taskdeskdev/taskdesk/issues/304">#304</a>)</li>
-<li>Never crash the service when a child exits before it reads its stdin (EPIPE) (<a href="https://github.com/taskdeskdev/taskdesk/issues/303">#303</a>)</li>
-<li>Settings: search every row of every section (/ or ⌘F), also in ⌘K (<a href="https://github.com/taskdeskdev/taskdesk/issues/322">#322</a>)</li>
+<li>Inbox: every channel in one list, the whole thread, drafts in your style per channel (<a href="https://github.com/taskdeskdev/taskdesk/issues/383">#383</a>)</li>
+<li>Email channel: talk to your agent by email (<a href="https://github.com/taskdeskdev/taskdesk/issues/428">#428</a>)</li>
+<li>Messengers: one assistant chat on every messenger, and Telegram (<a href="https://github.com/taskdeskdev/taskdesk/issues/347">#347</a>)</li>
+<li>Slack: talk to your agent in a Slack DM through your own Slack app (Socket Mode) (<a href="https://github.com/taskdeskdev/taskdesk/issues/375">#375</a>)</li>
+<li>Discord: talk to the assistant chat in a Discord direct message (<a href="https://github.com/taskdeskdev/taskdesk/issues/417">#417</a>)</li>
+<li>Care: Taskdesk keeps itself healthy (detect, repair at once, nightly care, upstream reports) (<a href="https://github.com/taskdeskdev/taskdesk/issues/328">#328</a>)</li>
+<li>Memory: one Taskdesk memory that every model shares (<a href="https://github.com/taskdeskdev/taskdesk/issues/321">#321</a>)</li>
+<li>Priority tasks: pinned, a pop-up when they need you, time-sensitive pushes (<a href="https://github.com/taskdeskdev/taskdesk/issues/278">#278</a>)</li>
+<li>Undo: one history for the whole app, Z takes back every action many times, newest first (<a href="https://github.com/taskdeskdev/taskdesk/issues/381">#381</a>)</li>
+<li>Web: English and German, Language in the account menu (<a href="https://github.com/taskdeskdev/taskdesk/issues/458">#458</a>)</li>
+<li>Release channels: edge, beta and stable with a promote workflow (<a href="https://github.com/taskdeskdev/taskdesk/issues/518">#518</a>)</li>
+</ul>
+<p>Beta of 0.3.1. iPhone build: 2084 (TestFlight Public Beta). Android: 1.0.149 (149) (Play open testing).</p>
+<details class="cl-more"><summary>All 198 changes, by area</summary>
+<h4>Phone apps (34)</h4>
+<ul>
+<li>Push for the public Android app through the encrypted relay (<a href="https://github.com/taskdeskdev/taskdesk/issues/247">#247</a>)</li>
+<li>iPhone app: the Taskdesk network without Tailscale (<a href="https://github.com/taskdeskdev/taskdesk/issues/285">#285</a>)</li>
+<li>Toast: same pill as the shortcut hint, below the head bar; undo leaves its own row; phone back bar on an empty view (<a href="https://github.com/taskdeskdev/taskdesk/issues/286">#286</a>)</li>
+<li>iPhone: Taskdesk vaults on the Protected page, AutoFill password provider (<a href="https://github.com/taskdeskdev/taskdesk/issues/294">#294</a>)</li>
+<li>Android: Taskdesk&#x27;s own password vaults, autofill and Credential Manager (<a href="https://github.com/taskdeskdev/taskdesk/issues/296">#296</a>)</li>
 <li>Android: Mine/Everyone filter and needsPerson on a shared server (<a href="https://github.com/taskdeskdev/taskdesk/issues/305">#305</a>)</li>
-<li>Server: drop the duplicate isOwnVault import that stops the service from starting (<a href="https://github.com/taskdeskdev/taskdesk/issues/325">#325</a>)</li>
-<li>Agent texts: fix wrong tools, stale Mac guard text, device words, and cards that drop queued computer jobs (<a href="https://github.com/taskdeskdev/taskdesk/issues/310">#310</a>)</li>
-<li>Service: remove the duplicate isOwnVault import that stops the server from starting (<a href="https://github.com/taskdeskdev/taskdesk/issues/324">#324</a>)</li>
-<li>Mac app: a server that is down offers &quot;Use this Mac&quot; instead of only waiting (<a href="https://github.com/taskdeskdev/taskdesk/issues/326">#326</a>)</li>
-<li>Cua Driver: Open panels through AXOpen, daily driver updates, password import from the computer (<a href="https://github.com/taskdeskdev/taskdesk/issues/320">#320</a>)</li>
 <li>Android: Taskdesk network built in (no Tailscale on the phone) (<a href="https://github.com/taskdeskdev/taskdesk/issues/284">#284</a>)</li>
 <li>Phone listener reads chats by the web&#x27;s rule; WhatsApp link QR not guessable; Compact session on the phone (<a href="https://github.com/taskdeskdev/taskdesk/issues/301">#301</a>)</li>
-<li>Bot work list: Schedule rows folded to a bold title, Run now and Pause as icons (<a href="https://github.com/taskdeskdev/taskdesk/issues/299">#299</a>)</li>
-<li>Step list like Claude Code: TaskCreate on in every session, one line above the reply box, Steps in the details panel (<a href="https://github.com/taskdeskdev/taskdesk/issues/318">#318</a>)</li>
-<li>Runner: a turn that ends never overwrites or loses a newer turn of the same task (<a href="https://github.com/taskdeskdev/taskdesk/issues/313">#313</a>)</li>
-<li>Store: an event append writes only its line; tasks.json waits for the save timer (<a href="https://github.com/taskdeskdev/taskdesk/issues/316">#316</a>)</li>
-<li>Clients: key conflicts, missing key rows, platform-only calls and text fixes (<a href="https://github.com/taskdeskdev/taskdesk/issues/309">#309</a>)</li>
-<li>Composer: show the selection with image chips, keep a draft&#x27;s images across a reload (<a href="https://github.com/taskdeskdev/taskdesk/issues/314">#314</a>)</li>
-<li>Shared server: admin-only providers, no reading of another person&#x27;s WhatsApp chat (<a href="https://github.com/taskdeskdev/taskdesk/issues/302">#302</a>)</li>
-<li>Preview beside a session: header as high as the session&#x27;s, so the two lines meet (<a href="https://github.com/taskdeskdev/taskdesk/issues/336">#336</a>)</li>
-<li>Reply quote shows the image, and icons sit in the middle of their buttons (<a href="https://github.com/taskdeskdev/taskdesk/issues/338">#338</a>)</li>
-<li>Passwords: no clash removes another manager&#x27;s vault; agents add items only; cards only through on-site frames (<a href="https://github.com/taskdeskdev/taskdesk/issues/311">#311</a>)</li>
-<li>Private sessions: use the server&#x27;s Claude accounts, show &quot;Login expired&quot; (<a href="https://github.com/taskdeskdev/taskdesk/issues/337">#337</a>)</li>
-<li>Messengers: one assistant chat on every messenger, and Telegram (<a href="https://github.com/taskdeskdev/taskdesk/issues/347">#347</a>)</li>
-<li>Hire a Bot: clearer templates, setup in the Bot&#x27;s chat, pickers for company, team and folder (<a href="https://github.com/taskdeskdev/taskdesk/issues/340">#340</a>)</li>
-<li>Test: accept the new &#x27;No computer is paired&#x27; text (<a href="https://github.com/taskdeskdev/taskdesk/issues/364">#364</a>)</li>
-<li>CI: run on Depot runners, GitHub-hosted for fork PRs (<a href="https://github.com/taskdeskdev/taskdesk/issues/371">#371</a>)</li>
-<li>Composer: the cursor jumps over an image chip as one unit (<a href="https://github.com/taskdeskdev/taskdesk/issues/379">#379</a>)</li>
-<li>Chat: show every agent text in full, also right after a card (<a href="https://github.com/taskdeskdev/taskdesk/issues/385">#385</a>)</li>
-<li>Change server on every computer (Mac too), easy to find (<a href="https://github.com/taskdeskdev/taskdesk/issues/360">#360</a>)</li>
-<li>Website on taskdesk.dev (<a href="https://github.com/taskdeskdev/taskdesk/issues/365">#365</a>)</li>
-<li>docs: make CLAUDE.md, SETUP.md, docs and kit docs match the code (<a href="https://github.com/taskdeskdev/taskdesk/issues/308">#308</a>)</li>
-<li>CI: iOS checks on Depot&#x27;s macOS runner (<a href="https://github.com/taskdeskdev/taskdesk/issues/388">#388</a>)</li>
-<li>Private badge: keep clear of the Mac window buttons (<a href="https://github.com/taskdeskdev/taskdesk/issues/369">#369</a>)</li>
-<li>To-dos: plain words, a clear New to-do button, no Back on list pages, Z undoes many steps (<a href="https://github.com/taskdeskdev/taskdesk/issues/333">#333</a>)</li>
-<li>Sidebar: one account row like Claude Code&#x27;s desktop app; no second Update button on a server (<a href="https://github.com/taskdeskdev/taskdesk/issues/390">#390</a>)</li>
-<li>Stop a task&#x27;s old Claude Code unit before a new session starts in its name (<a href="https://github.com/taskdeskdev/taskdesk/issues/372">#372</a>)</li>
-<li>Mac: keep agents&#x27; browser work in the background, and keep Cua Driver updated (<a href="https://github.com/taskdeskdev/taskdesk/issues/392">#392</a>)</li>
-<li>Bundle server restarts (max one per 45 min while tasks work), drain 30 s (<a href="https://github.com/taskdeskdev/taskdesk/issues/367">#367</a>)</li>
 <li>iPhone Duo: no more empty glass buttons after folding (one split view, own back button, pose test) (<a href="https://github.com/taskdeskdev/taskdesk/issues/389">#389</a>)</li>
-<li>connectors connect fix (<a href="https://github.com/taskdeskdev/taskdesk/issues/391">#391</a>)</li>
 <li>Phone apps save new logins into Taskdesk&#x27;s vaults (<a href="https://github.com/taskdeskdev/taskdesk/issues/319">#319</a>)</li>
-<li>Settings: AI models; remove Google hint and Chrome tiling (<a href="https://github.com/taskdeskdev/taskdesk/issues/330">#330</a>)</li>
-<li>Memory: one Taskdesk memory that every model shares (<a href="https://github.com/taskdeskdev/taskdesk/issues/321">#321</a>)</li>
-<li>Reply box: reference a folder with @ or the folder button; tooltips always inside the window (<a href="https://github.com/taskdeskdev/taskdesk/issues/374">#374</a>)</li>
-<li>To-dos beside a task (⇧J) (<a href="https://github.com/taskdeskdev/taskdesk/issues/384">#384</a>)</li>
-<li>Send now sends only the pressed message (<a href="https://github.com/taskdeskdev/taskdesk/issues/373">#373</a>)</li>
-<li>passkey test: wait until the page&#x27;s script loaded (<a href="https://github.com/taskdeskdev/taskdesk/issues/366">#366</a>)</li>
-<li>Brand: turn the ring 22 degrees left and write the wordmark as Taskdesk (<a href="https://github.com/taskdeskdev/taskdesk/issues/357">#357</a>)</li>
 <li>Android: Issues tab (<a href="https://github.com/taskdeskdev/taskdesk/issues/317">#317</a>)</li>
 <li>Phone app: Issues tab with lanes like the web board (<a href="https://github.com/taskdeskdev/taskdesk/issues/295">#295</a>)</li>
-<li>Cua Driver: Open panels in list view; 1Password panels: select the row, press Open (<a href="https://github.com/taskdeskdev/taskdesk/issues/352">#352</a>)</li>
-<li>Remove the unused Chrome placement code: moveChromeScript, chromeWindowArgs and the Windows CI check (<a href="https://github.com/taskdeskdev/taskdesk/issues/394">#394</a>)</li>
-<li>Slack: talk to your agent in a Slack DM through your own Slack app (Socket Mode) (<a href="https://github.com/taskdeskdev/taskdesk/issues/375">#375</a>)</li>
-<li>Desktop app: join a Taskdesk server&#x27;s own network with a join code (Mac, Windows, Linux) (<a href="https://github.com/taskdeskdev/taskdesk/issues/287">#287</a>)</li>
-<li>Web: shared parts in the shadcn style (buttons, form controls, info tips, settings groups) (<a href="https://github.com/taskdeskdev/taskdesk/issues/339">#339</a>)</li>
-<li>Private window: the server&#x27;s Claude accounts first, this computer&#x27;s own after them (<a href="https://github.com/taskdeskdev/taskdesk/issues/368">#368</a>)</li>
-<li>Password import: pick your password manager first, then the file (<a href="https://github.com/taskdeskdev/taskdesk/issues/395">#395</a>)</li>
-<li>Step list: the rule next to every message, so Sonnet uses it too (<a href="https://github.com/taskdeskdev/taskdesk/issues/382">#382</a>)</li>
-<li>Keys: Caps Lock no longer triggers ⇧ shortcuts; key handler sees open dialogs (<a href="https://github.com/taskdeskdev/taskdesk/issues/306">#306</a>)</li>
-<li>Approval requests stay open until the person decides (<a href="https://github.com/taskdeskdev/taskdesk/issues/376">#376</a>)</li>
-<li>Inbox: every channel in one list, the whole thread, drafts in your style per channel (<a href="https://github.com/taskdeskdev/taskdesk/issues/383">#383</a>)</li>
-<li>Keep agent sessions running across service restarts (<a href="https://github.com/taskdeskdev/taskdesk/issues/370">#370</a>)</li>
-<li>Restore stopping a task&#x27;s old unit before a new session (<a href="https://github.com/taskdeskdev/taskdesk/issues/372">#372</a>) (<a href="https://github.com/taskdeskdev/taskdesk/issues/399">#399</a>)</li>
-<li>Undo: one history for the whole app, Z takes back every action many times, newest first (<a href="https://github.com/taskdeskdev/taskdesk/issues/381">#381</a>)</li>
-<li>Fix overlapping rows in the accounts dialog: sidebar footer rules no longer override .acct-row (<a href="https://github.com/taskdeskdev/taskdesk/issues/401">#401</a>)</li>
-<li>Settings pages: rows with meta and badges, group actions, page descriptions, real icons (<a href="https://github.com/taskdeskdev/taskdesk/issues/342">#342</a>)</li>
-<li>Web: no focus ring on borderless fields (the reply box, search boxes) (<a href="https://github.com/taskdeskdev/taskdesk/issues/400">#400</a>)</li>
-<li>Accounts dialog: server rows use the same grid as the numbered rows (<a href="https://github.com/taskdeskdev/taskdesk/issues/410">#410</a>)</li>
 <li>Preview: element picker, a task&#x27;s own files, and the phones (<a href="https://github.com/taskdeskdev/taskdesk/issues/398">#398</a>)</li>
-<li>Cua panel note: select the row and press Open first; AXOpen on rows does nothing in Chrome and 1Password (<a href="https://github.com/taskdeskdev/taskdesk/issues/404">#404</a>)</li>
-<li>Connectors: optional Sign in for open servers; an open server that starts to need a login shows under Needs you (<a href="https://github.com/taskdeskdev/taskdesk/issues/405">#405</a>)</li>
-<li>Folder button: the computer&#x27;s own file dialog for files and folders in the desktop app (<a href="https://github.com/taskdeskdev/taskdesk/issues/406">#406</a>)</li>
-<li>Live view tab test: wait for the new tab to be shown before selecting another (flaky on slow runners) (<a href="https://github.com/taskdeskdev/taskdesk/issues/411">#411</a>)</li>
-<li>CI: accept the taskdeskdev org, a switch to GitHub&#x27;s own runners (<a href="https://github.com/taskdeskdev/taskdesk/issues/402">#402</a>)</li>
-<li>Agent rule texts agree: starting tasks, account switch, keys, same-task setting (<a href="https://github.com/taskdeskdev/taskdesk/issues/412">#412</a>)</li>
-<li>Settings: tighter account rows, clearer notification and usage texts (<a href="https://github.com/taskdeskdev/taskdesk/issues/415">#415</a>)</li>
-<li>Main app: first shadcn pass (cards, Bots, Issues, Usage, schedules) (<a href="https://github.com/taskdeskdev/taskdesk/issues/386">#386</a>)</li>
-<li>WhatsApp: only the person changes the allowlist, never an agent (<a href="https://github.com/taskdeskdev/taskdesk/issues/407">#407</a>)</li>
-<li>Agent prompt: an answer goes into the chat text in full, also when a card follows (<a href="https://github.com/taskdeskdev/taskdesk/issues/414">#414</a>)</li>
-<li>Computer use on Windows PCs: the desktop app keeps Cua Driver, agents get cua_pc (<a href="https://github.com/taskdeskdev/taskdesk/issues/396">#396</a>)</li>
 <li>Phone apps: to-do reminders on Android, Start now, closing the computer, reply quotes (<a href="https://github.com/taskdeskdev/taskdesk/issues/427">#427</a>)</li>
-<li>Move to the taskdeskdev org: links, update scripts, Linedesk hint (<a href="https://github.com/taskdeskdev/taskdesk/issues/422">#422</a>)</li>
-<li>Memory lint: paths of the other machine and root-only files are not gone (<a href="https://github.com/taskdeskdev/taskdesk/issues/420">#420</a>)</li>
-<li>Step list: only what is true shows (<a href="https://github.com/taskdeskdev/taskdesk/issues/433">#433</a>)</li>
-<li>Keep Codex and Antigravity turns running across service restarts (<a href="https://github.com/taskdeskdev/taskdesk/issues/429">#429</a>)</li>
-<li>Preview picker: mark an area, comment right at the pick, picks read as elements; open_artifact takes a bare file path (<a href="https://github.com/taskdeskdev/taskdesk/issues/426">#426</a>)</li>
-<li>Play feature graphic: render it again with the S2 ring (<a href="https://github.com/taskdeskdev/taskdesk/issues/435">#435</a>)</li>
-<li>Private window: the folder button opens the computer&#x27;s own file dialog too (<a href="https://github.com/taskdeskdev/taskdesk/issues/418">#418</a>)</li>
 <li>Phone apps: long help behind an info button (iPhone, Android) (<a href="https://github.com/taskdeskdev/taskdesk/issues/393">#393</a>)</li>
-<li>Default tool order for agents (server, then computer, browser connection, Cua Driver) and a Chrome bridge prototype for all tabs, several agents at once (<a href="https://github.com/taskdeskdev/taskdesk/issues/431">#431</a>)</li>
-<li>To-dos: fit the side panel at half width, aligned dropdowns, one type scale, foldable columns (<a href="https://github.com/taskdeskdev/taskdesk/issues/409">#409</a>)</li>
-<li>Care: Taskdesk keeps itself healthy (detect, repair at once, nightly care, upstream reports) (<a href="https://github.com/taskdeskdev/taskdesk/issues/328">#328</a>)</li>
-<li>Updates: also move a checkout still on the older linedesk/taskdesk-oss address to taskdeskdev/taskdesk (<a href="https://github.com/taskdeskdev/taskdesk/issues/437">#437</a>)</li>
-<li>Step list: steps show in the order the agent works on them; the agent creates and does them in one order (<a href="https://github.com/taskdeskdev/taskdesk/issues/430">#430</a>)</li>
-<li>Phones: verification codes, iPhone AutoFill fill fixes, vault level lock (<a href="https://github.com/taskdeskdev/taskdesk/issues/432">#432</a>)</li>
-<li>Account menu: Settings, Usage, Shortcuts, Help and Sign out with icons; smaller row (<a href="https://github.com/taskdeskdev/taskdesk/issues/403">#403</a>)</li>
-<li>Server: CPU priority for the app over agent builds and tests (<a href="https://github.com/taskdeskdev/taskdesk/issues/434">#434</a>)</li>
-<li>Pairing: a computer that joins with your own code pairs at once; clear requests everywhere; undo a refusal (<a href="https://github.com/taskdeskdev/taskdesk/issues/425">#425</a>)</li>
-<li>Care: allow sessions to change Care settings and fix stale off flag (<a href="https://github.com/taskdeskdev/taskdesk/issues/439">#439</a>)</li>
-<li>Remove folder button from reply and new-task boxes (<a href="https://github.com/taskdeskdev/taskdesk/issues/438">#438</a>)</li>
-<li>Server: fix crash loop when a task returns to Claude after a usage limit (<a href="https://github.com/taskdeskdev/taskdesk/issues/441">#441</a>)</li>
 <li>Passkeys in Taskdesk&#x27;s vaults; both phones as passkey providers (<a href="https://github.com/taskdeskdev/taskdesk/issues/436">#436</a>)</li>
-<li>Inbox: one agent per conversation that drafts on its own, real channel logos, finished look (<a href="https://github.com/taskdeskdev/taskdesk/issues/419">#419</a>)</li>
-<li>Taskdesk suggests card: full question text and buttons wrap cleanly on every width (<a href="https://github.com/taskdeskdev/taskdesk/issues/442">#442</a>)</li>
-<li>Priority tasks: pinned, a pop-up when they need you, time-sensitive pushes (<a href="https://github.com/taskdeskdev/taskdesk/issues/278">#278</a>)</li>
-<li>Connectors: fresh runs reach the person&#x27;s gateway with its key (<a href="https://github.com/taskdeskdev/taskdesk/issues/354">#354</a>)</li>
-<li>Discord: talk to the assistant chat in a Discord direct message (<a href="https://github.com/taskdeskdev/taskdesk/issues/417">#417</a>)</li>
-<li>Stopped tasks go on by themselves; Resume (X) when they cannot (<a href="https://github.com/taskdeskdev/taskdesk/issues/450">#450</a>)</li>
 <li>iOS Settings: bug reports behind one &quot;Show all reported bugs&quot; row (<a href="https://github.com/taskdeskdev/taskdesk/issues/444">#444</a>)</li>
-<li>Name new tasks with a small model and keep the name (<a href="https://github.com/taskdeskdev/taskdesk/issues/445">#445</a>)</li>
-<li>Merge cards only for one work stream: the same feature branch, close in time (<a href="https://github.com/taskdeskdev/taskdesk/issues/451">#451</a>)</li>
-<li>A new session always hears the conversation, with the goal kept (<a href="https://github.com/taskdeskdev/taskdesk/issues/452">#452</a>)</li>
 <li>Phone apps: start the Taskdesk network node again when the phone&#x27;s network changes or a request gets no answer (<a href="https://github.com/taskdeskdev/taskdesk/issues/448">#448</a>)</li>
 <li>Phone apps: add Claude accounts and provider keys from the phone (<a href="https://github.com/taskdeskdev/taskdesk/issues/449">#449</a>)</li>
 <li>iPhone AutoFill: show each login&#x27;s username in the list (<a href="https://github.com/taskdeskdev/taskdesk/issues/443">#443</a>)</li>
-<li>Inbox: a conversation without its own session no longer shows the last selected task on the right (<a href="https://github.com/taskdeskdev/taskdesk/issues/453">#453</a>)</li>
-<li>Suggestion card: cleaner layout, fewer buttons; rare choices in a ⋯ menu (<a href="https://github.com/taskdeskdev/taskdesk/issues/456">#456</a>)</li>
-<li>To-dos: a + at the top right of each column and section adds a to-do right there; better layout on every screen size (<a href="https://github.com/taskdeskdev/taskdesk/issues/457">#457</a>)</li>
-<li>Copy lines: text to copy gets its own line with a Copy button (<a href="https://github.com/taskdeskdev/taskdesk/issues/421">#421</a>)</li>
-<li>Email channel: talk to your agent by email (<a href="https://github.com/taskdeskdev/taskdesk/issues/428">#428</a>)</li>
 <li>Phone apps: Resume line when the agent stopped (<a href="https://github.com/taskdeskdev/taskdesk/issues/454">#454</a>)</li>
-<li>Web: English and German, Language in the account menu (<a href="https://github.com/taskdeskdev/taskdesk/issues/458">#458</a>)</li>
-<li>Reply: a voice message with images can be quoted too (<a href="https://github.com/taskdeskdev/taskdesk/issues/416">#416</a>)</li>
-<li>Back on Claude after another engine: a new session, never --resume of the other engine&#x27;s session (<a href="https://github.com/taskdeskdev/taskdesk/issues/460">#460</a>)</li>
-<li>Teammates cannot run /commands in another person&#x27;s task; /media checks whose file it is (<a href="https://github.com/taskdeskdev/taskdesk/issues/413">#413</a>)</li>
-<li>Chrome bridge: one-click app onboarding, browser_mac wiring, and per-tab claims (<a href="https://github.com/taskdeskdev/taskdesk/issues/440">#440</a>)</li>
 <li>Phone apps: the agent&#x27;s step list above the reply box (<a href="https://github.com/taskdeskdev/taskdesk/issues/408">#408</a>)</li>
 <li>iPhone app: notification switches on their own Settings page (<a href="https://github.com/taskdeskdev/taskdesk/issues/461">#461</a>)</li>
 <li>Phone apps: add Claude accounts and provider keys on a single computer too (<a href="https://github.com/taskdeskdev/taskdesk/issues/459">#459</a>)</li>
-<li>Inbox: Slack replies always go into the thread, never top-level (<a href="https://github.com/taskdeskdev/taskdesk/issues/462">#462</a>)</li>
-<li>Email and Discord: save received files in the person&#x27;s own uploads (saveFile takes the person since <a href="https://github.com/taskdeskdev/taskdesk/issues/413">#413</a>) (<a href="https://github.com/taskdeskdev/taskdesk/issues/464">#464</a>)</li>
-<li>UI like Claude&#x27;s desktop app: the 19 open UI changes in one merge (<a href="https://github.com/taskdeskdev/taskdesk/issues/397">#397</a>)</li>
-<li>Inbox: Taskdesk reads Gmail and Slack itself, in code (<a href="https://github.com/taskdeskdev/taskdesk/issues/465">#465</a>)</li>
-<li>Chrome bridge: status shows the server&#x27;s public name also for calls without a Host (<a href="https://github.com/taskdeskdev/taskdesk/issues/463">#463</a>)</li>
 <li>Reply to one message in the phone apps (<a href="https://github.com/taskdeskdev/taskdesk/issues/293">#293</a>)</li>
-<li>update-mac.sh: one update at a time (<a href="https://github.com/taskdeskdev/taskdesk/issues/468">#468</a>)</li>
-<li>AI models and providers: remove a Claude account added in the app (<a href="https://github.com/taskdeskdev/taskdesk/issues/467">#467</a>)</li>
 <li>Phone apps: Devices and places (list, add and remove network devices; places read only) (<a href="https://github.com/taskdeskdev/taskdesk/issues/455">#455</a>)</li>
-<li>Chrome bridge extension: one debugger attach per tab, also when a client sends several commands at once (<a href="https://github.com/taskdeskdev/taskdesk/issues/466">#466</a>)</li>
-<li>Task names in the task&#x27;s language, or the app&#x27;s language as a setting (<a href="https://github.com/taskdeskdev/taskdesk/issues/469">#469</a>)</li>
-<li>Web Settings: bug reports behind one &quot;Show all reported bugs&quot; row (<a href="https://github.com/taskdeskdev/taskdesk/issues/470">#470</a>)</li>
-<li>Inbox: Send on Gmail and Slack goes out in code, exactly once (<a href="https://github.com/taskdeskdev/taskdesk/issues/471">#471</a>)</li>
 <li>Android app: Settings › Notifications with the main switch, a test and one switch per kind (<a href="https://github.com/taskdeskdev/taskdesk/issues/474">#474</a>)</li>
-<li>Settings: the assistant&#x27;s own channels in their own group, Personal assistant (<a href="https://github.com/taskdeskdev/taskdesk/issues/472">#472</a>)</li>
-<li>Composer: deleting an [image #n] label from the text removes its image from the strip (<a href="https://github.com/taskdeskdev/taskdesk/issues/323">#323</a>)</li>
-<li>Chrome extension: store-ready build with one-click Connect (<a href="https://github.com/taskdeskdev/taskdesk/issues/475">#475</a>)</li>
-<li>Email: a domain on a known provider&#x27;s IMAP server trusts that provider&#x27;s Authentication-Results (<a href="https://github.com/taskdeskdev/taskdesk/issues/476">#476</a>)</li>
-<li>Compact at moves to Settings; the panel shows only the context (<a href="https://github.com/taskdeskdev/taskdesk/issues/473">#473</a>)</li>
-<li>Reply box: an image label never wraps over two lines, so its chip always shows (<a href="https://github.com/taskdeskdev/taskdesk/issues/478">#478</a>)</li>
-<li>Queued messages like Claude&#x27;s desktop app: Send now below, Edit, Copy and Delete on hover (<a href="https://github.com/taskdeskdev/taskdesk/issues/477">#477</a>)</li>
-<li>Sidebar groups tasks and Bots by Personal and the companies; To-dos lane Inbox is now Todo (<a href="https://github.com/taskdeskdev/taskdesk/issues/482">#482</a>)</li>
-<li>Approval card: short Approve button that fits the sidebar, Remove as a small close icon, muted details link (<a href="https://github.com/taskdeskdev/taskdesk/issues/485">#485</a>)</li>
-<li>Remove the Proton Pass cleanup (protoncleanup.ts) (<a href="https://github.com/taskdeskdev/taskdesk/issues/483">#483</a>)</li>
-<li>Email: cut sign-offs without a &quot;-- &quot; line from incoming mails (<a href="https://github.com/taskdeskdev/taskdesk/issues/486">#486</a>)</li>
-<li>Website: the launch home page (<a href="https://github.com/taskdeskdev/taskdesk/issues/487">#487</a>)</li>
-<li>Dividers: the resize cursor can no longer stick after a drag that ended unseen (<a href="https://github.com/taskdeskdev/taskdesk/issues/488">#488</a>)</li>
-<li>sms_code: type into the site&#x27;s own frames and keep a code that was typed nowhere (<a href="https://github.com/taskdeskdev/taskdesk/issues/491">#491</a>)</li>
-<li>Slash commands print their result in the chat, like Claude Code (<a href="https://github.com/taskdeskdev/taskdesk/issues/480">#480</a>)</li>
-<li>To-dos board: to-dos from a task&#x27;s done card can be dragged too (<a href="https://github.com/taskdeskdev/taskdesk/issues/494">#494</a>)</li>
-<li>Website: move to its own repository, taskdeskdev/website (<a href="https://github.com/taskdeskdev/taskdesk/issues/497">#497</a>)</li>
-<li>Sidebar: tasks without an issue group get their own &quot;No group&quot; section (<a href="https://github.com/taskdeskdev/taskdesk/issues/498">#498</a>)</li>
 <li>Previews on the phone apps: through the app&#x27;s connection, beside the chat on two screens and foldables (<a href="https://github.com/taskdeskdev/taskdesk/issues/479">#479</a>)</li>
-<li>Inbox: thin rows, Superhuman-style thread, agents sort by your rules, mirrored with Gmail and Slack (<a href="https://github.com/taskdeskdev/taskdesk/issues/489">#489</a>)</li>
-<li>Taskdesk network: the desktop app&#x27;s live connection works, Change server when the server can&#x27;t be reached (<a href="https://github.com/taskdeskdev/taskdesk/issues/500">#500</a>)</li>
-<li>Settings: group by topic, merge small and duplicate sections (<a href="https://github.com/taskdeskdev/taskdesk/issues/484">#484</a>)</li>
-<li>Sidebar rows: title + one coloured status line (<a href="https://github.com/taskdeskdev/taskdesk/issues/490">#490</a>)</li>
 <li>Phone app (Android): Settings like the iPhone: Behavior page, links in the app, quick link, live text, dictation clean-up, usage, reported bugs, paired server (<a href="https://github.com/taskdeskdev/taskdesk/issues/496">#496</a>)</li>
-<li>Server install: the Taskdesk network by default, no Tailscale account (<a href="https://github.com/taskdeskdev/taskdesk/issues/506">#506</a>)</li>
-<li>Inbox: every open conversation gets its agent (backlog turns, newest first, 5 at a time) (<a href="https://github.com/taskdeskdev/taskdesk/issues/509">#509</a>)</li>
 <li>Android: task list swipes, sections and pull to refresh; chat drafts, queued messages, places, compact, remind at, voice outbox, paste and Bot tiles; notification reply and remind (<a href="https://github.com/taskdeskdev/taskdesk/issues/502">#502</a>)</li>
 <li>iPhone app: folding the Duo again keeps the open task; more Duo pose checks (<a href="https://github.com/taskdeskdev/taskdesk/issues/481">#481</a>)</li>
-<li>Fix overflowing last nightly run row in settings (<a href="https://github.com/taskdeskdev/taskdesk/issues/513">#513</a>)</li>
-<li>Sidebar: filter menu next to the views (one list by default, groups, own folders, mine/everyone) (<a href="https://github.com/taskdeskdev/taskdesk/issues/499">#499</a>)</li>
-<li>Chrome bridge: share one of the person&#x27;s own tabs only on request (<a href="https://github.com/taskdeskdev/taskdesk/issues/505">#505</a>)</li>
-<li>Wider sidebar by default (304 px) and session titles that fit it (3-5 words, at most 38 characters) (<a href="https://github.com/taskdeskdev/taskdesk/issues/511">#511</a>)</li>
 <li>Phone app (Android): Bot sheet, New task opens at once, to-do groups and Done, password editing (<a href="https://github.com/taskdeskdev/taskdesk/issues/501">#501</a>)</li>
-<li>Offline bar: a thin bottom bar that names the exact cause of a lost connection (<a href="https://github.com/taskdeskdev/taskdesk/issues/507">#507</a>)</li>
 <li>iPhone: hide the Bot stat tiles bar; Bot settings sit in the ⋯ menu (<a href="https://github.com/taskdeskdev/taskdesk/issues/504">#504</a>)</li>
-<li>Dropdowns show each option&#x27;s icon, avatar or colour; tags picker is our own list (<a href="https://github.com/taskdeskdev/taskdesk/issues/503">#503</a>)</li>
+<li>Phone apps (Android): Connectors page, account switcher, owner names, tab badges (<a href="https://github.com/taskdeskdev/taskdesk/issues/495">#495</a>)</li>
+</ul>
+<h4>Desktop app and computers (22)</h4>
+<ul>
+<li>Mac app: a server that is down offers &quot;Use this Mac&quot; instead of only waiting (<a href="https://github.com/taskdeskdev/taskdesk/issues/326">#326</a>)</li>
+<li>Cua Driver: Open panels through AXOpen, daily driver updates, password import from the computer (<a href="https://github.com/taskdeskdev/taskdesk/issues/320">#320</a>)</li>
+<li>Change server on every computer (Mac too), easy to find (<a href="https://github.com/taskdeskdev/taskdesk/issues/360">#360</a>)</li>
+<li>Private badge: keep clear of the Mac window buttons (<a href="https://github.com/taskdeskdev/taskdesk/issues/369">#369</a>)</li>
+<li>Sidebar: one account row like Claude Code&#x27;s desktop app; no second Update button on a server (<a href="https://github.com/taskdeskdev/taskdesk/issues/390">#390</a>)</li>
+<li>Mac: keep agents&#x27; browser work in the background, and keep Cua Driver updated (<a href="https://github.com/taskdeskdev/taskdesk/issues/392">#392</a>)</li>
+<li>Settings: AI models; remove Google hint and Chrome tiling (<a href="https://github.com/taskdeskdev/taskdesk/issues/330">#330</a>)</li>
+<li>Cua Driver: Open panels in list view; 1Password panels: select the row, press Open (<a href="https://github.com/taskdeskdev/taskdesk/issues/352">#352</a>)</li>
+<li>Desktop app: join a Taskdesk server&#x27;s own network with a join code (Mac, Windows, Linux) (<a href="https://github.com/taskdeskdev/taskdesk/issues/287">#287</a>)</li>
+<li>Private window: the server&#x27;s Claude accounts first, this computer&#x27;s own after them (<a href="https://github.com/taskdeskdev/taskdesk/issues/368">#368</a>)</li>
+<li>Cua panel note: select the row and press Open first; AXOpen on rows does nothing in Chrome and 1Password (<a href="https://github.com/taskdeskdev/taskdesk/issues/404">#404</a>)</li>
+<li>Folder button: the computer&#x27;s own file dialog for files and folders in the desktop app (<a href="https://github.com/taskdeskdev/taskdesk/issues/406">#406</a>)</li>
+<li>Computer use on Windows PCs: the desktop app keeps Cua Driver, agents get cua_pc (<a href="https://github.com/taskdeskdev/taskdesk/issues/396">#396</a>)</li>
+<li>Private window: the folder button opens the computer&#x27;s own file dialog too (<a href="https://github.com/taskdeskdev/taskdesk/issues/418">#418</a>)</li>
+<li>Default tool order for agents (server, then computer, browser connection, Cua Driver) and a Chrome bridge prototype for all tabs, several agents at once (<a href="https://github.com/taskdeskdev/taskdesk/issues/431">#431</a>)</li>
+<li>Chrome bridge: one-click app onboarding, browser_mac wiring, and per-tab claims (<a href="https://github.com/taskdeskdev/taskdesk/issues/440">#440</a>)</li>
+<li>UI like Claude&#x27;s desktop app: the 19 open UI changes in one merge (<a href="https://github.com/taskdeskdev/taskdesk/issues/397">#397</a>)</li>
+<li>Chrome bridge: status shows the server&#x27;s public name also for calls without a Host (<a href="https://github.com/taskdeskdev/taskdesk/issues/463">#463</a>)</li>
+<li>Chrome bridge extension: one debugger attach per tab, also when a client sends several commands at once (<a href="https://github.com/taskdeskdev/taskdesk/issues/466">#466</a>)</li>
+<li>Chrome extension: store-ready build with one-click Connect (<a href="https://github.com/taskdeskdev/taskdesk/issues/475">#475</a>)</li>
+<li>Queued messages like Claude&#x27;s desktop app: Send now below, Edit, Copy and Delete on hover (<a href="https://github.com/taskdeskdev/taskdesk/issues/477">#477</a>)</li>
+<li>Chrome bridge: share one of the person&#x27;s own tabs only on request (<a href="https://github.com/taskdeskdev/taskdesk/issues/505">#505</a>)</li>
+</ul>
+<h4>Inbox and messengers (18)</h4>
+<ul>
+<li>Reply to one message, like WhatsApp: the message carries a quote the agent reads (<a href="https://github.com/taskdeskdev/taskdesk/issues/288">#288</a>)</li>
+<li>Reply quote shows the image, and icons sit in the middle of their buttons (<a href="https://github.com/taskdeskdev/taskdesk/issues/338">#338</a>)</li>
+<li>Messengers: one assistant chat on every messenger, and Telegram (<a href="https://github.com/taskdeskdev/taskdesk/issues/347">#347</a>)</li>
+<li>Slack: talk to your agent in a Slack DM through your own Slack app (Socket Mode) (<a href="https://github.com/taskdeskdev/taskdesk/issues/375">#375</a>)</li>
+<li>Inbox: every channel in one list, the whole thread, drafts in your style per channel (<a href="https://github.com/taskdeskdev/taskdesk/issues/383">#383</a>)</li>
+<li>WhatsApp: only the person changes the allowlist, never an agent (<a href="https://github.com/taskdeskdev/taskdesk/issues/407">#407</a>)</li>
+<li>Inbox: one agent per conversation that drafts on its own, real channel logos, finished look (<a href="https://github.com/taskdeskdev/taskdesk/issues/419">#419</a>)</li>
+<li>Discord: talk to the assistant chat in a Discord direct message (<a href="https://github.com/taskdeskdev/taskdesk/issues/417">#417</a>)</li>
+<li>Email channel: talk to your agent by email (<a href="https://github.com/taskdeskdev/taskdesk/issues/428">#428</a>)</li>
+<li>Reply: a voice message with images can be quoted too (<a href="https://github.com/taskdeskdev/taskdesk/issues/416">#416</a>)</li>
+<li>Inbox: Slack replies always go into the thread, never top-level (<a href="https://github.com/taskdeskdev/taskdesk/issues/462">#462</a>)</li>
+<li>Inbox: Taskdesk reads Gmail and Slack itself, in code (<a href="https://github.com/taskdeskdev/taskdesk/issues/465">#465</a>)</li>
+<li>Inbox: Send on Gmail and Slack goes out in code, exactly once (<a href="https://github.com/taskdeskdev/taskdesk/issues/471">#471</a>)</li>
+<li>Email: a domain on a known provider&#x27;s IMAP server trusts that provider&#x27;s Authentication-Results (<a href="https://github.com/taskdeskdev/taskdesk/issues/476">#476</a>)</li>
+<li>Sidebar groups tasks and Bots by Personal and the companies; To-dos lane Inbox is now Todo (<a href="https://github.com/taskdeskdev/taskdesk/issues/482">#482</a>)</li>
+<li>Email: cut sign-offs without a &quot;-- &quot; line from incoming mails (<a href="https://github.com/taskdeskdev/taskdesk/issues/486">#486</a>)</li>
+<li>Inbox: thin rows, Superhuman-style thread, agents sort by your rules, mirrored with Gmail and Slack (<a href="https://github.com/taskdeskdev/taskdesk/issues/489">#489</a>)</li>
+<li>Inbox: every open conversation gets its agent (backlog turns, newest first, 5 at a time) (<a href="https://github.com/taskdeskdev/taskdesk/issues/509">#509</a>)</li>
+</ul>
+<h4>Passwords and logins (6)</h4>
+<ul>
+<li>Taskdesk&#x27;s own password manager: vaults with levels, import from every common manager (<a href="https://github.com/taskdeskdev/taskdesk/issues/281">#281</a>)</li>
+<li>Passwords: no clash removes another manager&#x27;s vault; agents add items only; cards only through on-site frames (<a href="https://github.com/taskdeskdev/taskdesk/issues/311">#311</a>)</li>
+<li>Password import: pick your password manager first, then the file (<a href="https://github.com/taskdeskdev/taskdesk/issues/395">#395</a>)</li>
+<li>Approval requests stay open until the person decides (<a href="https://github.com/taskdeskdev/taskdesk/issues/376">#376</a>)</li>
+<li>Approval card: short Approve button that fits the sidebar, Remove as a small close icon, muted details link (<a href="https://github.com/taskdeskdev/taskdesk/issues/485">#485</a>)</li>
+<li>sms_code: type into the site&#x27;s own frames and keep a code that was typed nowhere (<a href="https://github.com/taskdeskdev/taskdesk/issues/491">#491</a>)</li>
+</ul>
+<h4>Bots, tasks and to-dos (40)</h4>
+<ul>
+<li>Antigravity sign-in error names the task&#x27;s owner, no bug offer for it (<a href="https://github.com/taskdeskdev/taskdesk/issues/246">#246</a>)</li>
+<li>Keep the reason when the run-as wrapper refuses to start a session (<a href="https://github.com/taskdeskdev/taskdesk/issues/265">#265</a>)</li>
+<li>Task list: load it again until it works, every minute and when the window shows; select_task shows a note (<a href="https://github.com/taskdeskdev/taskdesk/issues/271">#271</a>)</li>
+<li>New task: Enter or R puts the cursor back into its text field (<a href="https://github.com/taskdeskdev/taskdesk/issues/273">#273</a>)</li>
+<li>Hire a Bot: attach files and record a voice message, like a new task (<a href="https://github.com/taskdeskdev/taskdesk/issues/277">#277</a>)</li>
+<li>Archive only when the work is shipped (<a href="https://github.com/taskdeskdev/taskdesk/issues/261">#261</a>)</li>
+<li>Bot work list: one list per Bot of its work and routines (<a href="https://github.com/taskdeskdev/taskdesk/issues/289">#289</a>)</li>
+<li>Issues: the to-dos grow into an issue tracker with board and list (<a href="https://github.com/taskdeskdev/taskdesk/issues/297">#297</a>)</li>
+<li>Hire a Bot: template catalog on wide screens, two steps on narrow ones (<a href="https://github.com/taskdeskdev/taskdesk/issues/312">#312</a>)</li>
+<li>Bot work list: Schedule rows folded to a bold title, Run now and Pause as icons (<a href="https://github.com/taskdeskdev/taskdesk/issues/299">#299</a>)</li>
+<li>Step list like Claude Code: TaskCreate on in every session, one line above the reply box, Steps in the details panel (<a href="https://github.com/taskdeskdev/taskdesk/issues/318">#318</a>)</li>
+<li>Runner: a turn that ends never overwrites or loses a newer turn of the same task (<a href="https://github.com/taskdeskdev/taskdesk/issues/313">#313</a>)</li>
+<li>Preview beside a session: header as high as the session&#x27;s, so the two lines meet (<a href="https://github.com/taskdeskdev/taskdesk/issues/336">#336</a>)</li>
+<li>Private sessions: use the server&#x27;s Claude accounts, show &quot;Login expired&quot; (<a href="https://github.com/taskdeskdev/taskdesk/issues/337">#337</a>)</li>
+<li>Hire a Bot: clearer templates, setup in the Bot&#x27;s chat, pickers for company, team and folder (<a href="https://github.com/taskdeskdev/taskdesk/issues/340">#340</a>)</li>
+<li>To-dos: plain words, a clear New to-do button, no Back on list pages, Z undoes many steps (<a href="https://github.com/taskdeskdev/taskdesk/issues/333">#333</a>)</li>
+<li>Stop a task&#x27;s old Claude Code unit before a new session starts in its name (<a href="https://github.com/taskdeskdev/taskdesk/issues/372">#372</a>)</li>
+<li>Bundle server restarts (max one per 45 min while tasks work), drain 30 s (<a href="https://github.com/taskdeskdev/taskdesk/issues/367">#367</a>)</li>
+<li>To-dos beside a task (⇧J) (<a href="https://github.com/taskdeskdev/taskdesk/issues/384">#384</a>)</li>
+<li>Send now sends only the pressed message (<a href="https://github.com/taskdeskdev/taskdesk/issues/373">#373</a>)</li>
+<li>Step list: the rule next to every message, so Sonnet uses it too (<a href="https://github.com/taskdeskdev/taskdesk/issues/382">#382</a>)</li>
+<li>Keep agent sessions running across service restarts (<a href="https://github.com/taskdeskdev/taskdesk/issues/370">#370</a>)</li>
+<li>Undo: one history for the whole app, Z takes back every action many times, newest first (<a href="https://github.com/taskdeskdev/taskdesk/issues/381">#381</a>)</li>
+<li>Agent rule texts agree: starting tasks, account switch, keys, same-task setting (<a href="https://github.com/taskdeskdev/taskdesk/issues/412">#412</a>)</li>
+<li>Main app: first shadcn pass (cards, Bots, Issues, Usage, schedules) (<a href="https://github.com/taskdeskdev/taskdesk/issues/386">#386</a>)</li>
+<li>Step list: only what is true shows (<a href="https://github.com/taskdeskdev/taskdesk/issues/433">#433</a>)</li>
+<li>To-dos: fit the side panel at half width, aligned dropdowns, one type scale, foldable columns (<a href="https://github.com/taskdeskdev/taskdesk/issues/409">#409</a>)</li>
+<li>Step list: steps show in the order the agent works on them; the agent creates and does them in one order (<a href="https://github.com/taskdeskdev/taskdesk/issues/430">#430</a>)</li>
+<li>Remove folder button from reply and new-task boxes (<a href="https://github.com/taskdeskdev/taskdesk/issues/438">#438</a>)</li>
+<li>Priority tasks: pinned, a pop-up when they need you, time-sensitive pushes (<a href="https://github.com/taskdeskdev/taskdesk/issues/278">#278</a>)</li>
+<li>Stopped tasks go on by themselves; Resume (X) when they cannot (<a href="https://github.com/taskdeskdev/taskdesk/issues/450">#450</a>)</li>
+<li>Name new tasks with a small model and keep the name (<a href="https://github.com/taskdeskdev/taskdesk/issues/445">#445</a>)</li>
+<li>Merge cards only for one work stream: the same feature branch, close in time (<a href="https://github.com/taskdeskdev/taskdesk/issues/451">#451</a>)</li>
+<li>A new session always hears the conversation, with the goal kept (<a href="https://github.com/taskdeskdev/taskdesk/issues/452">#452</a>)</li>
+<li>To-dos: a + at the top right of each column and section adds a to-do right there; better layout on every screen size (<a href="https://github.com/taskdeskdev/taskdesk/issues/457">#457</a>)</li>
+<li>Teammates cannot run /commands in another person&#x27;s task; /media checks whose file it is (<a href="https://github.com/taskdeskdev/taskdesk/issues/413">#413</a>)</li>
+<li>Task names in the task&#x27;s language, or the app&#x27;s language as a setting (<a href="https://github.com/taskdeskdev/taskdesk/issues/469">#469</a>)</li>
+<li>To-dos board: to-dos from a task&#x27;s done card can be dragged too (<a href="https://github.com/taskdeskdev/taskdesk/issues/494">#494</a>)</li>
+<li>Sidebar: tasks without an issue group get their own &quot;No group&quot; section (<a href="https://github.com/taskdeskdev/taskdesk/issues/498">#498</a>)</li>
+<li>Wider sidebar by default (304 px) and session titles that fit it (3-5 words, at most 38 characters) (<a href="https://github.com/taskdeskdev/taskdesk/issues/511">#511</a>)</li>
+</ul>
+<h4>Server, network and updates (35)</h4>
+<ul>
+<li>Placement: the server&#x27;s memory limit scales with its total memory (<a href="https://github.com/taskdeskdev/taskdesk/issues/260">#260</a>)</li>
+<li>End processes the service leaves behind at a restart (<a href="https://github.com/taskdeskdev/taskdesk/issues/249">#249</a>) (<a href="https://github.com/taskdeskdev/taskdesk/issues/262">#262</a>)</li>
+<li>Nightly retro: move a person&#x27;s retro task into their home (<a href="https://github.com/taskdeskdev/taskdesk/issues/267">#267</a>)</li>
+<li>Expired Antigravity or Codex sign-in: the task moves on like at a quota limit (<a href="https://github.com/taskdeskdev/taskdesk/issues/268">#268</a>)</li>
+<li>Taskdesk network: the server&#x27;s own network instead of a Tailscale account (<a href="https://github.com/taskdeskdev/taskdesk/issues/272">#272</a>)</li>
+<li>Taskdesk network: Headscale binds the public address, firewall first, direct port open (<a href="https://github.com/taskdeskdev/taskdesk/issues/282">#282</a>)</li>
+<li>Usage: month view (<a href="https://github.com/taskdeskdev/taskdesk/issues/280">#280</a>)</li>
+<li>Connectors: the services&#x27; own logos instead of letters (<a href="https://github.com/taskdeskdev/taskdesk/issues/291">#291</a>)</li>
+<li>Taskdesk network: Add a computer shows the code as text to copy, no QR code (<a href="https://github.com/taskdeskdev/taskdesk/issues/300">#300</a>)</li>
+<li>Connectors: 56 services with logos, one search box and a group dropdown (<a href="https://github.com/taskdeskdev/taskdesk/issues/307">#307</a>)</li>
+<li>Kit: keep the old claude-kit command and config folder working as links (<a href="https://github.com/taskdeskdev/taskdesk/issues/304">#304</a>)</li>
+<li>Server: drop the duplicate isOwnVault import that stops the service from starting (<a href="https://github.com/taskdeskdev/taskdesk/issues/325">#325</a>)</li>
+<li>Store: an event append writes only its line; tasks.json waits for the save timer (<a href="https://github.com/taskdeskdev/taskdesk/issues/316">#316</a>)</li>
+<li>Shared server: admin-only providers, no reading of another person&#x27;s WhatsApp chat (<a href="https://github.com/taskdeskdev/taskdesk/issues/302">#302</a>)</li>
+<li>Memory: one Taskdesk memory that every model shares (<a href="https://github.com/taskdeskdev/taskdesk/issues/321">#321</a>)</li>
+<li>Accounts dialog: server rows use the same grid as the numbered rows (<a href="https://github.com/taskdeskdev/taskdesk/issues/410">#410</a>)</li>
+<li>Connectors: optional Sign in for open servers; an open server that starts to need a login shows under Needs you (<a href="https://github.com/taskdeskdev/taskdesk/issues/405">#405</a>)</li>
+<li>Settings: tighter account rows, clearer notification and usage texts (<a href="https://github.com/taskdeskdev/taskdesk/issues/415">#415</a>)</li>
+<li>Move to the taskdeskdev org: links, update scripts, Linedesk hint (<a href="https://github.com/taskdeskdev/taskdesk/issues/422">#422</a>)</li>
+<li>Keep Codex and Antigravity turns running across service restarts (<a href="https://github.com/taskdeskdev/taskdesk/issues/429">#429</a>)</li>
+<li>Care: Taskdesk keeps itself healthy (detect, repair at once, nightly care, upstream reports) (<a href="https://github.com/taskdeskdev/taskdesk/issues/328">#328</a>)</li>
+<li>Updates: also move a checkout still on the older linedesk/taskdesk-oss address to taskdeskdev/taskdesk (<a href="https://github.com/taskdeskdev/taskdesk/issues/437">#437</a>)</li>
+<li>Account menu: Settings, Usage, Shortcuts, Help and Sign out with icons; smaller row (<a href="https://github.com/taskdeskdev/taskdesk/issues/403">#403</a>)</li>
+<li>Server: CPU priority for the app over agent builds and tests (<a href="https://github.com/taskdeskdev/taskdesk/issues/434">#434</a>)</li>
+<li>Pairing: a computer that joins with your own code pairs at once; clear requests everywhere; undo a refusal (<a href="https://github.com/taskdeskdev/taskdesk/issues/425">#425</a>)</li>
+<li>Connectors: fresh runs reach the person&#x27;s gateway with its key (<a href="https://github.com/taskdeskdev/taskdesk/issues/354">#354</a>)</li>
+<li>Web: English and German, Language in the account menu (<a href="https://github.com/taskdeskdev/taskdesk/issues/458">#458</a>)</li>
+<li>Back on Claude after another engine: a new session, never --resume of the other engine&#x27;s session (<a href="https://github.com/taskdeskdev/taskdesk/issues/460">#460</a>)</li>
+<li>AI models and providers: remove a Claude account added in the app (<a href="https://github.com/taskdeskdev/taskdesk/issues/467">#467</a>)</li>
+<li>Slash commands print their result in the chat, like Claude Code (<a href="https://github.com/taskdeskdev/taskdesk/issues/480">#480</a>)</li>
+<li>Taskdesk network: the desktop app&#x27;s live connection works, Change server when the server can&#x27;t be reached (<a href="https://github.com/taskdeskdev/taskdesk/issues/500">#500</a>)</li>
+<li>Server install: the Taskdesk network by default, no Tailscale account (<a href="https://github.com/taskdeskdev/taskdesk/issues/506">#506</a>)</li>
 <li>Taskdesk network: the helper never outlives the app, so the app stops restarting in a loop (<a href="https://github.com/taskdeskdev/taskdesk/issues/514">#514</a>)</li>
 <li>Show only when the last nightly run was; summary on hover (<a href="https://github.com/taskdeskdev/taskdesk/issues/516">#516</a>)</li>
 <li>Release channels: edge, beta and stable with a promote workflow (<a href="https://github.com/taskdeskdev/taskdesk/issues/518">#518</a>)</li>
-<li>Phone apps (Android): Connectors page, account switcher, owner names, tab badges (<a href="https://github.com/taskdeskdev/taskdesk/issues/495">#495</a>)</li>
 </ul>
-<p>Beta of 0.3.1. iPhone build: 2084 (TestFlight Public Beta). Android: 1.0.149 (149) (Play open testing).</p>
+<h4>Look and feel (30)</h4>
+<ul>
+<li>Preview: Reload waits for the webview&#x27;s dom-ready (<a href="https://github.com/taskdeskdev/taskdesk/issues/258">#258</a>)</li>
+<li>Push extension: ignore malformed sealed blobs and empty texts (<a href="https://github.com/taskdeskdev/taskdesk/issues/263">#263</a>)</li>
+<li>New app icon: the working ring (<a href="https://github.com/taskdeskdev/taskdesk/issues/270">#270</a>)</li>
+<li>Agents offer to take Taskdesk bugs and ideas to GitHub; an issue is enough (<a href="https://github.com/taskdeskdev/taskdesk/issues/274">#274</a>)</li>
+<li>Shortcut hints: a mouse click on a main action shows its key for a moment, rarely (<a href="https://github.com/taskdeskdev/taskdesk/issues/275">#275</a>)</li>
+<li>Messages keep the order they were sent: a voice message or files are never overtaken (<a href="https://github.com/taskdeskdev/taskdesk/issues/276">#276</a>)</li>
+<li>Composer: drag an image chip to move it in the text (<a href="https://github.com/taskdeskdev/taskdesk/issues/292">#292</a>)</li>
+<li>Settings: search every row of every section (/ or ⌘F), also in ⌘K (<a href="https://github.com/taskdeskdev/taskdesk/issues/322">#322</a>)</li>
+<li>Composer: show the selection with image chips, keep a draft&#x27;s images across a reload (<a href="https://github.com/taskdeskdev/taskdesk/issues/314">#314</a>)</li>
+<li>Composer: the cursor jumps over an image chip as one unit (<a href="https://github.com/taskdeskdev/taskdesk/issues/379">#379</a>)</li>
+<li>Chat: show every agent text in full, also right after a card (<a href="https://github.com/taskdeskdev/taskdesk/issues/385">#385</a>)</li>
+<li>Reply box: reference a folder with @ or the folder button; tooltips always inside the window (<a href="https://github.com/taskdeskdev/taskdesk/issues/374">#374</a>)</li>
+<li>Brand: turn the ring 22 degrees left and write the wordmark as Taskdesk (<a href="https://github.com/taskdeskdev/taskdesk/issues/357">#357</a>)</li>
+<li>Web: shared parts in the shadcn style (buttons, form controls, info tips, settings groups) (<a href="https://github.com/taskdeskdev/taskdesk/issues/339">#339</a>)</li>
+<li>Settings pages: rows with meta and badges, group actions, page descriptions, real icons (<a href="https://github.com/taskdeskdev/taskdesk/issues/342">#342</a>)</li>
+<li>Web: no focus ring on borderless fields (the reply box, search boxes) (<a href="https://github.com/taskdeskdev/taskdesk/issues/400">#400</a>)</li>
+<li>Agent prompt: an answer goes into the chat text in full, also when a card follows (<a href="https://github.com/taskdeskdev/taskdesk/issues/414">#414</a>)</li>
+<li>Preview picker: mark an area, comment right at the pick, picks read as elements; open_artifact takes a bare file path (<a href="https://github.com/taskdeskdev/taskdesk/issues/426">#426</a>)</li>
+<li>Taskdesk suggests card: full question text and buttons wrap cleanly on every width (<a href="https://github.com/taskdeskdev/taskdesk/issues/442">#442</a>)</li>
+<li>Suggestion card: cleaner layout, fewer buttons; rare choices in a ⋯ menu (<a href="https://github.com/taskdeskdev/taskdesk/issues/456">#456</a>)</li>
+<li>Copy lines: text to copy gets its own line with a Copy button (<a href="https://github.com/taskdeskdev/taskdesk/issues/421">#421</a>)</li>
+<li>Settings: the assistant&#x27;s own channels in their own group, Personal assistant (<a href="https://github.com/taskdeskdev/taskdesk/issues/472">#472</a>)</li>
+<li>Composer: deleting an [image #n] label from the text removes its image from the strip (<a href="https://github.com/taskdeskdev/taskdesk/issues/323">#323</a>)</li>
+<li>Compact at moves to Settings; the panel shows only the context (<a href="https://github.com/taskdeskdev/taskdesk/issues/473">#473</a>)</li>
+<li>Reply box: an image label never wraps over two lines, so its chip always shows (<a href="https://github.com/taskdeskdev/taskdesk/issues/478">#478</a>)</li>
+<li>Settings: group by topic, merge small and duplicate sections (<a href="https://github.com/taskdeskdev/taskdesk/issues/484">#484</a>)</li>
+<li>Sidebar rows: title + one coloured status line (<a href="https://github.com/taskdeskdev/taskdesk/issues/490">#490</a>)</li>
+<li>Sidebar: filter menu next to the views (one list by default, groups, own folders, mine/everyone) (<a href="https://github.com/taskdeskdev/taskdesk/issues/499">#499</a>)</li>
+<li>Offline bar: a thin bottom bar that names the exact cause of a lost connection (<a href="https://github.com/taskdeskdev/taskdesk/issues/507">#507</a>)</li>
+<li>Dropdowns show each option&#x27;s icon, avatar or colour; tags picker is our own list (<a href="https://github.com/taskdeskdev/taskdesk/issues/503">#503</a>)</li>
+</ul>
+<h4>Fixes (13)</h4>
+<ul>
+<li>Web: list calls refuse a reply that is not a list, so a restart cannot crash the window (<a href="https://github.com/taskdeskdev/taskdesk/issues/259">#259</a>)</li>
+<li>Never crash the service when a child exits before it reads its stdin (EPIPE) (<a href="https://github.com/taskdeskdev/taskdesk/issues/303">#303</a>)</li>
+<li>Agent texts: fix wrong tools, stale Mac guard text, device words, and cards that drop queued computer jobs (<a href="https://github.com/taskdeskdev/taskdesk/issues/310">#310</a>)</li>
+<li>Clients: key conflicts, missing key rows, platform-only calls and text fixes (<a href="https://github.com/taskdeskdev/taskdesk/issues/309">#309</a>)</li>
+<li>connectors connect fix (<a href="https://github.com/taskdeskdev/taskdesk/issues/391">#391</a>)</li>
+<li>Keys: Caps Lock no longer triggers ⇧ shortcuts; key handler sees open dialogs (<a href="https://github.com/taskdeskdev/taskdesk/issues/306">#306</a>)</li>
+<li>Fix overlapping rows in the accounts dialog: sidebar footer rules no longer override .acct-row (<a href="https://github.com/taskdeskdev/taskdesk/issues/401">#401</a>)</li>
+<li>Phones: verification codes, iPhone AutoFill fill fixes, vault level lock (<a href="https://github.com/taskdeskdev/taskdesk/issues/432">#432</a>)</li>
+<li>Care: allow sessions to change Care settings and fix stale off flag (<a href="https://github.com/taskdeskdev/taskdesk/issues/439">#439</a>)</li>
+<li>Server: fix crash loop when a task returns to Claude after a usage limit (<a href="https://github.com/taskdeskdev/taskdesk/issues/441">#441</a>)</li>
+<li>Inbox: a conversation without its own session no longer shows the last selected task on the right (<a href="https://github.com/taskdeskdev/taskdesk/issues/453">#453</a>)</li>
+<li>Dividers: the resize cursor can no longer stick after a drag that ended unseen (<a href="https://github.com/taskdeskdev/taskdesk/issues/488">#488</a>)</li>
+<li>Fix overflowing last nightly run row in settings (<a href="https://github.com/taskdeskdev/taskdesk/issues/513">#513</a>)</li>
+</ul>
+<p class="cl-builds">Tests, CI changes and duplicates are left out (26).</p>
 </details>
 
     </section>
@@ -280,7 +295,7 @@
     <h2><a href="#v0.3.0">0.3.0</a></h2>
     <p class="cl-date"><time datetime="2026-12-07">December 7, 2026</time> · <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.0">Release on GitHub</a></p>
 <ul>
-<li>Server first, then your computer: a busy server (CPU, memory) sends new turns to your paired computer while it has room (under 80 % CPU and memory); &quot;I&#x27;m closing my computer&quot; pushes every checkout a task worked in and moves its tasks to the server.</li>
+<li>Server first, then your computer: a busy server (CPU, memory) sends new turns to your paired computer while it has room (under 80% CPU and memory); &quot;I&#x27;m closing my computer&quot; pushes every checkout a task worked in and moves its tasks to the server.</li>
 <li>Heavy-job slots: at most N heavy commands (type checks, tests, builds) run at once on a shared server, so one task cannot stall the others.</li>
 <li>iPhone app: a public TestFlight beta, &quot;Try the demo&quot;, push through an end-to-end encrypted relay, and a Usage page on the phones. iPad: readable chat width, keyboard shortcuts, pointer hover. Pairing says &quot;phone app&quot; for iPhone and Android.</li>
 <li>Android: live view of the server browser, Protected (connectors, logins, SMS codes) and a demo with sample tasks.</li>
@@ -290,7 +305,7 @@
 <li>Bots: teams and subteams, admins manage every Bot, Hire a Bot in words, to-dos an agent can do.</li>
 <li>Images: tiles, a preview strip and <code>[image #n]</code> labels in your message. Cards: a side question keeps the open choice card. The code copy button stays pinned.</li>
 <li>Safer: sealed tokens bound to their purpose, a live unix socket is never taken over, sudo commands in the server terminal are refused instead of ending in a card that can only fail.</li>
-<li>The repository is <code>linedesk/taskdesk</code>; contributions need no sign-off (MIT under GitHub&#x27;s terms).</li>
+<li>Contributions need no sign-off (MIT under GitHub&#x27;s terms).</li>
 </ul>
 <p class="cl-builds">Desktop builds (Windows, Linux): <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.51">0.3.51</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.50">0.3.50</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.48">0.3.48</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.47">0.3.47</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.46">0.3.46</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.45">0.3.45</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.44">0.3.44</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.43">0.3.43</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.41">0.3.41</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.39">0.3.39</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.37">0.3.37</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.34">0.3.34</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.32">0.3.32</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.30">0.3.30</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.27">0.3.27</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.3.26">0.3.26</a></p>
     </section>
@@ -300,7 +315,6 @@
 <ul>
 <li>Desktop app for Windows (installer, updates itself), an Android app (preview) next to the iPhone app, and a website with a guide for your own server.</li>
 <li>First run on a server: an admin signs in to Claude right in the welcome tour, a GitHub step signs the agents in with a device code, and Settings › Passwords adds a password vault without a Mac. The checklist starts with what a fresh server needs.</li>
-<li>Website logins: Bitwarden (also Vaultwarden) and KeePassXC next to 1Password. Sites with &quot;Sign in with Google / Microsoft / Apple&quot; work: the agent uses that account&#x27;s login on the provider&#x27;s sign-in page.</li>
 <li>Engines as equals: Claude Code, Codex and Google Antigravity share one table of what each can do; Codex runs as the owner on a shared server.</li>
 <li>Bots (a job, a budget, a team and wake-ups), to-dos and Later and Workflows as pages, several Macs per server, voice messages, previews kept per task.</li>
 <li>Your own server in one step: the one-liner from <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.2.0/docs/deploy.md">docs/deploy.md</a> on a fresh Ubuntu 24.04 machine, or <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.2.0/deploy/cloud-init.yaml">deploy/cloud-init.yaml</a> with a Tailscale auth key pasted when you create it (DigitalOcean, Hetzner, Vultr, Linode, AWS). It joins your tailnet, installs, hardens, puts the web UI on <code>https://taskdesk.&lt;tailnet&gt;.ts.net/</code> and makes you the first person; the welcome tour does the rest. <code>scripts/server/tailnet.sh</code> does the tailnet part alone. A DigitalOcean Marketplace image is ready to build in <code>deploy/marketplace/digitalocean</code>.</li>
@@ -312,7 +326,6 @@
 <li>Mac app: the preview next to the chat also shows pages on your Mac (<code>http://localhost:&lt;port&gt;</code>) and on your tailnet (<code>*.ts.net</code>), not only claude.ai artifacts. Any other page shows an &quot;Open in Chrome&quot; note instead of a spinner that never stops.</li>
 <li>Update channels: <code>stable</code> (the newest release, the default for new installs) and <code>trunk</code> (every merge). Set with <code>~/.taskdesk/update-channel</code> (server: <code>/etc/taskdesk/update-channel</code>) or <code>TASKDESK_UPDATE_CHANNEL</code>.</li>
 <li><code>pnpm licenses:check</code>: fails on dependencies with a copyleft or unknown license that are not a reviewed exception.</li>
-<li>Docs: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.2.0/docs/README.md">docs/README.md</a> (index and concepts) and <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.2.0/docs/security-model.md">docs/security-model.md</a> (who can reach Taskdesk, what agents see, what leaves the machine).</li>
 </ul>
 <p class="cl-builds">Desktop builds (Windows, Linux): <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.2.22">0.2.22</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-v0.2.21">0.2.21</a></p>
     </section>

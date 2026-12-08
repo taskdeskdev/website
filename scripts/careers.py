@@ -10,15 +10,15 @@ POSTED = '2026-12-09'
 VALID = '2027-03-31'
 root = pathlib.Path(__file__).resolve().parent.parent
 
-CONTRACT = ('Fully remote, fully employed. Wherever you live, in the US or anywhere else, you get a real employment '
-            'contract in your country, with the same pay, paid time off and local benefits. Flexible hours, no fixed core times.')
+CONTRACT = ('Fully remote, as an employee, not a contractor. Wherever you live, in the US or anywhere else, you get a '
+            'local employment contract with paid time off and local benefits, and the same pay range as everyone else '
+            'in the role. Flexible hours, no fixed core times.')
 
 PR_NOTE = ('Optional, but it says more than a CV: send a pull request to <a href="' + REPO + '">Taskdesk on GitHub</a> '
-           'in addition to your CV. Pick an open issue or fix something that bothers you. It also moves the open-source '
-           'project forward, which is good either way.')
+           'in addition to your CV. Pick an open issue or fix something that bothers you.')
 
 ROLES = [
-    dict(slug='working-student', title='Working Student, Software Engineering', type='PART_TIME',
+    dict(slug='student-software-engineer', title='Student Software Engineer (part-time)', type='PART_TIME',
          hours='15 to 20 hours a week, more in semester breaks', pay='$22 to $27 an hour',
          pay_min=22, pay_max=27, unit='HOUR',
          short='Work on a real open-source product next to your studies: server, web app, desktop and phone apps.',
@@ -30,22 +30,22 @@ ROLES = [
              'Improve the docs when you notice something is unclear'],
          need=['Enrolled at a university (any country), computer science or a related field',
                'Solid TypeScript or JavaScript; you have built something people use',
-               'Proficiency in AI coding: you build with Claude Code, Codex or similar tools every day',
+               'You build with Claude Code, Codex or similar tools every day',
                'Good written English'],
          nice=['Experience with Node.js, React or Electron', 'Open-source contributions', 'Swift or Kotlin']),
     dict(slug='software-engineer', title='Software Engineer', type='FULL_TIME',
          hours='Full-time, 40 hours a week', pay='$76,000 to $98,000 a year, depending on experience',
          pay_min=76000, pay_max=98000, unit='YEAR',
-         short='Own large parts of Taskdesk end to end: server, apps, integrations and the way agents run.',
+         short='Own large parts of Taskdesk end to end: the server, the apps and the way agents run.',
          about='You own whole areas of Taskdesk: from the server that runs the agents to the apps people use to '
-               'answer them. Small team, short paths, and your work is public on GitHub.',
+               'answer them. Small team, quick decisions, and your work is public on GitHub.',
          do=['Design and build features across the server, web app, desktop and phone apps',
              'Make agent runs reliable: sessions, schedules, connectors, logins and approvals',
              'Keep self-hosting simple: installs, updates, backups on any Linux server',
              'Review pull requests from the community and help contributors get them merged'],
          need=['3+ years building and shipping production software',
                'Strong TypeScript and Node.js; comfortable on Linux servers',
-               'Proficiency in AI coding: you build with Claude Code, Codex or similar tools every day',
+               'You build with Claude Code, Codex or similar tools every day',
                'You care about security, because agents act with real accounts',
                'Good written English'],
          nice=['Electron, Swift or Kotlin', 'Systems work: systemd, networking, Tailscale or WireGuard',
@@ -62,7 +62,7 @@ ROLES = [
              'Bring what users ask for back to the team, with clear issues'],
          need=['You have written docs, tutorials or talks that developers liked',
                'You can read and write TypeScript and run a Linux server',
-               'Proficiency in AI coding: you build with Claude Code, Codex or similar tools every day',
+               'You build with Claude Code, Codex or similar tools every day',
                'Very good written English'],
          nice=['Open-source maintainer or community experience', 'Video or live demos', 'Self-hosting as a hobby']),
 ]
@@ -157,29 +157,53 @@ def role_body(r):
 
 
 def about_taskdesk():
-    return ('<p>Taskdesk runs background agents with your own tools, logins and connectors. They work until a task is '
+    return ('<p>Taskdesk runs Claude Code, Codex and other agents on your own server, with your tools, logins and connectors. They work until a task is '
             'done and bring you only what needs you, on the web, the desktop and the phone. It is open source (MIT) and '
             f'self-hosted: <a href="{REPO}">github.com/taskdeskdev/taskdesk</a>.</p>')
 
 
+# Old role URLs that moved: each keeps working as a small page that sends the visitor on.
+MOVED = {'working-student': 'student-software-engineer'}
+
+
+def moved_page(new):
+    url = f'{SITE}/careers-{new}.html'
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved | Taskdesk</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url=careers-{new}.html">
+</head>
+<body>
+<p>This role moved to <a href="careers-{new}.html">{url}</a>.</p>
+</body>
+</html>
+'''
+
+
 def main():
+    for old, new in MOVED.items():
+        (root / f'careers-{old}.html').write_text(moved_page(new))
     for r in ROLES:
         (root / f'careers-{r["slug"]}.html').write_text(page(
-            f'careers-{r["slug"]}.html', r['title'], f'{r["short"]} Fully remote, US or worldwide. {r["pay"]}.',
+            f'careers-{r["slug"]}.html', r['title'], f'{r["short"]} Fully remote, US or worldwide. {r["pay"].replace(", depending on experience", "")}.',
             role_body(r), jobposting(r)))
     items = '\n'.join(
         f'      <li><a href="careers-{r["slug"]}.html"><b>{html.escape(r["title"])}</b>'
         f'<span>{r["hours"]} · {r["pay"]} · remote, US or worldwide</span></a></li>' for r in ROLES)
     hub = f'''    <h1>Work on Taskdesk</h1>
     <div class="lede">{about_taskdesk()}</div>
-    <p style="margin-top:20px">We are a small team and we hire people who ship. {CONTRACT}</p>
+    <p style="margin-top:20px">We are a small company based in Germany, we build Taskdesk in the open, and we use it for our own work every day. {CONTRACT}</p>
     <ul class="doc-list">
 {items}
     </ul>
     <h2>How we hire</h2>
     <p>Email your CV to <a href="mailto:{APPLY}">{APPLY}</a>. {PR_NOTE}</p>'''
     (root / 'careers.html').write_text(page('careers.html', 'Careers',
-        'Open roles at Taskdesk: working student, software engineer, open source developer advocate. Fully remote, US or worldwide.', hub))
+        'Open roles at Taskdesk: student software engineer, software engineer, open source developer advocate. Fully remote, US or worldwide.', hub))
 
     # jobs.xml: the common XML feed format job search sites read (Indeed-style).
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')

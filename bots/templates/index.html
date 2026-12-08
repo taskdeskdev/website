@@ -39,7 +39,7 @@
   <section class="phero slim dk" aria-label="Bot templates">
     <div class="wrap">
       <p class="kick"><i></i>Bot templates</p>
-      <h1>Bots you can copy. <span>Every line readable.</span></h1>
+      <h1>Bot templates: copy the bot.md, change a few lines.</h1>
       <p class="lede">Each template is a standing job: its bot.md, when it wakes up, how much it does alone and what it tells you. Hire it in Taskdesk as it is, or change it until it fits.</p>
     </div>
   </section>
@@ -47,11 +47,11 @@
   <section class="sec" id="templates">
     <div class="wrap">
       <p class="kicker">Templates</p>
-      <h2 class="h2x">Start with one. <span>More every week.</span></h2>
+      <h2 class="h2x">One ready, five on the way</h2>
       <div class="cat">
         <a class="hb" href="security-updates.html">
           <div class="hb-head"><span class="av" data-face="security"></span><div><h3>Security &amp; Updates</h3><p class="own">Dependencies current, security alerts closed within a day</p></div></div>
-          <dl><div><dt>Does alone</dt><dd>Judge new alerts, open small fix pull requests, group the weekly updates, fix what breaks</dd></div><div><dt>Asks you</dt><dd>Every merge at level 1, a reachable critical alert, a leaked secret</dd></div></dl>
+          <dl><div><dt>Does alone</dt><dd>Judge new alerts, open small fix pull requests, group the weekly updates, fix what breaks</dd></div><div><dt>Asks you</dt><dd>A reachable critical alert, a leaked secret. Merging stays with you at level 1</dd></div></dl>
           <div class="hb-foot"><span class="lvl">Level 1</span><span class="lvl">Weekdays 9:00</span><span class="r-tools"><svg class="lg sm" role="img" aria-label="GitHub"><use href="../../logos.svg#github"/></svg></span><span class="tag ready">Ready</span></div>
           <span class="go">See the template</span>
         </a>
@@ -78,7 +78,7 @@
         <article class="hb soon">
           <div class="hb-head"><span class="av" data-face="inbox"></span><div><h3>Inbox Triage</h3><p class="own">Inbox at zero by nine</p></div></div>
           <dl><div><dt>Does alone</dt><dd>Sort and label, draft replies in your voice, archive the noise</dd></div><div><dt>Asks you</dt><dd>Anything sent in your name</dd></div></dl>
-          <div class="hb-foot"><span class="lvl">Level 0</span><span class="lvl">3 times a day</span><span class="tag">Coming soon</span></div>
+          <div class="hb-foot"><span class="lvl">Level 1</span><span class="lvl">3 times a day</span><span class="tag">Coming soon</span></div>
         </article>
       </div>
       <p class="cat-note">A template is a starting point. In Taskdesk you can also hire a Bot from a single sentence: it drafts its own bot.md and asks you to confirm.</p>
@@ -88,14 +88,14 @@
   <section class="sec" id="anatomy">
     <div class="wrap">
       <p class="kicker">What is in a template</p>
-      <h2 class="h2x">Four parts, <span>all plain text.</span></h2>
+      <h2 class="h2x">Four parts, all plain text</h2>
       <div class="hood">
         <div class="parts">
           <div><h3>bot.md</h3><p>The job as an outcome, where things are, each wake-up step by step, what it never does and how it reports.</p></div>
           <div><h3>Schedule and gate</h3><p>A cron time and a small shell check in front of it. Nothing new means no model call.</p></div>
         </div>
         <div class="parts">
-          <div><h3>Level</h3><p>0 watch, 1 propose, 2 merge on green, 3 deploy. Start low; Taskdesk enforces the level.</p></div>
+          <div><h3>Level</h3><p>0 watch, 1 propose, 2 merge on green, 3 deploy. Start low. A hook blocks merges below level 2 and deploys below level 3.</p></div>
           <div><h3>What it reports</h3><p>Nothing on quiet days, one line for routine work, one card when it needs you.</p></div>
         </div>
       </div>
@@ -110,7 +110,7 @@
       <p>You decide. It does the rest.</p>
       <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
     </div>
-    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../../bots.html">Bots</a><a href="./">Bot templates</a><a href="../../mobile.html">Apps</a><a href="../../deploy.html">Your server</a><a href="../../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../../bots.html">Bots</a><a href="./">Bot templates</a><a href="../../mobile.html">Apps</a><a href="../../deploy.html">Your server</a><a href="../../compare/">Compare</a><a href="../../#install">Get started</a></nav>
     <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../../changelog/">Changelog</a><a href="../../docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../../careers.html">Careers</a></nav>
     <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../../security.html">Security</a><a href="../../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
     <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>

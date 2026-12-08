@@ -39,27 +39,32 @@
 <main class="dpage">
   <div class="wrap doc-wrap">
     <h1>Taskdesk docs</h1>
-    <p class="lede">How to install, run and use Taskdesk. More pages come step by step; everything else is in <a href="https://github.com/taskdeskdev/taskdesk/tree/master/docs">the docs folder on GitHub</a>. For agents: <a href="../llms.txt">llms.txt</a>.</p>
+    <p class="lede">How to install, run and use Taskdesk. We're adding pages. Until then, the rest is in <a href="https://github.com/taskdeskdev/taskdesk/tree/master/docs">the docs folder on GitHub</a>. For agents: <a href="../llms.txt">llms.txt</a>.</p>
+    <h2>Guides</h2>
     <ul class="doc-list">
-      <li><a href="self-host.html"><b>Run Taskdesk on your own server</b><span>Your own Taskdesk server in one step: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine, never on the public internet.</span></a></li>
+      <li><a href="overview.html"><b>Overview and concepts</b><span>Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.</span></a></li>
+      <li><a href="self-host.html"><b>Run Taskdesk on your own server</b><span>Your own Taskdesk server in about 15 minutes: DigitalOcean, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.</span></a></li>
+      <li><a href="mesh.html"><b>The Taskdesk network</b><span>A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.</span></a></li>
       <li><a href="security-model.html"><b>Security model</b><span>What Taskdesk protects, what it does not, and what leaves your machine.</span></a></li>
-      <li><a href="memory.html"><b>Memory</b><span>One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.</span></a></li>
+      <li><a href="passwords.html"><b>Password manager</b><span>Taskdesk&#x27;s own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.</span></a></li>
       <li><a href="inbox.html"><b>The Inbox</b><span>One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.</span></a></li>
       <li><a href="messengers.html"><b>Messengers</b><span>Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.</span></a></li>
       <li><a href="whatsapp.html"><b>WhatsApp</b><span>Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.</span></a></li>
-      <li><a href="overview.html"><b>Overview and concepts</b><span>Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.</span></a></li>
-      <li><a href="mesh.html"><b>The Taskdesk network</b><span>A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.</span></a></li>
-      <li><a href="passwords.html"><b>Password manager</b><span>Taskdesk&#x27;s own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.</span></a></li>
+      <li><a href="memory.html"><b>Memory</b><span>One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.</span></a></li>
       <li><a href="todos.html"><b>Issues and to-dos</b><span>Your to-dos grown into issues: a board, groups, reminders on your phone, and an agent that takes over with one click.</span></a></li>
       <li><a href="care.html"><b>Care: self-repair and updates</b><span>How Taskdesk keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.</span></a></li>
-      <li><a href="chrome.html"><b>Chrome and the agents</b><span>How agents check their work in your real Chrome with the Chrome DevTools MCP and auto-connect.</span></a></li>
+      <li><a href="support.html"><b>Support</b><span>Where to ask for setup help, report bugs, suggest ideas and report security problems.</span></a></li>
+    </ul>
+    <h2>For maintainers and advanced setups</h2>
+    <p>Contributing, connector internals and the tools we use to build Taskdesk with Claude Code.</p>
+    <ul class="doc-list">
+      <li><a href="contributing.html"><b>Contributing</b><span>Report bugs and ideas (with your agent if you like), develop locally and open pull requests.</span></a></li>
       <li><a href="connectors.html"><b>Connectors</b><span>Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.</span></a></li>
-      <li><a href="accounts.html"><b>Claude accounts</b><span>Save several Claude logins and switch the terminal, the desktop app and Claude in Chrome in one step; what is shared across accounts.</span></a></li>
       <li><a href="connector-gateway.html"><b>Connectors on your server</b><span>The same Claude setup on a Taskdesk server: one Linux user per person and a connector gateway that owns every key and login.</span></a></li>
+      <li><a href="accounts.html"><b>Claude accounts</b><span>Save several Claude logins and switch the terminal, the desktop app and Claude in Chrome in one step; what is shared across accounts.</span></a></li>
+      <li><a href="chrome.html"><b>Chrome and the agents</b><span>How agents check their work in your real Chrome with the Chrome DevTools MCP and auto-connect.</span></a></li>
       <li><a href="coordinator.html"><b>Coordinator mode</b><span>One session plans and delegates work to parallel subagents, with a local status page and a handoff file for the next session.</span></a></li>
       <li><a href="leftovers.html"><b>Leftovers</b><span>Find and stop the dev servers, containers and worktrees that finished agents left running.</span></a></li>
-      <li><a href="contributing.html"><b>Contributing</b><span>Report bugs and ideas (with your agent if you like), develop locally and open pull requests.</span></a></li>
-      <li><a href="support.html"><b>Support</b><span>Where to ask for setup help, report bugs, suggest ideas and report security problems.</span></a></li>
     </ul>
   </div>
 </main>

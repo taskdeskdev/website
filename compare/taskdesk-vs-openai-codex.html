@@ -27,18 +27,18 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Is Taskdesk a replacement for OpenAI Codex cloud?",
+   "name": "What does Taskdesk cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not always. OpenAI Codex cloud is the better fit when you work in OpenAI's models only, your tasks are code in a GitHub or GitLab repository, and you want nothing to operate. Taskdesk fits when you want Codex and other engines side by side, agents that use your browser, logins and other accounts, and everything on a machine you own. Taskdesk runs Codex through the Codex SDK with your ChatGPT plan."
+    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider."
    }
   },
   {
    "@type": "Question",
-   "name": "What does Taskdesk cost?",
+   "name": "What does it take to try Taskdesk?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size."
+    "text": "An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your OpenAI Codex cloud setup has to change."
    }
   }
  ]
@@ -74,10 +74,10 @@
     <tr><th scope="row">What it is</th><td>Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons.<sup><a href="#src-td">T</a></sup></td><td>Coding tasks that run in the cloud, from investigating bugs to building features. Each task has its own workspace.<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Where the agent runs</th><td>Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server.<sup><a href="#src-td">T</a></sup></td><td>OpenAI's cloud. Tasks keep working while your computer is asleep.<sup><a href="#src-1">1</a></sup></td></tr>
     <tr><th scope="row">Models</th><td>Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next.<sup><a href="#src-td">T</a></sup></td><td>OpenAI's models, through a ChatGPT plan.<sup><a href="#src-2">2</a></sup></td></tr>
-    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server, about $10 to $50 a month.<sup><a href="#src-td">T</a></sup></td><td>Included in ChatGPT Plus ($20 a month), Pro (from $100 a month) and Business ($20 per user a month billed yearly, $25 monthly); Enterprise and Edu on request. API-key use has no cloud features.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.<sup><a href="#src-td">T</a></sup></td><td>Included in ChatGPT Plus ($20 a month), Pro (from $100 a month) and Business ($20 per user a month billed yearly, $25 monthly); Enterprise and Edu on request. API-key use has no cloud features.<sup><a href="#src-2">2</a></sup></td></tr>
     <tr><th scope="row">Self-hosting</th><td>Yes, that is the only way it runs. There is no hosted Taskdesk service.<sup><a href="#src-td">T</a></sup></td><td>The cloud docs describe no self-hosted option. The Codex CLI runs on your own machine.<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup></td></tr>
     <tr><th scope="row">Open source</th><td>Yes, MIT license.<sup><a href="#src-td">T</a></sup></td><td>The Codex CLI is open source (Apache-2.0). Codex cloud is a hosted service.<sup><a href="#src-3">3</a></sup></td></tr>
-    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.<sup><a href="#src-td">T</a></sup></td><td>Web, CLI, IDE extension and iOS.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android, and chat on WhatsApp, Telegram, Slack, Discord or email.<sup><a href="#src-td">T</a></sup></td><td>Web, CLI, IDE extension and iOS.<sup><a href="#src-2">2</a></sup></td></tr>
     <tr><th scope="row">Beyond code</th><td>A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.<sup><a href="#src-td">T</a></sup></td><td>Focused on code, with repositories from GitHub or GitLab and per-environment network settings.<sup><a href="#src-1">1</a></sup></td></tr>
     </tbody>
     </table>
@@ -89,10 +89,10 @@
     <p class="cmp-pick"><b>Pick OpenAI Codex cloud</b> when you work in OpenAI's models only, your tasks are code in a GitHub or GitLab repository, and you want nothing to operate.</p>
     <p class="cmp-pick"><b>Pick Taskdesk</b> when you want Codex and other engines side by side, agents that use your browser, logins and other accounts, and everything on a machine you own. Taskdesk runs Codex through the Codex SDK with your ChatGPT plan.</p>
     <h2>Questions</h2>
-    <h3>Is Taskdesk a replacement for OpenAI Codex cloud?</h3>
-    <p>Not always. OpenAI Codex cloud is the better fit when you work in OpenAI's models only, your tasks are code in a GitHub or GitLab repository, and you want nothing to operate. Taskdesk fits when you want Codex and other engines side by side, agents that use your browser, logins and other accounts, and everything on a machine you own. Taskdesk runs Codex through the Codex SDK with your ChatGPT plan.</p>
     <h3>What does Taskdesk cost?</h3>
-    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size.</p>
+    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider.</p>
+    <h3>What does it take to try Taskdesk?</h3>
+    <p>An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your OpenAI Codex cloud setup has to change.</p>
     <h2>Sources</h2>
     <ol class="cmp-src">
       <li id="src-1"><a href="https://learn.chatgpt.com/docs/cloud">Codex docs: cloud</a></li>
@@ -101,7 +101,7 @@
     </ol>
     <p id="src-td">T: the Taskdesk column is from the <a href="https://github.com/taskdeskdev/taskdesk#readme">Taskdesk README</a> on GitHub.</p>
     </article>
-    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we fix it.</p>
+    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we'll fix it.</p>
   </div>
 </main>
 <footer class="foot dk">
