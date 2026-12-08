@@ -6,7 +6,6 @@ import datetime, html, json, pathlib
 SITE = 'https://taskdesk.dev'
 REPO = 'https://github.com/taskdeskdev/taskdesk'
 APPLY = 'jobs@taskdesk.dev'
-COMPANY = 'Sauerbier & Gutberlet GmbH'
 POSTED = '2026-12-09'
 VALID = '2027-03-31'
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -120,7 +119,7 @@ def jobposting(r):
         '@context': 'https://schema.org/', '@type': 'JobPosting',
         'title': r['title'], 'description': f'<p>{r["about"]}</p>{ul(r["do"])}{ul(r["need"])}',
         'datePosted': POSTED, 'validThrough': VALID + 'T23:59', 'employmentType': r['type'],
-        'hiringOrganization': {'@type': 'Organization', 'name': 'Taskdesk', 'legalName': COMPANY,
+        'hiringOrganization': {'@type': 'Organization', 'name': 'Taskdesk',
                                'sameAs': REPO, 'url': SITE, 'logo': f'{SITE}/icon.png'},
         'jobLocationType': 'TELECOMMUTE',
         'applicantLocationRequirements': [{'@type': 'Country', 'name': c} for c in ('US', 'CA', 'GB', 'IE', 'DE', 'NL', 'FR', 'ES', 'PL', 'PT', 'IN', 'BR', 'MX', 'AU')],

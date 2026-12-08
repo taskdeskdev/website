@@ -14,6 +14,7 @@
     "**/*.mp4"
   ],
   "allow": [
+    "jobs@taskdesk.dev",
     "security@linedesk.ai",
     "conduct@linedesk.ai",
     "noreply@anthropic.com",
