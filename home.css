@@ -33,7 +33,7 @@
 .hero2 .fine2 { margin-top: 18px; font-size: var(--fs-small); color: var(--dk-faint); }
 .hero2 .foot { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; font: 15px var(--mono); color: var(--dk-faint); }
 .hero2 .foot b { color: var(--dk-ink); font-weight: 500; }
-.hero2 .foot button { margin-left: auto; background: none; border: 1px solid var(--dk-line); color: var(--dk-muted); font: 14px var(--mono); border-radius: 7px; padding: 6px 12px; cursor: pointer; }
+.hero2 .foot button { margin-left: auto; margin-right: 84px; background: none; border: 1px solid var(--dk-line); color: var(--dk-muted); font: 14px var(--mono); border-radius: 7px; padding: 6px 12px; cursor: pointer; }
 .hero2 .foot button:hover { color: var(--dk-ink); border-color: #3d3834; }
 
 /* The film's animations, live in the page */
@@ -103,6 +103,7 @@
   .hero2 .q { font-size: 21px; max-width: 340px; flex-direction: column; gap: 10px; }
   .hero2 .q .ai { position: static; transform: none; }
   .hero2 .foot { left: 18px; right: 18px; bottom: 18px; }
+  .hero2 .foot button { margin-right: 0; }
   .reel { padding-top: 80px; }
   .mate { grid-template-columns: 1fr; padding: 16px 14px; }
   .mate .f { grid-row: auto; width: 52px; height: 52px; margin-bottom: 8px; }
