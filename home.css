@@ -90,15 +90,17 @@
   .frame { margin-left: -8px; margin-right: -8px; border-radius: 12px; }
 }
 @media (max-width: 640px) {
-  .hero2 { padding: 60px 18px 90px; }
-  .hero2 .payoff { padding: 60px 18px 80px; }
-  .hero2 .a { white-space: normal; text-align: center; flex-direction: column; align-items: center; font-size: clamp(56px, 17vw, 80px); }
+  .hero2 { padding: 40px 18px 90px; min-height: min(calc(100svh - var(--top-h) - 33px), 640px); place-items: start center; }
+  .hero2 .payoff { align-items: start; }
+  .hero2 .payoff { padding: 48px 18px 80px; }
+  .hero2 .a { white-space: normal; text-align: center; flex-direction: column; align-items: center; font-size: clamp(48px, 15vw, 72px); }
   .hero2 .a .me { position: static; transform: none; margin: 0 0 10px; }
-  .hero2 .hist { min-height: 170px; }
+  .hero2 .hist { min-height: 130px; margin-bottom: 18px; }
   .hero2 .hist div { white-space: normal; max-width: 340px; }
   .hero2 .q { font-size: 21px; max-width: 340px; flex-direction: column; gap: 10px; }
   .hero2 .q .ai { position: static; transform: none; }
   .hero2 .foot { left: 18px; right: 18px; bottom: 18px; }
+  .hero2 .foot button { margin-right: 72px; }
   .reel { padding-top: 80px; }
   .mate { grid-template-columns: 1fr; padding: 16px 14px; }
   .mate .f { grid-row: auto; width: 52px; height: 52px; margin-bottom: 8px; }
