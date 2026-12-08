@@ -9,6 +9,24 @@
       top.classList.toggle('ondark', darks.some(function (d) { var r = d.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; }));
     };
     addEventListener('scroll', on, { passive: true }); on();
+    // Phones: the links move into a menu behind a button (built here, so every page gets it).
+    var nav = top.querySelector('nav'), wrap = top.querySelector('.wrap');
+    if (nav && wrap) {
+      var gh = top.querySelector('.gh');
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'burger'; btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'menu');
+      btn.innerHTML = '<i></i><i></i><i></i>';
+      var menu = document.createElement('div');
+      menu.className = 'menu'; menu.id = 'menu';
+      nav.querySelectorAll('a').forEach(function (a) { menu.appendChild(a.cloneNode(true)); });
+      if (gh) { var g = document.createElement('a'); g.href = gh.href; g.textContent = 'GitHub'; menu.appendChild(g); }
+      wrap.appendChild(btn); top.appendChild(menu);
+      var set = function (open) { top.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      btn.addEventListener('click', function () { set(!top.classList.contains('open')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+      addEventListener('resize', function () { if (innerWidth > 900) set(false); });
+    }
   }
   // The star count comes from stars.json, which the site's deploy writes (no request from your browser to GitHub).
   var stars = document.querySelectorAll('[data-stars]');

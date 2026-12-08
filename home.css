@@ -110,3 +110,11 @@
 @media (prefers-reduced-motion: reduce) { .caret::after { animation: none; } }
 #install .ways { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
 @media (max-width: 900px) { #install .ways { grid-template-columns: 1fr; } }
+
+/* Phones: the copy boxes put the Copy button on its own line so the code gets the full width */
+@media (max-width: 640px) {
+  .copy-box { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+  .copy-box button { align-self: flex-end; }
+  .steps3 > li { grid-template-columns: 22px minmax(0, 1fr); }
+  .steps3 .copy-box code { font-size: 12px; word-break: break-all; }
+}
