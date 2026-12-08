@@ -39,9 +39,12 @@
     <p class="su-body" id="su-body">This page shows the install of a new Taskdesk server, live, and its join code at the end.</p>
 
     <div id="su-ask" class="su-card" hidden>
-      <h2>Your setup token</h2>
-      <p>Paste the setup token (<code>tdc1_…</code>) or the watch link you got when you made it. No token yet? <a href="../deploy.html#without-ssh">Make one on the deploy page</a>.</p>
-      <form id="su-form" class="su-row"><input id="su-token" placeholder="tdc1_… or https://taskdesk.dev/setup/#tdc1_…" spellcheck="false" autocomplete="off" aria-label="Setup token"><button class="btn btn-primary" type="submit">Watch</button></form>
+      <h2>A new server, without SSH</h2>
+      <p>Make a setup token in this browser (it is made here and never sent anywhere), paste the user data with it into your cloud provider, and this page shows the install live and the join code at the end.</p>
+      <p><button class="btn btn-primary" type="button" id="su-make">Make a setup token</button></p>
+      <h2>Already have one?</h2>
+      <p>Paste the setup token (<code>tdc1_…</code>) or the watch link you got when you made it.</p>
+      <form id="su-form" class="su-row"><input id="su-token" placeholder="tdc1_… or https://taskdesk.dev/setup/#tdc1_…" spellcheck="false" autocomplete="off" aria-label="Setup token"><button class="btn" type="submit">Watch</button></form>
       <p class="su-err" id="su-ask-err" hidden></p>
     </div>
 
@@ -52,7 +55,7 @@
         <div class="su-joingrid">
           <div class="su-qr" id="su-qr" aria-label="QR code of the join code for the phone app"></div>
           <div>
-            <p>Scan the QR code with the phone app, or open it in the desktop app. It works once, for one device. <span id="su-until"></span></p>
+            <p>For the server <b id="su-host"></b>: scan the QR code with the phone app, or open it in the desktop app. It works once, for one device. <span id="su-until"></span></p>
             <div class="su-row su-btns"><a class="btn btn-primary" id="su-open" href="#">Open in the desktop app</a><button class="btn btn-ghost" type="button" id="su-copy">Copy the code</button></div>
             <code class="su-code" id="su-code"></code>
           </div>
@@ -67,9 +70,12 @@
       </div>
       <details class="su-card" id="su-logbox" hidden><summary>What the server logged</summary><pre id="su-log"></pre></details>
       <details class="su-card" id="su-ud"><summary>User data for your new server</summary>
-        <p>Paste it into the user data field when you create the machine (Ubuntu 24.04, 4 vCPU and 8 GB).</p>
+        <p>Create the machine with Ubuntu 24.04 (4 vCPU and 8 GB; 2 vCPU and 4 GB work too) and paste this where your provider takes user data.</p>
         <div class="su-tabs"><button type="button" class="btn btn-sm" id="su-tcloud" aria-pressed="true">cloud-config</button><button type="button" class="btn btn-sm btn-ghost" id="su-tbash" aria-pressed="false">Script</button></div>
         <div class="copy-box"><code id="su-udtext"></code><button class="copy-btn" type="button" data-copy="#su-udtext">Copy</button></div>
+        <p class="su-hint" id="su-hint-cloud">Where it goes: DigitalOcean › Advanced options › Add initialization scripts · Hetzner › Cloud config · Vultr › Cloud-init user data · Akamai (Linode) › Add user data · Scaleway › Cloud-init · OVHcloud Public Cloud › Post-installation script · IONOS Cloud › the volume › Cloud-Init user data · AWS EC2 › Advanced details › User data · Google Cloud › Management › Metadata, key <code>user-data</code>. A field that takes only a script: the Script tab.</p>
+        <p class="su-hint" id="su-hint-bash" hidden>Where it goes: UpCloud › Initialization script · AWS Lightsail › Add launch script · any user data field. Without such a field (Hostinger VPS, Contabo): create the server with Ubuntu 24.04, open its browser terminal (Hostinger: hPanel › VPS › your server › Browser terminal; Contabo: the VNC console) and paste the <code>curl … | … bash</code> line alone. It is <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/user-data.sh">deploy/user-data.sh</a> with your token added.</p>
+        <p class="su-hint" id="su-fresh" hidden>Keep this watch link, it holds the token (this tab forgets it when you close it): <code id="su-watchurl"></code> Or <a id="su-app" href="#">watch in the desktop app</a>. Anyone with the token can read the server's report and its join code until your first device joined, and the cloud provider keeps the user data. The token is good for 48 hours.</p>
       </details>
       <p class="su-fine">The page asks the setup relay every 3 seconds. Your server seals what it reports with your token, so only this page can read it (<a href="../privacy.html#setup-relay">what the relay keeps</a>). <button type="button" class="su-link" id="su-forget">Forget this token here</button></p>
     </div>

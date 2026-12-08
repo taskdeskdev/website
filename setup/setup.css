@@ -48,3 +48,5 @@
 .su-ud .copy-box code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .su-fine { color: var(--faint); font-size: var(--fs-small); }
 .su-link { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.su-hint { color: var(--muted); font-size: var(--fs-small); margin: 10px 0 0; overflow-wrap: anywhere; }
+.su-hint code { font-size: var(--fs-xs); }
