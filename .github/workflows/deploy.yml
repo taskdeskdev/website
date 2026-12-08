@@ -4,6 +4,7 @@ name: Deploy
 #   /install.sh  the one-step server install, scripts/bootstrap.sh there (docs/deploy.md)
 #   /linux/      the Linux desktop app's repository key and repository files, deploy/linux there (SETUP.md 6b3)
 #   /rpm/        dnf's signed repodata of the newest desktop release (rpm-repodata.tar.gz on its release `desktop`)
+#   /changelog/  the page and RSS feed of its GitHub releases (scripts/changelog.py, built again on every run)
 # A push here deploys at once. The app repository cannot start this workflow (no token across repositories), so a
 # run every 10 minutes builds the site and deploys only when something changed (build.txt on the site holds the hash).
 on:
@@ -12,6 +13,10 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+  # A release can ask for a deploy right away (POST /repos/taskdeskdev/website/dispatches, event_type "release").
+  # Nothing here commits or pushes, so no run can start another one.
+  repository_dispatch:
+    types: [release]
 permissions:
   contents: read
   pages: write
@@ -46,6 +51,7 @@ jobs:
         id: build
         env:
           GH_TOKEN: ${{ github.token }}
+          PRIVATE_DENYLIST: ${{ secrets.PRIVATE_DENYLIST }}
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir _site
@@ -59,6 +65,8 @@ jobs:
           else
             echo "No rpm-repodata.tar.gz on the release desktop yet: no dnf repository on the site."
           fi
+          # The changelog from the app's releases, fresh on every run; when GitHub does not answer, the committed copy goes out.
+          python3 site/scripts/changelog.py --out _site || echo "::warning title=changelog::Not rebuilt, the committed copy goes out."
           # Every page's CSS and JS links carry the file's hash, so a cached page never meets a stale stylesheet.
           python3 site/scripts/stamp.py _site
           rm -rf _site/scripts
