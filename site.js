@@ -64,6 +64,10 @@
     '</div>' +
     '<button type="button" class="hb-dot" aria-label="Need help?" aria-expanded="false"><span class="hb-face bot">' + FACE + '</span></button>';
   document.body.appendChild(wrap);
+  var hero = document.getElementById('hero');
+  if (hero && 'IntersectionObserver' in window && matchMedia('(max-width: 640px)').matches) {
+    new IntersectionObserver(function (es) { wrap.classList.toggle('away', es[0].intersectionRatio > 0.25); }, { threshold: [0, 0.25, 0.5] }).observe(hero);
+  }
   var card = wrap.querySelector('.hb-card'), dot = wrap.querySelector('.hb-dot');
   function set(open) { card.hidden = !open; dot.setAttribute('aria-expanded', open); wrap.classList.toggle('open', open); try { sessionStorage.setItem('hb-seen', '1'); } catch (e) {} }
   dot.addEventListener('click', function () { set(card.hidden); });

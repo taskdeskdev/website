@@ -371,6 +371,15 @@ footer.foot .logo { color: var(--dk-ink); }
 .hb-link { display: block; margin-top: 10px; text-align: center; color: var(--muted); font-size: 12.5px; }
 @media (max-width: 640px) { .helpbot { right: 14px; bottom: 14px; } .hb-dot { width: 54px; height: 54px; } .hb-dot .hb-face { width: 41px; height: 41px; } .hb-card { width: calc(100vw - 28px); } }
 @media print { .helpbot { display: none; } }
+/* Phones: the bubble stays away while the hero is on screen (it sat on the hero's buttons). */
+.helpbot { transition: opacity .25s, transform .25s; }
+.helpbot.away { opacity: 0; transform: translateY(12px); pointer-events: none; }
+@media (max-width: 640px) {
+  .feat > div { padding: 16px 0; }
+  footer.foot .f-col { gap: 0; }
+  footer.foot .f-col b { margin-bottom: 4px; }
+  footer.foot .f-col a { padding: 7px 0; }
+}
 /* Small faces: the mouth is a thin line at 200 px; give it weight so it reads at 40–80 px. */
 .hb-face svg > path.sk, [data-face] svg > path.sk, .crewwall svg > path.sk, .crew svg > path.sk { stroke-width: 7.5; }
 
