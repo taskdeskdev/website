@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskdesk vs OpenAI Codex (cloud) | Taskdesk</title>
+<meta name="description" content="Taskdesk vs OpenAI Codex cloud tasks: where they run, models, plans and self-hosting, and how Taskdesk can run Codex with your ChatGPT plan. With sources.">
+<link rel="canonical" href="https://taskdesk.dev/compare/taskdesk-vs-openai-codex.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Taskdesk vs OpenAI Codex (cloud)">
+<meta property="og:description" content="Taskdesk vs OpenAI Codex cloud tasks: where they run, models, plans and self-hosting, and how Taskdesk can run Codex with your ChatGPT plan. With sources.">
+<meta property="og:url" content="https://taskdesk.dev/compare/taskdesk-vs-openai-codex.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="../docs/docs.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Taskdesk a replacement for OpenAI Codex cloud?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always. OpenAI Codex cloud is the better fit when you work in OpenAI's models only, your tasks are code in a GitHub or GitLab repository, and you want nothing to operate. Taskdesk fits when you want Codex and other engines side by side, agents that use your browser, logins and other accounts, and everything on a machine you own. Taskdesk runs Codex through the Codex SDK with your ChatGPT plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Taskdesk cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<p class="notice" role="note"><b>Beta.</b> Agents act with your real logins, files and money, and not everything works perfectly yet. <a href="../security.html">Risks and safeguards</a></p>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Compare</a> / OpenAI Codex (cloud)</p>
+    <article class="doc-body">
+    <h1>Taskdesk vs OpenAI Codex (cloud)</h1>
+    <p class="lede">Codex cloud runs coding tasks on OpenAI's infrastructure, each in its own workspace, as part of a ChatGPT plan. Taskdesk is not a replacement for the Codex agent: it can run Codex as one of its engines, on your own server, next to Claude Code and others.</p>
+    <p class="cmp-asof">Facts about OpenAI Codex cloud are as of December 2026, from its official site and docs (sources below). Prices change; check the source before you decide.</p>
+    <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">Taskdesk</th><th scope="col">OpenAI Codex cloud</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">What it is</th><td>Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons.<sup><a href="#src-td">T</a></sup></td><td>Coding tasks that run in the cloud, from investigating bugs to building features. Each task has its own workspace.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Where the agent runs</th><td>Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server.<sup><a href="#src-td">T</a></sup></td><td>OpenAI's cloud. Tasks keep working while your computer is asleep.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Models</th><td>Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next.<sup><a href="#src-td">T</a></sup></td><td>OpenAI's models, through a ChatGPT plan.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server, about $10 to $50 a month.<sup><a href="#src-td">T</a></sup></td><td>Included in ChatGPT Plus ($20 a month), Pro (from $100 a month) and Business ($20 per user a month billed yearly, $25 monthly); Enterprise and Edu on request. API-key use has no cloud features.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Self-hosting</th><td>Yes, that is the only way it runs. There is no hosted Taskdesk service.<sup><a href="#src-td">T</a></sup></td><td>The cloud docs describe no self-hosted option. The Codex CLI runs on your own machine.<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup></td></tr>
+    <tr><th scope="row">Open source</th><td>Yes, MIT license.<sup><a href="#src-td">T</a></sup></td><td>The Codex CLI is open source (Apache-2.0). Codex cloud is a hosted service.<sup><a href="#src-3">3</a></sup></td></tr>
+    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.<sup><a href="#src-td">T</a></sup></td><td>Web, CLI, IDE extension and iOS.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Beyond code</th><td>A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.<sup><a href="#src-td">T</a></sup></td><td>Focused on code, with repositories from GitHub or GitLab and per-environment network settings.<sup><a href="#src-1">1</a></sup></td></tr>
+    </tbody>
+    </table>
+    <h2>Where OpenAI Codex cloud is better</h2>
+    <ul><li>Zero setup: connect a repository and start, no server to run.</li><li>A fresh workspace per task with network settings you control per environment.</li><li>Included in a ChatGPT plan many people already have, with first-party support from OpenAI.</li></ul>
+    <h2>What Taskdesk asks of you</h2>
+    <ul><li>You run the server yourself: install, updates and backups are yours.</li><li>Taskdesk is in beta. It changes fast and not everything works perfectly yet.</li><li>Agents run with bypass permissions as their own Linux user, not in a fresh sandbox per task. They act with your real accounts, so read the <a href="../security.html">security page</a> first.</li></ul>
+    <h2>When to pick which</h2>
+    <p class="cmp-pick"><b>Pick OpenAI Codex cloud</b> when you work in OpenAI's models only, your tasks are code in a GitHub or GitLab repository, and you want nothing to operate.</p>
+    <p class="cmp-pick"><b>Pick Taskdesk</b> when you want Codex and other engines side by side, agents that use your browser, logins and other accounts, and everything on a machine you own. Taskdesk runs Codex through the Codex SDK with your ChatGPT plan.</p>
+    <h2>Questions</h2>
+    <h3>Is Taskdesk a replacement for OpenAI Codex cloud?</h3>
+    <p>Not always. OpenAI Codex cloud is the better fit when you work in OpenAI's models only, your tasks are code in a GitHub or GitLab repository, and you want nothing to operate. Taskdesk fits when you want Codex and other engines side by side, agents that use your browser, logins and other accounts, and everything on a machine you own. Taskdesk runs Codex through the Codex SDK with your ChatGPT plan.</p>
+    <h3>What does Taskdesk cost?</h3>
+    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size.</p>
+    <h2>Sources</h2>
+    <ol class="cmp-src">
+      <li id="src-1"><a href="https://learn.chatgpt.com/docs/cloud">Codex docs: cloud</a></li>
+      <li id="src-2"><a href="https://learn.chatgpt.com/docs/pricing">Codex pricing</a></li>
+      <li id="src-3"><a href="https://github.com/openai/codex">openai/codex on GitHub (Apache-2.0)</a></li>
+    </ol>
+    <p id="src-td">T: the Taskdesk column is from the <a href="https://github.com/taskdeskdev/taskdesk#readme">Taskdesk README</a> on GitHub.</p>
+    </article>
+    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we fix it.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="../docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+</body>
+</html>

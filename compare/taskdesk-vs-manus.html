@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskdesk vs Manus | Taskdesk</title>
+<meta name="description" content="Taskdesk vs Manus: a general AI agent in a hosted sandbox next to a self-hosted, open-source agent desk. Where each runs, models, credits and when to pick which, with sources.">
+<link rel="canonical" href="https://taskdesk.dev/compare/taskdesk-vs-manus.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Taskdesk vs Manus">
+<meta property="og:description" content="Taskdesk vs Manus: a general AI agent in a hosted sandbox next to a self-hosted, open-source agent desk. Where each runs, models, credits and when to pick which, with sources.">
+<meta property="og:url" content="https://taskdesk.dev/compare/taskdesk-vs-manus.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="../docs/docs.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Taskdesk a replacement for Manus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always. Manus is the better fit when you want finished documents, sites and media without touching a terminal, and you are happy for the work to run in Manus's cloud on credits. Taskdesk fits when your work centers on code and on agents like Claude Code or Codex, you want them on your own server with your subscriptions, and you want the source."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Taskdesk cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<p class="notice" role="note"><b>Beta.</b> Agents act with your real logins, files and money, and not everything works perfectly yet. <a href="../security.html">Risks and safeguards</a></p>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Compare</a> / Manus</p>
+    <article class="doc-body">
+    <h1>Taskdesk vs Manus</h1>
+    <p class="lede">Manus is a general AI agent: it works in a cloud sandbox with its own virtual computer and delivers research, websites, slides and more. Taskdesk is closer to a control room for coding agents such as Claude Code and Codex, running on your own server, that also handle your browser, logins and mail.</p>
+    <p class="cmp-asof">Facts about Manus are as of December 2026, from its official site and docs (sources below). Prices change; check the source before you decide.</p>
+    <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">Taskdesk</th><th scope="col">Manus</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">What it is</th><td>Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons.<sup><a href="#src-td">T</a></sup></td><td>An autonomous general AI agent with its own computer that plans, executes and delivers work products.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Where the agent runs</th><td>Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server.<sup><a href="#src-td">T</a></sup></td><td>A cloud sandbox: a virtual computer with internet access and a persistent file system. Manus Studio (macOS, Windows) can also work on your own computer.<sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup></td></tr>
+    <tr><th scope="row">Models</th><td>Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next.<sup><a href="#src-td">T</a></sup></td><td>Manus's own modes (Manus 2.0 Lite, 2.0, 2.0 Max). Manus Flex (beta) runs it with your own API key from OpenAI, Anthropic, Google AI Studio, xAI or Meta.<sup><a href="#src-1">1</a></sup><sup><a href="#src-4">4</a></sup></td></tr>
+    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server, about $10 to $50 a month.<sup><a href="#src-td">T</a></sup></td><td>Free $0 with 300 credits a day, Pro $20 a month with 4,000 credits, Max $200 a month with 40,000 credits; 17% off when billed yearly.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Self-hosting</th><td>Yes, that is the only way it runs. There is no hosted Taskdesk service.<sup><a href="#src-td">T</a></sup></td><td>No self-hosted option is described; Manus Studio runs tasks on your own computer.<sup><a href="#src-3">3</a></sup></td></tr>
+    <tr><th scope="row">Open source</th><td>Yes, MIT license.<sup><a href="#src-td">T</a></sup></td><td>A commercial product; no open-source license is listed.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.<sup><a href="#src-td">T</a></sup></td><td>Web, desktop app, mobile app, Slack and email.<sup><a href="#src-1">1</a></sup><sup><a href="#src-6">6</a></sup></td></tr>
+    <tr><th scope="row">Beyond code</th><td>A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.<sup><a href="#src-td">T</a></sup></td><td>Research, slides, websites with hosting, images and video, connectors such as Gmail, Notion, Slack and GitHub, and scheduled or triggered automations.<sup><a href="#src-2">2</a></sup><sup><a href="#src-5">5</a></sup></td></tr>
+    </tbody>
+    </table>
+    <h2>Where Manus is better</h2>
+    <ul><li>Finished deliverables for non-developers: slides, websites with hosting and custom domains, video, research reports.</li><li>Nothing to install: sign in and start, with a free daily allowance.</li><li>Wide Research runs many agents in parallel across hundreds of sources.</li></ul>
+    <h2>What Taskdesk asks of you</h2>
+    <ul><li>You run the server yourself: install, updates and backups are yours.</li><li>Taskdesk is in beta. It changes fast and not everything works perfectly yet.</li><li>Agents run with bypass permissions as their own Linux user, not in a fresh sandbox per task. They act with your real accounts, so read the <a href="../security.html">security page</a> first.</li></ul>
+    <h2>When to pick which</h2>
+    <p class="cmp-pick"><b>Pick Manus</b> when you want finished documents, sites and media without touching a terminal, and you are happy for the work to run in Manus's cloud on credits.</p>
+    <p class="cmp-pick"><b>Pick Taskdesk</b> when your work centers on code and on agents like Claude Code or Codex, you want them on your own server with your subscriptions, and you want the source.</p>
+    <h2>Questions</h2>
+    <h3>Is Taskdesk a replacement for Manus?</h3>
+    <p>Not always. Manus is the better fit when you want finished documents, sites and media without touching a terminal, and you are happy for the work to run in Manus's cloud on credits. Taskdesk fits when your work centers on code and on agents like Claude Code or Codex, you want them on your own server with your subscriptions, and you want the source.</p>
+    <h3>What does Taskdesk cost?</h3>
+    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size.</p>
+    <h2>Sources</h2>
+    <ol class="cmp-src">
+      <li id="src-1"><a href="https://manus.im/pricing">Manus pricing</a></li>
+      <li id="src-2"><a href="https://manus.im/docs/introduction/welcome">Manus docs: welcome</a></li>
+      <li id="src-3"><a href="https://manus.im/docs/features/desktop">Manus docs: Manus Studio</a></li>
+      <li id="src-4"><a href="https://manus.im/docs/models/manus-flex">Manus docs: Manus Flex</a></li>
+      <li id="src-5"><a href="https://manus.im/docs/automations">Manus docs: automations</a></li>
+      <li id="src-6"><a href="https://manus.im/docs/llms.txt">Manus docs index (Mail Manus, Slack)</a></li>
+    </ol>
+    <p id="src-td">T: the Taskdesk column is from the <a href="https://github.com/taskdeskdev/taskdesk#readme">Taskdesk README</a> on GitHub.</p>
+    </article>
+    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we fix it.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="../docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+</body>
+</html>

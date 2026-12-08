@@ -24,3 +24,14 @@
 .doc-list a:hover { border-color: var(--line-strong); background: var(--surface); }
 .doc-list b { display: block; font-size: 17px; }
 .doc-list span { display: block; color: var(--muted); font-size: var(--fs-small); margin-top: 2px; }
+/* Comparison pages (compare/*.html, made by scripts/compare.py) */
+.cmp-asof { color: var(--muted); font-size: var(--fs-small); margin-top: 16px; }
+.dpage .cmp-pick { margin: 12px 0; }
+.dpage .cmp-intro { margin-top: 16px; }
+.dpage table.cmp { display: table; table-layout: fixed; }
+.cmp th[scope="row"] { width: 22%; }
+.cmp thead th { border-bottom: 1px solid var(--line-strong); }
+.cmp sup { font-size: 11px; line-height: 0; margin-left: 2px; }
+.cmp sup a { text-decoration: none; color: var(--muted); }
+.cmp-src li { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .dpage table.cmp { display: block; table-layout: auto; } .cmp th[scope="row"] { width: auto; } }

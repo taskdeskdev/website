@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskdesk vs Cursor background agents | Taskdesk</title>
+<meta name="description" content="Taskdesk vs Cursor background agents (now cloud agents): isolated cloud VMs, models, plans and self-hosted machines, next to a self-hosted open-source agent desk. With sources.">
+<link rel="canonical" href="https://taskdesk.dev/compare/taskdesk-vs-cursor-background-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Taskdesk vs Cursor background agents">
+<meta property="og:description" content="Taskdesk vs Cursor background agents (now cloud agents): isolated cloud VMs, models, plans and self-hosted machines, next to a self-hosted open-source agent desk. With sources.">
+<meta property="og:url" content="https://taskdesk.dev/compare/taskdesk-vs-cursor-background-agents.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="../docs/docs.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Taskdesk a replacement for Cursor cloud agents?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always. Cursor cloud agents is the better fit when your team already works in Cursor and wants the same agents running in managed VMs, started from Slack, Linear or a pull request comment. Taskdesk fits when you want to own where the agent loop runs, use the model subscriptions you already have across several engines, and have agents that also work outside the repository."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Taskdesk cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<p class="notice" role="note"><b>Beta.</b> Agents act with your real logins, files and money, and not everything works perfectly yet. <a href="../security.html">Risks and safeguards</a></p>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Compare</a> / Cursor background agents</p>
+    <article class="doc-body">
+    <h1>Taskdesk vs Cursor background agents</h1>
+    <p class="lede">Cursor's background agents are now called cloud agents. They run in isolated cloud VMs and you start them from the desktop app, cursor.com/agents, Slack, GitHub, Linear or the API. Cursor's docs now live under the Grok Build name at docs.grok.com. Taskdesk runs agents on your own server instead.</p>
+    <p class="cmp-asof">Facts about Cursor cloud agents are as of December 2026, from its official site and docs (sources below). Prices change; check the source before you decide.</p>
+    <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">Taskdesk</th><th scope="col">Cursor cloud agents</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">What it is</th><td>Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons.<sup><a href="#src-td">T</a></sup></td><td>Agents with the same fundamentals as Cursor's editor agents, running in the cloud with full development environments. Formerly called Background Agents.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Where the agent runs</th><td>Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server.<sup><a href="#src-td">T</a></sup></td><td>Isolated VMs managed by Grok Build (Cursor).<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Models</th><td>Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next.<sup><a href="#src-td">T</a></sup></td><td>A curated selection of models, with a choice of context window for some.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server, about $10 to $50 a month.<sup><a href="#src-td">T</a></sup></td><td>Billed at the selected model's rate against your plan. Needs Premium or higher, Teams or Enterprise; seats are Premium $30, Super $100 or Ultra $200 per user a month. Free and Plus do not include them.<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Self-hosting</th><td>Yes, that is the only way it runs. There is no hosted Taskdesk service.<sup><a href="#src-td">T</a></sup></td><td>Self-Hosted Machines move tool execution to your machine; the agent loop, inference and planning stay with Grok Build.<sup><a href="#src-3">3</a></sup></td></tr>
+    <tr><th scope="row">Open source</th><td>Yes, MIT license.<sup><a href="#src-td">T</a></sup></td><td>A commercial product; no open-source license is listed.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.<sup><a href="#src-td">T</a></sup></td><td>Desktop app, cursor.com/agents, iOS, Android (web app), Slack, GitHub and Bitbucket comments, Linear and an API.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Beyond code</th><td>A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.<sup><a href="#src-td">T</a></sup></td><td>Focused on code, with GitHub, GitLab, Bitbucket Cloud and Azure DevOps.<sup><a href="#src-1">1</a></sup></td></tr>
+    </tbody>
+    </table>
+    <h2>Where Cursor cloud agents is better</h2>
+    <ul><li>Tight fit with Cursor's editor: the same agent, rules and hooks, handed to the cloud.</li><li>Many ways to start an agent: Slack, GitHub and Bitbucket comments, Linear, the API.</li><li>Managed VMs with snapshots, network allowlists and private connectivity, and support for four git hosts.</li></ul>
+    <h2>What Taskdesk asks of you</h2>
+    <ul><li>You run the server yourself: install, updates and backups are yours.</li><li>Taskdesk is in beta. It changes fast and not everything works perfectly yet.</li><li>Agents run with bypass permissions as their own Linux user, not in a fresh sandbox per task. They act with your real accounts, so read the <a href="../security.html">security page</a> first.</li></ul>
+    <h2>When to pick which</h2>
+    <p class="cmp-pick"><b>Pick Cursor cloud agents</b> when your team already works in Cursor and wants the same agents running in managed VMs, started from Slack, Linear or a pull request comment.</p>
+    <p class="cmp-pick"><b>Pick Taskdesk</b> when you want to own where the agent loop runs, use the model subscriptions you already have across several engines, and have agents that also work outside the repository.</p>
+    <h2>Questions</h2>
+    <h3>Is Taskdesk a replacement for Cursor cloud agents?</h3>
+    <p>Not always. Cursor cloud agents is the better fit when your team already works in Cursor and wants the same agents running in managed VMs, started from Slack, Linear or a pull request comment. Taskdesk fits when you want to own where the agent loop runs, use the model subscriptions you already have across several engines, and have agents that also work outside the repository.</p>
+    <h3>What does Taskdesk cost?</h3>
+    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size.</p>
+    <h2>Sources</h2>
+    <ol class="cmp-src">
+      <li id="src-1"><a href="https://cursor.com/docs/cloud-agent">Cursor docs: cloud agents (now at docs.grok.com)</a></li>
+      <li id="src-2"><a href="https://docs.grok.com/build/agents-window/account/teams/pricing">Grok Build docs: team pricing</a></li>
+      <li id="src-3"><a href="https://docs.grok.com/build/agents-window/cloud-agent/self-hosted">Grok Build docs: self-hosted machines</a></li>
+    </ol>
+    <p id="src-td">T: the Taskdesk column is from the <a href="https://github.com/taskdeskdev/taskdesk#readme">Taskdesk README</a> on GitHub.</p>
+    </article>
+    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we fix it.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="../docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+</body>
+</html>

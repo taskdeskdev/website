@@ -24,3 +24,10 @@ pages to one big drop). The same run writes `sitemap.xml` and `llms.txt`. After 
 `scripts/changelog.py`. The deploy workflow builds it again on every run (the 10-minute schedule included), so the live
 page follows a new release without a commit; the committed copy is the fallback. Run `python3 scripts/changelog.py` to
 refresh it here. Lines in release notes that look private are left out and reported, never published.
+
+## Comparison pages
+
+`compare/` (Taskdesk vs Devin, Codex cloud, Claude Code on the web, Cursor background agents, Manus, Conductor) is built
+by `scripts/compare.py` from the data at its top; every claim about another product carries a source link and the date
+it was checked. After a change: `python3 scripts/compare.py`, then `scripts/docs.py` (it lists the pages in
+`sitemap.xml` and `llms.txt`).

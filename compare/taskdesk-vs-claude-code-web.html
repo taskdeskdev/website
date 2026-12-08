@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskdesk vs Claude Code on the web | Taskdesk</title>
+<meta name="description" content="Taskdesk vs Claude Code on the web (cloud sessions): where sessions run, plans, self-hosted environments, and how Taskdesk runs Claude Code on your own server. With sources.">
+<link rel="canonical" href="https://taskdesk.dev/compare/taskdesk-vs-claude-code-web.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Taskdesk vs Claude Code on the web">
+<meta property="og:description" content="Taskdesk vs Claude Code on the web (cloud sessions): where sessions run, plans, self-hosted environments, and how Taskdesk runs Claude Code on your own server. With sources.">
+<meta property="og:url" content="https://taskdesk.dev/compare/taskdesk-vs-claude-code-web.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="../docs/docs.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Taskdesk a replacement for Claude Code on the web?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always. Claude Code on the web is the better fit when you use Claude only, your code is on GitHub, and you want a managed sandbox per session with nothing to operate. Taskdesk fits when you want Claude Code plus other engines that take over when one runs out of quota, your own CLAUDE.md files, skills and MCP servers on your own machine, and agents that also handle sign-ins, mail and payments."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Taskdesk cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../deploy.html">Your server</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+  </div>
+</header>
+<p class="notice" role="note"><b>Beta.</b> Agents act with your real logins, files and money, and not everything works perfectly yet. <a href="../security.html">Risks and safeguards</a></p>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Compare</a> / Claude Code on the web</p>
+    <article class="doc-body">
+    <h1>Taskdesk vs Claude Code on the web</h1>
+    <p class="lede">Claude Code on the web runs Claude Code sessions on Anthropic's infrastructure, started from the browser, the Claude apps or the terminal. Taskdesk runs Claude Code too, through the Claude Agent SDK with your own Claude account, but on your server and with more engines to pick from.</p>
+    <p class="cmp-asof">Facts about Claude Code on the web are as of December 2026, from its official site and docs (sources below). Prices change; check the source before you decide.</p>
+    <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">Taskdesk</th><th scope="col">Claude Code on the web</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">What it is</th><td>Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons.<sup><a href="#src-td">T</a></sup></td><td>Claude Code sessions that run in the cloud and keep running after you close your laptop.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Where the agent runs</th><td>Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server.<sup><a href="#src-td">T</a></sup></td><td>An isolated VM managed by Anthropic, or your organization's self-hosted environment.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Models</th><td>Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next.<sup><a href="#src-td">T</a></sup></td><td>Claude models.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Price</th><td>Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server, about $10 to $50 a month.<sup><a href="#src-td">T</a></sup></td><td>Part of Pro, Max, Ultra and Team plans (and some Enterprise seats); counts toward your plan's usage, no separate VM charge. Pro is $20 a month ($17 billed yearly), Max from $100 a month.<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup></td></tr>
+    <tr><th scope="row">Self-hosting</th><td>Yes, that is the only way it runs. There is no hosted Taskdesk service.<sup><a href="#src-td">T</a></sup></td><td>Self-hosted environments are in public beta on Team and Enterprise. Sessions then run on your hosts, while the control plane and the conversation stay with Anthropic.<sup><a href="#src-2">2</a></sup></td></tr>
+    <tr><th scope="row">Open source</th><td>Yes, MIT license.<sup><a href="#src-td">T</a></sup></td><td>Claude Code is proprietary; use is subject to Anthropic's Commercial Terms.<sup><a href="#src-4">4</a></sup></td></tr>
+    <tr><th scope="row">Where you follow along</th><td>Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android and WhatsApp.<sup><a href="#src-td">T</a></sup></td><td>Browser, the Claude mobile and desktop apps, and the terminal.<sup><a href="#src-1">1</a></sup></td></tr>
+    <tr><th scope="row">Beyond code</th><td>A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.<sup><a href="#src-td">T</a></sup></td><td>Focused on code. Cloning repositories and creating pull requests in Anthropic-hosted environments require GitHub.<sup><a href="#src-1">1</a></sup></td></tr>
+    </tbody>
+    </table>
+    <h2>Where Claude Code on the web is better</h2>
+    <ul><li>Nothing to set up on Pro or Max: sessions start from claude.ai/code.</li><li>Each session runs in an isolated VM; git credentials stay outside the sandbox behind a proxy.</li><li>First-party: the newest Claude Code features arrive there first, and you can move a session between the web and your terminal.</li></ul>
+    <h2>What Taskdesk asks of you</h2>
+    <ul><li>You run the server yourself: install, updates and backups are yours.</li><li>Taskdesk is in beta. It changes fast and not everything works perfectly yet.</li><li>Agents run with bypass permissions as their own Linux user, not in a fresh sandbox per task. They act with your real accounts, so read the <a href="../security.html">security page</a> first.</li></ul>
+    <h2>When to pick which</h2>
+    <p class="cmp-pick"><b>Pick Claude Code on the web</b> when you use Claude only, your code is on GitHub, and you want a managed sandbox per session with nothing to operate.</p>
+    <p class="cmp-pick"><b>Pick Taskdesk</b> when you want Claude Code plus other engines that take over when one runs out of quota, your own CLAUDE.md files, skills and MCP servers on your own machine, and agents that also handle sign-ins, mail and payments.</p>
+    <h2>Questions</h2>
+    <h3>Is Taskdesk a replacement for Claude Code on the web?</h3>
+    <p>Not always. Claude Code on the web is the better fit when you use Claude only, your code is on GitHub, and you want a managed sandbox per session with nothing to operate. Taskdesk fits when you want Claude Code plus other engines that take over when one runs out of quota, your own CLAUDE.md files, skills and MCP servers on your own machine, and agents that also handle sign-ins, mail and payments.</p>
+    <h3>What does Taskdesk cost?</h3>
+    <p>Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server, which costs about $10 to $50 a month depending on the provider and size.</p>
+    <h2>Sources</h2>
+    <ol class="cmp-src">
+      <li id="src-1"><a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code docs: use Claude Code in the cloud</a></li>
+      <li id="src-2"><a href="https://code.claude.com/docs/en/self-hosted-environments">Claude Code docs: self-hosted environments</a></li>
+      <li id="src-3"><a href="https://claude.com/pricing">Claude pricing</a></li>
+      <li id="src-4"><a href="https://github.com/anthropics/claude-code/blob/main/LICENSE.md">anthropics/claude-code license</a></li>
+    </ol>
+    <p id="src-td">T: the Taskdesk column is from the <a href="https://github.com/taskdeskdev/taskdesk#readme">Taskdesk README</a> on GitHub.</p>
+    </article>
+    <p class="doc-meta">Checked 2026-12-08. Something wrong or out of date? <a href="https://github.com/taskdeskdev/taskdesk/issues">Open an issue</a> and we fix it.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="../"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="../changelog/">Changelog</a><a href="../docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="../site.js"></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+</body>
+</html>
