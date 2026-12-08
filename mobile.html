@@ -76,20 +76,20 @@
       <p class="kicker">Desktop</p>
       <h2 class="h2x">On your computer. <span>Keyboard first.</span></h2>
       <p class="sec-lede">The desktop app shows your Taskdesk in its own window, with a key for every action. It updates itself.</p>
-      <div class="dl">
-        <div class="dlc">
+      <div class="dl" data-os-group>
+        <div class="dlc" data-os="windows">
           <svg class="os" aria-hidden="true"><use href="logos.svg#windows"/></svg>
           <h3>Windows</h3><p>Windows 10 and 11, 64-bit. Code-signed, installs per person without admin rights.</p>
           <div class="btns"><a class="btn btn-primary" href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Download for Windows</a></div>
           <p class="fine4">Or the <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-win32-x64.zip">zip without installer</a></p>
         </div>
-        <div class="dlc">
+        <div class="dlc" data-os="linux">
           <svg class="os" aria-hidden="true"><use href="logos.svg#linux"/></svg>
           <h3>Linux</h3><p>An AppImage that updates itself, or a package for apt and dnf that adds our signed repository.</p>
           <div class="btns"><a class="btn btn-primary" href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">AppImage</a><a class="btn btn-ghost" href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/taskdesk_amd64.deb">.deb</a><a class="btn btn-ghost" href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/taskdesk-x86_64.rpm">.rpm</a></div>
           <p class="fine4">arm64 and the repositories: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md#6b3-linux-desktop-app-optional">SETUP.md</a></p>
         </div>
-        <div class="dlc">
+        <div class="dlc" data-os="mac">
           <svg class="os" aria-hidden="true"><use href="logos.svg#apple"/></svg>
           <h3>Mac</h3><p>The setup builds the app on your Mac and keeps it current. It can also run Taskdesk itself, right on your Mac.</p>
           <div class="btns"><a class="btn btn-primary" href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">Set up on a Mac</a></div>

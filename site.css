@@ -371,3 +371,7 @@ footer.foot .logo { color: var(--dk-ink); }
 @media print { .helpbot { display: none; } }
 /* Small faces: the mouth is a thin line at 200 px; give it weight so it reads at 40–80 px. */
 .hb-face svg > path.sk, [data-face] svg > path.sk, .crewwall svg > path.sk, .crew svg > path.sk { stroke-width: 7.5; }
+
+/* The home page's platform line (site.js [data-dl="line"]): your system first. */
+.platforms .dl-main { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-right: 6px; }
+.platforms .dl-main svg { width: 16px; height: 16px; fill: currentColor; }

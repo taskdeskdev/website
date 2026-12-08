@@ -337,3 +337,25 @@
   .stp .copy-box code { white-space: pre; overflow-x: auto; min-width: 0; flex: 1; }
 }
 .stp > div { min-width: 0; } @media (max-width: 640px) { .stp { grid-template-columns: minmax(0, 1fr); } }
+
+/* Downloads (site.js): your system first and big, the others small; the phone apps equal, side by side. */
+.dlbox { margin-top: 18px; }
+.dl-big { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dl-btn { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px 0 18px; border-radius: 12px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
+.dl-btn:hover { opacity: .88; }
+.dl-btn svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.dl-more { display: inline-flex; align-items: center; height: 52px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; text-decoration: none; font: 500 14px var(--mono); }
+.dl-more:hover { border-color: var(--ink); }
+.dl-also { margin-top: 12px !important; font-size: var(--fs-small); color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.dl-also a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.dl-also svg { width: 15px; height: 15px; fill: currentColor; }
+.dl-phones { margin-top: 18px; }
+.dl-phones .store { height: 50px; }
+.dl.has-mine { grid-template-columns: 1.3fr 1fr 1fr; }
+.dl.has-mine .dlc.other { padding: 20px; }
+.dl.has-mine .dlc.other .os { width: 26px; height: 26px; }
+.dl.has-mine .dlc.other h3 { font-size: 17px; }
+.dl.has-mine .dlc.other .btn-primary { background: transparent; color: var(--dk-ink); border-color: var(--dk-line); }
+.dl.has-mine .dlc.mine { border-color: #57534e; }
+@media (max-width: 900px) { .dl.has-mine { grid-template-columns: 1fr; } }
+.dlbox > .dl-phones:first-child { margin-top: 0; }
