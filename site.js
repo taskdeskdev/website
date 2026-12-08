@@ -29,3 +29,29 @@
     document.querySelectorAll('[data-in]').forEach(function (el) { el.classList.add('pre'); io.observe(el); });
   }
 })();
+
+// Help bubble bottom right: a small support Bot. The chat is not connected yet; it points to email and GitHub.
+(function () {
+  var MAIL = 'support@taskdesk.dev'; // private-scan: allow the public support address
+  var FACE = '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="90" cy="94" r="58" fill="#a7f3d0"/><circle cx="90" cy="94" r="58" fill="none" class="sl" stroke-width="13" stroke-linecap="round" stroke-dasharray="252.48 111.95" transform="rotate(-112 90 94)"/><g class="eo"><circle cx="81" cy="90" r="7.5" class="fk"/><circle cx="115" cy="90" r="7.5" class="fk"/></g><g class="ec"><path d="M72.38 89q8.62 7.88 17.25 0" class="sk" fill="none" stroke-width="4.95" stroke-linecap="round"/><path d="M106.38 89q8.62 7.88 17.25 0" class="sk" fill="none" stroke-width="4.95" stroke-linecap="round"/></g><path d="M91.5 115q6.5 6.5 13 0" class="sk" fill="none" stroke-width="4" stroke-linecap="round"/><path d="M38 88A52 52 0 0 1 142 88" class="sl" fill="none" stroke-width="7" stroke-linecap="round" transform="translate(0 -14)"/><rect x="136" y="68" width="16" height="30" rx="8" class="fp sl" stroke-width="5"/><circle cx="36.61" cy="71.34" r="12.5" class="halo" fill="none" stroke="#4ade80" stroke-width="3"/><circle cx="36.61" cy="71.34" r="12.5" class="live"/><g class="zz"><path d="M150 46h11l-11 11h11 M165 31h8l-8 8h8" class="sl" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="act"><g transform="translate(116 114) scale(1.2)"><g class="ko"><path d="M7 15H57V27A5 5 0 0 0 57 37V49H7V37A5 5 0 0 0 7 27Z" class="fp sl" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 19V45" class="sk" fill="none" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 27H31M15 37H26" class="sk" fill="none" stroke-width="3.59" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M7 15H57V27A5 5 0 0 0 57 37V49H7V37A5 5 0 0 0 7 27Z" class="fp sl" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 19V45" class="sk" fill="none" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 27H31M15 37H26" class="sk" fill="none" stroke-width="3.59" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>';
+  var wrap = document.createElement('div');
+  wrap.className = 'helpbot';
+  wrap.innerHTML =
+    '<div class="hb-card" role="dialog" aria-label="Help" hidden>' +
+      '<button type="button" class="hb-x" aria-label="Close">×</button>' +
+      '<div class="hb-head"><span class="hb-face bot">' + FACE + '</span><div><b>Support Bot</b><span>Coming soon</span></div></div>' +
+      '<p class="hb-msg">Hey, need any help? I am not switched on yet. Until then, a person answers:</p>' +
+      '<a class="btn btn-primary btn-sm hb-btn" href="mailto:' + MAIL + '?subject=Taskdesk%20question">Write us an email</a>' +
+      '<a class="hb-link" href="https://github.com/taskdeskdev/taskdesk/issues" target="_blank" rel="noopener">Or open an issue on GitHub</a>' +
+    '</div>' +
+    '<button type="button" class="hb-dot" aria-label="Need help?" aria-expanded="false"><span class="hb-face bot">' + FACE + '</span></button>';
+  document.body.appendChild(wrap);
+  var card = wrap.querySelector('.hb-card'), dot = wrap.querySelector('.hb-dot');
+  function set(open) { card.hidden = !open; dot.setAttribute('aria-expanded', open); wrap.classList.toggle('open', open); try { sessionStorage.setItem('hb-seen', '1'); } catch (e) {} }
+  dot.addEventListener('click', function () { set(card.hidden); });
+  wrap.querySelector('.hb-x').addEventListener('click', function () { set(false); dot.focus(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !card.hidden) set(false); });
+  // A one-time nudge per visit, after a while.
+  var seen = false; try { seen = sessionStorage.getItem('hb-seen'); } catch (e) {}
+  if (!seen) setTimeout(function () { if (card.hidden) wrap.classList.add('nudge'); setTimeout(function () { wrap.classList.remove('nudge'); }, 6000); }, 9000);
+})();

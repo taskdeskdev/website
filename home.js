@@ -7,8 +7,6 @@
   const PAIRS = [
     ['Should I continue?', 'yes'],
     ['Would you like me to proceed?', 'go ahead'],
-    ['Do you want to proceed?', '1'],
-    ['Do you want me to run the tests?', 'y'],
     ['This is a good stopping point. Continue?', 'continue'],
     ['Want me to deploy it?', 'ship it'],
     ['Should I continue?', 'stop asking'],

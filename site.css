@@ -326,3 +326,25 @@ footer.foot .f-fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid
 [data-in].pre.in { opacity: 1; transform: none; }
 .top.ondark nav a[aria-current] { color: #fafaf8; }
 footer.foot .logo { color: var(--dk-ink); }
+
+/* ---------- Help bubble (support Bot, coming soon) ---------- */
+.helpbot { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: grid; justify-items: end; gap: 12px; font-size: var(--fs-small); }
+.hb-dot { width: 60px; height: 60px; border-radius: 50%; border: 1px solid #2b2622; background: #141210; display: grid; place-items: center; cursor: pointer; box-shadow: 0 14px 34px -12px rgb(0 0 0 / .55); transition: transform .25s var(--ease); position: relative; }
+.hb-dot:hover { transform: translateY(-2px) scale(1.04); }
+.hb-dot .hb-face { width: 46px; height: 46px; }
+.hb-face { display: block; } .hb-face svg { width: 100%; height: 100%; display: block; }
+.helpbot::before { content: "Need any help?"; position: absolute; right: 72px; bottom: 14px; white-space: nowrap; padding: 8px 12px; border-radius: 12px 12px 4px 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); color: var(--ink); font-weight: 500; opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.helpbot.nudge::before, .helpbot:not(.open):has(.hb-dot:hover)::before { opacity: 1; transform: none; }
+.hb-card { width: 300px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 30px 60px -24px rgb(0 0 0 / .45); position: relative; color: var(--ink); }
+.hb-card[hidden] { display: none; }
+.hb-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
+.hb-x:hover { background: var(--hover); color: var(--ink); }
+.hb-head { display: flex; align-items: center; gap: 12px; }
+.hb-head .hb-face { width: 44px; height: 44px; border-radius: 50%; background: #141210; padding: 3px; }
+.hb-head b { display: block; font-size: 15px; }
+.hb-head span { color: var(--muted); font-size: 12px; }
+.hb-msg { margin-top: 14px; padding: 10px 12px; border-radius: 4px 14px 14px 14px; background: var(--hover); line-height: 1.5; }
+.hb-btn { margin-top: 14px; width: 100%; justify-content: center; }
+.hb-link { display: block; margin-top: 10px; text-align: center; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 640px) { .helpbot { right: 14px; bottom: 14px; } .hb-dot { width: 54px; height: 54px; } .hb-card { width: calc(100vw - 28px); } }
+@media print { .helpbot { display: none; } }
