@@ -98,14 +98,25 @@ runcmd:
               <a class="host" href="https://console.cloud.google.com/compute/instancesAdd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#googlecloud"/></svg>Google Cloud</a>
               <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
               <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Akamai (Linode)</a>
+              <a class="host" href="https://console.hetzner.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
+              <a class="host" href="https://console.scaleway.com/instance/servers" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>Scaleway</a>
+              <a class="host" href="https://www.ovh.com/manager/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>OVHcloud</a>
+              <a class="host" href="https://dcd.ionos.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>IONOS Cloud</a>
+              <a class="host" href="https://hub.upcloud.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>UpCloud</a>
+              <a class="host" href="https://lightsail.aws.amazon.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS Lightsail</a>
             </div>
-            <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · AWS EC2 › Advanced details › User data (<code>t3.large</code>) · Google Cloud › Advanced › Management › Metadata, key <code>user-data</code> (<code>e2-standard-4</code>) · Vultr › Cloud-init user data · Akamai (Linode) › Add user data (Linode 8 GB).</p>
+            <p class="note2">Where the field is: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · AWS EC2 › Advanced details › User data (<code>t3.large</code>) · Google Cloud › Advanced › Management › Metadata, key <code>user-data</code> (<code>e2-standard-4</code>) · Vultr › Cloud-init user data · Akamai (Linode) › Add user data (Linode 8 GB) · Hetzner › Add server › Cloud config (CX33) · Scaleway › Create instance › Cloud-init · OVHcloud Public Cloud › Create an instance › Post-installation script · IONOS Cloud › the server's volume › Cloud-Init user data. A field that takes only a script (UpCloud › Initialization script, AWS Lightsail › Add launch script): the Script tab of the <a href="setup/">setup page</a>. No such field (Hostinger VPS, Contabo): open the server's browser terminal and paste the one line from "You have a server".</p>
+            <div class="gen" id="without-ssh">
+              <h4>Without SSH: watch it and get the join code on your side</h4>
+              <p>Make a setup token on the setup page and paste the user data it prints instead (both kinds: cloud-config, or a script for UpCloud, Lightsail and the browser terminal of Hostinger or Contabo). The server then reports each step, sealed with the token, and the page shows the install live, checks the firewall from your device and shows the join code at the end. The desktop app does the same from its start page: Set up a new server.</p>
+              <p><a class="btn btn-primary" href="setup/">Make a setup token</a></p>
+            </div>
           </div>
           <p class="note2">Either way: a provider firewall in front of the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp (SSH), 443/tcp (network coordination and relay) and 3478/udp and 41642/udp (direct connections between your devices and the server). The app itself stays private.</p>
         </div></div>
         <div class="stp"><b>3</b><div>
           <h3>Connect the app with your join code</h3>
-          <p>The install ends with a join code and a QR code: over SSH you see them at the end, on a new cloud machine SSH in after 10 to 15 minutes. Paste the code on the desktop app's start page or scan the QR code with the phone app. You are in as the server's admin, and the welcome tour connects your model account (Claude, Codex, OpenRouter, ...) and the rest.</p>
+          <p>The install ends with a join code and a QR code: over SSH you see them at the end; on a new cloud machine the <a href="setup/">setup page</a> shows them (with a setup token), or SSH in after 10 to 15 minutes. Paste the code on the desktop app's start page or scan the QR code with the phone app. You are in as the server's admin. The welcome tour asks how you use Taskdesk and which model provider to connect: Claude, OpenAI Codex, Google Antigravity, OpenRouter or a local model. Pick one, select <b>Next</b> and then its sign-in button, and sign in on the provider’s page. Use <b>Copy link</b> if the tab does not open; for Claude and Antigravity, <b>Use a sign-in code instead</b> if the sign-in does not finish by itself. GitHub and keyboard practice are optional.</p>
           <div class="urlbar">ssh root@&lt;the machine's IP&gt;</div>
           <p class="note2">A code is good for one device for 30 minutes. A new one any time: <code>sudo taskdesk-join</code>. Your next devices join from Settings › Taskdesk network in the app.</p>
         </div></div>
