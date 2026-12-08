@@ -29,7 +29,7 @@
 .hero2.end .sign { opacity: 1; transition-delay: .2s; }
 .hero2.end .lede { opacity: 1; transition-delay: .32s; }
 .hero2.end .cta, .hero2.end .fine2 { opacity: 1; transition-delay: .45s; }
-.hero2.end .stage { opacity: 0; }
+.hero2.end .stage { opacity: 0; pointer-events: none; }
 .hero2 .fine2 { margin-top: 18px; font-size: var(--fs-small); color: var(--dk-faint); }
 .hero2 .foot { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; font: 15px var(--mono); color: var(--dk-faint); }
 .hero2 .foot b { color: var(--dk-ink); font-weight: 500; }
