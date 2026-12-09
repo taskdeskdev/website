@@ -19,6 +19,10 @@ body, .dl-hero, .dl-row, .chan button, .term-box { transition: background .35s, 
 .dls { padding: 48px 0 72px; transition: background .35s; }
 body.beta .dls { background: linear-gradient(#fef3c7, #fffbeb 240px, #fffbeb); }
 body.beta { --line: #f1dfb8; }
+@media (prefers-color-scheme: dark) {
+  body.beta .dls { background: linear-gradient(rgb(251 191 36 / .05), transparent 240px); }
+  body.beta { --line: #3d3425; --ch: #f59e0b; }
+}
 .dl-os { margin-bottom: 36px; }
 .dl-os h2 { max-width: none; display: flex; align-items: center; gap: 12px; font-size: 24px; letter-spacing: -0.02em; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .dl-os h2 svg { width: 24px; height: 24px; fill: currentColor; }
