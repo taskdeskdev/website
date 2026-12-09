@@ -15,8 +15,8 @@
   .hero2 .eng:hover { transform: rotate(-4deg) translateY(-1px) scale(1.06); }
   .hero2 .eng:nth-of-type(2):hover { transform: rotate(3deg) translateY(-1px) scale(1.06); }
 }
-.hero2 .sign { margin-top: calc(var(--u) * .022); font-size: clamp(17px, calc(var(--u) * .0138), 30px); letter-spacing: -0.02em; }
-.hero2 .brand { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-bottom: calc(var(--u) * .036); }
+.hero2 .sign { margin-top: max(22px, calc(var(--u) * .022)); font-size: clamp(17px, calc(var(--u) * .0138), 30px); letter-spacing: -0.02em; }
+.hero2 .brand { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-bottom: max(32px, calc(var(--u) * .036)); }
 .hero2 .mark { display: block; flex: none; width: clamp(64px, calc(var(--u) * .074), 150px); height: auto; }
 .hero2 .word { font-weight: 550; letter-spacing: -0.035em; line-height: 1; font-size: clamp(30px, calc(var(--u) * .038), 78px); }
 /* On a page that moves the word up into the top bar: the bar's own logo and word wait (keeps its room) until the flying ones have landed. */
@@ -26,10 +26,10 @@
 .fw { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; display: block; line-height: 1; color: #fafaf8; will-change: transform; }
 .hero2 .eng { display: inline-block; white-space: nowrap; }
 .hero2 .eng .lg { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.17em; color: var(--dk-ink); }
-.hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: calc(var(--u) * .028); }
+.hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: max(32px, calc(var(--u) * .028)); }
 .dk .btn-text { background: none; border: 0; color: var(--dk-muted); padding: 0 6px; }
 .dk .btn-text:hover { color: var(--dk-ink); }
-.hero2 .fine2 { margin-top: calc(var(--u) * .018); font-size: var(--fs-small); color: var(--dk-faint); }
+.hero2 .fine2 { margin-top: max(22px, calc(var(--u) * .018)); font-size: var(--fs-small); color: var(--dk-faint); }
 
 /* The top bar's Get started button waits until the hero's own Get started button has scrolled out of sight (home.js sets .cta-seen on the bar). */
 .top.cta-seen .btn-primary { opacity: 0; transform: translateY(-4px); pointer-events: none; visibility: hidden; }
