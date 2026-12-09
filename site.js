@@ -205,13 +205,27 @@
 // Downloads: the visitor's own computer system first and big, the other two smaller as "also for"; the phone apps
 // always side by side, equal. [data-dl] gets the block (or "line": one sentence); [data-os-group] orders its
 // [data-os] children (the desktop cards) the same way.
+// Two channels to start on: Stable (the default; the release `desktop`) and Beta (the pointer release `desktop-beta`,
+// which carries the beta build's files under the same names). An app installed from the Beta files stays on beta by
+// itself; Edge is a switch in the app (Settings › Care › Channel), not a download. The choice is kept per visitor
+// (localStorage) and can come in the address (?channel=beta). [data-ch-cmd] shows the server install line for it.
 (function () {
-  var R = 'https://github.com/taskdeskdev/taskdesk/releases/download/desktop/';
-  var OS = {
-    windows: { name: 'Windows', logo: 'windows', label: 'Download for Windows', href: R + 'TaskdeskSetup.exe' },
-    mac: { name: 'Mac', logo: 'apple', label: 'Download for Mac', href: R + 'Taskdesk.dmg' },
-    linux: { name: 'Linux', logo: 'linux', label: 'Download for Linux', href: R + 'Taskdesk-x86_64.AppImage', more: [['.deb', R + 'taskdesk_amd64.deb'], ['.rpm', R + 'taskdesk-x86_64.rpm']] }
-  };
+  var BASE = 'https://github.com/taskdeskdev/taskdesk/releases/download/';
+  var CH = 'stable';
+  try { CH = localStorage.getItem('td-channel') === 'beta' ? 'beta' : 'stable'; } catch (e) {}
+  var q = /[?&]channel=(stable|beta)\b/.exec(location.search);
+  if (q) CH = q[1];
+  var OS, R;
+  function links() {
+    R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
+    OS = {
+      windows: { name: 'Windows', logo: 'windows', label: 'Download for Windows', href: R + 'TaskdeskSetup.exe' },
+      mac: { name: 'Mac', logo: 'apple', label: 'Download for Mac', href: R + 'Taskdesk.dmg' },
+      // Beta on Linux: the AppImage (it updates itself on its channel); apt and dnf follow stable only.
+      linux: { name: 'Linux', logo: 'linux', label: 'Download for Linux', href: R + 'Taskdesk-x86_64.AppImage', more: CH === 'beta' ? [] : [['.deb', R + 'taskdesk_amd64.deb'], ['.rpm', R + 'taskdesk-x86_64.rpm']] }
+    };
+  }
+  links();
   var PHONES = [
     { logo: 'apple', small: 'iPhone public beta on', big: 'TestFlight', href: 'https://testflight.apple.com/join/5MjGPRa6' },
     // Android: no public download until Google Play is live (testers go on the Play internal track).
@@ -227,6 +241,20 @@
     var o = OS[k];
     return '<a class="dl-btn" href="' + o.href + '">' + icon(o.logo) + '<span>' + o.label + '</span></a>';
   }
+  var NOTE = {
+    stable: '',
+    beta: 'Each release a few days early. The app stays on beta; switch any time in Settings › Care › Channel (Edge too).'
+  };
+  function chooser() {
+    return '<div class="dl-ch" role="group" aria-label="Release channel">' + ['stable', 'beta'].map(function (c) {
+      return '<button type="button" data-ch="' + c + '" aria-pressed="' + (c === CH) + '">' + (c === 'beta' ? 'Beta' : 'Stable') + '</button>';
+    }).join('') + (NOTE[CH] ? '<span class="dl-ch-note">' + NOTE[CH] + '</span>' : '') + '</div>';
+  }
+  function render() {
+  links();
+  [].forEach.call(document.querySelectorAll('[data-ch-cmd]'), function (el) {
+    el.textContent = el.getAttribute('data-ch-cmd').replace('| sudo bash', CH === 'beta' ? '| sudo env TASKDESK_UPDATE_CHANNEL=beta bash' : '| sudo bash');
+  });
   [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) {
     var html;
     if (el.getAttribute('data-dl') === 'line') {
@@ -241,9 +269,20 @@
         return p.href ? '<a class="store" href="' + p.href + '">' + inner + '</a>' : '<span class="store soon" aria-disabled="true">' + inner + '</span>';
       }).join('') + '</div>';
       // On a phone, the phone apps come first (still both, side by side).
-      html = phone ? stores + '<p class="dl-also">Desktop app for ' + ORDER.map(function (k) { return '<a href="' + OS[k].href + '">' + icon(OS[k].logo) + OS[k].name + '</a>'; }).join(' ') + '</p>' : html + stores;
+      html = phone ? stores + '<p class="dl-also">Desktop app for ' + ORDER.map(function (k) { return '<a href="' + OS[k].href + '">' + icon(OS[k].logo) + OS[k].name + '</a>'; }).join(' ') + '</p>' + chooser() : html + chooser() + stores;
     }
     el.innerHTML = html;
+  });
+  }
+  render();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ch]');
+    if (!b) return;
+    CH = b.getAttribute('data-ch');
+    try { localStorage.setItem('td-channel', CH); } catch (e2) {}
+    render();
+    var again = document.querySelector('[data-ch="' + CH + '"]');
+    if (again) again.focus();
   });
   if (!mine) return;
   [].forEach.call(document.querySelectorAll('[data-os-group]'), function (g) {

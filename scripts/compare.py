@@ -44,7 +44,6 @@ TASKDESK = {
 # Things that are true of Taskdesk on every page and that a fair comparison has to say.
 TASKDESK_COSTS = [
     'You run the server yourself: install, updates and backups are yours.',
-    'Taskdesk is in beta. It changes fast and not everything works perfectly yet.',
     'Agents run with bypass permissions as their own Linux user, not in a fresh sandbox per task. They act with your '
     'real accounts, so read the <a href="../security.html">security page</a> first.',
 ]
@@ -297,7 +296,6 @@ def up(fragment):
 
 
 HEADER = up(tpl[tpl.index('<header'):tpl.index('</header>') + len('</header>')].replace(' aria-current="page"', ''))
-NOTICE = up(tpl[tpl.index('<p class="notice"'):tpl.index('</p>', tpl.index('<p class="notice"')) + 4])
 FOOTER = up(tpl[tpl.index('<footer'):])
 
 
@@ -330,7 +328,6 @@ def page(path, title, desc, body, jsonld=None):
 {ld}</head>
 <body>
 {HEADER}
-{NOTICE}
 <main class="dpage">
   <div class="wrap doc-wrap">
 {body}

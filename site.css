@@ -74,9 +74,6 @@ code, pre, kbd { font-family: var(--mono); }
   .top.open.ondark { background: #141210; }
 }
 
-/* Beta notice: one quiet line on every page */
-.notice { margin: 0; padding: 8px 20px; text-align: center; text-wrap: balance; font-size: var(--fs-xs); color: var(--muted); background: var(--info-soft); }
-.notice b { color: var(--ink); font-weight: 600; }
 
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--r-sm); font: inherit; font-size: var(--fs-small); font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background .15s, opacity .15s; }
 .btn-sm { height: 36px; padding: 0 14px; }
@@ -435,6 +432,12 @@ footer.foot .logo { color: var(--dk-ink); }
 .dl-also { margin-top: 12px !important; font-size: var(--fs-small); color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 .dl-also a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
 .dl-also svg { width: 15px; height: 15px; fill: currentColor; }
+/* Release channel under the downloads: Stable (default) or Beta, one quiet line */
+.dl-ch { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-xs); color: inherit; }
+.dl-ch button { font: inherit; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; opacity: .65; cursor: pointer; }
+.dl-ch button[aria-pressed="true"] { opacity: 1; font-weight: 600; background: color-mix(in srgb, currentColor 14%, transparent); }
+.dl-ch button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.dl-ch-note { opacity: .8; flex-basis: 100%; }
 .dl-phones { margin-top: 18px; }
 .dl-phones .store { height: 50px; }
 .dlbox > .dl-phones:first-child { margin-top: 0; }

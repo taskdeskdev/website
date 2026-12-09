@@ -144,7 +144,7 @@ def page(title, desc, path, body, current=''):
     <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="{REPO}">Source code</a><a href="{REPO}/releases">Releases</a><a href="../changelog/">Changelog</a><a href="./">Docs</a><a href="{REPO}/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
     <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="{REPO}/blob/master/LICENSE">MIT license</a></nav>
   </div>
-  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+  <div class="wrap f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
 </footer>
 <script src="../site.js"></script>
 </body>
