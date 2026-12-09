@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -102,6 +102,14 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
+      # deploy-pages sometimes does not see the artifact that was just uploaded ("Found 0 artifact(s)", about one run in five).
+      # A second try a little later finds it; only when that fails too does the run fail.
       - if: steps.build.outputs.deploy == 'true'
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - if: steps.build.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
+        run: echo "::warning title=deploy::First deploy attempt failed, trying once more." && sleep 30
+      - if: steps.build.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
+        id: retry
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
