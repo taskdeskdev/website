@@ -43,61 +43,57 @@
 <main>
   <section class="phero dk center slim dl-hero" aria-label="Download">
     <div class="wrap">
-      <img class="dl-logo" src="icon.png" width="72" height="72" alt="Taskdesk">
-      <h1>Get Taskdesk.</h1>
+      <div class="dl-title"><img class="dl-logo" src="icon.png" width="72" height="72" alt=""><h1>Get Taskdesk.</h1></div>
       <div class="chan" role="tablist" aria-label="Version">
         <button type="button" role="tab" aria-selected="true" data-chan="stable">Stable</button>
         <button type="button" role="tab" aria-selected="false" data-chan="beta">Beta</button>
       </div>
-      <p class="chan-note" data-chan-note></p>
+      <p class="chan-note"><a data-chan-note></a></p>
     </div>
   </section>
   <section class="sec dls">
     <div class="wrap">
-      <h2 class="dl-h">Computer</h2>
-      <div class="dl-grid">
-        <article class="dl-card" data-os="mac">
-          <svg class="os" aria-hidden="true"><use href="logos.svg#apple"/></svg>
-          <h3>macOS</h3>
-          <a class="dl-btn" data-file="Taskdesk.dmg">Download for macOS</a>
-        </article>
-        <article class="dl-card" data-os="windows">
-          <svg class="os" aria-hidden="true"><use href="logos.svg#windows"/></svg>
-          <h3>Windows</h3>
-          <a class="dl-btn" data-file="TaskdeskSetup.exe">Download for Windows</a>
-        </article>
-        <article class="dl-card" data-os="linux">
-          <svg class="os" aria-hidden="true"><use href="logos.svg#linux"/></svg>
-          <h3>Linux</h3>
-          <a class="dl-btn" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage">Download AppImage</a>
-          <p class="more"><a data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb">.deb</a> <a data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm">.rpm</a></p>
-        </article>
+      <div class="dl-os" data-os="mac">
+        <h2><svg aria-hidden="true"><use href="logos.svg#apple"/></svg>macOS</h2>
+        <div class="dl-rows">
+          <a class="dl-row" data-file="Taskdesk.dmg"><img src="icon.png" width="40" height="40" alt=""><span><b>macOS 13 Ventura or newer</b><small>.dmg · Apple silicon and Intel</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+        </div>
       </div>
-
-      <h2 class="dl-h">Phone</h2>
-      <div class="dl-grid two">
-        <article class="dl-card" data-os="ios">
-          <svg class="os" aria-hidden="true"><use href="logos.svg#apple"/></svg>
-          <h3>iPhone and iPad</h3>
-          <a class="dl-btn" href="https://testflight.apple.com/join/5MjGPRa6">Get it on TestFlight</a>
-        </article>
-        <article class="dl-card" data-os="android">
-          <svg class="os" aria-hidden="true"><use href="logos.svg#android"/></svg>
-          <h3>Android</h3>
-          <a class="dl-btn" href="https://github.com/taskdeskdev/taskdesk/releases/tag/android-preview">Download the APK</a>
-          <p class="more">Google Play: coming soon</p>
-        </article>
+      <div class="dl-os" data-os="windows">
+        <h2><svg aria-hidden="true"><use href="logos.svg#windows"/></svg>Windows</h2>
+        <div class="dl-rows">
+          <a class="dl-row" data-file="TaskdeskSetup.exe"><img src="icon.png" width="40" height="40" alt=""><span><b>Windows 10, 11</b><small>.exe</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+        </div>
       </div>
-
-      <h2 class="dl-h">Terminal</h2>
-      <div class="dl-term">
+      <div class="dl-os" data-os="linux">
+        <h2><svg aria-hidden="true"><use href="logos.svg#linux"/></svg>Linux</h2>
+        <div class="dl-rows">
+          <a class="dl-row" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb"><img src="icon.png" width="40" height="40" alt=""><span><b>Ubuntu 22.04+, Debian 12+</b><small>.deb</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+          <a class="dl-row" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm"><img src="icon.png" width="40" height="40" alt=""><span><b>Fedora 41+</b><small>.rpm</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+          <a class="dl-row" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage"><img src="icon.png" width="40" height="40" alt=""><span><b>Other distributions</b><small>.AppImage · updates itself</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+        </div>
+      </div>
+      <div class="dl-os" data-os="ios">
+        <h2><svg aria-hidden="true"><use href="logos.svg#apple"/></svg>iPhone and iPad</h2>
+        <div class="dl-rows">
+          <a class="dl-row" href="https://testflight.apple.com/join/5MjGPRa6"><img src="icon.png" width="40" height="40" alt=""><span><b>iOS and iPadOS 17 or newer</b><small>TestFlight</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+        </div>
+      </div>
+      <div class="dl-os" data-os="android">
+        <h2><svg aria-hidden="true"><use href="logos.svg#android"/></svg>Android</h2>
+        <div class="dl-rows">
+          <a class="dl-row" href="https://github.com/taskdeskdev/taskdesk/releases/tag/android-preview"><img src="icon.png" width="40" height="40" alt=""><span><b>Android 9 or newer</b><small>.apk · Google Play coming soon</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+        </div>
+      </div>
+      <div class="dl-os" data-os="terminal">
+        <h2><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>Terminal</h2>
         <div class="term-tabs" role="tablist" aria-label="System">
           <button type="button" role="tab" data-t="mac">macOS</button>
-          <button type="button" role="tab" data-t="windows">Windows</button>
           <button type="button" role="tab" data-t="linux">Linux</button>
+          <button type="button" role="tab" data-t="windows">Windows</button>
           <button type="button" role="tab" data-t="server">Server</button>
         </div>
-        <div class="term-box"><pre data-cmd></pre><button type="button" class="copy-c" data-copy-cmd>Copy</button></div>
+        <div class="term-box"><code data-cmd></code><button type="button" class="copy-c" data-copy-cmd>Copy</button></div>
         <p class="term-note" data-cmd-note></p>
       </div>
 
