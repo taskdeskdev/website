@@ -116,4 +116,6 @@
   const bar = document.getElementById('top'), b = bar && bar.querySelector('.btn-primary'); if (!b) return;
   const set = () => bar.style.setProperty('--gh-shift', (b.offsetWidth + 24) + 'px');
   set(); addEventListener('resize', set);
+  // Motion only from now on: the first paint is already the right state, so nothing slides or fades on load.
+  (document.fonts ? document.fonts.ready.then(set) : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('anim'))));
 })();
