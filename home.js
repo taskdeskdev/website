@@ -24,6 +24,40 @@
     })(t0);
   }
 
+  // The word next to the big logo flies up into the top bar as the page scrolls: scroll-linked, with a little damping so it glides.
+  const word = document.querySelector('[data-word]'), bar = document.getElementById('top'), barWord = bar && bar.querySelector('.logo span');
+  if (word && barWord) {
+    const fw = word.cloneNode(true); fw.removeAttribute('data-word'); fw.className = 'fw'; fw.setAttribute('aria-hidden', 'true'); document.body.append(fw);
+    let S, T, p = 0, goal = 0, raf = 0;
+    const measure = () => {
+      word.style.visibility = ''; bar.classList.remove('wordwait'); barWord.style.visibility = 'hidden';
+      const ws = word.getBoundingClientRect(), wt = barWord.getBoundingClientRect(), cs = getComputedStyle(word), ct = getComputedStyle(barWord);
+      S = { x: ws.left, y: ws.top + scrollY + ws.height / 2, f: parseFloat(cs.fontSize), ls: parseFloat(cs.letterSpacing) / parseFloat(cs.fontSize) };
+      T = { x: wt.left, y: wt.top + wt.height / 2, f: parseFloat(ct.fontSize), ls: parseFloat(ct.letterSpacing) / parseFloat(ct.fontSize) };
+      barWord.style.visibility = '';
+      fw.style.letterSpacing = ''; update();
+    };
+    const draw = () => {
+      const x = S.x + (T.x - S.x) * p, y = S.y + (T.y - S.y) * p, f = S.f + (T.f - S.f) * p;
+      fw.style.fontSize = f + 'px'; fw.style.letterSpacing = (S.ls + (T.ls - S.ls) * p) + 'em';
+      fw.style.transform = `translate(${x}px, ${y}px) translateY(-50%)`;
+      const landed = p > .999, home = p < .001;
+      fw.style.visibility = landed || home ? 'hidden' : 'visible';
+      word.style.visibility = home ? '' : 'hidden';
+      bar.classList.toggle('wordwait', !landed);
+    };
+    const tick = () => {
+      p += (goal - p) * (reduce ? 1 : .2);
+      if (Math.abs(goal - p) < .0005) p = goal;
+      draw(); raf = p === goal ? 0 : requestAnimationFrame(tick);
+    };
+    function update() { goal = Math.min(1, Math.max(0, scrollY / Math.max(1, S.y - T.y))); if (!raf) raf = requestAnimationFrame(tick); }
+    measure();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', measure);
+    document.fonts && document.fonts.ready.then(measure);
+  }
+
   // Phones (portrait, narrow) get the vertical cut of the film and of its two animations.
   const phone = matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
   if (phone) document.querySelectorAll('[data-anim-v]').forEach(f => { f.dataset.anim = f.dataset.animV; f.classList.add('v'); });

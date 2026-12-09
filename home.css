@@ -6,7 +6,12 @@
 .hero2 .payoff { text-align: center; max-width: 980px; }
 .hero2 h1 { font-size: clamp(48px, 8vw, 124px); line-height: .95; letter-spacing: -0.055em; }
 .hero2 .sign { margin-top: 30px; font-size: clamp(19px, 2vw, 26px); letter-spacing: -0.02em; }
-.hero2 .mark { display: block; margin: 0 auto 40px; width: clamp(110px, 14vw, 200px); height: auto; }
+.hero2 .brand { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-bottom: 40px; }
+.hero2 .mark { display: block; flex: none; width: clamp(96px, 14vw, 200px); height: auto; }
+.hero2 .word { font-weight: 550; letter-spacing: -0.035em; line-height: 1; font-size: clamp(40px, 7vw, 100px); }
+/* On a page that moves the word up into the top bar: the bar's own word waits (keeps its room) until the flying one has landed. */
+.top.wordwait .logo span { visibility: hidden; }
+.fw { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; line-height: 1; color: #fafaf8; will-change: transform; }
 .hero2 .eng { white-space: nowrap; }
 .hero2 .eng .lg { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.17em; color: var(--dk-ink); }
 .hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 34px; }
