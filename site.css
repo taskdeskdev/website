@@ -338,6 +338,7 @@ footer.foot .f-social a:hover { color: var(--dk-ink); }
 footer.foot .f-social svg { width: 17px; height: 17px; fill: currentColor; }
 footer.foot a { text-decoration: none; }
 footer.foot .f-fine { margin-top: 28px; display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--dk-faint); }
+footer.foot:has(.wm) { padding-bottom: 0; }
 footer.foot .wm { position: relative; height: clamp(90px, 15vw, 250px); margin-top: clamp(24px, 4vw, 64px); overflow: hidden; pointer-events: none; user-select: none; }
 footer.foot .wm::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 100%, #4ade8026, transparent 70%); }
 footer.foot .wm span { position: absolute; left: 0; right: 0; bottom: -.12em; text-align: center; font-size: clamp(64px, 21vw, 360px); font-weight: 650; letter-spacing: -.06em; line-height: .8; background: linear-gradient(180deg, #fafaf8 20%, #fafaf800 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
