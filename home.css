@@ -19,6 +19,8 @@
 .hero2 .word { font-weight: 550; letter-spacing: -0.035em; line-height: 1; font-size: clamp(36px, min(6vw, 10vh), 76px); }
 /* On a page that moves the word up into the top bar: the bar's own logo and word wait (keeps its room) until the flying ones have landed. */
 .top.wordwait .logo span, .top.wordwait .logo img { visibility: hidden; }
+.top > .wrap > nav { transition: opacity .3s ease, visibility .3s; }
+.top.wordwait > .wrap > nav { opacity: 0; visibility: hidden; }
 .fw { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; display: block; line-height: 1; color: #fafaf8; will-change: transform; }
 .hero2 .eng { display: inline-block; white-space: nowrap; }
 .hero2 .eng .lg { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.17em; color: var(--dk-ink); }
