@@ -185,7 +185,7 @@
 
   form.addEventListener('submit', function (e) { e.preventDefault(); var q = box.value; box.value = ''; grow(); ask(q); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
-  function grow() { box.style.height = 'auto'; box.style.height = Math.min(box.scrollHeight, 120) + 'px'; }
+  function grow() { box.style.height = 'auto'; var h = box.scrollHeight; box.style.height = Math.min(h, 120) + 'px'; box.style.overflowY = h > 120 ? 'auto' : 'hidden'; }
   box.addEventListener('input', grow);
   wrap.querySelector('.hb-new').addEventListener('click', function () { if (busy) return; msgs = []; save(); render(); box.focus(); });
 
