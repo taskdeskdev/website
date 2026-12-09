@@ -41,42 +41,66 @@
 </header>
 <p class="notice" role="note"><b>Beta.</b> Agents act with your real logins, files and money, and not everything works perfectly yet. <a href="security.html">Risks and safeguards</a></p>
 <main>
-  <section class="phero dk center slim" aria-label="Download">
+  <section class="phero dk center slim dl-hero" aria-label="Download">
     <div class="wrap">
-      <p class="kick"><i></i>Download</p>
+      <img class="dl-logo" src="icon.png" width="72" height="72" alt="Taskdesk">
       <h1>Get Taskdesk.</h1>
-      <p class="lede">Free and open source, for macOS, Windows and Linux. Pick stable, or beta for new features a few days earlier.</p>
       <div class="chan" role="tablist" aria-label="Version">
         <button type="button" role="tab" aria-selected="true" data-chan="stable">Stable</button>
         <button type="button" role="tab" aria-selected="false" data-chan="beta">Beta</button>
       </div>
-      <p class="chan-note" data-chan-note>The version most people use. Updates itself.</p>
+      <p class="chan-note" data-chan-note></p>
     </div>
   </section>
   <section class="sec dls">
     <div class="wrap">
+      <h2 class="dl-h">Computer</h2>
       <div class="dl-grid">
         <article class="dl-card" data-os="mac">
           <svg class="os" aria-hidden="true"><use href="logos.svg#apple"/></svg>
-          <h2>macOS</h2>
-          <p>Apple silicon and Intel.</p>
+          <h3>macOS</h3>
           <a class="dl-btn" data-file="Taskdesk.dmg">Download for macOS</a>
         </article>
         <article class="dl-card" data-os="windows">
           <svg class="os" aria-hidden="true"><use href="logos.svg#windows"/></svg>
-          <h2>Windows</h2>
-          <p>Windows 10 and 11.</p>
+          <h3>Windows</h3>
           <a class="dl-btn" data-file="TaskdeskSetup.exe">Download for Windows</a>
         </article>
         <article class="dl-card" data-os="linux">
           <svg class="os" aria-hidden="true"><use href="logos.svg#linux"/></svg>
-          <h2>Linux</h2>
-          <p>Ubuntu, Debian, Fedora and others.</p>
-          <a class="dl-btn" data-file="Taskdesk-x86_64.AppImage">Download AppImage</a>
-          <p class="more">x64: <a data-file="taskdesk_amd64.deb">.deb</a> <a data-file="taskdesk-x86_64.rpm">.rpm</a> · arm64: <a data-file="Taskdesk-aarch64.AppImage">AppImage</a> <a data-file="taskdesk_arm64.deb">.deb</a> <a data-file="taskdesk-aarch64.rpm">.rpm</a></p>
+          <h3>Linux</h3>
+          <a class="dl-btn" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage">Download AppImage</a>
+          <p class="more"><a data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb">.deb</a> <a data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm">.rpm</a></p>
         </article>
       </div>
-      <p class="dl-foot">On your phone? <a href="mobile.html">Get the iPhone and Android apps</a>. Want agents to work while your laptop sleeps? <a href="deploy.html">Run your own server</a>.</p>
+
+      <h2 class="dl-h">Phone</h2>
+      <div class="dl-grid two">
+        <article class="dl-card" data-os="ios">
+          <svg class="os" aria-hidden="true"><use href="logos.svg#apple"/></svg>
+          <h3>iPhone and iPad</h3>
+          <a class="dl-btn" href="https://testflight.apple.com/join/5MjGPRa6">Get it on TestFlight</a>
+        </article>
+        <article class="dl-card" data-os="android">
+          <svg class="os" aria-hidden="true"><use href="logos.svg#android"/></svg>
+          <h3>Android</h3>
+          <a class="dl-btn" href="https://github.com/taskdeskdev/taskdesk/releases/tag/android-preview">Download the APK</a>
+          <p class="more">Google Play: coming soon</p>
+        </article>
+      </div>
+
+      <h2 class="dl-h">Terminal</h2>
+      <div class="dl-term">
+        <div class="term-tabs" role="tablist" aria-label="System">
+          <button type="button" role="tab" data-t="mac">macOS</button>
+          <button type="button" role="tab" data-t="windows">Windows</button>
+          <button type="button" role="tab" data-t="linux">Linux</button>
+          <button type="button" role="tab" data-t="server">Server</button>
+        </div>
+        <div class="term-box"><pre data-cmd></pre><button type="button" class="copy-c" data-copy-cmd>Copy</button></div>
+        <p class="term-note" data-cmd-note></p>
+      </div>
+
       <p class="dl-foot"><a href="https://github.com/taskdeskdev/taskdesk"><svg aria-hidden="true"><use href="logos.svg#github"/></svg>Open source: see the full code on GitHub</a> · <a data-rel>All files and checksums</a></p>
     </div>
   </section>

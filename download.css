@@ -1,18 +1,31 @@
-.chan { display: inline-flex; gap: 4px; margin-top: 34px; padding: 4px; border-radius: 12px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14); }
-.chan button { font: 500 15px var(--sans, inherit); color: var(--dk-muted); background: none; border: 0; border-radius: 9px; padding: 9px 22px; cursor: pointer; }
+.dl-hero { padding: 72px 0 56px; }
+.dl-logo { display: block; margin: 0 auto 18px; width: 72px; height: 72px; border-radius: 18px; }
+.dl-hero h1 { margin-top: 0; }
+.chan { display: inline-flex; gap: 4px; margin-top: 28px; padding: 4px; border-radius: 12px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14); }
+.chan button { font: 500 15px inherit; font-family: inherit; color: var(--dk-muted); background: none; border: 0; border-radius: 9px; padding: 9px 22px; cursor: pointer; }
 .chan button[aria-selected="true"] { background: #fff; color: #141210; }
-.chan-note { margin-top: 14px; font-size: var(--fs-small); color: var(--dk-faint); min-height: 1.4em; }
-.dls { padding-top: 56px; }
-.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.dl-card { border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; gap: 6px; background: var(--card, transparent); }
+.chan-note { margin-top: 12px; font-size: var(--fs-small); color: var(--dk-faint); min-height: 1.4em; }
+.dls { padding-top: 48px; }
+.dl-h { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 40px 0 14px; }
+.dl-h:first-child { margin-top: 0; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.dl-card { border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px; }
 .dl-card.me { border-color: var(--ink); box-shadow: 0 6px 24px rgb(0 0 0 / .08); }
-.dl-card .os { width: 30px; height: 30px; fill: currentColor; margin-bottom: 8px; }
-.dl-card h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0; }
-.dl-card p { margin: 0; color: var(--muted); font-size: 15px; }
-.dl-card .more { font-size: 14px; margin-top: 4px; }
-.dl-card .more a { margin-right: 6px; }
-.dl-btn { margin-top: 14px; display: inline-flex; justify-content: center; align-items: center; height: 46px; border-radius: 11px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; }
-.dl-card:not(.me) .dl-btn { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-.dl-foot { margin-top: 26px; text-align: center; color: var(--muted); font-size: 15px; }
-.dl-foot svg { width: 16px; height: 16px; fill: currentColor; vertical-align: -3px; margin-right: 6px; }
+.dl-card .os { width: 28px; height: 28px; fill: currentColor; margin-bottom: 6px; }
+.dl-card h3 { font-size: 20px; letter-spacing: -0.02em; margin: 0; }
+.dl-card .more { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.dl-card .more a { margin-right: 8px; }
 .dl-card .more a::after { content: none !important; }
+.dl-btn { margin-top: auto; padding-top: 0; display: inline-flex; justify-content: center; align-items: center; height: 46px; border-radius: 11px; background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 600; text-decoration: none; }
+.dl-card h3 + .dl-btn { margin-top: 14px; }
+.dl-card.me .dl-btn { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dl-btn::after { content: none !important; }
+.term-tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 10px; }
+.term-tabs button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.term-tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.term-box { position: relative; background: #141210; color: #f5f5f4; border-radius: 12px; padding: 16px 92px 16px 18px; }
+.term-box pre { margin: 0; white-space: pre-wrap; word-break: break-all; font: 13.5px/1.55 var(--mono, ui-monospace, monospace); }
+.copy-c { position: absolute; top: 12px; right: 12px; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid #57534e; background: #1c1917; color: #fff; cursor: pointer; }
+.term-note { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+.dl-foot { margin-top: 40px; text-align: center; color: var(--muted); font-size: 15px; }
+.dl-foot svg { width: 16px; height: 16px; fill: currentColor; vertical-align: -3px; margin-right: 6px; }
