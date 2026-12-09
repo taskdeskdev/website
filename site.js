@@ -6,7 +6,7 @@
   if (top) {
     var on = function () {
       top.classList.toggle('scrolled', scrollY > 4);
-      top.classList.toggle('ondark', darks.some(function (d) { var r = d.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; }));
+      top.classList.toggle('ondark', darks.some(function (d) { var r = d.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; }) || (top.hasAttribute('data-dark-top') && scrollY <= 40));
     };
     addEventListener('scroll', on, { passive: true }); on();
     // Phones: the links move into a menu behind a button (built here, so every page gets it).
