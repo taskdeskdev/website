@@ -6,7 +6,7 @@
 .hero2 .payoff { text-align: center; max-width: 980px; }
 .hero2 h1 { font-size: clamp(48px, 8vw, 124px); line-height: .95; letter-spacing: -0.055em; }
 .hero2 .sign { margin-top: 30px; font-size: clamp(19px, 2vw, 26px); letter-spacing: -0.02em; }
-.hero2 .mark { display: block; margin: 0 auto 34px; width: clamp(72px, 9vw, 120px); height: auto; border-radius: 22%; }
+.hero2 .mark { display: block; margin: 0 auto 40px; width: clamp(110px, 14vw, 200px); height: auto; border-radius: 22%; }
 .hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 34px; }
 .dk .btn-text { background: none; border: 0; color: var(--dk-muted); padding: 0 6px; }
 .dk .btn-text:hover { color: var(--dk-ink); }
