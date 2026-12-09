@@ -65,6 +65,12 @@
     document.fonts && document.fonts.ready.then(measure);
   }
 
+  // One main button in view at a time: the top bar's Install shows only once the hero's Get started is out of sight.
+  const heroCta = document.querySelector('.hero2 .cta .btn-primary'), topBar = document.getElementById('top');
+  if (heroCta && topBar && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => topBar.classList.toggle('cta-seen', e.isIntersecting)), { rootMargin: '-60px 0px 0px 0px' }).observe(heroCta);
+  }
+
   // Phones (portrait, narrow) get the vertical cut of the film and of its two animations.
   const phone = matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
   if (phone) document.querySelectorAll('[data-anim-v]').forEach(f => { f.dataset.anim = f.dataset.animV; f.classList.add('v'); });

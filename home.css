@@ -27,6 +27,10 @@
 .dk .btn-text:hover { color: var(--dk-ink); }
 .hero2 .fine2 { margin-top: 22px; font-size: var(--fs-small); color: var(--dk-faint); }
 
+/* The top bar's Install button waits until the hero's own Get started button has scrolled out of sight (home.js sets .cta-seen on the bar). */
+.top.cta-seen .btn-primary { opacity: 0; transform: translateY(-4px); pointer-events: none; visibility: hidden; }
+.top .btn-primary { transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
+
 /* The film's animations, live in the page */
 .reel { padding: 110px 0 100px; }
 .reel + .reel { padding-top: 30px; }
