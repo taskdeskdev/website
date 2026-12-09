@@ -8,14 +8,20 @@ The setup takes about 15 minutes, mostly waiting.
 
 You need:
 
-- A cloud account (Hetzner, DigitalOcean, Hostinger, Vultr, Akamai (Linode), Scaleway, OVH, AWS, Google Cloud, ... any
-  provider with Ubuntu 24.04).
+- A cloud account (DigitalOcean, AWS, Google Cloud, Vultr, Akamai (Linode), ... any provider with Ubuntu 24.04).
 - The Taskdesk desktop app ([Windows, Linux](https://github.com/taskdeskdev/taskdesk/releases/tag/desktop); on a Mac:
   [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md)) or the phone app, on the device you open Taskdesk on.
 - A model account for the agents: a Claude subscription (recommended), or Codex, OpenRouter, ... The welcome tour
   connects it after the install.
 
 About 15 minutes, most of it waiting.
+
+**The easy way, no SSH:** start in the desktop app: its start page › **Set up a new server** (File › Set Up a New
+Server… on every computer, or [taskdesk.dev/setup/](https://taskdesk.dev/setup/)). It gives you the user data for step 1
+with a setup token inside, shows the install live and ends with your **join link** (`taskdesk://join?…`), which the app
+joins by itself ([Without SSH](#without-ssh)). That link is all your other devices need too: no `root@`, host name or
+Tailscale address to type anywhere. The plain user data below works as well; then you fetch the join link over SSH
+(step 2).
 
 ## 1. The machine
 
@@ -34,53 +40,23 @@ runcmd:
   - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']
 ```
 
-Most providers take it in a "user data" or "cloud-init" field. Where the field wants a shell script instead (or
-when in doubt: cloud-init runs one too), paste this script:
-
-```bash
-#!/bin/bash
-set -eu
-export TASKDESK_NETWORK=mesh
-curl -fsSL --retry 5 --retry-delay 10 https://taskdesk.dev/install.sh | bash
-```
-
-| Provider | Where to paste it | Size | About |
+| Provider | Where | Size (4 vCPU, 8 GB) | About |
 | --- | --- | --- | --- |
 | DigitalOcean | [Create Droplet](https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&size=s-4vcpu-8gb) → Advanced options → Add initialization scripts | `s-4vcpu-8gb` (Basic, Regular) | $48 / month |
-| Hetzner Cloud | [Console](https://console.hetzner.com/) → your project → Servers → Add server → Cloud config | CX33 (4 vCPU, 8 GB) | about €9 / month |
-| Vultr | [Deploy](https://console.vultr.com/deploy/) → Cloud Compute → Additional features → Enable Cloud-Init User-Data | `vc2-4c-8gb` | $40 / month |
-| Akamai (Linode) | [Create Linode](https://cloud.linode.com/linodes/create) → Add user data | Linode 8 GB (`g6-standard-4`) | $48 / month |
-| Scaleway | [Console](https://console.scaleway.com/) → Instances → Create instance → Cloud-init (toggle) | 4 vCPU, 8 GB | about €35 / month |
-| OVHcloud Public Cloud | [Control panel](https://www.ovh.com/manager/) → Public Cloud → Instances → Create → Post-installation script | 4 vCPU, 8 GB | check OVH |
-| IONOS Cloud | Data Center Designer → the server's volume → Inspector → Cloud-Init user data | 4 vCPU, 8 GB | check IONOS |
-| UpCloud | [Hub](https://hub.upcloud.com/) → Deploy a server → Initialization script (the script above) | 4 vCPU, 8 GB | check UpCloud |
-| AWS Lightsail | [Create instance](https://lightsail.aws.amazon.com/) → Linux, OS Only, Ubuntu 24.04 → Add launch script (the script above) | 2 vCPU, 4 GB at least | from $24 / month |
 | AWS EC2 | [Launch instance](https://console.aws.amazon.com/ec2/home#LaunchInstances:) → Advanced details → User data | `t3.large` or bigger | ~$60 / month |
 | Google Cloud | [Create instance](https://console.cloud.google.com/compute/instancesAdd) → Advanced → Management → Metadata, key `user-data` | `e2-standard-4` | ~$98 / month |
+| Vultr | [Deploy](https://my.vultr.com/deploy/) → Cloud Compute → Additional features → Cloud-init user data | 4 vCPU, 8 GB | $40–48 / month |
+| Akamai (Linode) | [Create Linode](https://cloud.linode.com/linodes/create) → Add user data | Linode 8 GB | $48 / month |
 
-Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month.
+Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month. A provider firewall in front of
+the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp.
 
-**Without a user data field** (Hostinger VPS, Contabo, IONOS VPS, netcup, Strato, any VPS with Ubuntu 24.04): create
-the server with Ubuntu 24.04, open its terminal (Hostinger: hPanel → VPS → your server → Browser terminal; elsewhere
-the provider's web console or `ssh root@<the IP>`) and paste the one line from
-[A server you already have](#a-server-you-already-have). On Hostinger, KVM 2 (2 vCPU, 8 GB) is enough for one person,
-KVM 4 (4 vCPU, 16 GB) for a team.
+## 2. Your join link
 
-**Firewalls.** A provider firewall in front of the machine must let in 22/tcp, 443/tcp, 3478/udp and 41642/udp, else
-your devices cannot reach the server (the usual sign: the install log says the certificate could not be fetched):
-
-| Provider | Where |
-| --- | --- |
-| Hostinger | hPanel → VPS → your server → Firewall: when a firewall is on, add accept rules for the four ports |
-| AWS Lightsail | the instance → Networking → IPv4 (and IPv6) firewall: add 443/tcp, 3478/udp, 41642/udp (22 is open) |
-| AWS EC2 | the instance's security group → Inbound rules |
-| Google Cloud | VPC network → Firewall → a rule for the instance |
-| Hetzner, DigitalOcean, Vultr, Linode, Scaleway, OVH | only when you attached a cloud firewall or security group: add the four ports there |
-
-## 2. Your join code
-
-After 10 to 15 minutes, `ssh root@<the machine's IP>`. The login message shows a join code (`taskdesk://join?…`) and
-a QR code: paste the code into the desktop app's start page, or scan the QR code with the phone app. You are in as the
+With a setup token (the easy way above) the link shows on your setup page and the desktop app joins with it: nothing
+to do here. With the plain user data: after 10 to 15 minutes, `ssh root@<the machine's IP>`. The login message shows a join code (`taskdesk://join?…`) and
+a QR code: paste the code into the desktop app's start page (Windows, Linux; on a Mac File › Change Server…, or open
+the link), or scan the QR code with the phone app. You are in as the
 server's first person and its admin. The welcome tour connects your model account and walks you through the rest:
 GitHub for your repos, the server browser for sign-ins, passwords, the phone app.
 
@@ -91,6 +67,73 @@ phone). Someone else joins as their own person:
 ([SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md), "Several people").
 
 Watching the install: the same SSH, `tail -f /var/log/taskdesk-bootstrap.log`.
+
+## Without SSH
+
+The recommended way: no SSH at all. You watch the install live and join from a page on your side.
+
+1. Make a setup token: the desktop app's start page › **Set up a new server** › Make a setup token (also File › Set
+   Up a New Server…), or [taskdesk.dev/setup/](https://taskdesk.dev/setup/) › Make a setup token (a page with no
+   analytics and a strict content policy). Both make it on your device and print the user data with the token inside:
+
+   ```yaml
+   #cloud-config
+   write_files:
+     - path: /root/.taskdesk-bootstrap.env
+       permissions: '0600'
+       content: |
+         TASKDESK_NETWORK=mesh
+         TASKDESK_CLAIM=tdc1_…
+   runcmd:
+     - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']
+   ```
+
+   Where only a shell script fits (any `#!` field): the bash variant:
+   `curl -fsSL https://taskdesk.dev/install.sh | TASKDESK_NETWORK=mesh TASKDESK_CLAIM=tdc1_… bash` (under
+   `#!/bin/bash`). Without a user data field (Hostinger VPS, Contabo): paste that one line into the provider's browser
+   terminal of a fresh Ubuntu 24.04 machine.
+2. Create the machine with it (step 1 above). The page shows each step as the server reports it, checks from your
+   device that 443/tcp and 3478/udp reach the server, and when they do not, says what to open in your provider's
+   firewall (Hostinger, AWS, Lightsail, Google Cloud, Azure, Hetzner, Contabo, OVHcloud, Scaleway, IONOS, UpCloud,
+   Vultr, DigitalOcean, Akamai).
+3. At the end the join code appears there. The desktop app asks once, naming the server's address and network name
+   ("Join h.example.com?"); the website's page (`https://taskdesk.dev/setup/#tdc1_…`, the token only after `#`) shows
+   it as text, a QR code for the phone app and an "Open in the desktop app" link. Until your first device joined, the
+   server puts a fresh code there before the last one runs out (`taskdesk-claim.timer`, every 2 minutes).
+
+How it works and what it keeps:
+
+- The token is `tdc1_<id>_<key>`, made on your device: the key is 32 random bytes, the id the first 16 bytes of
+  SHA-256 of the relay's write secret (derived from the key), both base64url. So the relay checks the very first
+  report too, and nobody can take an id before the server reports. The server keeps the token root-only in
+  `/etc/taskdesk/claim`, with its creation time in `/etc/taskdesk/claim-created`, and never logs it.
+- The server seals its progress with a key derived from the token (HKDF-SHA256, AES-256-GCM;
+  [electron/setupclaim.cjs](https://github.com/taskdeskdev/taskdesk/blob/master/electron/setupclaim.cjs) is the format) and puts it on the Taskdesk team's setup relay
+  ([setup-relay/](https://github.com/taskdeskdev/taskdesk/blob/master/setup-relay/README.md), `https://setup-relay.taskdesk.dev/api/taskdesk-setup/v1`); your page reads and opens it.
+  The relay sees only the token's id and the sealed blob, keeps the newest one only, and deletes it after 48 hours.
+  What is in it: the steps, the server's public address and network name, a guess of its provider, the log's last lines
+  when a step fails (keys and codes removed), and the join code.
+- Your page trusts what the first report says: the server's address and network name are pinned from it, a later
+  report must have a higher number, and a join code shows only when its control host is that network name. A report
+  that names another server ends the watch.
+- Once a device of yours joined, the server expires every unused join code of that person, deletes the report from the
+  relay (which keeps the id as deleted for 30 days and refuses it from then on) and removes the claim; a used token
+  never gives another code. Your page stops at the join, at the end of the 48 hours, or when the report is gone after
+  it saw one, and forgets the token. After 48 hours a token runs out without a join (then `ssh` in and
+  `sudo taskdesk-join`).
+- The user data stays readable on the machine (`/var/lib/cloud`, the provider's metadata service). From the install
+  on, only root may ask the metadata service (169.254.169.254, `fd00:ec2::254`): an nftables table of its own,
+  `deploy/taskdesk-metadata-guard.nft`, loaded at every boot by `taskdesk-metadata-guard.service`. cloud-init and the
+  provider's agents run as root and keep working; the people's agents and containers cannot read it. Incognito boxes
+  block all of 169.254.0.0/16 anyway. `METADATA_GUARD=0` turns it off.
+- `TASKDESK_SETUP_RELAY=https://…` (in the user data's env lines) uses a relay of your own; `off` sends nothing. The
+  install keeps it in `/etc/taskdesk/claim.env` for `taskdesk-claim.timer`. The desktop app takes only an https relay
+  (plain http only on your own computer, for tests).
+- A release channel whose release has no reporter yet: the install stays on the release, sends one last report "this
+  release cannot report its setup; join over SSH" (your page says so), and you join with `ssh` and `sudo taskdesk-join`.
+- It works on a new server with the Taskdesk network only, not with Tailscale or for a machine image.
+- No certificate (the usual sign of a closed 443/tcp): the install says so in its log and on the page, and Headscale
+  keeps trying; open the ports and it goes on.
 
 ## A server you already have
 

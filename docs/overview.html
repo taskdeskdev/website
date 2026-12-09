@@ -44,10 +44,10 @@
 <h2 id="install">Install</h2>
 <p>Pick one:</p>
 <ul>
-<li><strong>Your own server (recommended).</strong> Taskdesk runs on a Linux server (Ubuntu 24.04) with its own private network (no Tailscale account needed), agents keep working while your computer sleeps, and you use it from the web, the desktop app and your phone. One line or a cloud-init file: <a href="self-host.html">deploy.md</a>. Every detail: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Server".</li>
-<li><strong>This Mac only (not recommended).</strong> Taskdesk, its agents and your browser all run on your Mac. We strongly advise against it: far more knobs to turn than you will want, agents stop when the Mac sleeps, and passwords, payments, protected mail and SMS codes need a server. For the full experience, use a server. Needs macOS, Node 22.18+, pnpm and one engine (Claude Code, Codex, Antigravity, an OpenRouter key or a local model): <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>.</li>
+<li><strong>The desktop app (recommended start).</strong> Download it for macOS or Linux (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/README.md#get-started">README</a>); it runs Taskdesk on your computer, a welcome tour connects your model account, and Taskdesk's setup session does the rest. Windows connects to a server for now.</li>
+<li><strong>Your own server (recommended for the full experience).</strong> Taskdesk runs on a Linux server (Ubuntu 24.04) with its own private network (no Tailscale account needed), agents keep working while your computer sleeps, and you use it from the web, the desktop app and your phone. The setup session of a desktop-app install walks you through it; or one line or a cloud-init file: <a href="self-host.html">deploy.md</a>. Every detail: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Server".</li>
 </ul>
-<p>Let a coding agent do either from one prompt: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md">AGENTS-SETUP.md</a>. How each setup is protected: <a href="security-model.html">security-model.md</a>.</p>
+<p>Let an AI agent install the desktop app from one prompt: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md">AGENTS-SETUP.md</a>. How each setup is protected: <a href="security-model.html">security-model.md</a>.</p>
 <h2 id="concepts">Concepts</h2>
 <ul>
 <li><strong>Task:</strong> one agent session (Claude Code, Codex, Antigravity, or a model through OpenRouter or a local server) with one goal. It runs in the background until it is done or needs you, and survives restarts.</li>
@@ -68,17 +68,28 @@
 <li><a href="security-model.html">security-model.md</a>: who can reach Taskdesk, what agents can see, what leaves the machine</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/server-parity.md">server-parity.md</a>: what works on a server compared with a local install</li>
 <li><a href="iphone.html">iphone.md</a>: build the iPhone and iPad app with your own Apple ID, pair it, push (optional)</li>
-<li><a href="android.html">android.md</a>: the Android app (Google Play coming soon, APK for now): build it, pair it, push</li>
+<li><a href="android.html">android.md</a>: the Android app (Google Play coming soon, internal test until then): build it, pair it, push</li>
 <li><a href="logins.html">logins.md</a>: website logins, payment cards and SMS codes for agents</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md">bots.md</a>, <a href="whatsapp.html">whatsapp.md</a>, <a href="todos.html">todos.md</a></li>
+<li><a href="messengers.html">channels.md</a>: the assistant's own bot or mailbox in Telegram, Slack, Discord or email, next to WhatsApp: how to connect each one, who may write to it, privacy</li>
+<li><a href="inbox.html">inbox.md</a>: the Inbox: Gmail and Slack messages from other people in one list, each conversation with its own agent that sorts it and drafts a reply</li>
+<li><a href="memory.html">memory.md</a>: one memory that every model shares: what a note holds, the modes, Claude Code's own memory, the nightly run, sync with your computer</li>
+<li><a href="voice-transcription.html">voice-transcription.md</a>: which models turn voice messages and dictation into text, on a server and on a Mac, and the settings for them</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bug-reports.md">bug-reports.md</a>: report a bug or an idea from any app, as a GitHub issue or privately to the team: what a report holds, what is masked, where it goes</li>
 <li><a href="care.html">care.md</a>: how Taskdesk keeps itself healthy: updates, failures repaired at once, the nightly care run, reports to the Taskdesk project</li>
+</ul>
+<h2 id="for-contributors">For contributors</h2>
+<ul>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/ui.md">ui.md</a>: the UI rules for the web, desktop and phone apps: buttons, form controls, colors, type sizes, screenshots in PRs</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/session-reattach.md">session-reattach.md</a>: the design that keeps agent sessions on a shared server running through a deploy, and its trade-offs</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/onboarding-research.md">onboarding-research.md</a>: what the setup checklist takes from other tools' onboarding</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/RELEASING.md">RELEASING.md</a>: versions, update channels, releases</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers">maintainers/</a>: for the people who build and release Taskdesk: the Android app's plan and Play release (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/android.md">android.md</a>), TestFlight and the App Store (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/iphone.md">iphone.md</a>), the voice model tests (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/voice-transcription.md">voice-transcription.md</a>), why agents use Chrome DevTools (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/chrome.md">chrome.md</a>)</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a>: the map of the code (written for coding agents, useful for people too)</li>
 <li><a href="contributing.html">CONTRIBUTING.md</a>, <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md">SECURITY.md</a></li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/README.md">docs/README.md</a> on GitHub. Plain text: <a href="overview.md">overview.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-09. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/README.md">docs/README.md</a> on GitHub. Plain text: <a href="overview.md">overview.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

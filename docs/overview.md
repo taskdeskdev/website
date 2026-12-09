@@ -4,10 +4,10 @@
 
 Pick one:
 
-- **Your own server (recommended).** Taskdesk runs on a Linux server (Ubuntu 24.04) with its own private network (no Tailscale account needed), agents keep working while your computer sleeps, and you use it from the web, the desktop app and your phone. One line or a cloud-init file: [deploy.md](self-host.html). Every detail: [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md), "Server".
-- **This Mac only (not recommended).** Taskdesk, its agents and your browser all run on your Mac. We strongly advise against it: far more knobs to turn than you will want, agents stop when the Mac sleeps, and passwords, payments, protected mail and SMS codes need a server. For the full experience, use a server. Needs macOS, Node 22.18+, pnpm and one engine (Claude Code, Codex, Antigravity, an OpenRouter key or a local model): [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md).
+- **The desktop app (recommended start).** Download it for macOS or Linux ([README](https://github.com/taskdeskdev/taskdesk/blob/master/README.md#get-started)); it runs Taskdesk on your computer, a welcome tour connects your model account, and Taskdesk's setup session does the rest. Windows connects to a server for now.
+- **Your own server (recommended for the full experience).** Taskdesk runs on a Linux server (Ubuntu 24.04) with its own private network (no Tailscale account needed), agents keep working while your computer sleeps, and you use it from the web, the desktop app and your phone. The setup session of a desktop-app install walks you through it; or one line or a cloud-init file: [deploy.md](self-host.html). Every detail: [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md), "Server".
 
-Let a coding agent do either from one prompt: [AGENTS-SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md). How each setup is protected: [security-model.md](security-model.html).
+Let an AI agent install the desktop app from one prompt: [AGENTS-SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md). How each setup is protected: [security-model.md](security-model.html).
 
 ## Concepts
 
@@ -29,10 +29,21 @@ Let a coding agent do either from one prompt: [AGENTS-SETUP.md](https://github.c
 - [security-model.md](security-model.html): who can reach Taskdesk, what agents can see, what leaves the machine
 - [server-parity.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/server-parity.md): what works on a server compared with a local install
 - [iphone.md](iphone.html): build the iPhone and iPad app with your own Apple ID, pair it, push (optional)
-- [android.md](android.html): the Android app (Google Play coming soon, APK for now): build it, pair it, push
+- [android.md](android.html): the Android app (Google Play coming soon, internal test until then): build it, pair it, push
 - [logins.md](logins.html): website logins, payment cards and SMS codes for agents
 - [bots.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md), [whatsapp.md](whatsapp.html), [todos.md](todos.html)
+- [channels.md](messengers.html): the assistant's own bot or mailbox in Telegram, Slack, Discord or email, next to WhatsApp: how to connect each one, who may write to it, privacy
+- [inbox.md](inbox.html): the Inbox: Gmail and Slack messages from other people in one list, each conversation with its own agent that sorts it and drafts a reply
+- [memory.md](memory.html): one memory that every model shares: what a note holds, the modes, Claude Code's own memory, the nightly run, sync with your computer
+- [voice-transcription.md](voice-transcription.html): which models turn voice messages and dictation into text, on a server and on a Mac, and the settings for them
+- [bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/bug-reports.md): report a bug or an idea from any app, as a GitHub issue or privately to the team: what a report holds, what is masked, where it goes
 - [care.md](care.html): how Taskdesk keeps itself healthy: updates, failures repaired at once, the nightly care run, reports to the Taskdesk project
+
+## For contributors
+
+- [ui.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/ui.md): the UI rules for the web, desktop and phone apps: buttons, form controls, colors, type sizes, screenshots in PRs
+- [session-reattach.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/session-reattach.md): the design that keeps agent sessions on a shared server running through a deploy, and its trade-offs
+- [onboarding-research.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/onboarding-research.md): what the setup checklist takes from other tools' onboarding
 - [RELEASING.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/RELEASING.md): versions, update channels, releases
 - [maintainers/](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers): for the people who build and release Taskdesk: the Android app's plan and Play release ([android.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/android.md)), TestFlight and the App Store ([iphone.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/iphone.md)), the voice model tests ([voice-transcription.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/voice-transcription.md)), why agents use Chrome DevTools ([chrome.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/chrome.md))
 - [CLAUDE.md](https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md): the map of the code (written for coding agents, useful for people too)
