@@ -1,0 +1,18 @@
+.chan { display: inline-flex; gap: 4px; margin-top: 34px; padding: 4px; border-radius: 12px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14); }
+.chan button { font: 500 15px var(--sans, inherit); color: var(--dk-muted); background: none; border: 0; border-radius: 9px; padding: 9px 22px; cursor: pointer; }
+.chan button[aria-selected="true"] { background: #fff; color: #141210; }
+.chan-note { margin-top: 14px; font-size: var(--fs-small); color: var(--dk-faint); min-height: 1.4em; }
+.dls { padding-top: 56px; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.dl-card { border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; gap: 6px; background: var(--card, transparent); }
+.dl-card.me { border-color: var(--ink); box-shadow: 0 6px 24px rgb(0 0 0 / .08); }
+.dl-card .os { width: 30px; height: 30px; fill: currentColor; margin-bottom: 8px; }
+.dl-card h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0; }
+.dl-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.dl-card .more { font-size: 14px; margin-top: 4px; }
+.dl-card .more a { margin-right: 6px; }
+.dl-btn { margin-top: 14px; display: inline-flex; justify-content: center; align-items: center; height: 46px; border-radius: 11px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; }
+.dl-card:not(.me) .dl-btn { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.dl-foot { margin-top: 26px; text-align: center; color: var(--muted); font-size: 15px; }
+.dl-foot svg { width: 16px; height: 16px; fill: currentColor; vertical-align: -3px; margin-right: 6px; }
+.dl-card .more a::after { content: none !important; }
