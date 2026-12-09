@@ -60,6 +60,7 @@
         <a href="#what-the-apps-store-and-send">What the apps store and send</a>
         <a href="#push-relay">Push relay for the iPhone and Android apps</a>
         <a href="#setup-relay">Setup relay for a new server</a>
+        <a href="#google-user-data">Google accounts</a>
         <a href="#chrome-extension">Chrome extension</a>
         <a href="#bug-reports">Bug reports</a>
         <a href="#this-website">This website</a>
@@ -99,6 +100,16 @@
       <li><strong>What the sealed report holds:</strong> the install steps and their last log lines (keys and tokens masked on the server), the server's public IP address, its network address and, at the end, its join code. Anyone who has the token can read it, so keep the watch link to yourself. Your cloud provider also keeps the user data with the token.</li>
       <li><strong>Your choice:</strong> set <code>TASKDESK_SETUP_RELAY=off</code> in the user data, or install over SSH as before, and nothing goes through the relay. The relay's code is public: <a href="https://github.com/taskdeskdev/taskdesk/tree/master/setup-relay">setup-relay</a>.</li>
     </ul>
+
+    <h2 id="google-user-data">Google accounts (Gmail, Calendar, Drive and more)</h2>
+    <p>You can connect a Google account to Taskdesk, so that your agents can read and, if you allow it, change your mail, calendar, files and other Google data. Taskdesk signs in with Google OAuth clients we publish ("Taskdesk"), or with a client of your own if you set one. Either way it works like the rest of Taskdesk:</p>
+    <ul>
+      <li><strong>Where your data goes:</strong> only to the Taskdesk server or computer you run yourself. The sign-in (the token Google gives) is stored there, or with protected connectors only in your phone's Keychain. Your Google data is fetched by your own Taskdesk when one of your agents or you ask for it, and used only for that request. It never reaches us, the publisher; we have no copy of your tokens and no access to your account.</li>
+      <li><strong>What Taskdesk asks for:</strong> the Google permissions you choose when you sign in (Gmail, Calendar, Drive, Docs, Sheets, Slides, Forms, Tasks, Contacts, Chat, Apps Script). Protected connectors start read only and ask your phone before any change.</li>
+      <li><strong>AI models:</strong> to do what you asked, your agent may send the parts of your Google data it needs to the AI provider you picked for that task (for example Anthropic, OpenAI or Google), under that provider's terms. Neither we nor Taskdesk use your Google data to train or improve AI models.</li>
+      <li><strong>Ending it:</strong> sign out in Taskdesk (Settings › Connectors) or remove "Taskdesk" in your <a href="https://myaccount.google.com/permissions">Google account's third-party access</a>; the token then stops working.</li>
+    </ul>
+    <p>Taskdesk's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Your Google data is not sold, not used for advertising, not shared with anyone except as described above, and not read by people unless you ask for it, it is needed for security or the law requires it.</p>
 
     <h2 id="chrome-extension">Chrome extension</h2>
     <p>The Taskdesk extension for Chrome lets agents on your own Taskdesk server use tabs of your Chrome, after you connect it. It works like the apps:</p>
