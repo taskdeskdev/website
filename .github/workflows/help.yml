@@ -27,5 +27,5 @@ jobs:
       - name: The index builds from the app's docs
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/taskdeskdev/taskdesk.git app
-          git -C app sparse-checkout set README.md SETUP.md docs
+          git -C app sparse-checkout set --no-cone README.md SETUP.md docs
           python3 scripts/help-index.py app /tmp/help-index.json
