@@ -1,40 +1,35 @@
-/* The home page (launch, 12.2026): the typed hero that ends on the line, the film's two animations in the page,
+/* The home page (launch, 12.2026): the film's two animations in the page,
    the ring-head Bots and the one-click server setup. Only index.html loads this; everything shared stays in site.css. */
 
-/* Hero: the AI asks, you type, faster and faster, until the line. A click replays it. */
-.hero2 { position: relative; min-height: calc(100svh - var(--top-h) - 33px); display: grid; place-items: center; overflow: hidden; padding: 40px 20px 14vh; cursor: pointer; }
-.hero2 .stage { width: 100%; max-width: 1160px; display: grid; justify-items: center; text-align: center; transition: opacity .25s var(--ease); }
-.hero2 .hist { display: grid; gap: 8px; justify-items: center; margin-bottom: 26px; min-height: 108px; align-content: end; }
-.hero2 .hist div { font-size: clamp(17px, 1.8vw, 22px); color: #5c5650; white-space: nowrap; letter-spacing: -0.01em; }
-.hero2 .hist div b { color: #7a726b; font-weight: 500; }
-.hero2 .q { position: relative; display: inline-flex; align-items: center; font-size: clamp(22px, 2.6vw, 34px); color: var(--dk-muted); letter-spacing: -0.02em; min-height: 1.4em; }
-.hero2 .q .ai { position: absolute; right: calc(100% + 16px); top: 50%; transform: translateY(-50%); display: inline-grid; place-items: center; font: 600 14px var(--mono); width: 34px; height: 34px; border: 1px solid #3d3834; border-radius: 8px; }
-.hero2 .a { margin-top: 16px; font-size: clamp(64px, 12vw, 184px); font-weight: 600; letter-spacing: -0.06em; line-height: 1.02; white-space: nowrap; display: inline-flex; align-items: baseline; min-height: 1.1em; position: relative; }
-.hero2 .a .me { font: 400 max(17px, .2em) var(--mono); color: var(--dk-faint); letter-spacing: -0.02em; position: absolute; right: calc(100% + .6em); top: 50%; transform: translateY(-50%); white-space: nowrap; }
-.caret::after { content: ""; display: inline-block; width: .06em; height: .9em; background: currentColor; margin-left: .05em; vertical-align: -.08em; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.hero2 .payoff { display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
-/* The typing stage and the end text share one grid cell: the hero grows to the taller one instead of cutting it off. */
-.hero2 .stage, .hero2 .payoff { grid-area: 1 / 1; }
-.hero2 .payoff > div { max-width: 980px; }
-.hero2 h1 { font-size: clamp(44px, 6.8vw, 104px); line-height: .96; letter-spacing: -0.055em; transform: translateY(14px); transition: transform .5s var(--ease); }
-.hero2 .sign { margin-top: 26px; font-size: clamp(20px, 2vw, 26px); display: inline-flex; gap: 12px; align-items: center; letter-spacing: -0.02em; }
-.hero2 .sign i { width: 10px; height: 10px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 5px rgb(74 222 128 / .15); flex: none; }
-.hero2 .lede { margin: 22px auto 0; max-width: 620px; font-size: clamp(17px, 1.5vw, 19px); color: var(--dk-muted); }
-.hero2 .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
-.hero2 .sign, .hero2 .lede, .hero2 .cta, .hero2 .fine2 { opacity: 0; transition: opacity .4s; }
-.hero2.end { cursor: auto; }
-.hero2.end .payoff { opacity: 1; pointer-events: auto; }
-.hero2.end h1 { transform: none; }
-.hero2.end .sign { opacity: 1; transition-delay: .2s; }
-.hero2.end .lede { opacity: 1; transition-delay: .32s; }
-.hero2.end .cta, .hero2.end .fine2 { opacity: 1; transition-delay: .45s; }
-.hero2.end .stage { opacity: 0; pointer-events: none; }
-.hero2 .fine2 { margin-top: 18px; font-size: var(--fs-small); color: var(--dk-faint); }
-.hero2 .foot { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; font: 15px var(--mono); color: var(--dk-faint); }
-.hero2 .foot b { color: var(--dk-ink); font-weight: 500; }
-.hero2 .foot button { margin-left: auto; margin-right: 84px; background: none; border: 1px solid var(--dk-line); color: var(--dk-muted); font: 14px var(--mono); border-radius: 7px; padding: 6px 12px; cursor: pointer; }
-.hero2 .foot button:hover { color: var(--dk-ink); border-color: #3d3834; }
+/* Hero: one line, one sentence, one button. The film is a quiet link. */
+.hero2 { min-height: calc(100svh - var(--top-h) - 33px); display: grid; place-items: center; padding: 40px 20px 12vh; }
+.hero2 .payoff { text-align: center; max-width: 980px; }
+.hero2 h1 { font-size: clamp(48px, 8vw, 124px); line-height: .95; letter-spacing: -0.055em; }
+.hero2 .hl { display: inline-block; }
+.hero2 .hl, .hero2 .eng { transition: transform .45s cubic-bezier(.34, 1.7, .5, 1); transform-origin: 50% 70%; }
+/* Hover tilt: only with a real pointer and motion allowed. A transform never moves the text around it. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero2 .hl:hover { transform: rotate(-3.5deg) scale(1.04); }
+  .hero2 .eng:hover { transform: rotate(-4deg) translateY(-1px) scale(1.06); }
+  .hero2 .eng:nth-of-type(2):hover { transform: rotate(3deg) translateY(-1px) scale(1.06); }
+}
+.hero2 .sign { margin-top: 30px; font-size: clamp(19px, 2vw, 26px); letter-spacing: -0.02em; }
+.hero2 .brand { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-bottom: 40px; }
+.hero2 .mark { display: block; flex: none; width: clamp(96px, 14vw, 200px); height: auto; }
+.hero2 .word { font-weight: 550; letter-spacing: -0.035em; line-height: 1; font-size: clamp(40px, 7vw, 100px); }
+/* On a page that moves the word up into the top bar: the bar's own logo and word wait (keeps its room) until the flying ones have landed. */
+.top.wordwait .logo span, .top.wordwait .logo img { visibility: hidden; }
+.fw { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; display: block; line-height: 1; color: #fafaf8; will-change: transform; }
+.hero2 .eng { display: inline-block; white-space: nowrap; }
+.hero2 .eng .lg { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.17em; color: var(--dk-ink); }
+.hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 34px; }
+.dk .btn-text { background: none; border: 0; color: var(--dk-muted); padding: 0 6px; }
+.dk .btn-text:hover { color: var(--dk-ink); }
+.hero2 .fine2 { margin-top: 22px; font-size: var(--fs-small); color: var(--dk-faint); }
+
+/* The top bar's Get started button waits until the hero's own Get started button has scrolled out of sight (home.js sets .cta-seen on the bar). */
+.top.cta-seen .btn-primary { opacity: 0; transform: translateY(-4px); pointer-events: none; visibility: hidden; }
+.top .btn-primary { transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
 
 /* The film's animations, live in the page */
 .reel { padding: 110px 0 100px; }
