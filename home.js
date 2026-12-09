@@ -102,3 +102,11 @@
 
   // Your own server: the Tailscale key goes into the user data here in the page, nowhere else.
 })();
+
+// Scroll hint arrow: scrolls one screen down, hides once the page has moved.
+(() => {
+  const b = document.querySelector('[data-down]'); if (!b) return;
+  b.addEventListener('click', () => window.scrollBy({ top: Math.round(innerHeight * .85), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  const t = () => b.classList.toggle('gone', scrollY > 40);
+  addEventListener('scroll', t, { passive: true }); t();
+})();
