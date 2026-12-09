@@ -110,3 +110,10 @@
   const t = () => b.classList.toggle('gone', scrollY > 40);
   addEventListener('scroll', t, { passive: true }); t();
 })();
+
+// Width of the (hidden) Get started button + the gap: how far GitHub moves right while the hero has its own button.
+(() => {
+  const bar = document.getElementById('top'), b = bar && bar.querySelector('.btn-primary'); if (!b) return;
+  const set = () => bar.style.setProperty('--gh-shift', (b.offsetWidth + 24) + 'px');
+  set(); addEventListener('resize', set);
+})();
