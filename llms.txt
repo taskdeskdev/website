@@ -11,7 +11,7 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [Bot templates](https://taskdesk.dev/bots/templates/): Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.
 - [Security & Updates Bot template](https://taskdesk.dev/bots/templates/security-updates.html): A Bot that keeps dependencies current and opens a fix PR for every security alert: its bot.md, schedule, gate and install steps.
 - [Apps](https://taskdesk.dev/mobile.html): Taskdesk apps for iPhone, Android, Windows, Linux and Mac.
-- [Your server](https://taskdesk.dev/deploy.html): Run Taskdesk on your own server: about 15 minutes, most of it waiting.
+- [Get started](https://taskdesk.dev/get-started.html): Download the app, then run agents on your own server (set up from the app) or your Mac or Linux computer. About 15 minutes.
 - [Security](https://taskdesk.dev/security.html): What Taskdesk protects, how, and the one thing it does not.
 - [Privacy](https://taskdesk.dev/privacy.html): What the app and this website collect: no telemetry in the app.
 - [Changelog](https://taskdesk.dev/changelog/): What changed in each Taskdesk release, newest first. RSS: https://taskdesk.dev/changelog/feed.xml
