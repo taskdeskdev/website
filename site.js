@@ -242,13 +242,13 @@
     return '<a class="dl-btn" href="' + o.href + '">' + icon(o.logo) + '<span>' + o.label + '</span></a>';
   }
   var NOTE = {
-    stable: 'Every release, after a few days on beta.',
+    stable: '',
     beta: 'Each release a few days early. The app stays on beta; switch any time in Settings › Care › Channel (Edge too).'
   };
   function chooser() {
     return '<div class="dl-ch" role="group" aria-label="Release channel">' + ['stable', 'beta'].map(function (c) {
       return '<button type="button" data-ch="' + c + '" aria-pressed="' + (c === CH) + '">' + (c === 'beta' ? 'Beta' : 'Stable') + '</button>';
-    }).join('') + '<span class="dl-ch-note">' + NOTE[CH] + '</span></div>';
+    }).join('') + (NOTE[CH] ? '<span class="dl-ch-note">' + NOTE[CH] + '</span>' : '') + '</div>';
   }
   function render() {
   links();
