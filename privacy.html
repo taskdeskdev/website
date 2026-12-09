@@ -102,9 +102,14 @@
     </ul>
 
     <h2 id="google-user-data">Google accounts (Gmail, Calendar, Drive and more)</h2>
-    <p>You can connect a Google account to Taskdesk, so that your agents can read and, if you allow it, change your mail, calendar, files and other Google data. Taskdesk signs in with Google OAuth clients we publish ("Taskdesk"), or with a client of your own if you set one. Either way it works like the rest of Taskdesk:</p>
+    <p>You can connect a Google account to Taskdesk, so that your agents can read and, if you allow it, change your mail, calendar, files and other Google data. Whose Google sign-in is used depends on where your Taskdesk runs:</p>
     <ul>
-      <li><strong>Where your data goes:</strong> only to the Taskdesk server or computer you run yourself. The sign-in (the token Google gives) is stored there, or with protected connectors only in your phone's Keychain. Your Google data is fetched by your own Taskdesk when one of your agents or you ask for it, and used only for that request. It never reaches us, the publisher; we have no copy of your tokens and no access to your account.</li>
+      <li><strong>Taskdesk you run yourself</strong> (your computer or your server), or one another company runs for you: it signs in with an OAuth client of that install's own, which you or whoever runs it registers with Google. Our Google clients are not part of the open-source Taskdesk.</li>
+      <li><strong>Taskdesk Cloud</strong> (run by us, the publisher): it signs in with our Google OAuth clients ("Taskdesk"), or with a client of your own if you set one.</li>
+    </ul>
+    <p>Either way:</p>
+    <ul>
+      <li><strong>Where your data goes:</strong> only to the Taskdesk your account is on. On a Taskdesk you run yourself, that is your own server or computer, and your Google data never reaches us, the publisher. On Taskdesk Cloud it is our servers, where your account is kept apart from everyone else's. The sign-in (the token Google gives) is stored there, or with protected connectors only in your phone's Keychain. Your Google data is fetched when one of your agents or you ask for it, and used only for that request.</li>
       <li><strong>What Taskdesk asks for:</strong> the Google permissions you choose when you sign in (Gmail, Calendar, Drive, Docs, Sheets, Slides, Forms, Tasks, Contacts, Chat, Apps Script). Protected connectors start read only and ask your phone before any change.</li>
       <li><strong>AI models:</strong> to do what you asked, your agent may send the parts of your Google data it needs to the AI provider you picked for that task (for example Anthropic, OpenAI or Google), under that provider's terms. Neither we nor Taskdesk use your Google data to train or improve AI models.</li>
       <li><strong>Ending it:</strong> sign out in Taskdesk (Settings › Connectors) or remove "Taskdesk" in your <a href="https://myaccount.google.com/permissions">Google account's third-party access</a>; the token then stops working.</li>
