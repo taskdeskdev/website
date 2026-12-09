@@ -9,17 +9,16 @@
     const arc = mark.querySelector('[data-arc]'), dot = mark.querySelector('[data-dot]');
     const L = arc.getTotalLength(), C = { x: 253, y: 255 }, R = 111, FROM = 137, SWEEP = 250, LEAD = 45; // degrees on screen, the line runs counter-clockwise
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const T0 = 350, T1 = 2200, t0 = performance.now();
+    const T0 = 0, T1 = 1500, t0 = performance.now();
     const place = p => {
       const a = (FROM - SWEEP * p - LEAD) * Math.PI / 180;
       dot.setAttribute('cx', C.x + R * Math.cos(a)); dot.setAttribute('cy', C.y + R * Math.sin(a));
       arc.style.strokeDashoffset = L * (1 - p);
     };
-    arc.style.strokeDasharray = L; place(0); dot.style.opacity = 0;
+    arc.style.strokeDasharray = L; place(0);
     (function frame(now) {
       const t = now - t0;
       if (t >= T0 + T1) { arc.style.strokeDasharray = ''; arc.style.strokeDashoffset = ''; dot.setAttribute('cx', 150); dot.setAttribute('cy', 213); return; }
-      dot.style.opacity = Math.min(1, t / T0);
       place(t < T0 ? 0 : ease((t - T0) / T1));
       requestAnimationFrame(frame);
     })(t0);
