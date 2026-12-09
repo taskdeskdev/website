@@ -4,7 +4,7 @@
 /* Hero: one line, one sentence, one button. The film is a quiet link. */
 .hero2 { min-height: calc(100svh - var(--top-h) - 33px); display: grid; place-items: center; padding: 24px 20px max(8vh, 76px); }
 /* One size unit for the whole hero: the screen's width, limited by its height (so wide, short windows do not blow it up), grown fully up to a 1512 px laptop and at 45 % beyond that. Every size below is a share of --u, so all screens keep the same proportions without huge type on big monitors. */
-.hero2 { --u: calc(min(1512px, min(100vw, 160vh)) + max(min(100vw, 160vh) - 1512px, 0px) * .45); }
+.hero2 { --g: calc(min(1512px, min(100vw, 160vh)) + max(min(100vw, 160vh) - 1512px, 0px) * .85); --u: calc(min(1512px, min(100vw, 160vh)) + max(min(100vw, 160vh) - 1512px, 0px) * .45); }
 .hero2 .payoff { text-align: center; max-width: calc(var(--u) * .65); }
 .hero2 h1 { font-size: clamp(40px, calc(var(--u) * .055), 112px); line-height: .95; letter-spacing: -0.055em; }
 .hero2 .hl { display: inline-block; }
@@ -15,8 +15,8 @@
   .hero2 .eng:hover { transform: rotate(-4deg) translateY(-1px) scale(1.06); }
   .hero2 .eng:nth-of-type(2):hover { transform: rotate(3deg) translateY(-1px) scale(1.06); }
 }
-.hero2 .sign { margin-top: max(22px, calc(var(--u) * .022)); font-size: clamp(17px, calc(var(--u) * .0138), 30px); letter-spacing: -0.02em; }
-.hero2 .brand { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-bottom: max(32px, calc(var(--u) * .036)); }
+.hero2 .sign { margin-top: max(28px, calc(var(--g) * .031)); font-size: clamp(17px, calc(var(--u) * .0138), 30px); letter-spacing: -0.02em; }
+.hero2 .brand { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-bottom: max(40px, calc(var(--g) * .048)); }
 .hero2 .mark { display: block; flex: none; width: clamp(64px, calc(var(--u) * .074), 150px); height: auto; }
 .hero2 .word { font-weight: 550; letter-spacing: -0.035em; line-height: 1; font-size: clamp(30px, calc(var(--u) * .038), 78px); }
 /* On a page that moves the word up into the top bar: the bar's own logo and word wait (keeps its room) until the flying ones have landed. */
@@ -26,7 +26,7 @@
 .fw { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; display: block; line-height: 1; color: #fafaf8; will-change: transform; }
 .hero2 .eng { display: inline-block; white-space: nowrap; }
 .hero2 .eng .lg { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.17em; color: var(--dk-ink); }
-.hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: max(32px, calc(var(--u) * .028)); }
+.hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: max(40px, calc(var(--g) * .040)); }
 .dk .btn-text { background: none; border: 0; color: var(--dk-muted); padding: 0 6px; }
 .dk .btn-text:hover { color: var(--dk-ink); }
 .hero2 .fine2 { margin-top: max(22px, calc(var(--u) * .018)); font-size: var(--fs-small); color: var(--dk-faint); }
