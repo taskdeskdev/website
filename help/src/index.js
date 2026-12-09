@@ -72,7 +72,7 @@ export function search(index, query, k = 8) {
 
 async function loadIndex(env) {
   if (cached && Date.now() - cached.at < 10 * 60_000) return cached.index;
-  const r = await fetch(env.INDEX_URL || INDEX_URL, { cf: { cacheTtl: 600 } });
+  const r = await fetch(env.INDEX_URL || INDEX_URL, { cf: { cacheTtlByStatus: { '200-299': 600, '400-599': 0 } } });
   if (!r.ok) {
     if (cached) return cached.index; // keep the last good one
     throw new Error(`index ${r.status}`);
