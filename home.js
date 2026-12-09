@@ -8,8 +8,8 @@
   if (mark && !reduce) {
     const arc = mark.querySelector('[data-arc]'), dot = mark.querySelector('[data-dot]');
     const L = arc.getTotalLength(), C = { x: 253, y: 255 }, R = 111, FROM = 137, SWEEP = 250, LEAD = 45; // degrees on screen, the line runs counter-clockwise
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const T0 = 0, T1 = 1500, t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 5); // fast start, long soft landing
+    const T0 = 0, T1 = 1300, t0 = performance.now();
     const place = p => {
       const a = (FROM - SWEEP * p - LEAD) * Math.PI / 180;
       dot.setAttribute('cx', C.x + R * Math.cos(a)); dot.setAttribute('cy', C.y + R * Math.sin(a));
