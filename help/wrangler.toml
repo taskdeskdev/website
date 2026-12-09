@@ -1,0 +1,27 @@
+# The support chat behind the help bubble on taskdesk.dev (site.js). Spec: help/README.md.
+name = "taskdesk-help"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+routes = [
+  { pattern = "help.taskdesk.dev", custom_domain = true },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "taskdesk-help"
+database_id = "df7a062e-6277-44ab-bf92-f8c022b5d7c5"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 4 * * *"]  # daily: delete counters older than two days
+
+[vars]
+PAUSED = "0"
+
+# Secrets (wrangler secret put): ANTHROPIC_API_KEY, SALT (random, for the daily address hash).
+# No request logs: observability stays off, the code logs no questions or answers.
+[observability]
+enabled = false

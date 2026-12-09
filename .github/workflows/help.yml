@@ -1,0 +1,31 @@
+name: Help Worker
+# Tests of the support chat's Worker (help/). It is deployed by hand: help/README.md.
+on:
+  push:
+    branches: [main]
+    paths: ['help/**', 'scripts/help-index.py', '.github/workflows/help.yml']
+  pull_request:
+    paths: ['help/**', 'scripts/help-index.py', '.github/workflows/help.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          package_json_file: help/package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+        working-directory: help
+      - run: node --test test.mjs
+        working-directory: help
+      - name: The index builds from the app's docs
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/taskdeskdev/taskdesk.git app
+          git -C app sparse-checkout set --no-cone README.md SETUP.md docs
+          python3 scripts/help-index.py app /tmp/help-index.json
