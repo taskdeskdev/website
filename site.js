@@ -214,7 +214,8 @@
   };
   var PHONES = [
     { logo: 'apple', small: 'iPhone public beta on', big: 'TestFlight', href: 'https://testflight.apple.com/join/5MjGPRa6' },
-    { logo: 'android', small: 'Android, download the', big: 'APK', href: 'https://github.com/taskdeskdev/taskdesk/releases/tag/android-preview' }
+    // Android: no public download until Google Play is live (testers go on the Play internal track).
+    { logo: 'googleplay', small: 'Android, coming soon to', big: 'Google Play' }
   ];
   var ORDER = ['windows', 'mac', 'linux'];
   var ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
@@ -231,12 +232,13 @@
     if (el.getAttribute('data-dl') === 'line') {
       html = (mine ? '<a class="dl-main" href="' + OS[mine].href + '">' + icon(OS[mine].logo) + OS[mine].label + '</a> · Also for ' : 'Desktop app for ') +
         rest.map(function (k) { return '<a href="' + OS[k].href + '">' + OS[k].name + '</a>'; }).join(' and ') +
-        ', and the phone apps for <a href="' + PHONES[0].href + '">iPhone</a> and <a href="' + PHONES[1].href + '">Android</a>.';
+        ', and the phone app for <a href="' + PHONES[0].href + '">iPhone</a> (Android coming soon).';
     } else {
       html = '<div class="dl-big">' + (mine ? btn(mine) + (OS[mine].more || []).map(function (m) { return '<a class="dl-more" href="' + m[1] + '">' + m[0] + '</a>'; }).join('') : ORDER.map(btn).join('')) + '</div>';
       if (mine) html += '<p class="dl-also">Also for ' + rest.map(function (k) { return '<a href="' + OS[k].href + '">' + icon(OS[k].logo) + OS[k].name + '</a>'; }).join(' ') + '</p>';
       var stores = '<div class="stores dl-phones">' + PHONES.map(function (p) {
-        return '<a class="store" href="' + p.href + '">' + icon(p.logo) + '<span><small>' + p.small + '</small><b>' + p.big + '</b></span></a>';
+        var inner = icon(p.logo) + '<span><small>' + p.small + '</small><b>' + p.big + '</b></span>';
+        return p.href ? '<a class="store" href="' + p.href + '">' + inner + '</a>' : '<span class="store soon" aria-disabled="true">' + inner + '</span>';
       }).join('') + '</div>';
       // On a phone, the phone apps come first (still both, side by side).
       html = phone ? stores + '<p class="dl-also">Desktop app for ' + ORDER.map(function (k) { return '<a href="' + OS[k].href + '">' + icon(OS[k].logo) + OS[k].name + '</a>'; }).join(' ') + '</p>' : html + stores;

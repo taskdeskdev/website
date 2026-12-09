@@ -60,7 +60,7 @@
 </ol>
 <p>Taskdesk can also send a report privately to the team (Send privately); use that for anything you do not want in public.</p>
 <h2 id="first-run-linux-or-macos-about-5-minutes">First run (Linux or macOS, about 5 minutes)</h2>
-<p>You need Node 22.18 or newer and pnpm. On Windows use WSL.</p>
+<p>You need Node 22.18 or newer and pnpm. With nvm, run <code>nvm install</code> before <code>nvm use</code>: <code>.nvmrc</code> selects major version 22, and <code>nvm use</code> on its own can pick an older installed 22.x that is below 22.18. Check <code>node -v</code> reports 22.18 or higher. On Windows use WSL.</p>
 <pre><code class="language-bash">git clone https://github.com/taskdeskdev/taskdesk &amp;&amp; cd taskdesk
 pnpm install
 pnpm build                      # the web UI into dist/
