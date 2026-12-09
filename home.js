@@ -6,7 +6,7 @@
   // The logo draws itself: the green dot runs ahead of the line's tip at the same distance all the way (45 degrees on the ring) and stops where it sits in the finished logo.
   const mark = document.querySelector('[data-mark]');
   if (mark && !reduce) {
-    const arc = mark.querySelector('[data-arc]'), dot = mark.querySelector('[data-dot]');
+    const arc = mark.querySelector('[data-arc]'), dot = mark.querySelector('[data-dot]'), hl = document.querySelector('.hero2 .hl');
     const L = arc.getTotalLength(), C = { x: 253, y: 255 }, R = 111, FROM = 137, SWEEP = 250, LEAD = 45; // degrees on screen, the line runs counter-clockwise
     const ease = t => 1 - Math.pow(1 - t, 6); // fast start, long soft landing
     const T0 = 0, T1 = 1800, t0 = performance.now();
@@ -14,36 +14,44 @@
       const a = (FROM - SWEEP * p - LEAD) * Math.PI / 180;
       dot.setAttribute('cx', C.x + R * Math.cos(a)); dot.setAttribute('cy', C.y + R * Math.sin(a));
       arc.style.strokeDashoffset = L * (1 - p);
+      if (hl) hl.style.setProperty('--hl', p);
     };
     arc.style.strokeDasharray = L; place(0);
     (function frame(now) {
       const t = now - t0;
-      if (t >= T0 + T1) { arc.style.strokeDasharray = ''; arc.style.strokeDashoffset = ''; dot.setAttribute('cx', 150); dot.setAttribute('cy', 213); return; }
+      if (t >= T0 + T1) { arc.style.strokeDasharray = ''; arc.style.strokeDashoffset = ''; if (hl) hl.style.removeProperty('--hl'); dot.setAttribute('cx', 150); dot.setAttribute('cy', 213); return; }
       place(t < T0 ? 0 : ease((t - T0) / T1));
       requestAnimationFrame(frame);
     })(t0);
   }
 
-  // The word next to the big logo flies up into the top bar as the page scrolls: scroll-linked, with a little damping so it glides.
-  const word = document.querySelector('[data-word]'), bar = document.getElementById('top'), barWord = bar && bar.querySelector('.logo span');
-  if (word && barWord) {
-    const fw = word.cloneNode(true); fw.removeAttribute('data-word'); fw.className = 'fw'; fw.setAttribute('aria-hidden', 'true'); document.body.append(fw);
-    let S, T, p = 0, goal = 0, raf = 0;
+  // The logo and the word next to it fly up into the top bar as the page scrolls: scroll-linked, with a little damping so they glide.
+  const bar = document.getElementById('top'), barLogo = bar && bar.querySelector('.logo');
+  const parts = barLogo ? [['[data-mark]', '.logo img', false], ['[data-word]', '.logo span', true]].map(([from, to, text]) => ({ from: document.querySelector(from), to: bar.querySelector(to), text })).filter(x => x.from && x.to) : [];
+  if (parts.length) {
+    for (const x of parts) { x.fw = x.from.cloneNode(true); x.fw.removeAttribute('data-mark'); x.fw.removeAttribute('data-word'); x.fw.classList.add('fw'); const ca = x.fw.querySelector('[data-arc]'), cd = x.fw.querySelector('[data-dot]'); if (ca) { ca.style.strokeDasharray = ''; ca.style.strokeDashoffset = ''; } if (cd) { cd.setAttribute('cx', 150); cd.setAttribute('cy', 213); } // the flying copy is always the finished logo
+    x.fw.setAttribute('aria-hidden', 'true'); document.body.append(x.fw); }
+    let p = 0, goal = 0, raf = 0, dist = 1;
+    const ls = cs => parseFloat(cs.letterSpacing) / parseFloat(cs.fontSize) || 0;
     const measure = () => {
-      word.style.visibility = ''; bar.classList.remove('wordwait'); barWord.style.visibility = 'hidden';
-      const ws = word.getBoundingClientRect(), wt = barWord.getBoundingClientRect(), cs = getComputedStyle(word), ct = getComputedStyle(barWord);
-      S = { x: ws.left, y: ws.top + scrollY + ws.height / 2, f: parseFloat(cs.fontSize), ls: parseFloat(cs.letterSpacing) / parseFloat(cs.fontSize) };
-      T = { x: wt.left, y: wt.top + wt.height / 2, f: parseFloat(ct.fontSize), ls: parseFloat(ct.letterSpacing) / parseFloat(ct.fontSize) };
-      barWord.style.visibility = '';
-      fw.style.letterSpacing = ''; update();
+      for (const x of parts) {
+        const s = x.from.getBoundingClientRect(), t = x.to.getBoundingClientRect();
+        x.S = { x: s.left, y: s.top + scrollY + s.height / 2, w: s.width, h: s.height };
+        x.T = { x: t.left, y: t.top + t.height / 2, w: t.width, h: t.height };
+        if (x.text) { const a = getComputedStyle(x.from), b = getComputedStyle(x.to); x.S.f = parseFloat(a.fontSize); x.T.f = parseFloat(b.fontSize); x.S.ls = ls(a); x.T.ls = ls(b); }
+      }
+      dist = Math.max(1, parts[0].S.y - parts[0].T.y); update();
     };
     const draw = () => {
-      const x = S.x + (T.x - S.x) * p, y = S.y + (T.y - S.y) * p, f = S.f + (T.f - S.f) * p;
-      fw.style.fontSize = f + 'px'; fw.style.letterSpacing = (S.ls + (T.ls - S.ls) * p) + 'em';
-      fw.style.transform = `translate(${x}px, ${y}px) translateY(-50%)`;
-      const landed = p > .999, home = p < .001;
-      fw.style.visibility = landed || home ? 'hidden' : 'visible';
-      word.style.visibility = home ? '' : 'hidden';
+      const landed = p > .999, home = p < .001, m = (u, v) => u + (v - u) * p;
+      for (const x of parts) {
+        const { S, T, fw } = x;
+        if (x.text) { fw.style.fontSize = m(S.f, T.f) + 'px'; fw.style.letterSpacing = m(S.ls, T.ls) + 'em'; }
+        else { fw.style.width = m(S.w, T.w) + 'px'; fw.style.height = m(S.h, T.h) + 'px'; }
+        fw.style.transform = `translate(${m(S.x, T.x)}px, ${m(S.y, T.y)}px) translateY(-50%)`;
+        fw.style.visibility = landed || home ? 'hidden' : 'visible';
+        x.from.style.visibility = home ? '' : 'hidden';
+      }
       bar.classList.toggle('wordwait', !landed);
     };
     const tick = () => {
@@ -51,7 +59,7 @@
       if (Math.abs(goal - p) < .0005) p = goal;
       draw(); raf = p === goal ? 0 : requestAnimationFrame(tick);
     };
-    function update() { goal = Math.min(1, Math.max(0, scrollY / Math.max(1, S.y - T.y))); if (!raf) raf = requestAnimationFrame(tick); }
+    function update() { goal = Math.min(1, Math.max(0, scrollY / dist)); if (!raf) raf = requestAnimationFrame(tick); }
     measure();
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', measure);
