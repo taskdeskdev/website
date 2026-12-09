@@ -2,7 +2,7 @@
    the ring-head Bots and the one-click server setup. Only index.html loads this; everything shared stays in site.css. */
 
 /* Hero: one line, one sentence, one button. The film is a quiet link. */
-.hero2 { min-height: calc(100svh - var(--top-h) - 33px); display: grid; place-items: center; padding: 24px 20px 8vh; }
+.hero2 { min-height: calc(100svh - var(--top-h) - 33px); display: grid; place-items: center; padding: 24px 20px max(8vh, 76px); }
 .hero2 .payoff { text-align: center; max-width: 980px; }
 .hero2 h1 { font-size: clamp(44px, min(7.5vw, 13vh), 104px); line-height: .95; letter-spacing: -0.055em; }
 .hero2 .hl { display: inline-block; }
@@ -120,3 +120,11 @@
 
 /* The vertical cut: the animations and the film dialog in 9:16 */
 .frame.v { aspect-ratio: 9 / 16; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* Scroll hint: a small arrow at the bottom of the first screen; it fades out once the page moves. */
+.hero2 { position: relative; }
+.hero2 .down { position: absolute; left: 50%; bottom: clamp(14px, 3vh, 28px); transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--dk-line, rgba(255,255,255,.18)); background: none; color: var(--dk-muted); display: grid; place-items: center; cursor: pointer; transition: opacity .3s, color .2s, border-color .2s; }
+.hero2 .down:hover { color: var(--dk-ink); border-color: var(--dk-muted); }
+.hero2 .down.gone { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .hero2 .down svg { animation: nudge 2.2s ease-in-out infinite; } }
+@keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
