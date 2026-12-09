@@ -12,7 +12,7 @@ routes = [
 [[d1_databases]]
 binding = "DB"
 database_name = "taskdesk-help"
-database_id = "TBD"
+database_id = "df7a062e-6277-44ab-bf92-f8c022b5d7c5"
 migrations_dir = "migrations"
 
 [triggers]

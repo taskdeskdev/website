@@ -115,3 +115,10 @@ test('the scheduled job deletes old counters', async () => {
   await worker.scheduled({}, e);
   assert.equal((await e.DB.prepare('SELECT COUNT(*) AS c FROM hits').first()).c, 0);
 });
+
+test('no doc index (site down or not built yet): a clean 503, so the bubble falls back to email', async () => {
+  const res = await handle(req(ask('hi')), env(), { model: async function* () {}, loadIndex: async () => { throw new Error('index 404'); } });
+  assert.equal(res.status, 503);
+  assert.equal(res.headers.get('access-control-allow-origin'), 'https://taskdesk.dev');
+  assert.deepEqual(await res.json(), { error: 'index' });
+});

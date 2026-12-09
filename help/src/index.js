@@ -178,7 +178,13 @@ export async function handle(request, env, deps = {}) {
   const limited = await overLimit(env, ip);
   if (limited) return json({ error: 'limit', limit: limited }, 429, h);
 
-  const index = await (deps.loadIndex || loadIndex)(env);
+  let index;
+  try {
+    index = await (deps.loadIndex || loadIndex)(env);
+  } catch {
+    // No docs to answer from (the site has no index yet, or is down): the bubble falls back to email.
+    return json({ error: 'index' }, 503, h);
+  }
   // Search with the last question plus the one before, so a follow-up ("and on Windows?") still finds its topic.
   const users = messages.filter((m) => m.role === 'user');
   const query = users.slice(-2).map((m) => m.content).join(' ');
