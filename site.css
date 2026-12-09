@@ -415,3 +415,26 @@ footer.foot .logo { color: var(--dk-ink); }
 /* The home page's platform line (site.js [data-dl="line"]): your system first. */
 .platforms .dl-main { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-right: 6px; }
 .platforms .dl-main svg { width: 16px; height: 16px; fill: currentColor; }
+
+.stores { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.store { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px 0 16px; border-radius: 12px; background: #000; color: #fff; border: 1px solid #57534e; text-decoration: none; transition: border-color .15s, background .15s; }
+.store:hover { border-color: #a8a29e; }
+.store svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.store span { display: grid; line-height: 1.15; text-align: left; }
+.store small { font-size: 11px; color: #d6d3d1; }
+.store b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.store.soon { opacity: .55; pointer-events: none; }
+/* Downloads (site.js): your system first and big, the others small; the phone apps equal, side by side. */
+.dlbox { margin-top: 18px; }
+.dl-big { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dl-btn { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px 0 18px; border-radius: 12px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
+.dl-btn:hover { opacity: .88; }
+.dl-btn svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.dl-more { display: inline-flex; align-items: center; height: 52px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; text-decoration: none; font: 500 14px var(--mono); }
+.dl-more:hover { border-color: var(--ink); }
+.dl-also { margin-top: 12px !important; font-size: var(--fs-small); color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.dl-also a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.dl-also svg { width: 15px; height: 15px; fill: currentColor; }
+.dl-phones { margin-top: 18px; }
+.dl-phones .store { height: 50px; }
+.dlbox > .dl-phones:first-child { margin-top: 0; }

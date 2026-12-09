@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get started with Taskdesk: the app, a server or your computer, your model | Taskdesk</title>
+<meta name="description" content="Download the Taskdesk app, then run your agents on your own server (set up from the app, no SSH) or on your Mac or Linux computer. About 15 minutes.">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Get started with Taskdesk: the app, a server or your computer, your model">
+<meta property="og:description" content="Download the Taskdesk app, then run your agents on your own server (set up from the app, no SSH) or on your Mac or Linux computer. About 15 minutes.">
+<meta property="og:url" content="https://taskdesk.dev/get-started.html">
+<meta property="og:image" content="https://taskdesk.dev/film/poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@taskdeskapp">
+<link rel="canonical" href="https://taskdesk.dev/get-started.html">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Taskdesk home"><img src="icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="bots.html">Bots</a>
+      <a href="mobile.html">Apps</a>
+      <a href="security.html">Security</a>
+      <a href="docs/">Docs</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="get-started.html" aria-current="page">Get started</a>
+  </div>
+</header>
+<p class="notice" role="note"><b>Beta.</b> Agents act with your real logins, files and money, and not everything works perfectly yet. <a href="security.html">Risks and safeguards</a></p>
+<main>
+  <section class="phero dk gs-hero" id="download">
+    <div class="wrap hero-split">
+      <div>
+        <span class="kick"><i></i>Get started</span>
+        <h1>Up and running <span>in about 15 minutes.</span></h1>
+        <p class="lede">Three steps: the app, a place where your agents run, your model account. The app is step 1 either way, so start the download now and read on while it loads.</p>
+        <p class="fine3">Free and open source, MIT · No Taskdesk account · Your data stays with you</p>
+      </div>
+      <div class="gs-dl">
+        <p class="gs-step"><b>1</b>Download the app</p>
+        <div class="dlbox" data-dl><p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk.dmg">Mac</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a>, and <a href="mobile.html">the phone app</a>.</p></div>
+        <p class="gs-fine">On your computer and your phone. <a href="mobile.html">All apps</a> · <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md#6b3-linux-desktop-app-optional">Linux with apt or dnf</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="where">
+    <div class="wrap">
+      <div class="kicker">Step 2</div>
+      <h2 class="h2x">Pick where your agents run</h2>
+      <div class="paths">
+        <a class="path" href="#server">
+          <h3>A server <span class="tag">Recommended</span></h3>
+          <p>Agents keep working while your laptop sleeps, and you answer them from the app or your phone. Any cloud provider, from about $24 a month. The app sets it up with you, no SSH needed.</p>
+          <span class="go">Set up a server ↓</span>
+        </a>
+        <a class="path" href="#computer">
+          <h3>This computer</h3>
+          <p>On a Mac or Linux the app runs Taskdesk itself: open it and you are in. Agents pause while the computer sleeps, and website sign-ins and payments need a server. You can add one later and keep both.</p>
+          <span class="go">Use this computer ↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="server">
+    <div class="wrap">
+      <div class="kicker">Step 2 · A server</div>
+      <h2 class="h2x">Your own server, set up from the app</h2>
+      <p class="gs-lede">One Ubuntu machine with any cloud provider. It brings its own private network, so there is no Tailscale account or VPN app, and the app is never on the public internet. About 15 minutes, most of it waiting.</p>
+      <div class="steps4" id="steps">
+        <div class="stp"><b>a</b><div>
+          <h3>Open the app: Set up a new server</h3>
+          <p>It is on the app's start page (also File › Set Up a New Server…). Select <b>Make a setup token</b>: the app gives you the user data for the new machine, with your token inside. The token is made on your computer and never sent anywhere.</p>
+          <p class="note2">Not at your computer? <a href="setup/">The setup page</a> does the same in the browser, and the app can watch a token made there.</p>
+        </div></div>
+        <div class="stp" id="new"><b>b</b><div>
+          <h3>Create the machine and paste the user data</h3>
+          <p><b>Ubuntu 24.04</b>, <b>4 vCPU and 8 GB RAM</b> (2 vCPU and 4 GB at least), any region near you, your SSH key as usual.</p>
+          <div class="hosts">
+            <a class="host" href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a>
+            <a class="host" href="https://console.hetzner.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
+            <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
+            <a class="host" href="https://console.cloud.google.com/compute/instancesAdd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#googlecloud"/></svg>Google Cloud</a>
+            <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
+            <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Akamai (Linode)</a>
+            <a class="host" href="https://console.scaleway.com/instance/servers" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>Scaleway</a>
+            <a class="host" href="https://www.ovh.com/manager/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>OVHcloud</a>
+            <a class="host" href="https://dcd.ionos.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>IONOS Cloud</a>
+            <a class="host" href="https://hub.upcloud.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>UpCloud</a>
+            <a class="host" href="https://lightsail.aws.amazon.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS Lightsail</a>
+          </div>
+          <p class="note2">Where the user data goes: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · Hetzner › Add server › Cloud config (CX33) · AWS EC2 › Advanced details › User data (<code>t3.large</code>) · Google Cloud › Advanced › Management › Metadata, key <code>user-data</code> (<code>e2-standard-4</code>) · Vultr › Cloud-init user data · Akamai (Linode) › Add user data (Linode 8 GB) · Scaleway › Create instance › Cloud-init · OVHcloud Public Cloud › Create an instance › Post-installation script · IONOS Cloud › the server's volume › Cloud-Init user data. A field that takes only a script (UpCloud › Initialization script, AWS Lightsail › Add launch script): the Script tab. No such field (Hostinger VPS, Contabo): open the server's browser terminal and paste the Script tab's one line there.</p>
+          <p class="note2">A provider firewall in front of the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp (SSH), 443/tcp (network coordination and relay) and 3478/udp and 41642/udp (direct connections between your devices and the server). The app itself stays private.</p>
+        </div></div>
+        <div class="stp"><b>c</b><div>
+          <h3>Watch it install, then you are in</h3>
+          <p>The app shows each step live, checks the firewall from your side and, after 10 to 15 minutes, joins your computer to the server by itself. You are its admin. For your phone, scan the QR code it shows at the end with the phone app.</p>
+          <p class="note2">A join code is good for one device for 30 minutes. Your next devices: Settings › Places › Taskdesk network in the app. On the server, <code>sudo taskdesk-join</code> makes a new one any time.</p>
+        </div></div>
+      </div>
+
+      <div class="gs-alt">
+        <details id="ssh">
+          <summary>You already have a server</summary>
+          <p>On a fresh Ubuntu 24.04 machine, over SSH. It asks nothing and ends with your join code and a QR code: paste the code on the app's start page, or scan it with the phone app.</p>
+          <div class="copy-box"><code id="oneliner">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code><button class="copy-btn" type="button" data-copy="#oneliner">Copy</button></div>
+          <p class="note2"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Read the script first</a></p>
+        </details>
+        <details id="without-ssh">
+          <summary>Without a setup token</summary>
+          <p>Paste this plain user data instead. You then fetch the join code yourself: after 10 to 15 minutes, <code>ssh root@&lt;the machine's IP&gt;</code> shows it, along with a QR code.</p>
+          <div class="copy-box"><code id="cloudinit">#cloud-config
+write_files:
+  - path: /root/.taskdesk-bootstrap.env
+    permissions: '0600'
+    content: |
+      TASKDESK_NETWORK=mesh
+runcmd:
+  - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']</code><button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="computer">
+    <div class="wrap">
+      <div class="kicker">Step 2 · This computer</div>
+      <h2 class="h2x">Or just open the app</h2>
+      <div class="gs-two">
+        <div>
+          <h3>Mac and Linux</h3>
+          <p>The desktop app carries Taskdesk with it, nothing else to install. Open it and the welcome tour starts. Taskdesk keeps running in the background and updates with the app.</p>
+          <h3>Windows</h3>
+          <p>The Windows app connects to a server; it does not run Taskdesk on the computer yet. Set one up <a href="#server">from the app</a>, as above.</p>
+        </div>
+        <div>
+          <h3>Let your AI agent do it</h3>
+          <p>Paste this into Claude Code, Codex or any agent with a shell on your computer. It installs the app, opens it and hands over.</p>
+          <div class="copy-box"><code id="prompt2">Set up Taskdesk for me: follow https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md step by step.
+Do every step you can yourself. Use saved logins or credentials when available. Ask me only for sign-ins or approvals that need me. Never ask me to put a key or password in this chat.</code><button class="copy-btn" type="button" data-copy="#prompt2">Copy</button></div>
+          <p class="note2">Running Taskdesk from a checkout of the code: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tour">
+    <div class="wrap">
+      <div class="kicker">Step 3</div>
+      <h2 class="h2x">Connect your model, then hand over</h2>
+      <div class="gs-two">
+        <div>
+          <h3>The welcome tour</h3>
+          <p>It asks your name, how you use Taskdesk and which model to connect: Claude Code (recommended), OpenAI Codex, Google Antigravity, OpenRouter or a local model. Pick one, select <b>Next</b> and its sign-in button, and sign in on the provider's page. <b>Copy link</b> helps when the tab does not open; for Claude and Antigravity, <b>Use a sign-in code instead</b> when the sign-in does not finish by itself.</p>
+        </div>
+        <div>
+          <h3>Then a setup task</h3>
+          <p>Taskdesk opens its own first task with a checklist beside it: GitHub for your repositories, your password manager, the phone app and the rest. An agent does each item with you. Skip anything and come back to it any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dk">
+    <div class="wrap">
+      <div class="kicker">With a server</div>
+      <h2 class="h2x">A server that looks after itself</h2>
+      <div class="checks">
+        <div><h3>Private by default</h3><p>The web UI only on your network, over HTTPS. A firewall and automatic security updates from the start.</p></div>
+        <div><h3>Updates itself</h3><p>It checks for new versions every 5 minutes. A restart waits until no task is working, or you press Update now.</p></div>
+        <div><h3>Tasks survive restarts</h3><p>A deploy reattaches running sessions instead of ending them, and the server browser keeps its tabs.</p></div>
+        <div><h3>Room for a team</h3><p>Add people later. Each gets their own Linux user, logins, memory and tasks.</p></div>
+        <div><h3>A real browser</h3><p>Chrome with your sign-ins, which you can watch and use live from your phone.</p></div>
+        <div><h3>Your computer too</h3><p>Pair your laptop and a task can run there when the server is busy, or use apps only it has.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Questions</div>
+      <h2 class="h2x">Before you start</h2>
+      <div class="faq">
+        <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. With a server you pay the cloud for the machine (4 vCPU and 8 GB: about $48 a month at DigitalOcean or Akamai; 2 vCPU and 4 GB, the minimum, from about $24) and your model provider as usual, for example your Claude subscription.</p></details>
+        <details><summary>Server or this computer?</summary><p>A server if agents should work through the night, sign in to websites from your password manager, pay with your cards, or serve a team. This computer to try it in a minute. Start on the computer and add a server later: both stay in the app.</p></details>
+        <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the web UI and the API are never on the public internet: only devices that joined the server's own network with a code reach it. The server runs that network itself (WireGuard, coordinated by Headscale on the server); there is no Taskdesk service or account in between. Only the network's own ports are public, never the app.</p></details>
+        <details><summary>Already on Tailscale?</summary><p>The server can live on your tailnet instead: add <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> (a pre-approved key) to the user data's env lines. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#with-tailscale-instead">How</a></p></details>
+        <details><summary>What if I want everything by hand?</summary><p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-brand">
+      <a class="logo" href="./"><img src="icon.png" alt=""><span>Taskdesk</span></a>
+      <p>You decide. It does the rest.</p>
+      <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a>
+      <nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="logos.svg#tiktok"/></svg></a></nav>
+    </div>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="bots.html">Bots</a><a href="mobile.html">Apps</a><a href="compare/">Compare</a><a href="get-started.html">Get started</a></nav>
+    <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/releases">Releases</a><a href="changelog/">Changelog</a><a href="docs/">Docs</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="careers.html">Careers</a></nav>
+    <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a></nav>
+    <nav class="f-col" aria-label="Also from us"><b>Also from us</b><a href="https://linedesk.ai" title="Linedesk, the open-source AI receptionist">Linedesk</a></nav>
+  </div>
+  <div class="wrap f-fine"><span>Open source, MIT. Beta: agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+</footer>
+<script src="site.js"></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+</body>
+</html>

@@ -254,3 +254,12 @@
     items.forEach(function (i) { i.classList.toggle('mine', i === me); i.classList.toggle('other', i !== me); });
   });
 })();
+
+// A link to a folded section (#ssh on the Get started page, old "Your server" links) opens it.
+(function () {
+  function open() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  open(); window.addEventListener('hashchange', open);
+})();

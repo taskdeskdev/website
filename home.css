@@ -71,22 +71,6 @@
 .signoff p { margin-top: 26px; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -0.025em; color: var(--muted); }
 
 /* Your own server: the key, the user data, the provider buttons */
-.steps3 { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
-.steps3 > li { counter-increment: s; display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: var(--fs-small); color: var(--band-muted); }
-.steps3 > li::before { content: counter(s); font: 500 12px var(--mono); width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--band-line); display: grid; place-items: center; color: var(--on-band); margin-top: 1px; }
-.steps3 a { color: var(--on-band); }
-.keyin { margin-top: 8px; width: 100%; height: 38px; border-radius: var(--r-sm); border: 1px solid var(--band-line); background: var(--band-deep); color: var(--on-band); font: 13px var(--mono); padding: 0 12px; }
-.keyin:focus { outline: 2px solid var(--on-band); outline-offset: 1px; }
-.steps3 .copy-box { margin-top: 8px; }
-.steps3 .copy-box code { font-size: 12px; }
-.hosts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
-.host { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 13px; border-radius: var(--r-sm); border: 1px solid var(--band-line); background: var(--band-deep); color: var(--on-band); font-size: var(--fs-small); font-weight: 500; text-decoration: none; transition: background .15s, border-color .15s; }
-.host:hover { background: var(--band-surface); border-color: #57534e; }
-.host svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
-.host::after { content: "↗"; font-size: 12px; color: var(--band-muted); }
-.host-note { margin-top: 8px; font-size: var(--fs-xs); color: var(--band-muted); }
-.way .or { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--band-line); font-size: var(--fs-small); color: var(--band-muted); }
-.way .or .copy-box { margin-top: 8px; }
 
 @media (max-width: 900px) {
   .facts { grid-template-columns: 1fr; }
@@ -114,16 +98,23 @@
   .signoff img { width: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { .caret::after { animation: none; } }
-#install .ways { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+#install .ways { grid-template-columns: 1fr 1fr; align-items: stretch; }
+#install .way h3 { display: flex; align-items: center; gap: 10px; }
+#install .way h3.next { margin-top: 20px; }
+#install .way .n { width: 26px; height: 26px; border-radius: 8px; background: var(--on-band); color: var(--band); display: grid; place-items: center; font: 600 13px var(--mono); flex: none; }
+#install .way p b { color: var(--on-band); font-weight: 600; }
+#install .way .go { margin-top: auto; padding-top: 20px; }
+#install .dl-btn { background: var(--on-band); color: var(--band); }
+#install .dl-more { border-color: var(--band-line); color: var(--on-band); }
+#install .dl-also { color: var(--band-muted); }
+#install .dl-also a, #install .dlbox p a { color: var(--on-band); }
+#install .dlbox p { color: var(--band-muted); }
 @media (max-width: 900px) { #install .ways { grid-template-columns: 1fr; } }
 
 /* Phones: the copy boxes put the Copy button on its own line so the code gets the full width */
 @media (max-width: 640px) {
   .copy-box { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
   .copy-box button { align-self: flex-end; }
-  .steps3 > li { grid-template-columns: 22px minmax(0, 1fr); }
-  /* The cloud-config is YAML: keep its lines whole and let the box scroll sideways instead of breaking words. */
-  #cloudinit { white-space: pre; overflow-x: auto; word-break: normal; padding-bottom: 4px; }
   .reel .cta { flex-direction: column; align-items: stretch; }
   .reel .cta .btn { justify-content: center; }
   .mate { align-content: start; }

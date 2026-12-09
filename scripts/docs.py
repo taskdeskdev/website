@@ -20,7 +20,7 @@ PAGES = [
     ('bots/templates/', 'Bot templates', 'Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.'),
     ('bots/templates/security-updates.html', 'Security & Updates Bot template', 'A Bot that keeps dependencies current and opens a fix PR for every security alert: its bot.md, schedule, gate and install steps.'),
     ('mobile.html', 'Apps', 'Taskdesk apps for iPhone, Android, Windows, Linux and Mac.'),
-    ('deploy.html', 'Your server', 'Run Taskdesk on your own server: about 15 minutes, most of it waiting.'),
+    ('get-started.html', 'Get started', 'Download the app, then run agents on your own server (set up from the app) or your Mac or Linux computer. About 15 minutes.'),
     ('security.html', 'Security', 'What Taskdesk protects, how, and the one thing it does not.'),
     ('privacy.html', 'Privacy', 'What the app and this website collect: no telemetry in the app.'),
     ('changelog/', 'Changelog', 'What changed in each Taskdesk release, newest first. RSS: https://taskdesk.dev/changelog/feed.xml'),
@@ -121,12 +121,11 @@ def page(title, desc, path, body, current=''):
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../deploy.html">Your server</a>
       <a href="./"{' aria-current="page"' if current == 'docs' else ''}>Docs</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="{REPO}" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../#install">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
   </div>
 </header>
 <main class="dpage">
@@ -141,7 +140,7 @@ def page(title, desc, path, body, current=''):
       <p>You decide. It does the rest.</p>
       <nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav>
     </div>
-    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../deploy.html">Your server</a><a href="../compare/">Compare</a><a href="../#install">Get started</a></nav>
+    <nav class="f-col" aria-label="Product"><b>Product</b><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../compare/">Compare</a><a href="../get-started.html">Get started</a></nav>
     <nav class="f-col" aria-label="Open source"><b>Open source</b><a href="{REPO}">Source code</a><a href="{REPO}/releases">Releases</a><a href="../changelog/">Changelog</a><a href="./">Docs</a><a href="{REPO}/issues">Report a bug</a><a href="../careers.html">Careers</a></nav>
     <nav class="f-col" aria-label="Trust"><b>Trust</b><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="{REPO}/blob/master/LICENSE">MIT license</a></nav>
   </div>
