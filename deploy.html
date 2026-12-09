@@ -75,7 +75,7 @@ Paste it into the app. You are its admin.</pre>
         <div class="stp"><b>1</b><div>
           <h3>Install the app on your devices</h3>
           <p>On your computer and your phone.</p>
-          <div class="dlbox" data-dl><p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a> (on a Mac: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">the setup</a>), and <a href="mobile.html">the phone app</a>. Your devices join the server's private network with it. No other account needed.</p></div>
+          <div class="dlbox" data-dl><p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk.dmg">Mac</a>, and <a href="mobile.html">the phone app</a>. Your devices join the server's private network with it. No other account needed.</p></div>
         </div></div>
         <div class="stp"><b>2</b><div>
           <h3>Install Taskdesk on a server</h3>
@@ -158,7 +158,7 @@ runcmd:
         <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. You pay the cloud for the machine (4 vCPU and 8 GB: about $48 a month at DigitalOcean or Akamai; 2 vCPU and 4 GB, the minimum, from about $24) and your model provider as usual, for example your Claude subscription.</p></details>
         <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the web UI and the API are never on the public internet: only devices that joined the server's own network with a code reach it. The server runs that network itself (WireGuard, coordinated by Headscale on the server); there is no Taskdesk service or account in between. Only the network's own ports are public, never the app.</p></details>
         <details><summary>Already on Tailscale?</summary><p>The server can live on your tailnet instead: add <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> (a pre-approved key) to the user data's env lines. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#with-tailscale-instead">How</a></p></details>
-        <details><summary>Can I run it on my computer instead?</summary><p>Yes, on a Mac today, with one command (the desktop app for Windows and Linux connects to a server). Agents then stop while it sleeps. You can add a server later and keep both. <a href="./#install">Get started</a></p></details>
+        <details><summary>Can I run it on my computer instead?</summary><p>Yes: the desktop app for Mac and Linux runs Taskdesk itself (the Windows app connects to a server). Agents then stop while it sleeps. You can add a server later and keep both. <a href="./#install">Get started</a></p></details>
         <details><summary>What if I want everything by hand?</summary><p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
       </div>
     </div>

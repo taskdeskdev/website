@@ -209,7 +209,7 @@
   var R = 'https://github.com/taskdeskdev/taskdesk/releases/download/desktop/';
   var OS = {
     windows: { name: 'Windows', logo: 'windows', label: 'Download for Windows', href: R + 'TaskdeskSetup.exe' },
-    mac: { name: 'Mac', logo: 'apple', label: 'Set up on a Mac', href: 'https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md' },
+    mac: { name: 'Mac', logo: 'apple', label: 'Download for Mac', href: R + 'Taskdesk.dmg' },
     linux: { name: 'Linux', logo: 'linux', label: 'Download for Linux', href: R + 'Taskdesk-x86_64.AppImage', more: [['.deb', R + 'taskdesk_amd64.deb'], ['.rpm', R + 'taskdesk-x86_64.rpm']] }
   };
   var PHONES = [
