@@ -225,11 +225,11 @@
     var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
     var dmg = !MAC_SPLIT ? 'Taskdesk.dmg' : MAC_ARM ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg';
     return {
-      mac: { logo: 'apple', label: 'Download for Mac', href: R + dmg, desktop: true, sub: MAC_SPLIT ? (MAC_ARM ? 'Apple silicon' : 'Intel') : '' },
-      windows: { logo: 'windows', label: 'Download for Windows', href: R + 'TaskdeskSetup.exe', desktop: true },
+      mac: { logo: 'apple', label: 'Download for Mac', short: 'Download', href: R + dmg, desktop: true, sub: MAC_SPLIT ? (MAC_ARM ? 'Apple silicon' : 'Intel') : '' },
+      windows: { logo: 'windows', label: 'Download for Windows', short: 'Download', href: R + 'TaskdeskSetup.exe', desktop: true },
       // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
-      linux: { logo: 'linux', label: 'Download for Linux', href: R + 'Taskdesk-x86_64.AppImage', desktop: true },
-      iphone: { logo: 'apple', label: 'Get the iPhone beta', href: 'https://testflight.apple.com/join/5MjGPRa6' },
+      linux: { logo: 'linux', label: 'Download for Linux', short: 'Download', href: R + 'Taskdesk-x86_64.AppImage', desktop: true },
+      iphone: { logo: 'apple', label: 'Get the iPhone beta', short: 'Get the app', href: 'https://testflight.apple.com/join/5MjGPRa6' },
       // Android: no public download until Google Play is live (testers go on the Play internal track).
       android: { logo: 'android', label: 'Android app coming soon' }
     };
@@ -240,7 +240,9 @@
     : /Win/i.test(pf + ua) ? 'windows' : /Mac/i.test(pf + ua) ? 'mac' : /Linux|X11|CrOS/i.test(pf + ua) ? 'linux' : null;
   // The other platforms' icons on the "other platforms" link (Apple once, for Mac and iPhone).
   var ICONS = ['apple', 'windows', 'linux', 'android'];
-  function icon(l) { return '<svg aria-hidden="true"><use href="logos.svg#' + l + '"/></svg>'; }
+  // logos.svg sits next to site.js, so pages in a folder (docs/, compare/) find it too.
+  var LOGOS = (document.currentScript && document.currentScript.src || 'site.js').replace(/site\.js(\?.*)?$/, 'logos.svg');
+  function icon(l) { return '<svg aria-hidden="true"><use href="' + LOGOS + '#' + l + '"/></svg>'; }
   function chooser() {
     return '<div class="dl-ch" role="group" aria-label="Release channel">' + ['stable', 'beta'].map(function (c) {
       return '<button type="button" data-ch="' + c + '" aria-pressed="' + (c === CH) + '"' + (c === 'beta' ? ' title="Each release a few days early. Switch any time in the app: Settings › Care › Channel."' : '') + '>' + (c === 'beta' ? 'Beta' : 'Stable') + '</button>';
@@ -253,20 +255,26 @@
     });
     var o = mine && OS[mine];
     var label = o ? o.label + (o.sub ? ' <small>' + o.sub + '</small>' : '') : '';
-    // [data-dl-btn]: only the button (the home page's hero); without a download here it stays a link to the guide.
-    [].forEach.call(document.querySelectorAll('[data-dl-btn]'), function (el) {
+    // [data-dl-btn] (the home page's hero) and the top bar's main button on every page: only the button, for this
+    // platform; the bar's says just "Download" with the platform's icon. Without a download here (Android, unknown)
+    // they stay links to the guide. The hero carries both texts: home.js shows the short one while it glides into
+    // the bar's slot (.cta-fly.short).
+    [].forEach.call(document.querySelectorAll('[data-dl-btn], header.top a.btn-primary'), function (el) {
       if (!o || !o.href) return;
       el.href = o.href;
-      el.innerHTML = icon(o.logo) + '<span>' + label + '</span>';
+      el.innerHTML = icon(o.logo) + (el.closest('header') ? '<span>' + o.short + '</span>'
+        : '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span>');
       el.classList.add('has-dl');
+      el.removeAttribute('aria-current');
     });
     var main = !o ? '<a class="dl-btn" href="' + ALL + '"><span>Download Taskdesk</span></a>'
-      : o.href ? '<a class="dl-btn" href="' + o.href + '">' + icon(o.logo) + '<span>' + label + '</span></a>'
+      : o.href ? '<a class="dl-btn has-dl" href="' + o.href + '">' + icon(o.logo) + '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span></a>'
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
     var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + other;
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
+    document.dispatchEvent(new Event('td:dl'));
   }
   render();
   // Chrome and Edge name the chip on request: an Intel Mac then gets the Intel build.
@@ -294,6 +302,119 @@
     g.insertBefore(me, g.firstChild); g.classList.add('has-mine');
     items.forEach(function (i) { i.classList.toggle('mine', i === me); i.classList.toggle('other', i !== me); });
   });
+})();
+
+// One download button on screen at a time.
+// 1. The page's first download button ([data-glide]: the home page's hero, the Get started page's download box) glides
+//    into the top bar's Download slot, never over the page's text: while it scrolls up to the bar it shrinks to the
+//    bar button's size inside its own outline; once it sits in the bar's line it slides right into the slot as the page
+//    scrolls on. GitHub makes room in step, the bar's items it passes fade out under it. Scroll-linked both ways.
+// 2. Any other download button on the page (the home page's closing section): while it is on screen the bar's button
+//    steps aside, and the page's button pulses once to catch the eye.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('top');
+  const slot = bar && bar.querySelector('.btn-primary'), gh = bar && bar.querySelector('.gh');
+  if (!bar || !slot) return;
+  const findHero = () => { const g = document.querySelector('[data-glide]'); if (!g) return null; const b = g.matches('a') ? g : g.querySelector('a.dl-btn'); return b && slot.classList.contains('has-dl') ? b : null; };
+  let hero = findHero(), fly = null, home = null;
+  const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
+  if (gh) gh.style.transition = 'background .15s';
+  const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
+  let S, T, O, cy, s1, dist, anchor, shift = 0, p = 0, goal = 0, raf = 0;
+  const box = (el, y) => { const r = el.getBoundingClientRect(), c = getComputedStyle(el); return { x: r.left, y: r.top + y, w: r.width, h: r.height, f: parseFloat(c.fontSize), pad: parseFloat(c.paddingLeft), r: parseFloat(c.borderTopLeftRadius), bg: c.backgroundColor, fg: c.color }; };
+  const setup = () => {
+    if (fly) fly.remove();
+    fly = null;
+    if (!hero) { bar.classList.remove('cta-seen'); return; }
+    home = hero.closest('section') || document.body;
+    if (getComputedStyle(home).position === 'static') home.style.position = 'relative';
+    hero.classList.add('glide-src');
+    fly = hero.cloneNode(true);
+    fly.classList.add('cta-fly'); fly.classList.remove('glide-src', 'attn'); fly.setAttribute('aria-hidden', 'true'); fly.tabIndex = -1; fly.style.visibility = 'hidden';
+    home.append(fly);
+  };
+  const measure = () => {
+    if (!hero) return;
+    S = box(hero, scrollY); // in the page
+    const b = bar.getBoundingClientRect(); T = box(slot, -b.top); // in the bar, once it is stuck at the top
+    const o = home.getBoundingClientRect(); O = { x: o.left, y: o.top + scrollY };
+    cy = T.y + T.h / 2;
+    s1 = S.y + S.h / 2 - cy; // the scroll at which the page's button reaches the bar's line
+    anchor = S.w > T.w ? Math.min(1, Math.max(0, (T.x - S.x) / (S.w - T.w))) : 0; // shrink toward the side the slot is on
+    dist = Math.min(280, Math.max(140, Math.abs(T.x - (S.x + (S.w - T.w) * anchor)) * .8));
+    // GitHub moves left as the button comes in; on narrow phones it sits in the button's place instead and fades out under it.
+    shift = gh && getComputedStyle(gh).position === 'absolute' ? 0 : slot.offsetWidth + (parseFloat(getComputedStyle(slot.parentNode).columnGap) || 0);
+    bar.style.setProperty('--gh-shift', shift + 'px');
+    update();
+  };
+  const overlap = (a, el) => {
+    const r = el.getBoundingClientRect(), pad = 10;
+    const ox = Math.min(a.x + a.w + pad, r.right) - Math.max(a.x - pad, r.left), oy = Math.min(a.y + a.h, r.bottom) - Math.max(a.y, r.top);
+    return ox > 0 && oy > 0 && r.width ? Math.min(1, ox / r.width) * Math.min(1, oy / r.height) : 0;
+  };
+  const lerp = (u, v, t) => u + (v - u) * t;
+  const draw = () => {
+    if (!hero || !S) return;
+    const y = scrollY, k = Math.min(1, Math.max(0, (y - s1 + SHRINK) / SHRINK)), pinned = y >= s1, landed = p > .999;
+    const w = lerp(S.w, T.w, k), h = lerp(S.h, T.h, k);
+    const x = lerp(S.x + (S.w - w) * anchor, T.x, p);
+    const flying = (k > 0 || p > .001) && !landed;
+    // Before the bar's line the copy sits in the page (absolute: it scrolls with the page itself), after it in the bar (fixed).
+    const top = pinned ? cy - h / 2 : S.y + (S.h - h) / 2 - y;
+    if (flying) Object.assign(fly.style, {
+      visibility: 'visible', position: pinned ? 'fixed' : 'absolute',
+      width: w + 'px', height: h + 'px', fontSize: lerp(S.f, T.f, k) + 'px', paddingLeft: lerp(S.pad, T.pad, k) + 'px', paddingRight: lerp(S.pad, T.pad, k) + 'px', borderRadius: lerp(S.r, T.r, k) + 'px',
+      // the bar's colors and its short label once the copy is about the bar button's size
+      background: k > .5 ? T.bg : S.bg, color: k > .5 ? T.fg : S.fg,
+      transform: pinned ? `translate(${x}px, ${top}px)` : `translate(${x - O.x}px, ${top + y - O.y}px)`
+    });
+    else fly.style.visibility = 'hidden';
+    fly.classList.toggle('short', w < S.w - 2); // the long label only while the copy still has its full width
+    hero.style.visibility = flying || pinned ? 'hidden' : '';
+    bar.classList.toggle('cta-seen', !landed);
+    if (gh) gh.style.transform = `translateX(${shift * (1 - p)}px)`;
+    // The button never covers the bar's words: what it passes fades out under it.
+    const on = flying && top < bar.offsetHeight ? { x, y: top, w, h } : null;
+    for (const el of passed) { const o = on ? overlap(on, el) : 0; el.style.opacity = o ? 1 - Math.min(1, o * 2.5) : ''; }
+  };
+  // The slide never runs ahead of the page and never lags far behind it: on the way back it follows the scroll exactly
+  // (so it is home, under the page's spot, before it leaves the bar's line and moves down again, the same path as on the way in),
+  // on the way in it eases but stays within a short distance of where the scroll says it should be.
+  const LAG = .25;
+  const bound = () => { p = Math.min(goal, Math.max(goal - LAG, p)); };
+  const tick = () => {
+    p += (goal - p) * (reduce ? 1 : .2);
+    if (Math.abs(goal - p) < .0005) p = goal;
+    bound(); draw(); raf = p === goal ? 0 : requestAnimationFrame(tick);
+  };
+  function update() { if (!hero || !S) return; goal = Math.min(1, Math.max(0, (scrollY - s1) / dist)); bound(); if (!raf && p !== goal) raf = requestAnimationFrame(tick); draw(); }
+  // Where the page's button has landed in the bar (the home page's scroll arrow goes there).
+  window.tdGlideEnd = () => (hero && S ? s1 + dist : 0);
+  setup(); measure();
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', measure);
+  document.fonts && document.fonts.ready.then(measure);
+
+  // The other download buttons: the bar's steps aside while one is on screen, and it pulses once when it comes in.
+  const seen = new Set();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        seen.add(e.target);
+        if (!reduce) { e.target.classList.remove('attn'); void e.target.offsetWidth; e.target.classList.add('attn'); }
+      } else seen.delete(e.target);
+    });
+    bar.classList.toggle('dl-near', seen.size > 0);
+  }, { rootMargin: '-64px 0px 0px 0px', threshold: .6 }) : null;
+  const watch = () => {
+    if (!io) return;
+    io.disconnect(); seen.clear(); bar.classList.remove('dl-near');
+    document.querySelectorAll('main a.dl-btn:not(.cta-fly)').forEach(b => { if (b !== hero) io.observe(b); });
+  };
+  watch();
+  // site.js draws the download boxes again when the channel changes: the buttons are new elements then.
+  document.addEventListener('td:dl', () => { hero = findHero(); setup(); measure(); watch(); });
 })();
 
 // A link to a folded section (#ssh on the Get started page, old "Your server" links) opens it.

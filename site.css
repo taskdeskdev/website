@@ -457,8 +457,21 @@ footer.foot .logo { color: var(--dk-ink); }
 .dl-btn.soon:hover { opacity: .55; }
 .dl-other { margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--muted); text-decoration: none; }
 .dl-other:hover { color: var(--ink); }
-.dl-other::after { content: "→"; }
+.dl-other::after { content: "\2192"; }
 .dl-icons { display: inline-flex; gap: 6px; }
 .dl-icons svg { width: 15px; height: 15px; fill: currentColor; }
 .btn.has-dl svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .dl-btn small, .btn.has-dl small { font-weight: 400; opacity: .7; margin-left: 4px; }
+.has-dl .dl-short { display: none; }
+.has-dl.short .dl-long { display: none; }
+.has-dl.short .dl-short { display: inline; }
+/* One download button on screen (site.js): the page's first one glides into the bar, the bar's steps aside for the others. */
+.glide-src { position: relative; z-index: 6; }
+.top.open ~ main .cta-fly, .top.open ~ main .glide-src { z-index: 4; }
+.cta-fly { position: absolute; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; overflow: hidden; pointer-events: none; justify-content: center; will-change: transform; transform-origin: 0 0; transition: background .2s, color .2s; }
+.top.cta-seen .btn-primary { pointer-events: none; visibility: hidden; }
+.top.cta-seen .gh { transform: translateX(var(--gh-shift, 0px)); }
+.top .btn-primary { transition: opacity .25s, transform .25s; }
+.top.dl-near:not(.cta-seen) .btn-primary { opacity: 0; transform: scale(.92); pointer-events: none; }
+.dl-btn.attn { animation: dl-attn 1.4s ease-out 1; }
+@keyframes dl-attn { 0% { box-shadow: 0 0 0 0 rgb(74 222 128 / .6); transform: scale(1); } 18% { transform: scale(1.05); } 36% { transform: scale(1); } 100% { box-shadow: 0 0 0 20px rgb(74 222 128 / 0); } }
