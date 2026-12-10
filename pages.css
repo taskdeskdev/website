@@ -199,7 +199,10 @@
 .phone.p1 { transform: translateX(-50%); z-index: 3; }
 .phone.p0 { transform: translateX(calc(-50% - 250px)) translateY(46px) rotate(-6deg); z-index: 2; }
 .phone.p2 { transform: translateX(calc(-50% + 250px)) translateY(46px) rotate(6deg); z-index: 2; }
-.phones::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 140px; background: linear-gradient(transparent, var(--dk)); z-index: 4; pointer-events: none; }
+/* The fade at the bottom of the phones spans the whole section, not just the content column: the two tilted phones reach
+   past the column, and a fade only as wide as the column ended in hard vertical edges there (.phero clips the overflow).
+   The start color is the dark itself at no opacity, so no browser mixes the gradient through grey. */
+.phones::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: -2px; height: 140px; background: linear-gradient(rgb(20 18 16 / 0), var(--dk)); z-index: 4; pointer-events: none; }
 .phero.center .stores { justify-content: center; }
 .feat2 { margin-top: 24px; display: grid; gap: 96px; }
 .frow { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 80px; align-items: center; }
