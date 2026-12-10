@@ -342,6 +342,8 @@ footer.foot .f-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 footer.foot .f-links a:hover { color: var(--dk-ink); }
 footer.foot .f-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 footer.foot .f-social { display: flex; gap: 2px; }
+footer.foot .f-feat { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 18px; }
+footer.foot .f-feat img { display: block; height: 32px; width: auto; }
 footer.foot .f-social a { display: inline-flex; padding: 7px; color: var(--dk-muted); border-radius: 8px; }
 footer.foot .f-social a:hover { color: var(--dk-ink); }
 footer.foot .f-social svg { width: 17px; height: 17px; fill: currentColor; }
