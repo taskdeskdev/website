@@ -58,7 +58,11 @@
       if (Math.abs(goal - p) < .0005) p = goal;
       draw(); raf = p === goal ? 0 : requestAnimationFrame(tick);
     };
-    function update() { goal = Math.min(1, Math.max(0, scrollY / dist)); if (!raf) raf = requestAnimationFrame(tick); }
+    function update() {
+      // A page that loads scrolled down starts with the logo in the bar (site.js: tdAtRest), it only flies while scrolling.
+      if (window.tdAtRest && tdAtRest()) { p = goal = 1; if (raf) { cancelAnimationFrame(raf); raf = 0; } draw(); return; }
+      goal = Math.min(1, Math.max(0, scrollY / dist)); if (!raf) raf = requestAnimationFrame(tick);
+    }
     measure();
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', measure);

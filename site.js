@@ -1,3 +1,11 @@
+// Scroll-linked animations play only while the person scrolls. A page that loads already scrolled down (a reload,
+// back, a #link) starts in their finished state, until the first wheel, touch, key or click.
+window.tdTouched = false;
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) {
+  addEventListener(t, function () { window.tdTouched = true; }, { capture: true, passive: true });
+});
+window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
+
 // Shared by every page: the top bar (its line once the page scrolls, dark over dark sections), the GitHub stars,
 // the Copy buttons and the reveal of [data-in] parts.
 (function () {
@@ -334,8 +342,20 @@
     fly.classList.add('cta-fly'); fly.classList.remove('glide-src', 'attn'); fly.setAttribute('aria-hidden', 'true'); fly.tabIndex = -1; fly.style.visibility = 'hidden';
     home.append(fly);
   };
+  // GitHub sits in the Download button's place while that is away (on its way in, or stepped aside) and slides back
+  // as it comes. On narrow phones it is already there (absolute) and fades out under the button instead.
+  const measureShift = () => {
+    shift = gh && getComputedStyle(gh).position === 'absolute' ? 0 : slot.offsetWidth + (parseFloat(getComputedStyle(slot.parentNode).columnGap) || 0);
+    bar.style.setProperty('--gh-shift', shift + 'px');
+  };
+  const ghPos = () => {
+    if (!gh) return;
+    const away = bar.classList.contains('dl-near') && !bar.classList.contains('cta-seen') ? shift : 0;
+    gh.style.transform = `translateX(${Math.max(hero && S ? shift * (1 - p) : 0, away)}px)`;
+  };
   const measure = () => {
-    if (!hero) return;
+    measureShift();
+    if (!hero) { ghPos(); return; }
     S = box(hero, scrollY); // in the page
     const b = bar.getBoundingClientRect(); T = box(slot, -b.top); // in the bar, once it is stuck at the top
     const o = home.getBoundingClientRect(); O = { x: o.left, y: o.top + scrollY };
@@ -343,9 +363,6 @@
     s1 = S.y + S.h / 2 - cy; // the scroll at which the page's button reaches the bar's line
     anchor = S.w > T.w ? Math.min(1, Math.max(0, (T.x - S.x) / (S.w - T.w))) : 0; // shrink toward the side the slot is on
     dist = Math.min(280, Math.max(140, Math.abs(T.x - (S.x + (S.w - T.w) * anchor)) * .8));
-    // GitHub moves left as the button comes in; on narrow phones it sits in the button's place instead and fades out under it.
-    shift = gh && getComputedStyle(gh).position === 'absolute' ? 0 : slot.offsetWidth + (parseFloat(getComputedStyle(slot.parentNode).columnGap) || 0);
-    bar.style.setProperty('--gh-shift', shift + 'px');
     update();
   };
   const overlap = (a, el) => {
@@ -356,12 +373,16 @@
   const lerp = (u, v, t) => u + (v - u) * t;
   const draw = () => {
     if (!hero || !S) return;
-    const y = scrollY, k = Math.min(1, Math.max(0, (y - s1 + SHRINK) / SHRINK)), pinned = y >= s1, landed = p > .999;
+    const y = scrollY, landed = p > .999;
+    // Going home from the finished state a page loaded in, while the page's spot is below the bar's line: one straight
+    // flight from the bar to the page's button, growing on the way.
+    const back = free && p > goal && y < s1;
+    const k = back ? p : Math.min(1, Math.max(0, (y - s1 + SHRINK) / SHRINK)), pinned = back || y >= s1;
     const w = lerp(S.w, T.w, k), h = lerp(S.h, T.h, k);
     const x = lerp(S.x + (S.w - w) * anchor, T.x, p);
     const flying = (k > 0 || p > .001) && !landed;
     // Before the bar's line the copy sits in the page (absolute: it scrolls with the page itself), after it in the bar (fixed).
-    const top = pinned ? cy - h / 2 : S.y + (S.h - h) / 2 - y;
+    const top = back ? lerp(S.y + (S.h - h) / 2 - y, cy - h / 2, p) : pinned ? cy - h / 2 : S.y + (S.h - h) / 2 - y;
     if (flying) Object.assign(fly.style, {
       visibility: 'visible', position: pinned ? 'fixed' : 'absolute',
       width: w + 'px', height: h + 'px', fontSize: lerp(S.f, T.f, k) + 'px', paddingLeft: lerp(S.pad, T.pad, k) + 'px', paddingRight: lerp(S.pad, T.pad, k) + 'px', borderRadius: lerp(S.r, T.r, k) + 'px',
@@ -371,9 +392,9 @@
     });
     else fly.style.visibility = 'hidden';
     fly.classList.toggle('short', w < S.w - 2); // the long label only while the copy still has its full width
-    hero.style.visibility = flying || pinned ? 'hidden' : '';
+    hero.style.visibility = flying || pinned || free ? 'hidden' : '';
     bar.classList.toggle('cta-seen', !landed);
-    if (gh) gh.style.transform = `translateX(${shift * (1 - p)}px)`;
+    ghPos();
     // The button never covers the bar's words: what it passes fades out under it.
     const on = flying && top < bar.offsetHeight ? { x, y: top, w, h } : null;
     for (const el of passed) { const o = on ? overlap(on, el) : 0; el.style.opacity = o ? 1 - Math.min(1, o * 2.5) : ''; }
@@ -382,13 +403,18 @@
   // (so it is home, under the page's spot, before it leaves the bar's line and moves down again, the same path as on the way in),
   // on the way in it eases but stays within a short distance of where the scroll says it should be.
   const LAG = .25;
-  const bound = () => { p = Math.min(goal, Math.max(goal - LAG, p)); };
+  let free = false; // easing back from the finished state a page loaded in: may be ahead of the scroll until it meets it
+  const bound = () => { if (free && p > goal) return; free = false; p = Math.min(goal, Math.max(goal - LAG, p)); };
   const tick = () => {
     p += (goal - p) * (reduce ? 1 : .2);
     if (Math.abs(goal - p) < .0005) p = goal;
     bound(); draw(); raf = p === goal ? 0 : requestAnimationFrame(tick);
   };
-  function update() { if (!hero || !S) return; goal = Math.min(1, Math.max(0, (scrollY - s1) / dist)); bound(); if (!raf && p !== goal) raf = requestAnimationFrame(tick); draw(); }
+  function update() {
+    if (!hero || !S) return;
+    if (tdAtRest()) { p = goal = 1; free = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } draw(); return; }
+    goal = Math.min(1, Math.max(0, (scrollY - s1) / dist)); bound(); if (!raf && p !== goal) raf = requestAnimationFrame(tick); draw();
+  }
   // Where the page's button has landed in the bar (the home page's scroll arrow goes there).
   window.tdGlideEnd = () => (hero && S ? s1 + dist : 0);
   setup(); measure();
@@ -397,7 +423,7 @@
   document.fonts && document.fonts.ready.then(measure);
 
   // The other download buttons: the bar's steps aside while one is on screen, and it pulses once when it comes in.
-  const seen = new Set();
+  const seen = new Set(); let ghT = 0;
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
     es.forEach(e => {
       if (e.isIntersecting) {
@@ -405,11 +431,15 @@
         if (!reduce) { e.target.classList.remove('attn'); void e.target.offsetWidth; e.target.classList.add('attn'); }
       } else seen.delete(e.target);
     });
-    bar.classList.toggle('dl-near', seen.size > 0);
+    const near = seen.size > 0;
+    if (near !== bar.classList.contains('dl-near')) {
+      bar.classList.toggle('dl-near', near);
+      if (gh) { gh.style.transition = 'background .15s, transform .3s cubic-bezier(.2, .7, .2, 1)'; ghPos(); clearTimeout(ghT); ghT = setTimeout(() => { gh.style.transition = 'background .15s'; }, 350); }
+    }
   }, { rootMargin: '-64px 0px 0px 0px', threshold: .6 }) : null;
   const watch = () => {
     if (!io) return;
-    io.disconnect(); seen.clear(); bar.classList.remove('dl-near');
+    io.disconnect(); seen.clear(); bar.classList.remove('dl-near'); ghPos();
     document.querySelectorAll('main a.dl-btn:not(.cta-fly)').forEach(b => { if (b !== hero) io.observe(b); });
   };
   watch();
