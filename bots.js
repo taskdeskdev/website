@@ -7,6 +7,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // The crew: all asleep with their wake-up time; one after another wakes up, works (its count goes up) and sleeps again.
+  // It moves for good, so a Pause button under it stops it (WCAG 2.2.2); with reduced motion it stands still and has none.
   var wall = document.getElementById('crewwall');
   if (wall) {
     var tiles = D.bots.map(function (b) {
@@ -20,13 +21,25 @@
     var show = function (t) { t.querySelector('.st').innerHTML = '<em>' + t.n + '</em> ' + t.b.what; };
     tiles.forEach(function (t, i) { if (reduce || i % 3 === 1) { wake(t); t.n = t.b.count; show(t); } else sleep(t); });
     if (!reduce) {
-      var k = 0;
-      setInterval(function () {
+      var k = 0, timer = null, counting = [];
+      var step = function () {
         var t = tiles[(k * 5) % tiles.length]; k++;
         if (t.classList.contains('awake')) { sleep(t); return; }
         wake(t); show(t);
         var ticks = 0, iv = setInterval(function () { if (t.n < t.b.count) { t.n++; show(t); } if (++ticks > 3) clearInterval(iv); }, 380);
-      }, 1100);
+        counting.push(iv);
+      };
+      var PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+      var PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'crew-pause'; btn.setAttribute('aria-controls', 'crewwall');
+      var play = function (on) {
+        clearInterval(timer); timer = null;
+        counting.forEach(clearInterval); counting = [];
+        if (on) timer = setInterval(step, 1100);
+        btn.innerHTML = on ? PAUSE : PLAY; btn.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' the animation');
+      };
+      btn.addEventListener('click', function () { play(timer === null); });
+      wall.after(btn); play(true);
     }
   }
   var ends = document.getElementById('endfaces');
