@@ -29,6 +29,7 @@
       <a href="../get-started.html">Setup guide</a>
     </nav>
     <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
   </div>
 </header>
@@ -72,7 +73,7 @@
       <details class="su-card" id="su-ud"><summary>User data for your new server</summary>
         <p>Create the machine with Ubuntu 24.04 (4 vCPU and 8 GB; 2 vCPU and 4 GB work too) and paste this where your provider takes user data.</p>
         <div class="su-tabs"><button type="button" class="btn btn-sm" id="su-tcloud" aria-pressed="true">cloud-config</button><button type="button" class="btn btn-sm btn-ghost" id="su-tbash" aria-pressed="false">Script</button></div>
-        <div class="copy-box"><code id="su-udtext"></code><button class="copy-btn" type="button" data-copy="#su-udtext">Copy</button></div>
+        <div class="copy-box"><code id="su-udtext"></code><button class="copy-btn" type="button" data-su-copy="#su-udtext">Copy</button></div>
         <p class="su-hint" id="su-hint-cloud">Where it goes: DigitalOcean › Advanced options › Add initialization scripts · Hetzner › Cloud config · Vultr › Cloud-init user data · Akamai (Linode) › Add user data · Scaleway › Cloud-init · OVHcloud Public Cloud › Post-installation script · IONOS Cloud › the volume › Cloud-Init user data · AWS EC2 › Advanced details › User data · Google Cloud › Management › Metadata, key <code>user-data</code>. A field that takes only a script: the Script tab.</p>
         <p class="su-hint" id="su-hint-bash" hidden>Where it goes: UpCloud › Initialization script · AWS Lightsail › Add launch script · any user data field. Without such a field (Hostinger VPS, Contabo): create the server with Ubuntu 24.04, open its browser terminal (Hostinger: hPanel › VPS › your server › Browser terminal; Contabo: the VNC console) and paste the <code>curl … | … bash</code> line alone. The Script tab adds your setup token to the <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Taskdesk bootstrap command</a>.</p>
         <p class="su-hint" id="su-fresh" hidden>Keep this watch link, it holds the token (this tab forgets it when you close it): <code id="su-watchurl"></code> Or <a id="su-app" href="#">watch in the desktop app</a>. Anyone with the token can read the server's report and its join code until your first device joined, and the cloud provider keeps the user data. The token is good for 48 hours.</p>
@@ -81,11 +82,19 @@
     </div>
   </div>
 </main>
-<footer>
-  <div class="wrap"><span>Open source, MIT. <a href="../privacy.html">Privacy</a> · <a href="../legal.html">Legal notice</a> · <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#without-ssh">How it works</a></span></div>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-row">
+      <nav class="f-links" aria-label="Footer"><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+    </div>
+    <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+  </div>
+  <div class="wm" aria-hidden="true"><span>Taskdesk</span></div>
 </footer>
 <script src="setupclaim.js"></script>
 <script src="qrcode.min.js"></script>
 <script src="setup.js"></script>
+<script src="../site.js"></script>
 </body>
 </html>
