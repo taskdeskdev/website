@@ -531,3 +531,43 @@ a.hb { color: inherit; text-decoration: none; }
 .gs-pop-links a:hover { border-color: var(--ink); }
 .gs-pop-links a.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .gs-models li svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+/* ---------- Careers ---------- */
+.roles { margin-top: 48px; display: grid; gap: 12px; }
+.role { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; gap: 32px; align-items: center; padding: 24px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-card); text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; }
+.role:hover { transform: translateY(-2px); box-shadow: var(--shadow-float); border-color: var(--line-strong); }
+.role h3 { font-size: 20px; letter-spacing: -0.025em; }
+.role h3 small { display: block; margin-top: 2px; font: 500 12px var(--mono); letter-spacing: .04em; color: var(--muted); }
+.role p { margin-top: 8px; font-size: var(--fs-small); color: var(--muted); }
+.role dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.role dt { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.role dd { margin: 4px 0 0; font-size: var(--fs-small); font-weight: 500; }
+.role .go { font-size: var(--fs-small); font-weight: 500; white-space: nowrap; }
+.role .go::after { content: " →"; }
+.perks { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; }
+.perks > div { padding: 18px 0 0; border-top: 1px solid var(--line); }
+.perks h3 { font-size: 16px; letter-spacing: -0.015em; }
+.perks p { margin-top: 6px; font-size: var(--fs-small); color: var(--muted); }
+.hire { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.hire li { padding: 22px; border: 1px solid var(--dk-line); border-radius: 16px; background: var(--dk-s); display: flex; flex-direction: column; }
+.hire .n { font: 500 12px var(--mono); color: var(--dk-faint); }
+.hire h3 { margin-top: 14px; font-size: 18px; letter-spacing: -0.02em; }
+.hire p { margin-top: 6px; font-size: var(--fs-small); color: var(--dk-muted); }
+.hire a { color: var(--dk-ink); }
+.hire .when { margin-top: auto; padding-top: 16px; font: 12px var(--mono); color: var(--go); }
+.hire-note { margin-top: 24px; max-width: 46em; font-size: var(--fs-small); color: var(--dk-muted); }
+.endcta .mail { margin-top: 18px; font: 14px var(--mono); color: var(--dk-faint); }
+.endcta .mail a { color: var(--dk-ink); }
+@media (max-width: 1000px) {
+  .role { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 24px; }
+  .role dl { grid-column: 1 / -1; grid-row: 2; }
+  .role .go { grid-column: 2; grid-row: 1; align-self: start; }
+  .perks, .hire { grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+  .hire { gap: 16px; }
+}
+@media (max-width: 640px) {
+  .role { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .role .go { grid-column: 1; grid-row: auto; }
+  .role dl { grid-row: auto; }
+  .perks, .hire { grid-template-columns: 1fr; }
+}
