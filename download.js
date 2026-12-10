@@ -59,8 +59,11 @@
     fetch(API + 'desktop-' + ch).then(function (r) { return r.json(); }).then(function (j) {
       var m = /(desktop-v[\d.]+)/.exec(j.body || ''), v = /\(Taskdesk (v[^)\s]+)\)/.exec(j.body || '');
       if (!m) throw new Error('no pointer');
-      info[ch] = { tag: m[1], ver: v ? v[1] : '', at: j.published_at };
-      if (chan === ch) apply();
+      // The age is the build's own: the pointer keeps the date it was first published, a move only edits its body.
+      return fetch(API + m[1]).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (b) {
+        info[ch] = { tag: m[1], ver: v ? v[1] : '', at: b.published_at || j.published_at };
+        if (chan === ch) apply();
+      });
     }).catch(function () {
       if (ch === 'beta' && chan === 'beta') { chan = 'stable'; pick('stable'); document.querySelector('[data-chan-note]').textContent = 'Beta is not reachable right now.'; }
     });

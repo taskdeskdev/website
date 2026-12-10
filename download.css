@@ -47,6 +47,8 @@ body.beta { --line: #f1dfb8; }
 .term-box code.ps::before { content: "> "; }
 .copy-c { flex: none; font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 8px; border: 1px solid #57534e; background: #1c1917; color: #fff; cursor: pointer; }
 .term-note { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+.dl-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.dl-note code { font-size: .9em; background: var(--hover); padding: 1px 6px; border-radius: 5px; color: var(--ink); }
 .dl-foot { margin-top: 40px; text-align: center; color: var(--muted); font-size: 15px; }
 .dl-foot svg { width: 16px; height: 16px; fill: currentColor; vertical-align: -3px; margin-right: 6px; }
 @media (max-width: 560px) { .dl-rows { grid-template-columns: 1fr; } .dl-title { flex-direction: column; gap: 14px; } .dl-title h1 { text-align: center; } }
