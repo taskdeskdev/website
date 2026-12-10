@@ -1,0 +1,104 @@
+{
+ "repo": "taskdeskdev/taskdesk",
+ "as_of": "2026-12-10T19:00:00Z",
+ "public_since": "2026-12-03",
+ "stars": 18,
+ "forks": 30,
+ "prs_merged_7d": 910,
+ "prs_merged_30d": 910,
+ "prs_merged_total": 910,
+ "prs_per_day_7d": 130.0,
+ "median_hours_to_merge_30d": 0.21,
+ "commits_30d": 908,
+ "releases_30d": 10,
+ "releases_stable_30d": 5,
+ "releases_beta_30d": 5,
+ "releases_by_workflow_30d": 5,
+ "desktop_builds_30d": 61,
+ "contributors": 14,
+ "good_first_issues_open": 15,
+ "merged_per_day": [
+  {
+   "day": "2026-12-03",
+   "prs": 0
+  },
+  {
+   "day": "2026-12-04",
+   "prs": 48
+  },
+  {
+   "day": "2026-12-05",
+   "prs": 60
+  },
+  {
+   "day": "2026-12-06",
+   "prs": 116
+  },
+  {
+   "day": "2026-12-07",
+   "prs": 151
+  },
+  {
+   "day": "2026-12-08",
+   "prs": 242
+  },
+  {
+   "day": "2026-12-09",
+   "prs": 168
+  },
+  {
+   "day": "2026-12-10",
+   "prs": 125
+  }
+ ],
+ "recent_releases": [
+  {
+   "tag": "v0.4.0-beta.1",
+   "channel": "beta",
+   "published": "2026-12-10T18:31:55Z",
+   "by": "hand"
+  },
+  {
+   "tag": "v0.3.2",
+   "channel": "stable",
+   "published": "2026-12-09T15:38:15Z",
+   "by": "workflow"
+  },
+  {
+   "tag": "v0.3.2-beta.2",
+   "channel": "beta",
+   "published": "2026-12-09T15:35:33Z",
+   "by": "workflow"
+  },
+  {
+   "tag": "v0.3.2-beta.1",
+   "channel": "beta",
+   "published": "2026-12-09T01:25:32Z",
+   "by": "workflow"
+  },
+  {
+   "tag": "v0.3.1",
+   "channel": "stable",
+   "published": "2026-12-08T23:54:34Z",
+   "by": "workflow"
+  },
+  {
+   "tag": "v0.3.1-beta.2",
+   "channel": "beta",
+   "published": "2026-12-08T23:02:03Z",
+   "by": "workflow"
+  },
+  {
+   "tag": "v0.3.1-beta.1",
+   "channel": "beta",
+   "published": "2026-12-08T10:36:23Z",
+   "by": "hand"
+  },
+  {
+   "tag": "v0.3.0",
+   "channel": "stable",
+   "published": "2026-12-07T10:16:31Z",
+   "by": "hand"
+  }
+ ]
+}

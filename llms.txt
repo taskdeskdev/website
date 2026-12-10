@@ -15,6 +15,7 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [Security](https://taskdesk.dev/security.html): What Taskdesk protects, how, and the one thing it does not.
 - [Privacy](https://taskdesk.dev/privacy.html): What the app and this website collect: no telemetry in the app.
 - [Changelog](https://taskdesk.dev/changelog/): What changed in each Taskdesk release, newest first. RSS: https://taskdesk.dev/changelog/feed.xml
+- [Taskdesk builds Taskdesk](https://taskdesk.dev/stats.html): Live numbers from the public repository: pull requests merged, releases, contributors, good first issues.
 - [Careers](https://taskdesk.dev/careers.html): Open roles at Taskdesk: fully remote, worldwide.
 - [Student Software Engineer (part-time)](https://taskdesk.dev/careers-student-software-engineer.html): Part-time role next to your studies, remote.
 - [Software Engineer](https://taskdesk.dev/careers-software-engineer.html): Full-time role, remote, worldwide.

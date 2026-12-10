@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskdesk builds Taskdesk: live numbers | Taskdesk</title>
+<meta name="description" content="Taskdesk is built with Taskdesk. Live numbers from the public GitHub repository: pull requests merged, releases shipped by the release workflow, contributors and open good first issues.">
+<link rel="canonical" href="https://taskdesk.dev/stats.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Taskdesk builds Taskdesk: live numbers">
+<meta property="og:description" content="Taskdesk is built with Taskdesk. Live numbers from the public GitHub repository: pull requests merged, releases shipped by the release workflow, contributors and open good first issues.">
+<meta property="og:url" content="https://taskdesk.dev/stats.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="stats.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Taskdesk home"><img src="icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="bots.html">Bots</a>
+      <a href="mobile.html">Apps</a>
+      <a href="security.html">Security</a>
+      <a href="get-started.html">Setup guide</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="get-started.html">Get started</a>
+  </div>
+</header>
+<main>
+  <section class="phero dk" aria-label="Taskdesk builds Taskdesk">
+    <div class="wrap">
+      <p class="kick"><i></i>Built in the open</p>
+      <h1>Taskdesk builds Taskdesk. <span>Here are the numbers.</span></h1>
+      <p class="lede">We build Taskdesk with Taskdesk. Agents write the first draft of our changes in Taskdesk tasks, people review them, and Bots run the release train and the public repository. Everything below comes from the public GitHub repository and updates every hour.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="https://github.com/taskdeskdev/taskdesk">See the repository</a><a class="btn btn-ghost btn-lg" href="bots.html">Meet the Bots</a></div>
+      <dl class="st-hero">
+        <div><dt>Pull requests merged, last 7 days</dt><dd data-stat="prs_merged_7d">910</dd></div>
+        <div><dt>Median time from opened to merged</dt><dd data-stat="median_hours_to_merge_30d">13 min</dd></div>
+        <div><dt>Releases published by the release workflow</dt><dd data-stat="releases_by_workflow_share">50%</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="numbers" data-as-of="2026-12-10T19:00:00Z">
+    <div class="wrap">
+      <p class="kicker">Live numbers</p>
+      <h2 class="h2x">Straight from GitHub. <span>Updated every hour.</span></h2>
+      <p class="sec-lede">Public data only, counted when this site is built. As of <span data-stat="as_of">Dec 10, 19:00 UTC</span>.</p>
+      <div class="st-grid">
+        <div class="st"><p class="n" data-stat="prs_per_day_7d">130</p><h3>Pull requests a day</h3><p>Merged on average over the last 7 days. Every change to Taskdesk goes through a pull request.</p></div>
+        <div class="st"><p class="n" data-stat="commits_30d">908</p><h3>Commits on main</h3><p>In the last 30 days, on the default branch.</p></div>
+        <div class="st"><p class="n" data-stat="releases_30d">10</p><h3>Releases</h3><p><span data-stat="releases_split">5 stable, 5 beta</span>, in the last 30 days. <span data-stat="releases_by_workflow_30d">5 of 10</span> were published by the release workflow, not by hand.</p></div>
+        <div class="st"><p class="n" data-stat="desktop_builds_30d">61</p><h3>Desktop builds</h3><p>Builds of the desktop app for Mac, Windows and Linux, in the last 30 days.</p></div>
+        <div class="st"><p class="n" data-stat="prs_merged_total">910</p><h3>Pull requests, all time</h3><p>Merged since the repository went public on <span data-stat="public_since">Dec 3, 2026</span>.</p></div>
+        <div class="st"><p class="n" data-stat="contributors">14</p><h3>Contributors</h3><p>People with at least one commit on main. Bots are not counted.</p></div>
+        <div class="st"><p class="n" data-stat="stars">18</p><h3>Stars</h3><p>And <span data-stat="forks">30</span> forks on GitHub.</p></div>
+        <div class="st"><p class="n" data-stat="good_first_issues_open">15</p><h3>Good first issues</h3><p>Open right now. <a href="https://github.com/taskdeskdev/taskdesk/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">Pick one</a>.</p></div>
+      </div>
+
+      <div class="st-chart">
+        <h3>Pull requests merged per day</h3>
+        <p class="sub">UTC days. The last bar is today so far.</p>
+        <div class="st-scroll"><!-- stats:chart --><ol class="bars" style="--n:8" aria-label="Pull requests merged per day, Dec 3 to Dec 10"><li style="--h:0.000" title="Dec 3: 0 pull requests merged"><span class="v">0</span><span class="d">Dec 3</span></li><li style="--h:0.198" title="Dec 4: 48 pull requests merged"><span class="v">48</span><span class="d">Dec 4</span></li><li style="--h:0.248" title="Dec 5: 60 pull requests merged"><span class="v">60</span><span class="d">Dec 5</span></li><li style="--h:0.479" title="Dec 6: 116 pull requests merged"><span class="v">116</span><span class="d">Dec 6</span></li><li style="--h:0.624" title="Dec 7: 151 pull requests merged"><span class="v">151</span><span class="d">Dec 7</span></li><li style="--h:1.000" title="Dec 8: 242 pull requests merged"><span class="v">242</span><span class="d">Dec 8</span></li><li style="--h:0.694" title="Dec 9: 168 pull requests merged"><span class="v">168</span><span class="d">Dec 9</span></li><li class="part" style="--h:0.517" title="Dec 10: 125 pull requests merged (so far today)"><span class="v">125</span><span class="d">Dec 10</span></li></ol><!-- /stats:chart --></div>
+      </div>
+
+      <div class="st-rel">
+        <h3>Latest releases</h3>
+        <p class="sub">Betas go out every night, stable on Mondays and Thursdays. <a href="changelog/">Read the changelog</a>.</p>
+        <div class="st-scroll">
+          <table>
+            <thead><tr><th scope="col">Version</th><th scope="col">Channel</th><th scope="col">Published</th><th scope="col">Published by</th></tr></thead>
+            <tbody><!-- stats:releases --><tr><td><a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.4.0-beta.1">v0.4.0-beta.1</a></td><td>Beta</td><td>Dec 10, 18:31 UTC</td><td>A maintainer</td></tr><tr><td><a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.2">v0.3.2</a></td><td>Stable</td><td>Dec 9, 15:38 UTC</td><td>Release workflow</td></tr><tr><td><a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.2-beta.2">v0.3.2-beta.2</a></td><td>Beta</td><td>Dec 9, 15:35 UTC</td><td>Release workflow</td></tr><tr><td><a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.2-beta.1">v0.3.2-beta.1</a></td><td>Beta</td><td>Dec 9, 01:25 UTC</td><td>Release workflow</td></tr><tr><td><a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.1">v0.3.1</a></td><td>Stable</td><td>Dec 8, 23:54 UTC</td><td>Release workflow</td></tr><tr><td><a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.1-beta.2">v0.3.1-beta.2</a></td><td>Beta</td><td>Dec 8, 23:02 UTC</td><td>Release workflow</td></tr><tr><td><a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.1-beta.1">v0.3.1-beta.1</a></td><td>Beta</td><td>Dec 8, 10:36 UTC</td><td>A maintainer</td></tr><tr><td><a href="https://github.com/taskdeskdev/taskdesk/releases/tag/v0.3.0">v0.3.0</a></td><td>Stable</td><td>Dec 7, 10:16 UTC</td><td>A maintainer</td></tr><!-- /stats:releases --></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dk" id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 class="h2x">Agents write it. <span>Bots ship it. People decide.</span></h2>
+      <p class="sec-lede">The same Taskdesk you can install runs our own work. Here is who does what.</p>
+      <div class="checks">
+        <div><h3>Agents write the first draft</h3><p>A change starts as a Taskdesk task, often typed on a phone. Claude Code or Codex works in its own copy of the repository, runs the tests and opens a pull request.</p></div>
+        <div><h3>People review and decide</h3><p>Maintainers review the pull requests and decide what goes in. Nothing reaches main without passing the tests, the secret scan and the private data scan.</p></div>
+        <div><h3>Release engineer</h3><p>A Bot that keeps main green: it looks at failing checks and new errors, starts a task that fixes them and merges on green, as its level allows.</p></div>
+        <div><h3>OSS manager</h3><p>The Bot that runs the public repository. It drives the release train: a beta every night, stable twice a week once a beta has held for 72 hours with no open regression.</p></div>
+        <div><h3>Social manager</h3><p>A Bot that turns what shipped into posts for our social accounts, so a new release does not go out unnoticed.</p></div>
+        <div><h3>The release workflow</h3><p>GitHub Actions builds and publishes the releases the train asks for. The releases it publishes show &ldquo;Release workflow&rdquo; in the table above.</p></div>
+      </div>
+      <p class="more"><a href="bots.html">How Bots work</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="notes">
+    <div class="wrap">
+      <p class="kicker">About these numbers</p>
+      <h2 class="h2x">What we count, <span>and what we don&rsquo;t.</span></h2>
+      <div class="st-notes">
+        <p>Every number comes from the public GitHub API of <a href="https://github.com/taskdeskdev/taskdesk">taskdeskdev/taskdesk</a>. You can check each one yourself on GitHub. Windows end at the start of the current hour, in UTC.</p>
+        <p>We do not show how many pull requests an agent wrote. Our agents open pull requests with the account of the person who started the task, so GitHub cannot tell the two apart, and we would rather leave a number out than guess it.</p>
+        <p>The data is fetched when this site is built, not by your browser. Your visit sends nothing to GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="endcta dk">
+    <div class="wrap">
+      <h2>Build with the Bots that build Taskdesk.</h2>
+      <p>Install Taskdesk on your own server or computer in about 15 minutes. Or start with a good first issue.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="get-started.html">Get started</a><a class="btn btn-ghost btn-lg" href="https://github.com/taskdeskdev/taskdesk">See the repository</a></div>
+    </div>
+  </section>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-row">
+      <nav class="f-links" aria-label="Footer"><a href="bots.html">Bots</a><a href="mobile.html">Apps</a><a href="compare/">Compare</a><a href="docs/">Docs</a><a href="changelog/">Changelog</a><a href="stats.html">Live stats</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="careers.html">Careers</a></nav>
+      <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+    </div>
+    <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+  </div>
+  <div class="wm" aria-hidden="true"><span>Taskdesk</span></div>
+</footer>
+<script src="site.js"></script>
+<script src="stats.js" defer></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+</body>
+</html>
