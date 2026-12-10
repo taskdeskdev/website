@@ -20,7 +20,7 @@ PAGES = [
     ('bots/templates/', 'Bot templates', 'Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.'),
     ('bots/templates/security-updates.html', 'Security & Updates Bot template', 'A Bot that keeps dependencies current and opens a fix PR for every security alert: its bot.md, schedule, gate and install steps.'),
     ('mobile.html', 'Apps', 'Taskdesk apps for iPhone, Android, Windows, Linux and Mac.'),
-    ('get-started.html', 'Get started', 'Download the app, then run agents on your own server (set up from the app) or your Mac or Linux computer. About 15 minutes.'),
+    ('get-started.html', 'Get started', 'Download the app, then run agents on your own server, set up from the app. About 15 minutes.'),
     ('security.html', 'Security', 'What Taskdesk protects, how, and the one thing it does not.'),
     ('privacy.html', 'Privacy', 'What the app and this website collect: no telemetry in the app.'),
     ('changelog/', 'Changelog', 'What changed in each Taskdesk release, newest first. RSS: https://taskdesk.dev/changelog/feed.xml'),

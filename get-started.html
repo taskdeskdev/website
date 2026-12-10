@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Get started with Taskdesk: the app, a server or your computer, your model | Taskdesk</title>
-<meta name="description" content="Download the Taskdesk app, then run your agents on your own server (set up from the app, no SSH) or on your Mac or Linux computer. About 15 minutes.">
+<title>Get started with Taskdesk: the app, your server, your model | Taskdesk</title>
+<meta name="description" content="Download the Taskdesk app, then run your agents on your own server, set up from the app with no SSH. About 15 minutes.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taskdesk">
-<meta property="og:title" content="Get started with Taskdesk: the app, a server or your computer, your model">
-<meta property="og:description" content="Download the Taskdesk app, then run your agents on your own server (set up from the app, no SSH) or on your Mac or Linux computer. About 15 minutes.">
+<meta property="og:title" content="Get started with Taskdesk: the app, your server, your model">
+<meta property="og:description" content="Download the Taskdesk app, then run your agents on your own server, set up from the app with no SSH. About 15 minutes.">
 <meta property="og:url" content="https://taskdesk.dev/get-started.html">
 <meta property="og:image" content="https://taskdesk.dev/film/poster.jpg">
 <meta property="og:image:width" content="1920">
@@ -133,28 +133,6 @@ runcmd:
     </div>
   </section>
 
-  <section class="sec" id="computer">
-    <div class="wrap">
-      <div class="kicker">Step 2 · This computer</div>
-      <h2 class="h2x">Or just open the app</h2>
-      <div class="gs-two">
-        <div>
-          <h3>Mac and Linux</h3>
-          <p>The desktop app carries Taskdesk with it, nothing else to install. Open it and the welcome tour starts with where your agents should live: select <b>only use Taskdesk on this computer for now</b> below the choices. Taskdesk keeps running in the background and updates with the app. The setup task offers a server again later, and nothing is lost when you add one.</p>
-          <h3>Windows</h3>
-          <p>The Windows app connects to a server; it does not run Taskdesk on the computer yet. Set one up <a href="#server">from the app</a>, as above.</p>
-        </div>
-        <div>
-          <h3>Let your AI agent do it</h3>
-          <p>Paste this into Claude Code, Codex or any agent with a shell on your computer. It installs the app, opens it and hands over.</p>
-          <div class="copy-box"><code id="prompt2">Set up Taskdesk for me: follow https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md step by step.
-Do every step you can yourself. Use saved logins or credentials when available. Ask me only for sign-ins or approvals that need me. Never ask me to put a key or password in this chat.</code><button class="copy-btn" type="button" data-copy="#prompt2">Copy</button></div>
-          <p class="note2">Running Taskdesk from a checkout of the code: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="tour">
     <div class="wrap">
       <div class="kicker">Step 3</div>
@@ -166,7 +144,7 @@ Do every step you can yourself. Use saved logins or credentials when available. 
         </div>
         <div>
           <h3>Then a setup task</h3>
-          <p>Taskdesk opens its own first task with a checklist beside it, and an agent sets up the rest with you, one item at a time. On a server: GitHub if you write software, the server's security, your password manager, the phone app and the rest. On your computer: a server after all (recommended), GitHub if you write software, mail and calendar, Chrome for your agents, the phone app or WhatsApp, and dictation. Skip anything and come back to it any time. When everything is set up or skipped, it asks what you want to start with.</p>
+          <p>Taskdesk opens its own first task with a checklist beside it, and an agent sets up the rest with you, one item at a time. GitHub if you write software, the server's security, your password manager, the phone app and the rest. Skip anything and come back to it any time. When everything is set up or skipped, it asks what you want to start with.</p>
         </div>
       </div>
     </div>
@@ -193,7 +171,7 @@ Do every step you can yourself. Use saved logins or credentials when available. 
       <h2 class="h2x">Before you start</h2>
       <div class="faq">
         <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. With a server you pay the cloud for the machine (4 vCPU and 8 GB: about $48 a month at DigitalOcean or Akamai; 2 vCPU and 4 GB, the minimum, from about $24) and your model provider as usual, for example your Claude subscription.</p></details>
-        <details><summary>Server or this computer?</summary><p>A server if agents should work through the night, sign in to websites from your password manager, pay with your cards, or serve a team. This computer to try it in a minute. Start on the computer and add a server later: both stay in the app.</p></details>
+        <details><summary>Why a server?</summary><p>Agents keep working through the night and while your laptop is closed, sign in to websites from your password manager, pay with your cards and can serve a team, and you answer them from your computer or your phone.</p></details>
         <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the web UI and the API are never on the public internet: only devices that joined the server's own network with a code reach it. The server runs that network itself (WireGuard, coordinated by Headscale on the server); there is no Taskdesk service or account in between. Only the network's own ports are public, never the app.</p></details>
         <details><summary>Already on Tailscale?</summary><p>The server can live on your tailnet instead: add <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> (a pre-approved key) to the user data's env lines. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#with-tailscale-instead">How</a></p></details>
         <details><summary>What if I want everything by hand?</summary><p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
