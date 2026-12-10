@@ -7,6 +7,7 @@ name: Deploy
 #   /setup/setupclaim.js  the setup token's crypto and view rules, electron/setupclaim.cjs there (docs/deploy.md
 #                "Without SSH"); the watch page setup/ and the deploy page's token generator load it
 #   /changelog/  the page and RSS feed of its GitHub releases (scripts/changelog.py, built again on every run)
+#   /stats.html, /stats.json  live numbers of its public repository (scripts/stats.py, built again on every run)
 #   /help-index.json  the app's public docs (README, SETUP, docs/) in pieces for the support chat (help/, scripts/help-index.py)
 # A push here deploys at once. The app repository cannot start this workflow (no token across repositories), so a
 # run every 10 minutes builds the site and deploys only when something changed (build.txt on the site holds the hash).
@@ -82,6 +83,9 @@ jobs:
           fi
           # The changelog from the app's releases, fresh on every run; when GitHub does not answer, the committed copy goes out.
           python3 site/scripts/changelog.py --out _site || echo "::warning title=changelog::Not rebuilt, the committed copy goes out."
+          # stats.html and stats.json: the live numbers of the app repository (public counts only). Their windows end at
+          # the full hour, so they change the build hash at most once an hour. When GitHub does not answer, the committed copy goes out.
+          python3 site/scripts/stats.py --out _site || echo "::warning title=stats::Not rebuilt, the committed copy goes out."
           # Every page's CSS and JS links carry the file's hash, so a cached page never meets a stale stylesheet.
           python3 site/scripts/stamp.py _site
           # The support chat's knowledge (help/): the app's public docs in small pieces.
