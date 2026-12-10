@@ -61,8 +61,8 @@
       <h2 class="h2x">Pick where your agents run</h2>
       <div class="paths">
         <a class="path" href="#server">
-          <h3>A server <span class="tag">Recommended</span></h3>
-          <p>Agents keep working while your laptop sleeps, and you answer them from the app or your phone. Any cloud provider, from about $24 a month. The app sets it up with you, no SSH needed.</p>
+          <h3>Self-hosted <span class="tag">Recommended</span></h3>
+          <p>Your own server at a cloud provider you pick. Agents keep working while your laptop sleeps, and you answer them from the app or your phone. Any cloud provider, from about $24 a month. The app sets it up with you, no SSH needed.</p>
           <span class="go">Set up a server ↓</span>
         </a>
         <div class="path soon">
@@ -80,8 +80,8 @@
       <p class="gs-lede">One Ubuntu machine with any cloud provider. It brings its own private network, so there is no Tailscale account or VPN app, and the app is never on the public internet. About 15 minutes, most of it waiting.</p>
       <div class="steps4" id="steps">
         <div class="stp"><b>a</b><div>
-          <h3>Open the app: Set up a new server</h3>
-          <p>It is on the app's start page (also File › Set Up a New Server…). Select <b>Make a setup token</b>: the app gives you the user data for the new machine, with your token inside. The token is made on your computer and never sent anywhere.</p>
+          <h3>Open the app and pick Self-hosted</h3>
+          <p>On a Mac or Linux the welcome tour starts with where your agents should live: pick <b>Self-hosted</b>, then <b>Set one up now</b>. On Windows, select <b>Set up a new server</b> on the start page (on every computer also File › Set Up a New Server…). Pick your provider: the app copies the user data for the new machine, with your setup token inside, and opens the provider's page. The token is made on your computer and never sent anywhere.</p>
           <p class="note2">Not at your computer? <a href="setup/">The setup page</a> does the same in the browser, and the app can watch a token made there.</p>
         </div></div>
         <div class="stp" id="new"><b>b</b><div>
@@ -140,7 +140,7 @@ runcmd:
       <div class="gs-two">
         <div>
           <h3>Mac and Linux</h3>
-          <p>The desktop app carries Taskdesk with it, nothing else to install. Open it and the welcome tour starts. Taskdesk keeps running in the background and updates with the app.</p>
+          <p>The desktop app carries Taskdesk with it, nothing else to install. Open it and the welcome tour starts with where your agents should live: select <b>only use Taskdesk on this computer for now</b> below the choices. Taskdesk keeps running in the background and updates with the app. The setup task offers a server again later, and nothing is lost when you add one.</p>
           <h3>Windows</h3>
           <p>The Windows app connects to a server; it does not run Taskdesk on the computer yet. Set one up <a href="#server">from the app</a>, as above.</p>
         </div>
@@ -158,15 +158,15 @@ Do every step you can yourself. Use saved logins or credentials when available. 
   <section class="sec" id="tour">
     <div class="wrap">
       <div class="kicker">Step 3</div>
-      <h2 class="h2x">Connect your model, then hand over</h2>
+      <h2 class="h2x">The welcome tour, then a setup task</h2>
       <div class="gs-two">
         <div>
           <h3>The welcome tour</h3>
-          <p>It asks your name, how you use Taskdesk and which model to connect: Claude Code (recommended), OpenAI Codex, Google Antigravity, OpenRouter or a local model. Pick one, select <b>Next</b> and its sign-in button, and sign in on the provider's page. <b>Copy link</b> helps when the tab does not open; for Claude and Antigravity, <b>Use a sign-in code instead</b> when the sign-in does not finish by itself.</p>
+          <p>After where your agents run (step 2), it asks your name, whether you use Taskdesk for everyday work or for software development, and which model to connect: Claude Code (recommended), OpenAI Codex, Google Antigravity, OpenRouter or a local model. Pick one, select <b>Next</b> and its sign-in button, and sign in on the provider's page. <b>Copy link</b> helps when the tab does not open; for Claude and Antigravity, <b>Use a sign-in code instead</b> when the sign-in does not finish by itself. On a Mac it then offers computer use and the permissions it needs, and says beforehand which notices macOS will show.</p>
         </div>
         <div>
           <h3>Then a setup task</h3>
-          <p>Taskdesk opens its own first task with a checklist beside it: GitHub for your repositories, your password manager, the phone app and the rest. An agent does each item with you. Skip anything and come back to it any time.</p>
+          <p>Taskdesk opens its own first task with a checklist beside it, and an agent sets up the rest with you, one item at a time. On a server: GitHub if you write software, the server's security, your password manager, the phone app and the rest. On your computer: a server after all (recommended), GitHub if you write software, mail and calendar, Chrome for your agents, the phone app or WhatsApp, and dictation. Skip anything and come back to it any time. When everything is set up or skipped, it asks what you want to start with.</p>
         </div>
       </div>
     </div>
