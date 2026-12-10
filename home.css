@@ -148,4 +148,6 @@
 .top[data-dark-top]:not(.scrolled) { background: #141210; }
 .closing .dl-other { color: var(--dk-muted); }
 .closing .dl-other:hover { color: var(--dk-ink); }
+.closing .dl-alt { color: var(--dk-muted); text-decoration-color: var(--dk-line); }
+.closing .dl-alt:hover { color: var(--dk-ink); }
 .hero2 .fine2 a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
