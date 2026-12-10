@@ -237,11 +237,13 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   // downloads page, an Intel app on Apple silicon updates itself into the Apple silicon one, and the Apple silicon
   // disk image tells an Intel Mac where its build is.
   var MAC_SPLIT = true, MAC_ARM = true;
+  // Safari and Firefox say "Intel" on every Mac: there the Mac button gets a small "Mac with Intel" link under it.
+  var CHIP_KNOWN = !!(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues);
   function links() {
     var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
     var dmg = !MAC_SPLIT ? 'Taskdesk.dmg' : MAC_ARM ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg';
     return {
-      mac: { logo: 'apple', label: 'Download for Mac', short: 'Download', href: R + dmg, desktop: true },
+      mac: { logo: 'apple', label: 'Download for Mac', short: 'Download', href: R + dmg, intel: MAC_SPLIT && MAC_ARM && !CHIP_KNOWN ? R + 'Taskdesk-x64.dmg' : '', desktop: true },
       windows: { logo: 'windows', label: 'Download for Windows', short: 'Download', href: R + 'TaskdeskSetup.exe', desktop: true },
       // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
       linux: { logo: 'linux', label: 'Download for Linux', short: 'Download', href: R + 'Taskdesk-x86_64.AppImage', desktop: true },
@@ -288,7 +290,12 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
-    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + other;
+    var alt = o && o.intel ? '<a class="dl-alt" href="' + o.intel + '">Download for Mac with Intel</a>' : '';
+    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + alt + other;
+    // The hero's small print gets the same link.
+    [].forEach.call(document.querySelectorAll('[data-dl-alt]'), function (el) {
+      el.innerHTML = o && o.intel ? ' · <a href="' + o.intel + '">Mac with Intel</a>' : '';
+    });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     document.dispatchEvent(new Event('td:dl'));
   }
