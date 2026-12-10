@@ -233,13 +233,17 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   // The Mac app comes in one build per chip: Apple silicon (M1 and newer) and Intel (Taskdesk-arm64.dmg,
   // Taskdesk-x64.dmg; Taskdesk.dmg is only the Apple silicon one, kept for old links). Browsers rarely say the chip
   // (Safari says Intel on every Mac), so Apple silicon is the default, every Mac since 2020; Chrome and Edge tell
-  // (below) and an Intel Mac then gets its own build. The other build is on the downloads page.
+  // (below) and an Intel Mac then gets its own build. The button does not name the chip: the other build is on the
+  // downloads page, an Intel app on Apple silicon updates itself into the Apple silicon one, and the Apple silicon
+  // disk image tells an Intel Mac where its build is.
   var MAC_SPLIT = true, MAC_ARM = true;
+  // Safari and Firefox say "Intel" on every Mac: there the Mac button gets a small "Mac with Intel" link under it.
+  var CHIP_KNOWN = !!(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues);
   function links() {
     var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
     var dmg = !MAC_SPLIT ? 'Taskdesk.dmg' : MAC_ARM ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg';
     return {
-      mac: { logo: 'apple', label: 'Download for Mac', short: 'Download', href: R + dmg, desktop: true, sub: MAC_SPLIT ? (MAC_ARM ? 'Apple silicon' : 'Intel') : '' },
+      mac: { logo: 'apple', label: 'Download for Mac', short: 'Download', href: R + dmg, intel: MAC_SPLIT && MAC_ARM && !CHIP_KNOWN ? R + 'Taskdesk-x64.dmg' : '', desktop: true },
       windows: { logo: 'windows', label: 'Download for Windows', short: 'Download', href: R + 'TaskdeskSetup.exe', desktop: true },
       // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
       linux: { logo: 'linux', label: 'Download for Linux', short: 'Download', href: R + 'Taskdesk-x86_64.AppImage', desktop: true },
@@ -268,7 +272,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       el.textContent = el.getAttribute('data-ch-cmd').replace('| sudo bash', CH === 'beta' ? '| sudo env TASKDESK_UPDATE_CHANNEL=beta bash' : '| sudo bash');
     });
     var o = mine && OS[mine];
-    var label = o ? o.label + (o.sub ? ' <small>' + o.sub + '</small>' : '') : '';
+    var label = o ? o.label : '';
     // [data-dl-btn] (the home page's hero) and the top bar's main button on every page: only the button, for this
     // platform; the bar's says just "Download" with the platform's icon. Without a download here (Android, unknown)
     // they stay links to the guide. The hero carries both texts: home.js shows the short one while it glides into
@@ -286,7 +290,12 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
-    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + other;
+    var alt = o && o.intel ? '<a class="dl-alt" href="' + o.intel + '">Download for Mac with Intel</a>' : '';
+    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + alt + other;
+    // The hero's small print gets the same link.
+    [].forEach.call(document.querySelectorAll('[data-dl-alt]'), function (el) {
+      el.innerHTML = o && o.intel ? ' · <a href="' + o.intel + '">Mac with Intel</a>' : '';
+    });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     document.dispatchEvent(new Event('td:dl'));
   }
