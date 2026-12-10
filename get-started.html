@@ -101,7 +101,7 @@
         <li>
           <h3>Wait about 10 minutes</h3>
           <p>The app shows each step live and joins your computer when the server is ready. You are its admin.</p>
-          <p class="gs-small">For your phone: scan the QR code at the end with the phone app.</p>
+          <p class="gs-small">For your phone: once your computer is in, open Settings › Taskdesk network › Add a phone there and scan that code with the phone app.</p>
         </li>
       </ol>
 
@@ -123,7 +123,7 @@
       <div class="gs-alt">
         <details id="ssh"><a id="without-ssh"></a>
           <summary>You already have a server</summary>
-          <p>On a fresh Ubuntu 24.04 machine, run this over SSH. It ends with a join code for the app and a QR code for the phone app.</p>
+          <p>On a fresh Ubuntu 24.04 machine, run this over SSH. It ends with a join code for the desktop app on your computer. Your phone gets its own code there afterwards: Settings › Taskdesk network › Add a phone.</p>
           <div class="copy-box"><code id="oneliner" data-ch-cmd="curl -fsSL https://taskdesk.dev/install.sh | sudo bash">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code><button class="copy-btn" type="button" data-copy="#oneliner">Copy</button></div>
           <p class="note2"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Read the script first</a> · <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">Every step by hand</a></p>
         </details>
