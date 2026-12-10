@@ -449,3 +449,16 @@ footer.foot .logo { color: var(--dk-ink); }
 .dl-phones { margin-top: 18px; }
 .dl-phones .store { height: 50px; }
 .dlbox > .dl-phones:first-child { margin-top: 0; }
+
+/* Download block: one button for this platform, Stable/Beta, one link to the rest */
+.dl-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.dl-line .dl-ch { margin-top: 0; }
+.dl-btn.soon { opacity: .55; cursor: default; }
+.dl-btn.soon:hover { opacity: .55; }
+.dl-other { margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--muted); text-decoration: none; }
+.dl-other:hover { color: var(--ink); }
+.dl-other::after { content: "→"; }
+.dl-icons { display: inline-flex; gap: 6px; }
+.dl-icons svg { width: 15px; height: 15px; fill: currentColor; }
+.btn.has-dl svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.dl-btn small, .btn.has-dl small { font-weight: 400; opacity: .7; margin-left: 4px; }

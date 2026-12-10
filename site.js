@@ -202,9 +202,9 @@
   if (!seen) setTimeout(function () { if (card.hidden) wrap.classList.add('nudge'); setTimeout(function () { wrap.classList.remove('nudge'); }, 6000); }, 9000);
 })();
 
-// Downloads: the visitor's own computer system first and big, the other two smaller as "also for"; the phone apps
-// always side by side, equal. [data-dl] gets the block (or "line": one sentence); [data-os-group] orders its
-// [data-os] children (the desktop cards) the same way.
+// Downloads: one button for the visitor's own platform (Mac, Windows, Linux, iPhone or Android), the Stable/Beta
+// choice for the desktop app, and one link with the other platforms' icons to the downloads page. [data-os-group]
+// orders its [data-os] children (the desktop cards on the downloads page) with the visitor's system first.
 // Two channels to start on: Stable (the default; the release `desktop`) and Beta (the pointer release `desktop-beta`,
 // which carries the beta build's files under the same names). An app installed from the Beta files stays on beta by
 // itself; Edge is a switch in the app (Settings › Care › Channel), not a download. The choice is kept per visitor
@@ -215,66 +215,67 @@
   try { CH = localStorage.getItem('td-channel') === 'beta' ? 'beta' : 'stable'; } catch (e) {}
   var q = /[?&]channel=(stable|beta)\b/.exec(location.search);
   if (q) CH = q[1];
-  var OS, R;
+  var ALL = 'download.html';
+  // The Mac app is about to come in one build per chip (taskdeskdev/website#45): Apple silicon (M1 and newer) and
+  // Intel. Set MAC_SPLIT once the release has Taskdesk-arm64.dmg and Taskdesk-x64.dmg. Browsers rarely say the chip
+  // (Safari says Intel on every Mac), so Apple silicon is the default, every Mac since 2020; Chrome and Edge tell
+  // (below) and an Intel Mac then gets its own build. The other build is on the downloads page.
+  var MAC_SPLIT = false, MAC_ARM = true;
   function links() {
-    R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
-    OS = {
-      windows: { name: 'Windows', logo: 'windows', label: 'Download for Windows', href: R + 'TaskdeskSetup.exe' },
-      mac: { name: 'Mac', logo: 'apple', label: 'Download for Mac', href: R + 'Taskdesk.dmg' },
-      // Beta on Linux: the AppImage (it updates itself on its channel); apt and dnf follow stable only.
-      linux: { name: 'Linux', logo: 'linux', label: 'Download for Linux', href: R + 'Taskdesk-x86_64.AppImage', more: CH === 'beta' ? [] : [['.deb', R + 'taskdesk_amd64.deb'], ['.rpm', R + 'taskdesk-x86_64.rpm']] }
+    var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
+    var dmg = !MAC_SPLIT ? 'Taskdesk.dmg' : MAC_ARM ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg';
+    return {
+      mac: { logo: 'apple', label: 'Download for Mac', href: R + dmg, desktop: true, sub: MAC_SPLIT ? (MAC_ARM ? 'Apple silicon' : 'Intel') : '' },
+      windows: { logo: 'windows', label: 'Download for Windows', href: R + 'TaskdeskSetup.exe', desktop: true },
+      // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
+      linux: { logo: 'linux', label: 'Download for Linux', href: R + 'Taskdesk-x86_64.AppImage', desktop: true },
+      iphone: { logo: 'apple', label: 'Get the iPhone beta', href: 'https://testflight.apple.com/join/5MjGPRa6' },
+      // Android: no public download until Google Play is live (testers go on the Play internal track).
+      android: { logo: 'android', label: 'Android app coming soon' }
     };
   }
-  links();
-  var PHONES = [
-    { logo: 'apple', small: 'iPhone public beta on', big: 'TestFlight', href: 'https://testflight.apple.com/join/5MjGPRa6' },
-    // Android: no public download until Google Play is live (testers go on the Play internal track).
-    { logo: 'googleplay', small: 'Android, coming soon to', big: 'Google Play' }
-  ];
-  var ORDER = ['windows', 'mac', 'linux'];
   var ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  var phone = /iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1);
-  var mine = phone ? null : /Win/i.test(pf + ua) ? 'windows' : /Mac/i.test(pf + ua) ? 'mac' : /Linux|X11|CrOS/i.test(pf + ua) ? 'linux' : null;
-  var rest = ORDER.filter(function (k) { return k !== mine; });
+  var mine = /Android/i.test(ua) ? 'android'
+    : /iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1) ? 'iphone'
+    : /Win/i.test(pf + ua) ? 'windows' : /Mac/i.test(pf + ua) ? 'mac' : /Linux|X11|CrOS/i.test(pf + ua) ? 'linux' : null;
+  // The other platforms' icons on the "other platforms" link (Apple once, for Mac and iPhone).
+  var ICONS = ['apple', 'windows', 'linux', 'android'];
   function icon(l) { return '<svg aria-hidden="true"><use href="logos.svg#' + l + '"/></svg>'; }
-  function btn(k) {
-    var o = OS[k];
-    return '<a class="dl-btn" href="' + o.href + '">' + icon(o.logo) + '<span>' + o.label + '</span></a>';
-  }
-  var NOTE = {
-    stable: '',
-    beta: 'Each release a few days early. The app stays on beta; switch any time in Settings › Care › Channel (Edge too).'
-  };
   function chooser() {
     return '<div class="dl-ch" role="group" aria-label="Release channel">' + ['stable', 'beta'].map(function (c) {
-      return '<button type="button" data-ch="' + c + '" aria-pressed="' + (c === CH) + '">' + (c === 'beta' ? 'Beta' : 'Stable') + '</button>';
-    }).join('') + (NOTE[CH] ? '<span class="dl-ch-note">' + NOTE[CH] + '</span>' : '') + '</div>';
+      return '<button type="button" data-ch="' + c + '" aria-pressed="' + (c === CH) + '"' + (c === 'beta' ? ' title="Each release a few days early. Switch any time in the app: Settings › Care › Channel."' : '') + '>' + (c === 'beta' ? 'Beta' : 'Stable') + '</button>';
+    }).join('') + '</div>';
   }
   function render() {
-  links();
-  [].forEach.call(document.querySelectorAll('[data-ch-cmd]'), function (el) {
-    el.textContent = el.getAttribute('data-ch-cmd').replace('| sudo bash', CH === 'beta' ? '| sudo env TASKDESK_UPDATE_CHANNEL=beta bash' : '| sudo bash');
-  });
-  [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) {
-    var html;
-    if (el.getAttribute('data-dl') === 'line') {
-      html = (mine ? '<a class="dl-main" href="' + OS[mine].href + '">' + icon(OS[mine].logo) + OS[mine].label + '</a> · Also for ' : 'Desktop app for ') +
-        rest.map(function (k) { return '<a href="' + OS[k].href + '">' + OS[k].name + '</a>'; }).join(' and ') +
-        ', and the phone app for <a href="' + PHONES[0].href + '">iPhone</a> (Android coming soon).';
-    } else {
-      html = '<div class="dl-big">' + (mine ? btn(mine) + (OS[mine].more || []).map(function (m) { return '<a class="dl-more" href="' + m[1] + '">' + m[0] + '</a>'; }).join('') : ORDER.map(btn).join('')) + '</div>';
-      if (mine) html += '<p class="dl-also">Also for ' + rest.map(function (k) { return '<a href="' + OS[k].href + '">' + icon(OS[k].logo) + OS[k].name + '</a>'; }).join(' ') + '</p>';
-      var stores = '<div class="stores dl-phones">' + PHONES.map(function (p) {
-        var inner = icon(p.logo) + '<span><small>' + p.small + '</small><b>' + p.big + '</b></span>';
-        return p.href ? '<a class="store" href="' + p.href + '">' + inner + '</a>' : '<span class="store soon" aria-disabled="true">' + inner + '</span>';
-      }).join('') + '</div>';
-      // On a phone, the phone apps come first (still both, side by side).
-      html = phone ? stores + '<p class="dl-also">Desktop app for ' + ORDER.map(function (k) { return '<a href="' + OS[k].href + '">' + icon(OS[k].logo) + OS[k].name + '</a>'; }).join(' ') + '</p>' + chooser() : html + chooser() + stores;
-    }
-    el.innerHTML = html;
-  });
+    var OS = links();
+    [].forEach.call(document.querySelectorAll('[data-ch-cmd]'), function (el) {
+      el.textContent = el.getAttribute('data-ch-cmd').replace('| sudo bash', CH === 'beta' ? '| sudo env TASKDESK_UPDATE_CHANNEL=beta bash' : '| sudo bash');
+    });
+    var o = mine && OS[mine];
+    var label = o ? o.label + (o.sub ? ' <small>' + o.sub + '</small>' : '') : '';
+    // [data-dl-btn]: only the button (the home page's hero); without a download here it stays a link to the guide.
+    [].forEach.call(document.querySelectorAll('[data-dl-btn]'), function (el) {
+      if (!o || !o.href) return;
+      el.href = o.href;
+      el.innerHTML = icon(o.logo) + '<span>' + label + '</span>';
+      el.classList.add('has-dl');
+    });
+    var main = !o ? '<a class="dl-btn" href="' + ALL + '"><span>Download Taskdesk</span></a>'
+      : o.href ? '<a class="dl-btn" href="' + o.href + '">' + icon(o.logo) + '<span>' + label + '</span></a>'
+      : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
+    var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
+    var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
+    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + other;
+    [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
   }
   render();
+  // Chrome and Edge name the chip on request: an Intel Mac then gets the Intel build.
+  var uad = navigator.userAgentData;
+  if (MAC_SPLIT && mine === 'mac' && uad && uad.getHighEntropyValues) {
+    uad.getHighEntropyValues(['architecture']).then(function (v) {
+      if (v && v.architecture === 'x86') { MAC_ARM = false; render(); }
+    }, function () {});
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-ch]');
     if (!b) return;
@@ -284,10 +285,11 @@
     var again = document.querySelector('[data-ch="' + CH + '"]');
     if (again) again.focus();
   });
-  if (!mine) return;
+  var desk = mine === 'mac' || mine === 'windows' || mine === 'linux' ? mine : null;
+  if (!desk) return;
   [].forEach.call(document.querySelectorAll('[data-os-group]'), function (g) {
     var items = [].slice.call(g.children).filter(function (i) { return i.hasAttribute('data-os'); });
-    var me = items.filter(function (i) { return i.getAttribute('data-os') === mine; })[0];
+    var me = items.filter(function (i) { return i.getAttribute('data-os') === desk; })[0];
     if (!me) return;
     g.insertBefore(me, g.firstChild); g.classList.add('has-mine');
     items.forEach(function (i) { i.classList.toggle('mine', i === me); i.classList.toggle('other', i !== me); });
@@ -298,7 +300,8 @@
 (function () {
   function open() {
     var el = location.hash && document.getElementById(location.hash.slice(1));
-    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+    var d = el && (el.tagName === 'DETAILS' ? el : el.closest && el.closest('details'));
+    if (d) { d.open = true; el.scrollIntoView(); }
   }
   open(); window.addEventListener('hashchange', open);
 })();

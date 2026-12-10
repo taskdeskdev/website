@@ -151,3 +151,5 @@
 .closing .dl-ch button { color: var(--dk-muted); border-color: var(--dk-line); background: none; }
 .closing .dl-ch button[aria-pressed="true"] { color: var(--dk); background: var(--dk-ink); border-color: var(--dk-ink); }
 .top[data-dark-top]:not(.scrolled) { background: #141210; }
+.closing .dl-other { color: var(--dk-muted); }
+.closing .dl-other:hover { color: var(--dk-ink); }

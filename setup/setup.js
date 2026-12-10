@@ -246,8 +246,8 @@
     navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = was; }, 1600); },
       function () { btn.textContent = /Mac/.test(navigator.platform) ? 'Press ⌘C' : 'Press Ctrl+C'; });
   }
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () { copy(document.querySelector(b.dataset.copy).textContent, b); });
+  document.querySelectorAll('[data-su-copy]').forEach(function (b) {
+    b.addEventListener('click', function () { copy(document.querySelector(b.dataset.suCopy).textContent, b); });
   });
 
   var t = takeToken();
