@@ -1,5 +1,5 @@
 // Shared stage: a 1920x1080 composition scaled to the window, looping, seekable (window.seek(t), window.DURATION).
-// ?t=5 freezes at 5 s. Click pauses.
+// ?t=5 freezes at 5 s (paused: play goes on from there). Click pauses, and so does setPaused(true).
 window.clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 window.P = (t, a, b) => clamp((t - a) / (b - a));
 window.lerp = (a, b, x) => a + (b - a) * x;
@@ -21,9 +21,18 @@ window.startStage = (render, D) => {
     stage.style.transform = `translate(${(W - 1920 * s) / 2}px,${(H - 1080 * s) / 2}px) scale(${s})`; };
   addEventListener('resize', fit); fit();
   const q = new URLSearchParams(location.search);
-  let frozen = q.has('t') ? +q.get('t') : null, paused = false, t0 = performance.now(), pt = 0;
+  let frozen = q.has('t') ? +q.get('t') : null, paused = frozen != null, t0 = performance.now(), pt = 0;
   window.seek = t => { frozen = t; render(t); };
-  addEventListener('click', () => { paused = !paused; if (!paused) t0 = performance.now() - pt * 1000; });
+  // Pause and play, from a click here or from the page around the frame (home.js: its Pause button, WCAG 2.2.2).
+  // Playing on from a still (?t=) goes on from that moment. The frame tells the page, so its button shows the same.
+  window.setPaused = p => {
+    if (p === paused) return;
+    if (!p && frozen != null) { pt = frozen; frozen = null; }
+    paused = p;
+    if (!paused) t0 = performance.now() - pt * 1000;
+    if (window.frameElement) frameElement.dispatchEvent(new CustomEvent('tdpause', { detail: paused }));
+  };
+  addEventListener('click', () => setPaused(!paused));
   const loop = now => {
     if (frozen != null) render(frozen);
     else if (!paused) { pt = ((now - t0) / 1000) % D; render(pt); }
