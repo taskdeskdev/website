@@ -68,7 +68,7 @@
   // Get started glides into the top bar, never over the page's text:
   // 1. while the hero's button scrolls up to the bar, it shrinks to the bar button's size inside its own outline (so it covers less, never more);
   // 2. once it sits in the bar's line it stays there and, as the page scrolls on, slides right into the bar's own Get started slot.
-  // GitHub makes room in step, and the bar's items the button passes fade out under it. Scroll-linked; the slide has a little damping.
+  // GitHub makes room in step, and the bar's items the button passes fade out under it. Scroll-linked both ways along the same path.
   const hero = document.querySelector('.hero2 .cta .btn-primary');
   const slot = bar && bar.querySelector('.btn-primary'), gh = bar && bar.querySelector('.gh');
   if (bar && hero && slot) {
@@ -119,12 +119,17 @@
       const on = flying && top < bar.offsetHeight ? { x, y: top, w, h } : null;
       for (const el of passed) { const o = on ? overlap(on, el) : 0; el.style.opacity = o ? 1 - Math.min(1, o * 2.5) : ''; }
     };
+    // The slide never runs ahead of the page and never lags far behind it: on the way back it follows the scroll exactly
+    // (so it is home, under the hero's spot, before it leaves the bar's line and moves down again, the same path as on the way in),
+    // on the way in it eases but stays within a short distance of where the scroll says it should be.
+    const LAG = .25;
+    const bound = () => { p = Math.min(goal, Math.max(goal - LAG, p)); };
     const tick = () => {
       p += (goal - p) * (reduce ? 1 : .2);
       if (Math.abs(goal - p) < .0005) p = goal;
-      draw(); raf = p === goal ? 0 : requestAnimationFrame(tick);
+      bound(); draw(); raf = p === goal ? 0 : requestAnimationFrame(tick);
     };
-    function update() { goal = Math.min(1, Math.max(0, (scrollY - s1) / dist)); if (!raf) raf = requestAnimationFrame(tick); draw(); }
+    function update() { goal = Math.min(1, Math.max(0, (scrollY - s1) / dist)); bound(); if (!raf && p !== goal) raf = requestAnimationFrame(tick); draw(); }
     measure();
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', measure);
