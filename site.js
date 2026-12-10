@@ -12,11 +12,17 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   var top = document.getElementById('top');
   var darks = [].slice.call(document.querySelectorAll('.dk'));
   if (top) {
+    // Once per frame, reads before writes: a scroll event fires several times a frame while a finger or a trackpad
+    // flings (Safari most), and every read of a rectangle after a write forces the page to lay out again.
+    var onRaf = 0;
     var on = function () {
-      top.classList.toggle('scrolled', scrollY > 4);
-      top.classList.toggle('ondark', darks.some(function (d) { var r = d.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; }) || (top.hasAttribute('data-dark-top') && scrollY <= 40));
+      onRaf = 0;
+      var dark = darks.some(function (d) { var r = d.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; }) || (top.hasAttribute('data-dark-top') && scrollY <= 40);
+      var scrolled = scrollY > 4;
+      if (scrolled !== top.classList.contains('scrolled')) top.classList.toggle('scrolled', scrolled);
+      if (dark !== top.classList.contains('ondark')) top.classList.toggle('ondark', dark);
     };
-    addEventListener('scroll', on, { passive: true }); on();
+    addEventListener('scroll', function () { if (!onRaf) onRaf = requestAnimationFrame(on); }, { passive: true }); on();
     // Phones: the links move into a menu behind a button (built here, so every page gets it).
     var nav = top.querySelector('nav'), wrap = top.querySelector('.wrap');
     if (nav && wrap) {
@@ -330,6 +336,14 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   if (gh) gh.style.transition = 'background .15s';
   const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
   let S, T, O, cy, s1, dist, anchor, shift = 0, p = 0, goal = 0, raf = 0;
+  // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so
+  // its words keep their places; the colors of its button only change with the bar's class (over dark sections).
+  let barH = 0, passedBox = [], colorKey = '', colors = null;
+  const lastStyle = new WeakMap(); // the last value written per element and property: unchanged ones are not written again
+  const put = (el, props) => {
+    let last = lastStyle.get(el); if (!last) lastStyle.set(el, last = {});
+    for (const k in props) if (last[k] !== props[k]) { last[k] = props[k]; el.style[k] = props[k]; }
+  };
   const box = (el, y) => { const r = el.getBoundingClientRect(), c = getComputedStyle(el); return { x: r.left, y: r.top + y, w: r.width, h: r.height, f: parseFloat(c.fontSize), pad: parseFloat(c.paddingLeft), r: parseFloat(c.borderTopLeftRadius), bg: c.backgroundColor, fg: c.color }; };
   const setup = () => {
     if (fly) fly.remove();
@@ -351,7 +365,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const ghPos = () => {
     if (!gh) return;
     const away = bar.classList.contains('dl-near') && !bar.classList.contains('cta-seen') ? shift : 0;
-    gh.style.transform = `translateX(${Math.max(hero && S ? shift * (1 - p) : 0, away)}px)`;
+    put(gh, { transform: `translateX(${Math.max(hero && S ? shift * (1 - p) : 0, away)}px)` });
   };
   const measure = () => {
     measureShift();
@@ -359,14 +373,16 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     S = box(hero, scrollY); // in the page
     const b = bar.getBoundingClientRect(); T = box(slot, -b.top); // in the bar, once it is stuck at the top
     const o = home.getBoundingClientRect(); O = { x: o.left, y: o.top + scrollY };
+    barH = bar.offsetHeight; colorKey = '';
+    passedBox = passed.map(el => { const r = el.getBoundingClientRect(); return { el, left: r.left, right: r.right, top: r.top - b.top, bottom: r.bottom - b.top, width: r.width, height: r.height }; });
     cy = T.y + T.h / 2;
     s1 = S.y + S.h / 2 - cy; // the scroll at which the page's button reaches the bar's line
     anchor = S.w > T.w ? Math.min(1, Math.max(0, (T.x - S.x) / (S.w - T.w))) : 0; // shrink toward the side the slot is on
     dist = Math.min(280, Math.max(140, Math.abs(T.x - (S.x + (S.w - T.w) * anchor)) * .8));
     update();
   };
-  const overlap = (a, el) => {
-    const r = el.getBoundingClientRect(), pad = 10;
+  const overlap = (a, r) => {
+    const pad = 10;
     const ox = Math.min(a.x + a.w + pad, r.right) - Math.max(a.x - pad, r.left), oy = Math.min(a.y + a.h, r.bottom) - Math.max(a.y, r.top);
     return ox > 0 && oy > 0 && r.width ? Math.min(1, ox / r.width) * Math.min(1, oy / r.height) : 0;
   };
@@ -383,22 +399,28 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     const flying = (k > 0 || p > .001) && !landed;
     // Before the bar's line the copy sits in the page (absolute: it scrolls with the page itself), after it in the bar (fixed).
     const top = back ? lerp(S.y + (S.h - h) / 2 - y, cy - h / 2, p) : pinned ? cy - h / 2 : S.y + (S.h - h) / 2 - y;
-    if (flying) Object.assign(fly.style, {
+    if (flying) put(fly, {
       visibility: 'visible', position: pinned ? 'fixed' : 'absolute',
       width: w + 'px', height: h + 'px', fontSize: lerp(S.f, T.f, k) + 'px', paddingLeft: lerp(S.pad, T.pad, k) + 'px', paddingRight: lerp(S.pad, T.pad, k) + 'px', borderRadius: lerp(S.r, T.r, k) + 'px',
       // the bar's colors and its short label once the copy is about the bar button's size
       // (read live: the bar changes color over dark sections)
-      ...(k > .5 ? (c => ({ background: c.backgroundColor, color: c.color }))(getComputedStyle(slot)) : { background: S.bg, color: S.fg }),
+      ...(k > .5 ? barColors() : { background: S.bg, color: S.fg }),
       transform: pinned ? `translate(${x}px, ${top}px)` : `translate(${x - O.x}px, ${top + y - O.y}px)`
     });
-    else fly.style.visibility = 'hidden';
-    fly.classList.toggle('short', w < S.w - 2); // the long label only while the copy still has its full width
-    hero.style.visibility = flying || pinned || free ? 'hidden' : '';
-    bar.classList.toggle('cta-seen', !landed);
+    else put(fly, { visibility: 'hidden' });
+    const short = w < S.w - 2; // the long label only while the copy still has its full width
+    if (short !== fly.classList.contains('short')) fly.classList.toggle('short', short);
+    put(hero, { visibility: flying || pinned || free ? 'hidden' : '' });
+    if (landed === bar.classList.contains('cta-seen')) bar.classList.toggle('cta-seen', !landed);
     ghPos();
     // The button never covers the bar's words: what it passes fades out under it.
-    const on = flying && top < bar.offsetHeight ? { x, y: top, w, h } : null;
-    for (const el of passed) { const o = on ? overlap(on, el) : 0; el.style.opacity = o ? 1 - Math.min(1, o * 2.5) : ''; }
+    const on = flying && top < barH ? { x, y: top, w, h } : null;
+    for (const b of passedBox) { const o = on ? overlap(on, b) : 0; put(b.el, { opacity: o ? String(1 - Math.min(1, o * 2.5)) : '' }); }
+  };
+  // The bar button's colors (read live: the bar changes color over dark sections), looked up again only when the bar's class changes.
+  const barColors = () => {
+    if (colorKey !== bar.className || !colors) { colorKey = bar.className; const c = getComputedStyle(slot); colors = { background: c.backgroundColor, color: c.color }; }
+    return colors;
   };
   // The slide never runs ahead of the page and never lags far behind it: on the way back it follows the scroll exactly
   // (so it is home, under the page's spot, before it leaves the bar's line and moves down again, the same path as on the way in),
@@ -414,7 +436,10 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   function update() {
     if (!hero || !S) return;
     if (tdAtRest()) { p = goal = 1; free = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } draw(); return; }
-    goal = Math.min(1, Math.max(0, (scrollY - s1) / dist)); bound(); if (!raf && p !== goal) raf = requestAnimationFrame(tick); draw();
+    goal = Math.min(1, Math.max(0, (scrollY - s1) / dist)); bound();
+    // One draw per frame, in the frame: the scroll event itself only says where to go. (It used to draw here and again
+    // in every frame of the easing, twice per frame while the page was flung.)
+    if (!raf) raf = requestAnimationFrame(tick);
   }
   // Where the page's button has landed in the bar (the home page's scroll arrow goes there).
   window.tdGlideEnd = () => (hero && S ? s1 + dist : 0);
