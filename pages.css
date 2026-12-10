@@ -511,6 +511,8 @@ a.hb { color: inherit; text-decoration: none; }
 .gs-host a, .gs-host > span { overflow: hidden; text-overflow: ellipsis; }
 .gs-dl .dl-other { color: var(--dk-muted); }
 .gs-dl .dl-other:hover { color: var(--dk-ink); }
+.gs-dl .dl-intel { color: var(--dk-muted); }
+.gs-dl .dl-intel:hover { color: var(--dk-ink); }
 .gs-dl .dl-ch button { color: var(--dk-muted); border-color: var(--dk-line); }
 .gs-dl .dl-ch button[aria-pressed="true"] { color: var(--dk); background: var(--dk-ink); border-color: var(--dk-ink); }
 .gs-pop { width: min(420px, calc(100vw - 32px)); }

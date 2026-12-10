@@ -153,3 +153,5 @@
 .top[data-dark-top]:not(.scrolled) { background: #141210; }
 .closing .dl-other { color: var(--dk-muted); }
 .closing .dl-other:hover { color: var(--dk-ink); }
+.closing .dl-intel { color: var(--dk-muted); }
+.closing .dl-intel:hover { color: var(--dk-ink); }
