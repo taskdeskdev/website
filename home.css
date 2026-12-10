@@ -8,8 +8,8 @@
 .hero2 .payoff { text-align: center; max-width: calc(var(--u) * .65); }
 .hero2 h1 { font-size: clamp(40px, calc(var(--u) * .055), 112px); line-height: .95; letter-spacing: -0.055em; }
 .hero2 .hl { display: inline-block; }
-/* One line where it fits (wider than a tablet), two lines on phones and tablets. */
-@media (min-width: 900px) { .hero2 h1 br.sm { display: none; } }
+/* One line wherever it fits (tablets included); phones keep the two lines. If a screen is too narrow for one line, the two lines stay even. */
+@media (min-width: 641px) { .hero2 h1 br.sm { display: none; } .hero2 h1 { text-wrap: balance; } }
 .hero2 .hl, .hero2 .eng { transition: transform .45s cubic-bezier(.34, 1.7, .5, 1); transform-origin: 50% 70%; }
 /* Hover tilt: only with a real pointer and motion allowed. A transform never moves the text around it. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
