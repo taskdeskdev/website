@@ -224,11 +224,11 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   var q = /[?&]channel=(stable|beta)\b/.exec(location.search);
   if (q) CH = q[1];
   var ALL = 'download.html';
-  // The Mac app is about to come in one build per chip (taskdeskdev/website#45): Apple silicon (M1 and newer) and
-  // Intel. Set MAC_SPLIT once the release has Taskdesk-arm64.dmg and Taskdesk-x64.dmg. Browsers rarely say the chip
+  // The Mac app comes in one build per chip: Apple silicon (M1 and newer) and Intel (Taskdesk-arm64.dmg,
+  // Taskdesk-x64.dmg; Taskdesk.dmg is only the Apple silicon one, kept for old links). Browsers rarely say the chip
   // (Safari says Intel on every Mac), so Apple silicon is the default, every Mac since 2020; Chrome and Edge tell
   // (below) and an Intel Mac then gets its own build. The other build is on the downloads page.
-  var MAC_SPLIT = false, MAC_ARM = true;
+  var MAC_SPLIT = true, MAC_ARM = true;
   function links() {
     var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
     var dmg = !MAC_SPLIT ? 'Taskdesk.dmg' : MAC_ARM ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg';
