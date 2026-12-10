@@ -7,7 +7,7 @@
 #
 # Run: python3 scripts/stats.py [--out DIR]. Writes DIR/stats.json and DIR/stats.html (default: this repository, which
 # is committed). The deploy workflow runs it on every build. GH_TOKEN or GITHUB_TOKEN, when set, only raises the API
-# rate limit (a run makes about 15 core requests and 3 search requests).
+# rate limit (a run makes about 15 core requests and 4 search requests).
 import datetime, html, json, os, pathlib, re, statistics, sys, urllib.parse, urllib.request
 
 APP = os.environ.get('APP_REPO', 'taskdeskdev/taskdesk')
@@ -101,8 +101,6 @@ def collect():
         'repo': APP,
         'as_of': now.isoformat().replace('+00:00', 'Z'),
         'public_since': created.date().isoformat(),
-        'stars': repo['stargazers_count'],
-        'forks': repo['forks_count'],
         'prs_merged_7d': m7,
         'prs_merged_30d': len(merged),
         # All time: the 30 days counted above plus what search finds before them (search lags a few minutes behind).
@@ -116,6 +114,7 @@ def collect():
         'releases_by_workflow_30d': by_workflow,
         'desktop_builds_30d': len(desktop30),
         'contributors': people,
+        'prs_open': search_count('issues', 'is:pr is:open'),
         'good_first_issues_open': search_count('issues', 'is:issue is:open label:"good first issue"'),
         'merged_per_day': [{'day': k, 'prs': v} for k, v in days.items()],
         'recent_releases': [{'tag': r['tag_name'], 'channel': 'beta' if r['prerelease'] else 'stable',
@@ -161,8 +160,7 @@ def values(s):
         'releases_by_workflow_30d': f'{s["releases_by_workflow_30d"]} of {s["releases_30d"]}',
         'desktop_builds_30d': num(s['desktop_builds_30d']),
         'contributors': num(s['contributors']),
-        'stars': num(s['stars']),
-        'forks': num(s['forks']),
+        'prs_open': num(s['prs_open']),
         'good_first_issues_open': num(s['good_first_issues_open']),
         'public_since': day_label(s['public_since']) + ', ' + s['public_since'][:4],
         'as_of': day_label(s['as_of']) + ', ' + s['as_of'][11:16] + ' UTC',

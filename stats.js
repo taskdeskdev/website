@@ -21,7 +21,7 @@
       releases_30d: num(s.releases_30d), releases_split: s.releases_stable_30d + ' stable, ' + s.releases_beta_30d + ' beta',
       releases_by_workflow_share: (s.releases_30d ? Math.round(100 * s.releases_by_workflow_30d / s.releases_30d) : 0) + '%',
       releases_by_workflow_30d: s.releases_by_workflow_30d + ' of ' + s.releases_30d,
-      desktop_builds_30d: num(s.desktop_builds_30d), contributors: num(s.contributors), stars: num(s.stars), forks: num(s.forks),
+      desktop_builds_30d: num(s.desktop_builds_30d), contributors: num(s.contributors), prs_open: num(s.prs_open),
       good_first_issues_open: num(s.good_first_issues_open),
       public_since: day(s.public_since) + ', ' + s.public_since.slice(0, 4),
       as_of: day(s.as_of) + ', ' + s.as_of.slice(11, 16) + ' UTC'

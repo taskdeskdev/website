@@ -1,21 +1,20 @@
 {
  "repo": "taskdeskdev/taskdesk",
- "as_of": "2026-12-10T19:00:00Z",
+ "as_of": "2026-12-10T20:00:00Z",
  "public_since": "2026-12-03",
- "stars": 18,
- "forks": 30,
- "prs_merged_7d": 910,
- "prs_merged_30d": 910,
- "prs_merged_total": 910,
- "prs_per_day_7d": 130.0,
+ "prs_merged_7d": 916,
+ "prs_merged_30d": 916,
+ "prs_merged_total": 916,
+ "prs_per_day_7d": 130.9,
  "median_hours_to_merge_30d": 0.21,
- "commits_30d": 908,
+ "commits_30d": 914,
  "releases_30d": 10,
  "releases_stable_30d": 5,
  "releases_beta_30d": 5,
  "releases_by_workflow_30d": 5,
- "desktop_builds_30d": 61,
+ "desktop_builds_30d": 62,
  "contributors": 14,
+ "prs_open": 57,
  "good_first_issues_open": 15,
  "merged_per_day": [
   {
@@ -48,7 +47,7 @@
   },
   {
    "day": "2026-12-10",
-   "prs": 125
+   "prs": 131
   }
  ],
  "recent_releases": [
