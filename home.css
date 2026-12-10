@@ -17,14 +17,6 @@
   .hero2 .eng:nth-of-type(3):hover { transform: rotate(-3deg) translateY(-1px) scale(1.06); }
 }
 .hero2 .sign { margin-top: max(28px, calc(var(--g) * .031)); font-size: clamp(17px, calc(var(--u) * .0138), 30px); letter-spacing: -0.02em; }
-.hero2 .brand { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-bottom: max(40px, calc(var(--g) * .048)); }
-.hero2 .mark { display: block; flex: none; width: clamp(64px, calc(var(--u) * .074), 150px); height: auto; }
-.hero2 .word { font-weight: 550; letter-spacing: -0.035em; line-height: 1; font-size: clamp(30px, calc(var(--u) * .038), 78px); }
-/* On a page that moves the word up into the top bar: the bar's own logo and word wait (keeps its room) until the flying ones have landed. */
-.top.wordwait .logo span, .top.wordwait .logo img { visibility: hidden; }
-.top.anim > .wrap > nav { transition: opacity .3s ease, visibility .3s; }
-.top.wordwait > .wrap > nav { opacity: 0; visibility: hidden; }
-.fw { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; display: block; line-height: 1; color: #fafaf8; will-change: transform; }
 .hero2 .eng { display: inline-block; white-space: nowrap; }
 .hero2 .eng .lg { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.17em; color: var(--dk-ink); }
 .hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: max(40px, calc(var(--g) * .040)); }
@@ -32,9 +24,12 @@
 .dk .btn-text:hover { color: var(--dk-ink); }
 .hero2 .fine2 { margin-top: max(22px, calc(var(--u) * .018)); font-size: var(--fs-small); color: var(--dk-faint); }
 
-/* The top bar's Get started button waits until the hero's own Get started button has scrolled out of sight (home.js sets .cta-seen on the bar). */
-.top.cta-seen .btn-primary { opacity: 0; transform: translateY(-4px); pointer-events: none; visibility: hidden; }
-.top.anim .btn-primary { transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
+/* The top bar's Get started button waits until the hero's own Get started button has glided into its place (home.js: .cta-seen on the bar until then). */
+.top.cta-seen .btn-primary { pointer-events: none; visibility: hidden; }
+/* The hero's button on its way into the top bar: a copy above the bar (home.js), the bar's items it passes fade out under it. */
+.hero2 .cta .btn-primary { position: relative; z-index: 6; } /* above the sticky bar, so it scrolls over it, not under */
+.top.open ~ main .cta-fly, .top.open ~ main .hero2 .cta .btn-primary { z-index: 4; } /* the open phone menu stays on top */
+.cta-fly { position: absolute; left: 0; top: 0; z-index: 6; margin: 0; pointer-events: none; justify-content: center; will-change: transform; transform-origin: 0 0; }
 
 /* The film's animations, live in the page */
 .reel { padding: 110px 0 100px; }
@@ -112,8 +107,7 @@
 @media (prefers-reduced-motion: no-preference) { .hero2 .down svg { animation: nudge 2.2s ease-in-out infinite; } }
 @keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 
-/* Top bar on the home page: GitHub sits in the Get started slot while that button is hidden, and slides left when it shows. */
-.top.anim .gh { transition: transform .35s cubic-bezier(.4, 0, .2, 1); }
+/* Top bar on the home page: GitHub sits in the Get started slot while that button is still in the hero, and moves left as the button glides in (home.js, scroll-linked). */
 .top.cta-seen .gh { transform: translateX(var(--gh-shift, 0px)); }
 .hero2 .btn-lg { font-size: clamp(15px, calc(var(--u) * .0100), 20px); height: 3.2em; padding: 0 1.45em; }
 
