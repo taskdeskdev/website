@@ -387,7 +387,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       visibility: 'visible', position: pinned ? 'fixed' : 'absolute',
       width: w + 'px', height: h + 'px', fontSize: lerp(S.f, T.f, k) + 'px', paddingLeft: lerp(S.pad, T.pad, k) + 'px', paddingRight: lerp(S.pad, T.pad, k) + 'px', borderRadius: lerp(S.r, T.r, k) + 'px',
       // the bar's colors and its short label once the copy is about the bar button's size
-      background: k > .5 ? T.bg : S.bg, color: k > .5 ? T.fg : S.fg,
+      // (read live: the bar changes color over dark sections)
+      ...(k > .5 ? (c => ({ background: c.backgroundColor, color: c.color }))(getComputedStyle(slot)) : { background: S.bg, color: S.fg }),
       transform: pinned ? `translate(${x}px, ${top}px)` : `translate(${x - O.x}px, ${top + y - O.y}px)`
     });
     else fly.style.visibility = 'hidden';
@@ -434,7 +435,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     const near = seen.size > 0;
     if (near !== bar.classList.contains('dl-near')) {
       bar.classList.toggle('dl-near', near);
-      if (gh) { gh.style.transition = 'background .15s, transform .3s cubic-bezier(.2, .7, .2, 1)'; ghPos(); clearTimeout(ghT); ghT = setTimeout(() => { gh.style.transition = 'background .15s'; }, 350); }
+      if (gh) { gh.style.transition = 'background .15s, transform .3s cubic-bezier(.2, .7, .2, 1), opacity .25s, visibility .25s'; ghPos(); clearTimeout(ghT); ghT = setTimeout(() => { gh.style.transition = 'background .15s'; }, 350); }
     }
   }, { rootMargin: '-64px 0px 0px 0px', threshold: .6 }) : null;
   const watch = () => {

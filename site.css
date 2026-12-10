@@ -325,12 +325,13 @@ footer a:hover { color: var(--ink); }
 .top.ondark .gh .stars { border-left-color: #3d3834; color: #a8a29e; }
 .dk .gh .stars { border-left-color: var(--dk-line); color: var(--dk-muted); }
 /* Phones: GitHub with the stars stays in the bar, next to the menu button (the logo alone, without the word, below 640 px).
-   Below 480 px there is no room for GitHub and Get started side by side: GitHub sits in Get started's place on the home page until that button glides in (home.js), and gives way to it everywhere else. */
+   Below 480 px there is no room for GitHub and Download side by side: GitHub sits in Download's place until that button glides in (site.js), and again while it steps aside for a download button on the page (.dl-near). */
 @media (max-width: 900px) { .top .gh { display: inline-flex; } }
 @media (max-width: 640px) { .top .gh > span:not(.stars) { display: none; } .top .gh .stars { margin-left: 0; } }
 @media (max-width: 480px) {
   .top .gh { position: absolute; right: 72px; top: 50%; margin-top: -18px; }
-  .top:not(.cta-seen) .gh { display: none; }
+  .top .gh { transition: opacity .25s, visibility .25s; }
+  .top:not(.cta-seen):not(.dl-near) .gh { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 /* Footer: dark, in columns, the same on every page */
