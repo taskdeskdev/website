@@ -344,7 +344,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
   if (gh) gh.style.transition = 'background .15s';
   const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
-  let S, T, O, cy, s1, dist, anchor, shift = 0, p = 0, goal = 0, raf = 0;
+  let S, T, O, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
   // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so
   // its words keep their places; the colors of its button only change with the bar's class (over dark sections).
   let barH = 0, passedBox = [], colorKey = '', colors = null;
@@ -374,7 +374,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const ghPos = () => {
     if (!gh) return;
     const away = bar.classList.contains('dl-near') && !bar.classList.contains('cta-seen') ? shift : 0;
-    put(gh, { transform: `translateX(${Math.max(hero && S ? shift * (1 - p) : 0, away)}px)` });
+    ghX = Math.max(hero && S ? shift * (1 - p) : 0, away);
+    put(gh, { transform: `translateX(${ghX}px)` });
   };
   const measure = () => {
     measureShift();
@@ -383,7 +384,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     const b = bar.getBoundingClientRect(); T = box(slot, -b.top); // in the bar, once it is stuck at the top
     const o = home.getBoundingClientRect(); O = { x: o.left, y: o.top + scrollY };
     barH = bar.offsetHeight; colorKey = '';
-    passedBox = passed.map(el => { const r = el.getBoundingClientRect(); return { el, left: r.left, right: r.right, top: r.top - b.top, bottom: r.bottom - b.top, width: r.width, height: r.height }; });
+    passedBox = passed.map(el => { const r = el.getBoundingClientRect(), dx = el === gh ? ghX : 0; return { el, left: r.left - dx, right: r.right - dx, top: r.top - b.top, bottom: r.bottom - b.top, width: r.width, height: r.height }; });
     cy = T.y + T.h / 2;
     s1 = S.y + S.h / 2 - cy; // the scroll at which the page's button reaches the bar's line
     anchor = S.w > T.w ? Math.min(1, Math.max(0, (T.x - S.x) / (S.w - T.w))) : 0; // shrink toward the side the slot is on
@@ -424,7 +425,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     ghPos();
     // The button never covers the bar's words: what it passes fades out under it.
     const on = flying && top < barH ? { x, y: top, w, h } : null;
-    for (const b of passedBox) { const o = on ? overlap(on, b) : 0; put(b.el, { opacity: o ? String(1 - Math.min(1, o * 2.5)) : '' }); }
+    for (const b of passedBox) { const o = on ? overlap(on, b.el === gh ? { ...b, left: b.left + ghX, right: b.right + ghX } : b) : 0; put(b.el, { opacity: o ? String(1 - Math.min(1, o * 2.5)) : '' }); }
   };
   // The bar button's colors (read live: the bar changes color over dark sections), looked up again only when the bar's class changes.
   const barColors = () => {
