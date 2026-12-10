@@ -220,7 +220,8 @@
   // Intel. Set MAC_SPLIT once the release has Taskdesk-arm64.dmg and Taskdesk-x64.dmg. Browsers rarely say the chip
   // (Safari says Intel on every Mac), so Apple silicon is the default, every Mac since 2020; Chrome and Edge tell
   // (below) and an Intel Mac then gets its own build. The other build is on the downloads page.
-  var MAC_SPLIT = false, MAC_ARM = true;
+  var MAC_SPLIT = true, MAC_ARM = true;
+  var CHIP_KNOWN = !!(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues);
   function links() {
     var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
     var dmg = !MAC_SPLIT ? 'Taskdesk.dmg' : MAC_ARM ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg';
@@ -265,7 +266,10 @@
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
-    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + other;
+    // A browser that cannot tell the chip (Safari, Firefox) gets the Intel build right under the Mac button.
+    var intel = mine === 'mac' && MAC_SPLIT && !CHIP_KNOWN
+      ? '<a class="dl-intel" href="' + BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/') + 'Taskdesk-x64.dmg">Mac with an Intel chip? Download here</a>' : '';
+    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + intel + other;
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
   }
   render();

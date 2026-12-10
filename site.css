@@ -455,6 +455,8 @@ footer.foot .logo { color: var(--dk-ink); }
 .dl-line .dl-ch { margin-top: 0; }
 .dl-btn.soon { opacity: .55; cursor: default; }
 .dl-btn.soon:hover { opacity: .55; }
+.dl-intel { display: block; margin-top: 10px; font-size: var(--fs-small); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.dl-intel:hover { color: var(--ink); }
 .dl-other { margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--muted); text-decoration: none; }
 .dl-other:hover { color: var(--ink); }
 .dl-other::after { content: "→"; }

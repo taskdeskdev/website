@@ -4,7 +4,7 @@
 #   curl -fsSL https://taskdesk.dev/app.sh | sh
 #   curl -fsSL https://taskdesk.dev/app.sh | TASKDESK_CHANNEL=beta sh
 #
-# macOS: Taskdesk.dmg into /Applications, then opens it. Linux: the .deb with apt or the .rpm with dnf (both ask for
+# macOS: Taskdesk-arm64.dmg or Taskdesk-x64.dmg into /Applications, then opens it. Linux: the .deb with apt or the .rpm with dnf (both ask for
 # your password through sudo), else the AppImage into ~/Applications (it updates itself). Stable files come from the
 # release `desktop`; beta from the build the pointer release `desktop-beta` names. Safe to run again: it updates.
 # The server install is another script: https://taskdesk.dev/install.sh
@@ -32,9 +32,10 @@ get() { say "downloading $1 ($channel)"; curl -fL --progress-bar -o "$tmp/$1" "$
 
 case $(uname -s) in
   Darwin)
-    get Taskdesk.dmg
+    case $(uname -m) in x86_64) dmg=Taskdesk-x64.dmg ;; *) dmg=Taskdesk-arm64.dmg ;; esac
+    get "$dmg"
     mkdir "$tmp/mnt"
-    hdiutil attach -nobrowse -readonly -quiet -mountpoint "$tmp/mnt" "$tmp/Taskdesk.dmg"
+    hdiutil attach -nobrowse -readonly -quiet -mountpoint "$tmp/mnt" "$tmp/$dmg"
     rm -rf /Applications/Taskdesk.app.new
     ditto "$tmp/mnt/Taskdesk.app" /Applications/Taskdesk.app.new
     hdiutil detach -quiet "$tmp/mnt"
