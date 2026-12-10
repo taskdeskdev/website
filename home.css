@@ -35,11 +35,7 @@
 .hero2 .fine2 { margin-top: max(22px, calc(var(--u) * .018)); font-size: var(--fs-small); color: var(--dk-faint); }
 
 /* The top bar's Get started button waits until the hero's own Get started button has glided into its place (home.js: .cta-seen on the bar until then). */
-.top.cta-seen .btn-primary { pointer-events: none; visibility: hidden; }
 /* The hero's button on its way into the top bar: a copy above the bar (home.js), the bar's items it passes fade out under it. */
-.hero2 .cta .btn-primary { position: relative; z-index: 6; } /* above the sticky bar, so it scrolls over it, not under */
-.top.open ~ main .cta-fly, .top.open ~ main .hero2 .cta .btn-primary { z-index: 4; } /* the open phone menu stays on top */
-.cta-fly { position: absolute; left: 0; top: 0; z-index: 6; margin: 0; pointer-events: none; justify-content: center; will-change: transform; transform-origin: 0 0; }
 
 /* The film's animations, live in the page */
 .reel { padding: 110px 0 100px; }
@@ -118,7 +114,6 @@
 @keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 
 /* Top bar on the home page: GitHub sits in the Get started slot while that button is still in the hero, and moves left as the button glides in (home.js, scroll-linked). */
-.top.cta-seen .gh { transform: translateX(var(--gh-shift, 0px)); }
 .hero2 .btn-lg { font-size: clamp(15px, calc(var(--u) * .0100), 20px); height: 3.2em; padding: 0 1.45em; }
 
 /* Closing section */
