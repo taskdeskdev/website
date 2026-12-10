@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Security: what Taskdesk protects, and what it does not | Taskdesk</title>
-<meta name="description" content="What Taskdesk protects, how, and the one thing it does not: agents act as you. No telemetry, secrets typed by Taskdesk, never seen by the agent.">
+<meta name="description" content="Your agents act as you. How Taskdesk keeps that safe: no telemetry, a private server, secrets typed by Taskdesk and never seen by the agent.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="Security: what Taskdesk protects, and what it does not">
-<meta property="og:description" content="What Taskdesk protects, how, and the one thing it does not: agents act as you. No telemetry, secrets typed by Taskdesk, never seen by the agent.">
+<meta property="og:description" content="Your agents act as you. How Taskdesk keeps that safe: no telemetry, a private server, secrets typed by Taskdesk and never seen by the agent.">
 <meta property="og:url" content="https://taskdesk.dev/security.html">
 <meta property="og:image" content="https://taskdesk.dev/film/poster.jpg">
 <meta property="og:image:width" content="1920">
@@ -42,8 +42,13 @@
   <section class="phero dk">
     <div class="wrap">
       <span class="kick"><i></i>Security</span>
-      <h1>Your agents act as you. Here is what Taskdesk protects, and what it doesn&rsquo;t.</h1>
-      <p class="lede">Taskdesk runs on your own machine and sends no telemetry. Your tasks never pass through a Taskdesk cloud. Here is what it protects, how, and the one thing it does not.</p>
+      <h1>Your agents act as you. <span>Here is how Taskdesk keeps that safe.</span></h1>
+      <ul class="sx-facts">
+        <li>Runs on your own machine</li>
+        <li>No telemetry, no analytics</li>
+        <li>No Taskdesk cloud in between</li>
+        <li>Open source, MIT</li>
+      </ul>
     </div>
   </section>
 
@@ -54,8 +59,9 @@
       <div class="rule1">
         <div class="ic" aria-hidden="true">!</div>
         <div>
-          <h3>Agents run in full-access mode</h3>
-          <p>Each agent runs its engine (Claude Code, Codex, Antigravity or another) in its full-access mode. It reads and changes files and runs commands as the user it runs as, without asking. Taskdesk does not sandbox normal tasks. So give it a machine, accounts and keys you trust an agent with, and start with accounts you can afford to lose.</p>
+          <h3>Agents run with full access</h3>
+          <p>They read and change files and run commands without asking. A web page or an email can try to trick them. Taskdesk keeps your secrets away from them, but it cannot stop an agent from misusing what it can reach.</p>
+          <p class="sx-tip">Start with accounts you can afford to lose.</p>
         </div>
       </div>
     </div>
@@ -65,7 +71,6 @@
     <div class="wrap">
       <div class="kicker">Secrets</div>
       <h2 class="h2x">Taskdesk types the secret, the agent never sees it</h2>
-      <p class="sec-lede">Passwords, one-time codes and card numbers stay in your password manager: Taskdesk's own vaults, 1Password, Bitwarden (or Vaultwarden) or a KeePass file.</p>
       <div class="flowd">
         <div class="fn">
           <div class="lbl">1 · The agent</div>
@@ -75,78 +80,116 @@
         </div>
         <div class="arrow" aria-hidden="true">→</div>
         <div class="fn mid">
-          <div class="lbl">2 · You, if the vault says so</div>
-          <h3>Approve once</h3>
-          <p>Your fingerprint or face, on your phone or your computer, for this task and this site. A card is one approval for one payment.</p>
+          <div class="lbl">2 · You</div>
+          <h3>Approve, if the vault asks</h3>
+          <p>Face or fingerprint, on your phone or computer.</p>
           <div class="say">Approve stripe.com <em>· this task</em></div>
         </div>
         <div class="arrow" aria-hidden="true">→</div>
         <div class="fn">
           <div class="lbl">3 · Taskdesk</div>
           <h3>Types it into the page</h3>
-          <p>Only on the item's own site, after checking the address again right before it types.</p>
+          <p>Only on the item's own site, checked right before it types.</p>
           <div class="say">Signed in <em>· secret not in the chat</em></div>
         </div>
       </div>
+      <div class="sx-levels">
+        <div><b>Free vaults</b><span>Fill without asking</span></div>
+        <div><b>On-request vaults</b><span>Your approval each time, per task and site</span></div>
+        <div><b>Cards</b><span>One approval, one payment</span></div>
+        <div><b>Passkeys</b><span>Stay on your phone</span></div>
+      </div>
+      <p class="sx-note">Works with Taskdesk's own vaults, 1Password, Bitwarden and KeePass.</p>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="network">
     <div class="wrap">
       <div class="kicker">Who can reach it</div>
-      <h2 class="h2x">Only your devices can reach it</h2>
+      <h2 class="h2x">Only your devices</h2>
       <div class="grid4">
-        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>On your computer</h3><p>Only reachable from that computer (127.0.0.1). It checks the Host header and requires its own request header, so web pages in your browser cannot call it.</p></div>
-        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>On a server</h3><p>The app and its API are reachable only over your private network. The only public ports belong to that network itself: coordination and relay on 443/tcp and 3478/udp, direct connections on 41642/udp, plus SSH.</p></div>
-        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/></svg></div><h3>For a team</h3><p>One Linux user per person, so one person's agents cannot read another's home.</p></div>
-        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div><h3>Incognito tasks</h3><p>A box of their own: an empty home, no private network, no connectors, nothing about you.</p></div>
+        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>Your server</h3><p>The app is never on the public internet. Only devices that joined its private network reach it.</p></div>
+        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Join codes</h3><p>One device, 30 minutes. Only you or the server's admin can make one.</p></div>
+        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/></svg></div><h3>Your team</h3><p>Each person gets their own Linux user. Nobody's agents read another's files.</p></div>
+        <div class="gc"><div class="ic2"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div><h3>Incognito tasks</h3><p>A sealed box: empty home, no connectors, nothing about you.</p></div>
       </div>
+      <details class="sx-more">
+        <summary>Ports and the app on your computer</summary>
+        <ul>
+          <li>Public on the server: SSH (22/tcp) and the private network's own ports (443/tcp, 3478/udp, 41642/udp). Never the app.</li>
+          <li>The network runs on your server (WireGuard, coordinated by Headscale). No Taskdesk service or account sits in between.</li>
+          <li>On your computer, the app listens on 127.0.0.1 only and checks every request, so web pages cannot call it.</li>
+        </ul>
+      </details>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="kicker">Your computer and your phone</div>
+      <div class="kicker">Your phone and your computer</div>
       <h2 class="h2x">A hacked server cannot fake your approval</h2>
       <div class="out2">
         <div>
           <h3>Computer guard</h3>
-          <p style="margin-top:8px;color:var(--muted)">When a server may run commands on your computer, the guard refuses every job you did not approve with your fingerprint or face, on your paired phone or on the computer itself. Approvals are signed by the device's secure chip.</p>
+          <p class="sx-p">The server runs nothing on your computer without your face or fingerprint. Approvals are signed by your device's secure chip and run out after at most 24 hours.</p>
         </div>
         <div>
           <h3>Protected accounts</h3>
-          <p style="margin-top:8px;color:var(--muted)">Private Google and Microsoft accounts can live only in your phone's secure storage. A task gets them after your approval, for as long as you allow, and every call is logged on the phone.</p>
+          <p class="sx-p">Private Google and Microsoft sign-ins live only on your phone. A task gets them after your approval, and every call is logged there.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dk">
+    <div class="wrap">
+      <div class="kicker">Built in</div>
+      <h2 class="h2x">Safe defaults, nothing to switch on</h2>
+      <div class="checks">
+        <div><h3>A locked-down server</h3><p>Firewall and automatic security updates from the first minute.</p></div>
+        <div><h3>Setup data stays private</h3><p>Only root can read the server's cloud setup data. The setup token works once.</p></div>
+        <div><h3>Dashboards forgotten</h3><p>Sign-ins to Stripe, Cloudflare and other admin sites are wiped when the agent's turn ends.</p></div>
+        <div><h3>Approvals end with the task</h3><p>Archive or delete a task and its open approvals close.</p></div>
+        <div><h3>Careful with updates</h3><p>No dependency younger than 3 days, every version pinned.</p></div>
+        <div><h3>Signed apps</h3><p>Mac and Windows apps are signed, Linux packages come from a signed repository.</p></div>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="kicker">What leaves your machine</div>
+      <div class="kicker">Your data</div>
       <h2 class="h2x">What leaves, and when</h2>
       <div class="out2">
         <div class="yes">
           <h3>Goes out</h3>
           <ul>
             <li>Your model provider (Claude, Codex, OpenRouter, ...)</li>
-            <li>GitHub, for updates</li>
             <li>The services your connectors use</li>
-            <li>A sealed push through our relay: the relay, Apple and Google see only &ldquo;A task needs you&rdquo;</li>
-            <li>On by default: masked bug reports to the project when Taskdesk itself fails (Settings &rsaquo; Care &rsaquo; Report problems in Taskdesk &rsaquo; Off)</li>
+            <li>GitHub, for updates</li>
+            <li>Push notifications, sealed: the relay sees only &ldquo;A task needs you&rdquo;</li>
+            <li>Masked bug reports when Taskdesk itself fails</li>
           </ul>
         </div>
         <div class="no">
           <h3>Never</h3>
           <ul>
-            <li>Telemetry</li>
-            <li>Analytics in the app</li>
-            <li>Your tasks, chats or files in a bug report</li>
-            <li>A Taskdesk cloud your tasks pass through</li>
+            <li>Telemetry or analytics</li>
+            <li>Your tasks, chats or files</li>
+            <li>Anything through a Taskdesk cloud</li>
           </ul>
         </div>
       </div>
-      <p class="sec-lede" style="margin-top:24px">About bug reports: when the nightly care run finds a failure caused by Taskdesk itself, it reports it without a click, as a public GitHub issue in taskdeskdev/taskdesk (or privately to the project if you have no GitHub login), at most 3 a night. A report holds versions, the error and the task&rsquo;s technical steps such as tool names and failed steps. It never holds what you or the agent wrote, and no screenshot. Keys, email addresses, phone numbers, IP addresses, names and host names are masked before it leaves. Reports you send yourself always wait for your click.</p>
+      <details class="sx-more">
+        <summary>What a bug report holds</summary>
+        <ul>
+          <li>Versions, the error and the technical steps (tool names, failed steps).</li>
+          <li>Never what you or the agent wrote, and no screenshots.</li>
+          <li>Keys, emails, phone numbers, IPs, names and host names are masked.</li>
+          <li>At most 3 a night, as a public GitHub issue (or privately without a GitHub login).</li>
+          <li>Turn it off: Settings › Care › Report problems in Taskdesk.</li>
+        </ul>
+      </details>
       <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/security-model.md">The full security model</a></p>
       <p class="more" style="margin-top:10px"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md">Report a security problem</a></p>
     </div>

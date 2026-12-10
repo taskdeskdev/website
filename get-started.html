@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Get started with Taskdesk: the app, your server, your model | Taskdesk</title>
-<meta name="description" content="Download the Taskdesk app, then run your agents on your own server, set up from the app with no SSH. About 15 minutes.">
+<meta name="description" content="Download the app, set up your own server from it, connect your model. About 15 minutes.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="Get started with Taskdesk: the app, your server, your model">
-<meta property="og:description" content="Download the Taskdesk app, then run your agents on your own server, set up from the app with no SSH. About 15 minutes.">
+<meta property="og:description" content="Download the app, set up your own server from it, connect your model. About 15 minutes.">
 <meta property="og:url" content="https://taskdesk.dev/get-started.html">
 <meta property="og:image" content="https://taskdesk.dev/film/poster.jpg">
 <meta property="og:image:width" content="1920">
@@ -44,108 +44,116 @@
       <div>
         <span class="kick"><i></i>Get started</span>
         <h1>Up and running <span>in about 15 minutes.</span></h1>
-        <p class="lede">Three steps: the app, a place where your agents run, your model account. The app is step 1 either way, so start the download now and read on while it loads.</p>
+        <ol class="gs-over">
+          <li><b>1</b>Download the app</li>
+          <li><b>2</b>Set up your server</li>
+          <li><b>3</b>Connect your model</li>
+        </ol>
         <p class="fine3">Free and open source, MIT · No Taskdesk account · Your data stays with you</p>
       </div>
       <div class="gs-dl">
         <p class="gs-step"><b>1</b>Download the app</p>
         <div class="dlbox" data-dl><p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a>, <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk.dmg">Mac</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a>, and <a href="mobile.html">the phone app</a>.</p></div>
-        <p class="gs-fine">On your computer and your phone. <a href="download.html">All apps</a> · <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md#6b3-linux-desktop-app-optional">Linux with apt or dnf</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="where">
-    <div class="wrap">
-      <div class="kicker">Step 2</div>
-      <h2 class="h2x">Pick where your agents run</h2>
-      <div class="paths">
-        <a class="path" href="#server">
-          <h3>Self-hosted <span class="tag">Recommended</span></h3>
-          <p>Your own server at a cloud provider you pick. Agents keep working while your laptop sleeps, and you answer them from the app or your phone. Any cloud provider, from about $24 a month. The app sets it up with you, no SSH needed.</p>
-          <span class="go">Set up a server ↓</span>
-        </a>
-        <div class="path soon">
-          <h3>Taskdesk Cloud <span class="tag">Coming soon</span></h3>
-          <p>Rent server capacity from us and pay by card, with nothing to set up. Not open yet: until then, a server of your own is the way.</p>
-        </div>
+        <p class="gs-fine"><a href="download.html">All downloads</a> · <a href="mobile.html">Phone app</a></p>
       </div>
     </div>
   </section>
 
   <section class="sec" id="server">
     <div class="wrap">
-      <div class="kicker">Step 2 · A server</div>
-      <h2 class="h2x">Your own server, set up from the app</h2>
-      <p class="gs-lede">One Ubuntu machine with any cloud provider. It brings its own private network, so there is no Tailscale account or VPN app, and the app is never on the public internet. About 15 minutes, most of it waiting.</p>
-      <div class="steps4" id="steps">
-        <div class="stp"><b>a</b><div>
-          <h3>Open the app and pick Self-hosted</h3>
-          <p>On a Mac or Linux the welcome tour starts with where your agents should live: pick <b>Self-hosted</b>, then <b>Set one up now</b>. On Windows, select <b>Set up a new server</b> on the start page (on every computer also File › Set Up a New Server…). Pick your provider: the app copies the user data for the new machine, with your setup token inside, and opens the provider's page. The token is made on your computer and never sent anywhere.</p>
-          <p class="note2">Not at your computer? <a href="setup/">The setup page</a> does the same in the browser, and the app can watch a token made there.</p>
-        </div></div>
-        <div class="stp" id="new"><b>b</b><div>
-          <h3>Create the machine and paste the user data</h3>
-          <p><b>Ubuntu 24.04</b>, <b>4 vCPU and 8 GB RAM</b> (2 vCPU and 4 GB at least), any region near you, your SSH key as usual.</p>
-          <div class="hosts">
-            <a class="host" href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a>
-            <a class="host" href="https://console.hetzner.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a>
-            <a class="host" href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a>
-            <a class="host" href="https://console.cloud.google.com/compute/instancesAdd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#googlecloud"/></svg>Google Cloud</a>
-            <a class="host" href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a>
-            <a class="host" href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Akamai (Linode)</a>
-            <a class="host" href="https://console.scaleway.com/instance/servers" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>Scaleway</a>
-            <a class="host" href="https://www.ovh.com/manager/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>OVHcloud</a>
-            <a class="host" href="https://dcd.ionos.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>IONOS Cloud</a>
-            <a class="host" href="https://hub.upcloud.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>UpCloud</a>
-            <a class="host" href="https://lightsail.aws.amazon.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS Lightsail</a>
+      <div class="kicker">Step 2</div>
+      <h2 class="h2x">Set up your server</h2>
+      <p class="gs-lede">Your agents run on a server of your own, so they keep working while your laptop sleeps. The app walks you through it, no SSH needed.</p>
+
+      <ol class="gs-flow">
+        <li>
+          <h3>In the app, pick <b>Self-hosted</b></h3>
+          <p>Then <b>Set one up now</b> and your provider. The app copies the setup for you and opens the provider's page.</p>
+          <p class="gs-small">On Windows: <b>Set up a new server</b> on the start page.</p>
+        </li>
+        <li id="new">
+          <h3>Create the machine, paste the setup</h3>
+          <ul class="gs-specs">
+            <li><span>System</span><div>Ubuntu 24.04</div></li>
+            <li><span>Size</span><div>4 vCPU, 8 GB RAM <em>· at least 2 vCPU, 4 GB</em></div></li>
+            <li><span>Cost</span><div>about $24 to $48 a month</div></li>
+          </ul>
+          <p class="gs-small">Tap <b>ⓘ</b> next to your provider to see where the setup goes.</p>
+          <div class="gs-hosts">
+            <div class="gs-host"><a href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#digitalocean"/></svg>DigitalOcean</a><button type="button" popovertarget="pi-do" aria-label="Where the setup goes at DigitalOcean"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://console.hetzner.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#hetzner"/></svg>Hetzner</a><button type="button" popovertarget="pi-hz" aria-label="Where the setup goes at Hetzner"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://console.aws.amazon.com/ec2/home#LaunchInstances:" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>AWS</a><button type="button" popovertarget="pi-aws" aria-label="Where the setup goes at AWS"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://console.cloud.google.com/compute/instancesAdd" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#googlecloud"/></svg>Google Cloud</a><button type="button" popovertarget="pi-gc" aria-label="Where the setup goes at Google Cloud"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://my.vultr.com/deploy/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#vultr"/></svg>Vultr</a><button type="button" popovertarget="pi-vu" aria-label="Where the setup goes at Vultr"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://cloud.linode.com/linodes/create" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#akamai"/></svg>Akamai</a><button type="button" popovertarget="pi-li" aria-label="Where the setup goes at Akamai (Linode)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://console.scaleway.com/instance/servers" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>Scaleway</a><button type="button" popovertarget="pi-sc" aria-label="Where the setup goes at Scaleway"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://www.ovh.com/manager/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>OVHcloud</a><button type="button" popovertarget="pi-ovh" aria-label="Where the setup goes at OVHcloud"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://dcd.ionos.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>IONOS</a><button type="button" popovertarget="pi-io" aria-label="Where the setup goes at IONOS Cloud"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://hub.upcloud.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>UpCloud</a><button type="button" popovertarget="pi-up" aria-label="Where the setup goes at UpCloud"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host"><a href="https://lightsail.aws.amazon.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>Lightsail</a><button type="button" popovertarget="pi-ls" aria-label="Where the setup goes at AWS Lightsail"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
+            <div class="gs-host gs-host-other"><span>Other</span><button type="button" popovertarget="pi-other" aria-label="Another provider"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button></div>
           </div>
-          <p class="note2">Where the user data goes: DigitalOcean › Advanced options › Add initialization scripts (<code>s-4vcpu-8gb</code>) · Hetzner › Add server › Cloud config (CX33) · AWS EC2 › Advanced details › User data (<code>t3.large</code>) · Google Cloud › Advanced › Management › Metadata, key <code>user-data</code> (<code>e2-standard-4</code>) · Vultr › Cloud-init user data · Akamai (Linode) › Add user data (Linode 8 GB) · Scaleway › Create instance › Cloud-init · OVHcloud Public Cloud › Create an instance › Post-installation script · IONOS Cloud › the server's volume › Cloud-Init user data. A field that takes only a script (UpCloud › Initialization script, AWS Lightsail › Add launch script): the Script tab. No such field (Hostinger VPS, Contabo): open the server's browser terminal and paste the Script tab's one line there.</p>
-          <p class="note2">A provider firewall in front of the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp (SSH), 443/tcp (network coordination and relay) and 3478/udp and 41642/udp (direct connections between your devices and the server). The app itself stays private.</p>
-        </div></div>
-        <div class="stp"><b>c</b><div>
-          <h3>Watch it install, then you are in</h3>
-          <p>The app shows each step live, checks the firewall from your side and, after 10 to 15 minutes, joins your computer to the server by itself. You are its admin. For your phone, scan the QR code it shows at the end with the phone app.</p>
-          <p class="note2">A join code is good for one device for 30 minutes. Your next devices: Settings › Places › Taskdesk network in the app. On the server, <code>sudo taskdesk-join</code> makes a new one any time.</p>
-        </div></div>
+        </li>
+        <li>
+          <h3>Wait about 10 minutes</h3>
+          <p>The app shows each step live and joins your computer when the server is ready. You are its admin.</p>
+          <p class="gs-small">For your phone: scan the QR code at the end with the phone app.</p>
+        </li>
+      </ol>
+
+      <div class="gs-pops">
+        <div class="gs-pop" id="pi-do" popover><h4>DigitalOcean</h4><ul><li><span>Size</span><div><code>s-4vcpu-8gb</code></div></li><li><span>Setup</span><div>Advanced options › Add initialization scripts</div></li></ul></div>
+        <div class="gs-pop" id="pi-hz" popover><h4>Hetzner</h4><ul><li><span>Size</span><div>CX33</div></li><li><span>Setup</span><div>Add server › Cloud config</div></li></ul></div>
+        <div class="gs-pop" id="pi-aws" popover><h4>AWS EC2</h4><ul><li><span>Size</span><div><code>t3.large</code></div></li><li><span>Setup</span><div>Advanced details › User data</div></li><li><span>Firewall</span><div>The security group must allow 22/tcp, 443/tcp, 3478/udp and 41642/udp.</div></li></ul></div>
+        <div class="gs-pop" id="pi-gc" popover><h4>Google Cloud</h4><ul><li><span>Size</span><div><code>e2-standard-4</code></div></li><li><span>Setup</span><div>Advanced › Management › Metadata, key <code>user-data</code></div></li><li><span>Firewall</span><div>The VPC firewall must allow 22/tcp, 443/tcp, 3478/udp and 41642/udp.</div></li></ul></div>
+        <div class="gs-pop" id="pi-vu" popover><h4>Vultr</h4><ul><li><span>Setup</span><div>Cloud-init user data</div></li></ul></div>
+        <div class="gs-pop" id="pi-li" popover><h4>Akamai (Linode)</h4><ul><li><span>Size</span><div>Linode 8 GB</div></li><li><span>Setup</span><div>Add user data</div></li></ul></div>
+        <div class="gs-pop" id="pi-sc" popover><h4>Scaleway</h4><ul><li><span>Setup</span><div>Create instance › Cloud-init</div></li></ul></div>
+        <div class="gs-pop" id="pi-ovh" popover><h4>OVHcloud</h4><ul><li><span>Setup</span><div>Public Cloud › Create an instance › Post-installation script</div></li></ul></div>
+        <div class="gs-pop" id="pi-io" popover><h4>IONOS Cloud</h4><ul><li><span>Setup</span><div>The server's volume › Cloud-Init user data</div></li></ul></div>
+        <div class="gs-pop" id="pi-up" popover><h4>UpCloud</h4><ul><li><span>Setup</span><div>Initialization script. Copy it from the app's <b>Script</b> tab.</div></li></ul></div>
+        <div class="gs-pop" id="pi-ls" popover><h4>AWS Lightsail</h4><ul><li><span>Setup</span><div>Add launch script. Copy it from the app's <b>Script</b> tab.</div></li></ul></div>
+        <div class="gs-pop" id="pi-other" popover><h4>Another provider</h4><ul><li><span>Setup</span><div>Any field called user data or cloud-init.</div></li><li><span>No field</span><div>Hostinger, Contabo and others: open the server's browser terminal and paste the line from the app's <b>Script</b> tab.</div></li><li><span>Firewall</span><div>A firewall in front of the machine must allow 22/tcp, 443/tcp, 3478/udp and 41642/udp.</div></li></ul></div>
       </div>
 
       <div class="gs-alt">
         <details id="ssh">
           <summary>You already have a server</summary>
-          <p>On a fresh Ubuntu 24.04 machine, over SSH. It asks nothing and ends with your join code and a QR code: paste the code on the app's start page, or scan it with the phone app.</p>
+          <p>On a fresh Ubuntu 24.04 machine, run this over SSH. It ends with a join code for the app and a QR code for the phone app.</p>
           <div class="copy-box"><code id="oneliner" data-ch-cmd="curl -fsSL https://taskdesk.dev/install.sh | sudo bash">curl -fsSL https://taskdesk.dev/install.sh | sudo bash</code><button class="copy-btn" type="button" data-copy="#oneliner">Copy</button></div>
-          <p class="note2"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Read the script first</a></p>
+          <p class="note2"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Read the script first</a> · <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">Every step by hand</a></p>
         </details>
-        <details id="without-ssh">
-          <summary>Without a setup token</summary>
-          <p>Paste this plain user data instead. You then fetch the join code yourself: after 10 to 15 minutes, <code>ssh root@&lt;the machine's IP&gt;</code> shows it, along with a QR code.</p>
-          <div class="copy-box"><code id="cloudinit">#cloud-config
-write_files:
-  - path: /root/.taskdesk-bootstrap.env
-    permissions: '0600'
-    content: |
-      TASKDESK_NETWORK=mesh
-runcmd:
-  - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']</code><button class="copy-btn" type="button" data-copy="#cloudinit">Copy</button></div>
+        <details id="devices">
+          <summary>Adding more devices later</summary>
+          <p>In the app: Settings › Places › Taskdesk network. Each join code works for one device for 30 minutes. On the server, <code>sudo taskdesk-join</code> makes a new one.</p>
         </details>
       </div>
+
+      <div class="gs-cloud"><b>Taskdesk Cloud</b><span class="tag">Coming soon</span><span>Rent a server from us and skip this step.</span></div>
     </div>
   </section>
 
   <section class="sec" id="tour">
     <div class="wrap">
       <div class="kicker">Step 3</div>
-      <h2 class="h2x">The welcome tour, then a setup task</h2>
-      <div class="gs-two">
-        <div>
-          <h3>The welcome tour</h3>
-          <p>After where your agents run (step 2), it asks your name, whether you use Taskdesk for everyday work or for software development, and which model to connect: Claude Code (recommended), OpenAI Codex, Google Antigravity, OpenRouter or a local model. Pick one, select <b>Next</b> and its sign-in button, and sign in on the provider's page. <b>Copy link</b> helps when the tab does not open; for Claude and Antigravity, <b>Use a sign-in code instead</b> when the sign-in does not finish by itself. On a Mac it then offers computer use and the permissions it needs, and says beforehand which notices macOS will show.</p>
-        </div>
-        <div>
-          <h3>Then a setup task</h3>
-          <p>Taskdesk opens its own first task with a checklist beside it, and an agent sets up the rest with you, one item at a time. GitHub if you write software, the server's security, your password manager, the phone app and the rest. Skip anything and come back to it any time. When everything is set up or skipped, it asks what you want to start with.</p>
-        </div>
+      <h2 class="h2x">Connect your model</h2>
+      <p class="gs-lede">The welcome tour asks a few questions, then you sign in to your model on the provider's page.</p>
+      <ul class="gs-models">
+        <li><b>Claude Code</b><span class="tag">Recommended</span></li>
+        <li><b>OpenAI Codex</b></li>
+        <li><b>Google Antigravity</b></li>
+        <li><b>OpenRouter</b></li>
+        <li><b>A local model</b></li>
+      </ul>
+      <div class="gs-then">
+        <h3>Then a setup task does the rest</h3>
+        <p>An agent goes through a short checklist with you. Skip anything and come back later.</p>
+        <ul class="gs-ticks">
+          <li>GitHub, if you write software</li>
+          <li>Your password manager</li>
+          <li>The phone app</li>
+          <li>The server's security</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -155,12 +163,12 @@ runcmd:
       <div class="kicker">With a server</div>
       <h2 class="h2x">A server that looks after itself</h2>
       <div class="checks">
-        <div><h3>Private by default</h3><p>The web UI only on your network, over HTTPS. A firewall and automatic security updates from the start.</p></div>
-        <div><h3>Updates itself</h3><p>It checks for new versions every 5 minutes. A restart waits until no task is working, or you press Update now.</p></div>
-        <div><h3>Tasks survive restarts</h3><p>A deploy reattaches running sessions instead of ending them, and the server browser keeps its tabs.</p></div>
-        <div><h3>Room for a team</h3><p>Add people later. Each gets their own Linux user, logins, memory and tasks.</p></div>
-        <div><h3>A real browser</h3><p>Chrome with your sign-ins, which you can watch and use live from your phone.</p></div>
-        <div><h3>Your computer too</h3><p>Pair your laptop and a task can run there when the server is busy, or use apps only it has.</p></div>
+        <div><h3>Private by default</h3><p>Only your own devices reach it. Firewall and security updates from the start.</p></div>
+        <div><h3>Updates itself</h3><p>New versions install when no task is working.</p></div>
+        <div><h3>Tasks survive restarts</h3><p>Running sessions keep going through updates.</p></div>
+        <div><h3>Room for a team</h3><p>Add people later, each with their own tasks and logins.</p></div>
+        <div><h3>A real browser</h3><p>Chrome with your sign-ins, live from your phone.</p></div>
+        <div><h3>Your computer too</h3><p>Tasks can run on your laptop when the server is busy.</p></div>
       </div>
     </div>
   </section>
@@ -170,11 +178,11 @@ runcmd:
       <div class="kicker">Questions</div>
       <h2 class="h2x">Before you start</h2>
       <div class="faq">
-        <details><summary>What does it cost?</summary><p>Taskdesk is free and open source. With a server you pay the cloud for the machine (4 vCPU and 8 GB: about $48 a month at DigitalOcean or Akamai; 2 vCPU and 4 GB, the minimum, from about $24) and your model provider as usual, for example your Claude subscription.</p></details>
-        <details><summary>Why a server?</summary><p>Agents keep working through the night and while your laptop is closed, sign in to websites from your password manager, pay with your cards and can serve a team, and you answer them from your computer or your phone.</p></details>
-        <details><summary>Why a private network?</summary><p>Your agents hold your logins. So the web UI and the API are never on the public internet: only devices that joined the server's own network with a code reach it. The server runs that network itself (WireGuard, coordinated by Headscale on the server); there is no Taskdesk service or account in between. Only the network's own ports are public, never the app.</p></details>
-        <details><summary>Already on Tailscale?</summary><p>The server can live on your tailnet instead: add <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> (a pre-approved key) to the user data's env lines. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#with-tailscale-instead">How</a></p></details>
-        <details><summary>What if I want everything by hand?</summary><p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
+        <details><summary>What does it cost?</summary><p>Taskdesk is free. You pay your cloud provider for the server (about $24 to $48 a month) and your model provider as usual, for example your Claude subscription.</p></details>
+        <details><summary>Why a server?</summary><p>Agents work through the night and while your laptop is closed. You answer them from your computer or your phone.</p></details>
+        <details><summary>Is the server on the internet?</summary><p>The app and its API are not. The server runs its own private network (WireGuard, coordinated by Headscale on the server), and only devices that joined with a code reach it. No Taskdesk service sits in between. <a href="security.html#network">More on security</a></p></details>
+        <details><summary>Already on Tailscale?</summary><p>The server can join your tailnet instead. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#with-tailscale-instead">How</a></p></details>
+        <details><summary>Can I do it all by hand?</summary><p>Yes: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
       </div>
     </div>
   </section>
