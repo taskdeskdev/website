@@ -89,7 +89,8 @@ money or messages to others; never a looser limit), run it again, resume a pause
 (<code>POST /api/care/failures/&lt;id&gt;</code>) and ask the person only when only they can fix it. It ends like a scheduled run: a
 <code>Quiet: repaired …</code> end keeps the task in Workflows.</p>
 <ul>
-<li>At most one repair per job per day (<code>repairs</code> in the log).</li>
+<li>At most one repair per job per day, and at most 3 per person per day (<code>REPAIRS_PER_DAY</code>; <code>repairs</code> in the log).
+  More failures than that wait for the nightly run, which handles them all in one turn.</li>
 <li>It waits while the task works, waits for a gate, is limited, put away with a reminder or waits for room; after 2 hours
   without a free moment it is dropped and the nightly run picks it up.</li>
 <li>Usage limits and a Bot's budget apply as for every turn.</li>
@@ -101,6 +102,12 @@ money or messages to others; never a looser limit), run it again, resume a pause
 (<code>server/retro.ts</code>; on servers and on computers alike, except a computer's private side while it is linked to a server).
 Its runs follow <code>kit/retro/NIGHTLY.md</code> as before, and Taskdesk adds the care steps to the prompt when the run starts
 (<code>careNightlyNote</code>):</p>
+<p>Cost: it runs on Sonnet on Claude (<code>NIGHTLY_MODEL</code>; a task Taskdesk had put on Opus moves once, <code>sonnetFix</code>; a model
+the person picks stays). A quiet night costs no model call: before the run Taskdesk checks in code (<code>nightSignals</code>,
+<code>nightWork</code> in <code>server/retro.ts</code>, <code>quietNight</code> in <code>runner.ts</code>) whether there is anything since the last run:
+interruptions, the person's messages (for the memory step), open failures, a failed or clearly late update. With none,
+the run is skipped and counted like a gate's no; it still runs once a week (<code>NIGHTLY_MAX_GAP</code>).
+<code>TASKDESK_NIGHTLY_ALWAYS=1</code> runs it every night.</p>
 <ul>
 <li><strong>A. Updates.</strong> Server: <code>GET /api/server-update</code> (behind on its channel, the last update failed) → <code>POST
   /api/server-update {now: true}</code>; the root timer does the update, the agent never uses sudo. This reuses the server
@@ -196,7 +203,7 @@ Report problems in Taskdesk, the last nightly run (a tap opens its task), Bug re
 </tbody>
 </table>
     </article>
-    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/care.md">docs/care.md</a> on GitHub. Plain text: <a href="care.md">care.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/care.md">docs/care.md</a> on GitHub. Plain text: <a href="care.md">care.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
