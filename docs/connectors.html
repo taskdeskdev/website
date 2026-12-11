@@ -28,11 +28,11 @@
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../get-started.html">Setup guide</a>
+      <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
 <main class="dpage">
@@ -84,14 +84,14 @@
 <p>When you add a remote server, taskdesk reads its public OAuth metadata and tells you which login it needs:</p>
 <ul>
 <li><strong>browser login:</strong> run <code>/mcp</code> in Claude Code, pick the server, Authenticate. The login is stored on this Mac, not in the claude.ai account.</li>
-<li><strong>needs an OAuth app of your own:</strong> the service doesn't let apps register themselves (Slack, HubSpot, GitHub, DocuSign). Use the recipe if there is one, or see <a href="#own-oauth-app">Own OAuth app</a>.
-  GitHub is easier: <code>taskdesk add github --account acme</code> uses a token, and <code>taskdesk secret set GITHUB_TOKEN --from-gh</code> takes it from your GitHub CLI login (<code>gh auth login</code>), so you don't create one.</li>
+<li><strong>needs an OAuth app of your own:</strong> the service doesn't let apps register themselves (Slack, HubSpot, GitHub, DocuSign). Use the recipe if there is one, or see <a href="#own-oauth-app">Own OAuth app</a> (or <a href="#client-metadata-document">Client metadata document</a> when the service takes one).
+  GitHub is one login for everything: <code>taskdesk github login</code> signs in through Taskdesk's GitHub App, limited to the repositories you pick, for git, <code>gh</code> and the connector alike. The login adds the connector <code>github</code> (GitHub's own MCP server, <code>Authorization: Bearer ${GITHUB_APP_TOKEN}</code>): <code>GITHUB_APP_TOKEN</code> is not a stored key but the app's current token, read from <code>github-app.json</code> at every call and renewed by Taskdesk every 30 minutes. One per person, across all your organizations: it removes any other connector to GitHub's MCP server and the keys only those used (a personal access token reaches every repository). Your own GitHub App instead of Taskdesk's: <code>taskdesk github app set --slug &lt;slug&gt; --client-id &lt;Iv23…&gt;</code> (or Settings › GitHub; changing it signs you out, then sign in again), <a href="github-app.html">docs/github-app.md</a>.</li>
 <li><strong>key:</strong> <code>add</code> asks for it with hidden input and stores it in the Keychain.</li>
 </ul>
 <p>Local packages from the registry declare the keys they need; <code>add</code> asks for exactly those.</p>
 <p>Any other MCP server URL works too.</p>
 <h2 id="several-accounts-of-one-service">Several accounts of one service</h2>
-<p>A personal Microsoft mailbox (outlook.com, live.de, hotmail) works the same way: <code>taskdesk add ms365 --account private --email &lt;your-address&gt;</code>, then <code>taskdesk login ms365-private</code> (a device code: open the link, enter the code, sign in). The protected variant on the iPhone is the other way to connect it.</p>
+<p>A personal Microsoft mailbox (outlook.com, live.de, hotmail) works the same way: <code>taskdesk add ms365 --account private --email &lt;your-address&gt;</code>, then <code>taskdesk login ms365-private</code> (a device code: open the link, enter the code, sign in). On a Taskdesk Cloud server the connector signs in with Taskdesk's own Entra app (docs/cloud-clients.md, saved into the connector as <code>MS365_MCP_CLIENT_ID</code> at its first sign-in); elsewhere with the package's own app, or yours when you set <code>MS365_MCP_CLIENT_ID</code>. A work tenant with security defaults may block the device code sign-in (Entra error 530035) for any app; the protected variant on the phone signs in without a device code. The protected variant on the iPhone is the other way to connect it.</p>
 <p><code>--account</code> works for every connector, not just Google: a second Slack workspace, another Linear team, a client's Notion.</p>
 <pre><code class="language-bash">taskdesk add linear --account acme
 </code></pre>
@@ -133,7 +133,7 @@
 </tr>
 <tr>
 <td><code>google</code></td>
-<td><code>GOOGLE_OAUTH_CLIENT_ID</code>, <code>GOOGLE_OAUTH_CLIENT_SECRET</code></td>
+<td><code>GOOGLE_OAUTH_CLIENT_ID</code>, <code>GOOGLE_OAUTH_CLIENT_SECRET</code> (not needed on Taskdesk Cloud)</td>
 <td>see <a href="#google">Google</a></td>
 </tr>
 <tr>
@@ -170,12 +170,14 @@
 <p>The <em>sensitive</em> and <em>highly sensitive</em> variants only unlock properties marked as sensitive (health or financial data); add them only if you keep such data in HubSpot.</p>
 <p><strong>Already have the key?</strong> Edit it, add the scopes and save. If HubSpot shows a new key, store it again with <code>taskdesk secret set</code>.</p>
 <h3 id="google">Google</h3>
-<p>One local server (<code>workspace-mcp</code>) covers Gmail, Calendar, Drive, Docs, Sheets and Slides, for as many Google accounts as you like. It needs <code>uv</code> (<code>brew install uv</code>) and one OAuth client per team.</p>
+<p>One local server (<code>workspace-mcp</code>) covers Gmail, Calendar, Drive, Docs, Sheets and Slides, for as many Google accounts as you like. It needs <code>uv</code> (<code>brew install uv</code>) and, for now, one OAuth client per team (below).</p>
+<p><strong>Taskdesk Cloud has its own client; a self-hosted install uses one of its own.</strong> Google's API terms (<a href="https://developers.google.com/terms">developers.google.com/terms</a>, 4(b)(1)) say a developer's OAuth credentials identify that developer's API client, must not be used by other API clients and may not be embedded in open source projects. So Taskdesk's own clients (a Desktop client for this connector, an iPhone client for the phone app's protected Google connectors, <code>server/vault.ts</code>) are not in this repository: only Taskdesk Cloud servers have them, as the operator's file <code>/etc/taskdesk/oauth/google.json</code> (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/cloud-clients.md">docs/cloud-clients.md</a>; <code>TASKDESK_GOOGLE_CLIENT=off</code> turns it off). Every other install makes its own client, as below; the person's own client always wins.</p>
 <p>It runs with the full tool set (<code>--tool-tier complete</code>), so Claude can do what you do in Gmail: archive, label, mark read, draft, read threads and attachments, manage filters. The same goes for Calendar, Drive and the rest.</p>
-<p><strong>Make the team's client (once, by an admin):</strong></p>
+<p><strong>Your own client.</strong> Store <code>GOOGLE_OAUTH_CLIENT_ID</code> and <code>GOOGLE_OAUTH_CLIENT_SECRET</code> and the kit uses them, never half of each (<code>kit/lib/googleclient.mjs</code>); on a server, <code>TASKDESK_VAULT_GOOGLE_CLIENT_ID</code> does the same for protected connectors. <code>TASKDESK_GOOGLE_CLIENT=off</code> turns Taskdesk's clients off altogether (<code>TASKDESK_VAULT_GOOGLE_CLIENT_ID=off</code> only the protected one).</p>
+<p><strong>Make your own client (once, by an admin; today the way for everyone):</strong></p>
 <ol>
 <li>Go to console.cloud.google.com and create a project, e.g. "Taskdesk".</li>
-<li>Enable these APIs: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, Google Slides.</li>
+<li>Enable these APIs: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, Google Slides, Apps Script (without it every Apps Script tool gets a 403).</li>
 <li>Under Google Auth Platform:
    - <strong>Branding:</strong> app name, support email, home page and privacy policy link; the privacy link's domain goes under Authorized domains. Don't upload a logo: an external app with a logo needs Google's verification first.
    - <strong>Audience:</strong> External, then <strong>Publish app</strong>. While it says "Testing", Google expires every login after 7 days.</li>
@@ -195,14 +197,29 @@
 <p>That makes <code>google-work</code> and <code>google-private</code>, each pinned to its address, so Claude always knows which mailbox or calendar it is using. Log each one in right away (or let Claude ask on first use):</p>
 <pre><code class="language-bash">taskdesk login google-work
 </code></pre>
-<p>Because the app is not verified by Google, the login shows a warning once: click <strong>Advanced</strong>, then <strong>Go to taskdesk</strong>. The tokens stay in <code>~/.config/taskdesk/google</code>. Up to 100 people can use one unverified client.</p>
+<p>While the client is not verified by Google, the login shows a warning once: click <strong>Advanced</strong>, then <strong>Go to Taskdesk</strong>. The tokens stay in <code>~/.config/taskdesk/google</code>. Up to 100 people can use one unverified client.</p>
 <p><strong>Signed in for at most N days.</strong> <code>taskdesk max-age google-work 7</code> keeps an account signed in for 7 days at a time (<code>off</code> removes the limit; <code>--signed-in-at &lt;time&gt;</code> sets when the last sign-in was). The kit notes each browser sign-in of <code>taskdesk login</code> in <code>~/.config/taskdesk/signins.json</code> (the token file's date is no use: the server rewrites it at every token refresh). After N days it deletes the token file (never a revoke at Google: the same OAuth project holds the iPhone's protected sign-ins, and a revoke would end those too), the gateway stops the running server, and <code>gateway status --json</code> says <code>signedIn: false</code> with <code>signedInAt</code> and <code>expiresAt</code> (every Google account row has <code>loginable: true</code>). A token without a noted sign-in (copied by <code>export-to</code>) starts its clock when the kit first sees it. Taskdesk then tells the person (notice, push, WhatsApp) and its Connectors page signs in again: it runs <code>taskdesk login &lt;name&gt; --fresh</code> and clicks through Google's pages in the person's server browser. <code>--fresh</code> signs in through the browser although the token still works; the old token comes back when the new sign-in does not finish.</p>
 <h3 id="own-oauth-app">Own OAuth app</h3>
-<p>Some vendors (Asana, Box, Zoom, MongoDB, PagerDuty, ElevenLabs, DocuSign) only accept OAuth apps registered with them. Create an app in their developer console with the redirect URL of your sign-in (on a Taskdesk server: <code>https://&lt;server&gt;/oauth/cb/&lt;your person id&gt;/&lt;connector name&gt;</code>; on your own computer: <code>http://localhost:8765/callback</code>), keep its client secret in the key store, then add the connector with the app's id:</p>
+<p>Some vendors (Asana, Box, Zoom, MongoDB, PagerDuty, DocuSign) only accept OAuth apps registered with them. Create an app in their developer console with the redirect URL of your sign-in (on a Taskdesk server: <code>https://&lt;server&gt;/oauth/cb/&lt;your person id&gt;/&lt;connector name&gt;</code>; on your own computer: <code>http://localhost:8765/callback</code>), keep its client secret in the key store, then add the connector with the app's id:</p>
 <pre><code class="language-bash">taskdesk secret set ZOOM_OAUTH_CLIENT_SECRET
 taskdesk add https://mcp.zoom.us/mcp/meeting/streamable --name zoom --client-id YOUR_ID --client-secret-key ZOOM_OAUTH_CLIENT_SECRET
 </code></pre>
 <p>The gateway then signs in with that app instead of registering one. In Taskdesk, Connect on such a service starts a task that does all of this for you.</p>
+<h3 id="client-metadata-document">Client metadata document</h3>
+<p>Some services (ElevenLabs) let no app register and have no developer console, but take a client metadata document instead (CIMD: their OAuth metadata says <code>client_id_metadata_document_supported: true</code>). The client id is then the https address of a small JSON file that names your sign-in's redirect. The service fetches that file itself, so it must be public (GitHub Pages works; a tailnet name does not):</p>
+<pre><code class="language-json">{
+  &quot;client_id&quot;: &quot;https://you.github.io/taskdesk-oauth/elevenlabs.json&quot;,
+  &quot;client_name&quot;: &quot;Taskdesk&quot;,
+  &quot;redirect_uris&quot;: [&quot;https://&lt;server&gt;/oauth/cb/&lt;your person id&gt;/elevenlabs&quot;, &quot;http://localhost:53682/callback&quot;],
+  &quot;grant_types&quot;: [&quot;authorization_code&quot;, &quot;refresh_token&quot;],
+  &quot;response_types&quot;: [&quot;code&quot;],
+  &quot;token_endpoint_auth_method&quot;: &quot;none&quot;
+}
+</code></pre>
+<p><code>client_id</code> is the file's own address; the redirects are the server's sign-in (it may be a tailnet name: only the browser goes there) and <code>taskdesk gateway login</code> on your own computer. Then add the connector with that address as its client id (no secret):</p>
+<pre><code class="language-bash">taskdesk add https://api.us.elevenlabs.io/v1/mcp --name elevenlabs --client-id https://you.github.io/taskdesk-oauth/elevenlabs.json
+</code></pre>
+<p>Without it, the sign-in stops with "the service takes a client metadata document (CIMD)" and names the redirect the file must list.</p>
 <h2 id="plugins-that-bring-their-own-connector">Plugins that bring their own connector</h2>
 <p>Some Claude Code plugins come with an MCP server of their own: the Vercel plugin, for example, adds <code>plugin:vercel:vercel</code> (https://mcp.vercel.com). If one of your connectors already covers that service (<code>vercel-acme</code>), the plugin's copy only asks for a second login in every session. So <code>apply</code>, <code>setup</code>, <code>add</code>, <code>remove</code> and the server side of <code>export-to</code> switch such a plugin server off: they list it under <code>deniedMcpServers</code> in <code>~/.claude/settings.json</code>. The plugin's skills and agents keep working, and the entry survives plugin updates and reinstalls. A plugin server counts as covered when its URL has the same host as one of your connectors, or when its name (or the plugin's name) is the service of a connector (<code>vercel</code> for <code>vercel</code> or <code>vercel-&lt;account&gt;</code>). Without such a connector nothing changes. When the connector goes, the plugin server comes back. The kit keeps track of the names it added in <code>plugin-mcp-denied.json</code> and leaves your own entries alone. To keep a plugin's server on anyway, add <code>"keepPluginServers": ["plugin:vercel:vercel"]</code> to <code>~/.config/taskdesk/config.json</code>.</p>
 <h2 id="strict-mode">Strict mode</h2>
@@ -218,7 +235,7 @@ taskdesk add https://mcp.zoom.us/mcp/meeting/streamable --name zoom --client-id 
 <pre><code class="language-bash">taskdesk setup --no-strict
 </code></pre>
     </article>
-    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/connectors.md">kit/docs/connectors.md</a> on GitHub. Plain text: <a href="connectors.md">connectors.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/connectors.md">kit/docs/connectors.md</a> on GitHub. Plain text: <a href="connectors.md">connectors.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

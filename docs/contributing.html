@@ -28,11 +28,11 @@
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../get-started.html">Setup guide</a>
+      <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
 <main class="dpage">
@@ -95,12 +95,12 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-dev TASKDE
 <pre><code class="language-bash">env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-test TASKDESK_PORT=5271 node server/index.ts   # then open http://127.0.0.1:5271
 </code></pre>
 <p><code>env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET</code> keeps a second instance off the running service's unix sockets (on a server they are in the service's environment). A test instance must never use them; give it socket paths of its own under a fresh tmp dir when you test the sockets.</p>
-<p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a> explains the files and the rules of the code base. It is written for coding agents, but it is the best map for people too.</p>
+<p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a> explains how the code base runs and its rules; <a href="https://github.com/taskdeskdev/taskdesk/blob/master/.claude/rules">.claude/rules/</a> has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.</p>
 <h2 id="pull-requests">Pull requests</h2>
 <ul>
 <li>One topic per pull request. Describe what changes for the person who uses Taskdesk, and how you checked it.</li>
 <li>Before you push: <code>pnpm typecheck</code> and <code>pnpm test</code>. CI runs both and a build, plus <code>pnpm licenses:check</code> (run it when you change dependencies) and <code>shellcheck -S warning scripts/*.sh</code> (when you change a shell script).</li>
-<li>UI changes: add a screenshot or a short video.</li>
+<li>UI changes: add a screenshot or a short video. Build with the shared parts and tokens (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/design-system.md">docs/design-system.md</a>, the gallery at <code>#/design</code>); <code>pnpm design:check</code> runs in CI, and the "Design audit" workflow checks every page in a browser.</li>
 <li>Keyboard first: every new action gets a key, shows it in its tooltip and is listed in the <code>?</code> help and the ⌘K palette.</li>
 <li>No keys, tokens or personal data in code, tests or fixtures.</li>
 <li>Pull requests are squash-merged.</li>
@@ -110,7 +110,7 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-dev TASKDE
 <h2 id="conduct">Conduct</h2>
 <p>Be kind and assume good intent. The <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CODE_OF_CONDUCT.md">Code of Conduct</a> applies everywhere in the project.</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

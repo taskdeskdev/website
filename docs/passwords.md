@@ -20,18 +20,20 @@ vault's token (`tdv_…`). The level decides where that token is:
 | Level | Where the key is | Agents |
 | --- | --- | --- |
 | Fills at once (`free`) | the service-only store (`tokenstore.ts`), like a free 1Password vault | fill at once |
-| Asks you (`approval`) | only sealed to the phone (and the paired Mac) for `release`, like an on-request vault | after Face ID / Touch ID, for that task and site |
-| Never for agents (`never`) | only sealed to the phone for `keep` | never; agents can still save new logins into it |
+| Asks you (`approval`) | only sealed to the person's devices (phone, computer) for `release`, like an on-request vault | after Face ID / Touch ID, for that task and site |
+| Never for agents (`never`) | only sealed to the person's devices for `keep` | never; agents can still save new logins into it |
 
-The phone also gets a `keep` copy of every vault's key (`StoredVault.keep`), so the phone app can read all of its
-person's vaults itself.
+Each device also gets a `keep` copy of every vault's key (`StoredVault.keep` for the phone, `keepMac` for the
+computer), so it can read all of its person's vaults itself. A vault that asks or never fills needs at least one
+device: the phone app, or this computer set up in Settings › Passwords › Your devices. Linking the two gives each the
+other's vaults (docs/logins.md "Devices").
 
 Free and approval vaults are website-login vaults of `sitelogins.ts` with manager `taskdesk` (`pwmanagers.ts`).
 Because the token is just a token there, `login_fill`, `login_otp`, `login_list`, `card_fill` and both approvals (Face
 ID on the phone, Touch ID on the Mac) work for them unchanged. An approval hands the server the vault's key for the
 seconds it reads the approved items, exactly like an on-request 1Password vault.
 
-Moving up (free → approval → never) works on the server: it seals the key to the phone and forgets its own copy.
+Moving up (free → approval → never) works on the server: it seals the key to the person's devices and forgets its own copy.
 Moving down needs the key, which only the phone holds: the phone app opens its `keep` copy after the person's
 approval and hands it over for that one change (`setLevel` with the token, see "On the phone"). A free vault can be shown and edited in the web app; protected vaults show titles and
 websites only, and their secret fields can be replaced but not read there.
@@ -67,8 +69,11 @@ versions; the oldest always stays, so many changes in a row never push out the o
   password is made on the server), edit (history kept; never the website or the title of a saved login, so an agent
   cannot send a password to another site, and never an empty field), delete (to the archive), move (only out of a free vault and
   never into a less protected one). The task shows an activity row for each change.
-- Through the `api` tool an agent may add items, import a file (only adds: an item already there stays as it is) and
-  generate a password. It can never read a secret:
+- Through the `api` tool an agent may make the person's first vault (`POST /api/passwords/vault`, only while there is
+  none; the setup agent does it at the level the person picked on its card, and turns the Passwords feature on
+  first), add items, import a file (only adds: an
+  item already there stays as it is) and generate a password. Renaming or deleting a vault and a lower level stay the
+  person's. It can never read a secret:
   revealing an item is the person's own click in the app only (refused for agents and for requests from the server
   itself in multiplayer).
 
@@ -86,7 +91,11 @@ An export file on the person's paired computer imports without a file picker: `p
 `web/api.ts`, so an agent's `api` tool has them). Taskdesk reads the file over the computer channel (`execOnMac`,
 at most 30 MB, Mac guard rules apply; a Mac or Linux computer, never Taskdesk's own `~/.taskdesk` files) and parses it on
 the server; its content never passes through the agent's chat. An agent may do it only where the person lets the
-computer run commands without asking (as `run_on_mac` without a card).
+computer run commands without asking (as `run_on_mac` without a card). An export file holds the passwords in plain
+text, so it should not stay on that disk: with `deleteAfter: true` the import moves the file to the computer's Trash
+once it is complete (nothing failed, something added or updated; macOS `~/.Trash`, Linux `gio trash`) and answers
+`trashed` and `trashNote`; the setup agent always sets it and says so in one line, and asks the person to delete the
+file when it stayed. The setup agent also asks for an export of only the logins agents need, not the whole manager.
 
 ## Copying in a connected vault
 

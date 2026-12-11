@@ -28,21 +28,81 @@
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../get-started.html">Setup guide</a>
+      <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
 <main class="dpage">
   <div class="wrap doc-wrap">
     <p class="doc-crumb"><a href="./">Docs</a> / Voice transcription</p>
     <article class="doc-body">
-<h1 id="voice-transcription-which-model">Voice transcription: which model</h1>
-<p>How Taskdesk turns voice messages and dictation into text on a server.</p>
-<p>Maintainers: how these models were picked and tested is in <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/voice-transcription.md">maintainers/voice-transcription.md</a>.</p>
-<h2 id="what-runs">What runs</h2>
+<h1 id="voice-transcription">Voice transcription</h1>
+<p>How Taskdesk turns voice messages and dictation into text, on a computer and on a server. Each person picks it in <strong>Settings › Voice</strong> (⌘K "Voice"): one <strong>Transcribe with</strong> choice, <strong>Silence filtering</strong>, <strong>Remove filler words</strong>, <strong>Clean up transcripts</strong> (on by default: a fast, cheap model of your main AI provider, Haiku on Claude, at low effort; only text, never audio), <strong>Microphone</strong> and <strong>Your dictionary</strong>. Everything else picks itself. An agent can set it up too (<code>GET /api/speech</code>, the setup checklist's "Speech to text" item); the API also takes the finer settings the page does not show (language, translate, aliases, clean-up model and instructions).</p>
+<p>Maintainers: how the cloud models were picked and tested is in <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/voice-transcription.md">maintainers/voice-transcription.md</a>.</p>
+<h2 id="transcribe-with">Transcribe with</h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What runs</th>
+<th>Leaves the machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A model on this machine</strong></td>
+<td>A downloaded speech model run by <a href="https://github.com/handy-computer/transcribe.cpp">transcribe.cpp</a> (the <code>transcribe-cpp</code> npm package, prebuilt for macOS, Windows and Linux x64/arm64) in a worker process (<code>server/speech/</code>).</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><strong>Apple speech</strong> (Mac, macOS 26)</td>
+<td>Apple's on-device <code>SpeechAnalyzer</code> through the helper <code>~/.taskdesk/bin/taskdesk-applespeech</code> (<code>native/applespeech.swift</code>, built by <code>install.sh</code>). The iPhone app has the same choice for its own mic (iOS 26).</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><strong>Cloud</strong></td>
+<td>OpenAI, OpenRouter, xAI, ElevenLabs, or your own OpenAI-compatible server (speaches/faster-whisper, LocalAI, vLLM), with your key.</td>
+<td>The recording</td>
+</tr>
+<tr>
+<td><strong>Automatic</strong> (default)</td>
+<td>A downloaded model when there is one, else what Taskdesk did before (table below).</td>
+<td>Depends</td>
+</tr>
+<tr>
+<td><strong>Off</strong></td>
+<td>Nothing; the mic is hidden.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="on-your-own-device">On your own device</h2>
+<p>When Taskdesk runs on a server, Settings › Voice has two parts: this device and the Taskdesk server.</p>
+<ul>
+<li><strong>This Mac</strong> (the desktop app on a Mac): <em>Transcribe with › On this Mac › Apple Speech</em> makes the text of a dictation (hold fn, the reply box's mic) on the Mac with Apple's built-in speech to text (macOS 26). The audio stays on the Mac; only the text goes to Taskdesk for your dictionary, the filler words and the clean-up. Your other devices keep the server's choice. The phone app has the same choice for its own mic (Behavior › Voice).</li>
+<li><strong>Microphone</strong>: your microphones in your order; voice input uses the first one that is connected. Kept per device (this browser, or the desktop app).</li>
+<li><strong>Taskdesk server</strong>: what the server keeps for all your devices: its engine, Silence filtering, Remove filler words, Clean up transcripts and your dictionary.</li>
+</ul>
+<h2 id="local-models">Local models</h2>
+<p>The list is a pinned catalog (<code>server/speech/catalog.json</code>, from <code>@handy-computer/models</code>): Parakeet, Canary, Whisper, Voxtral, Qwen3-ASR, Moonshine and more, each with its Hugging Face revision, size and SHA-256. A model downloads on the person's click into <code>&lt;data&gt;/speech/models</code> (resumed after a stop, checked before use; a copy in the Hugging Face cache is linked instead). On a shared server only admins download or delete models; everyone can pick one.</p>
+<p>Transcribe with lists the catalog's three picks for the person's languages, <strong>Recommended</strong>, <strong>Faster</strong> and <strong>More accurate</strong> (plus models already downloaded); picking one downloads and selects it. The picks come from the person's languages ("Your languages") and the hardware tier (CPU or GPU), using reference benchmarks (word error per language, seconds per 30 s of speech). The rules are <code>recommend</code> in <code>server/speech/catalog.ts</code>.</p>
+<p>A server without a cloud key and without a downloaded model downloads the recommended model for English and German once, a minute after start (<code>speechFirstRun</code> in <code>server/dictate.ts</code>; <code>TASKDESK_SPEECH_AUTO=off</code> stops it). The whisper.cpp large-v3-turbo that <code>install-server.sh</code> builds counts as set up only on a server with a GPU: on a small CPU-only server it needed about two minutes for a two-second clip, while the CPU pick needs about 2 s per 30 s of speech.</p>
+<p>Each downloaded model is then timed once on a three-second test clip (<code>server/speech/bench.ts</code>, results in <code>&lt;data&gt;/speech/bench.json</code>, per number of cores). One that needs more than 20 s for it is too slow for this machine and Automatic skips it; whisper.cpp on a server is marked the same way when a short clip runs into its time limit (30 s, or twice the clip's length), or when even the light models were too slow. With nothing usable left, Automatic says "Local speech to text is too slow on this server" in Settings › Voice and the mic hides, instead of every voice message running into a timeout. A model picked by hand always runs.</p>
+<p>A request that is cancelled or runs out of time stops the engine itself (whisper-server or the speech worker ends and starts fresh for the next request), so nothing queues behind work nobody waits for.</p>
+<p>Measured on an 8-core server CPU (no GPU): Canary 180M Flash about 0.7 s, Parakeet Ultra about 1.2 s for a 10–20 s voice message.</p>
+<h2 id="after-the-engine">After the engine</h2>
+<p>Every engine's text gets the same fixes:</p>
+<ul>
+<li><strong>Silence filtering</strong>: silence and noise are dropped before the model hears them (Silero VAD for local models, a loudness check before a cloud call), so no words are invented for them.</li>
+<li><strong>Your dictionary</strong>: names and words in your spelling, with aliases ("task desk" → Taskdesk). Local models that support it also get the words as vocabulary.</li>
+<li><strong>Remove filler words</strong>: um, uh, äh and the like, without a model.</li>
+<li><strong>Clean-up</strong>: a language model fixes punctuation and false starts, never translates. It runs on a cheap model of the person's main provider (the default for new tasks): Haiku on Claude, the cheap open model on OpenRouter, the chosen model of Ollama, LM Studio or a custom endpoint (<code>mainCleanupModel</code> in <code>server/speech/llm.ts</code>). Codex or Antigravity as the main provider, or a failed call: the earlier path (the local Qwen model on a Mac, else OpenAI with the server's key). Haiku is faster and cheaper than Sonnet and enough for this work.</li>
+</ul>
+<p><strong>Hardware</strong> picks itself (GPU when there is one, the model leaves memory 15 minutes after the last use); an admin can change it through <code>POST /api/speech/machine</code>.</p>
+<h2 id="automatic-without-a-downloaded-model">Automatic without a downloaded model</h2>
 <table>
 <thead>
 <tr>
@@ -71,8 +131,10 @@
 </table>
 <p>Without an OpenRouter key, voice messages use <code>gpt-transcribe</code> like dictation. Settings: <code>TASKDESK_VOICE_STT_MODEL</code> (an OpenRouter speech model, or <code>off</code>), <code>TASKDESK_STT_MODEL</code>, <code>TASKDESK_STT_RETRY_MODEL</code>, <code>TASKDESK_VOICE_STT_WAIT_MS</code>, <code>TASKDESK_VOICE_MERGE_WAIT_MS</code>.</p>
 <p><strong>Too-short check</strong> (<code>looksCut</code> in <code>server/dictate.ts</code>): complete transcripts have 2.3 or more words per second of loud audio. Transcripts with skipped sentences had 0.3 to 0.9. Below 1.2 words per second (and at least 4 s of speech), the next engine transcribes the recording again, and the longer text wins.</p>
+<h2 id="credits">Credits</h2>
+<p>Parts of the recommendation rules, filler-word lists and the dictionary's matching are under the MIT License (see the notes in <code>server/speech/catalog.ts</code> and <code>words.ts</code>). Engine: transcribe.cpp (MIT).</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/voice-transcription.md">docs/voice-transcription.md</a> on GitHub. Plain text: <a href="voice-transcription.md">voice-transcription.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/voice-transcription.md">docs/voice-transcription.md</a> on GitHub. Plain text: <a href="voice-transcription.md">voice-transcription.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

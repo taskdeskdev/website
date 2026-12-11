@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://taskdesk.dev/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/bots.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/bots/templates/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/bots/templates/security-updates.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://taskdesk.dev/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/bots.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/bots/templates/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/bots/templates/security-updates.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://taskdesk.dev/bots/templates/production-bug-fixer.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://taskdesk.dev/mobile.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/get-started.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/download.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/security.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/privacy.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/changelog/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/stats.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://taskdesk.dev/careers.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/careers-student-software-engineer.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/careers-software-engineer.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/careers-open-source-developer-advocate.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://taskdesk.dev/mobile.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/get-started.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/security.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/privacy.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/changelog/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/stats.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/careers.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/careers-student-software-engineer.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/careers-software-engineer.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/careers-open-source-developer-advocate.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://taskdesk.dev/compare/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/compare/taskdesk-vs-devin.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/compare/taskdesk-vs-openai-codex.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -24,27 +23,28 @@
   <url><loc>https://taskdesk.dev/compare/taskdesk-vs-cursor-background-agents.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/compare/taskdesk-vs-manus.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/compare/taskdesk-vs-conductor.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/self-host.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/security-model.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/self-host.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/security-model.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/memory.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/inbox.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/inbox.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/messengers.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/whatsapp.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/overview.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/mesh.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/passwords.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/todos.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/overview.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/mesh.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/passwords.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/todos.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/care.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/chrome.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/connectors.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/connectors.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/accounts.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/connector-gateway.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/connector-gateway.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/coordinator.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/leftovers.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/contributing.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/contributing.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://taskdesk.dev/docs/support.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/iphone.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/android.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/voice-transcription.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://taskdesk.dev/docs/logins.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/iphone.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/android.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/voice-transcription.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/logins.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://taskdesk.dev/docs/github-app.html</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

@@ -28,11 +28,11 @@
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../get-started.html">Setup guide</a>
+      <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
 <main class="dpage">
@@ -48,14 +48,19 @@ The setup takes about 15 minutes, mostly waiting.</p>
 <p>You need:</p>
 <ul>
 <li>A cloud account (DigitalOcean, AWS, Google Cloud, Vultr, Akamai (Linode), ... any provider with Ubuntu 24.04).</li>
-<li>The Taskdesk desktop app (<a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop">Windows, Linux</a>; on a Mac:
-  <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>) or the phone app, on the device you open Taskdesk on.</li>
+<li>The Taskdesk desktop app (Mac, Windows or Linux: the downloads in the <a href="https://github.com/taskdeskdev/taskdesk/blob/master/README.md">README</a>, all on the release
+  <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop">desktop</a>) or the phone app, on the device you open
+  Taskdesk on. Joining the server from the desktop app also connects that computer to it as yours: nothing to install
+  or allow on top.</li>
 <li>A model account for the agents: a Claude subscription (recommended), or Codex, OpenRouter, ... The welcome tour
   connects it after the install.</li>
 </ul>
 <p>About 15 minutes, most of it waiting.</p>
-<p><strong>The easy way, no SSH:</strong> start in the desktop app: its start page › <strong>Set up a new server</strong> (File › Set Up a New
-Server… on every computer, or <a href="https://taskdesk.dev/setup/">taskdesk.dev/setup/</a>). It gives you the user data for step 1
+<p><strong>The easy way, no SSH:</strong> start in the desktop app. On a fresh computer its welcome tour asks "Where should your
+agents live?": Self-hosted › <strong>Set one up now</strong> picks the provider right in the tour, opens its create page with the
+user data on your clipboard (or copies one prompt for your coding agent to do it) and shows the install live. Later:
+the start page › <strong>Set up a new server</strong> (File › Set Up a New Server… on every computer, or
+<a href="https://taskdesk.dev/setup/">taskdesk.dev/setup/</a>). It gives you the user data for step 1
 with a setup token inside, shows the install live and ends with your <strong>join link</strong> (<code>taskdesk://join?…</code>), which the app
 joins by itself (<a href="#without-ssh">Without SSH</a>). That link is all your other devices need too: no <code>root@</code>, host name or
 Tailscale address to type anywhere. The plain user data below works as well; then you fetch the join link over SSH
@@ -85,7 +90,7 @@ runcmd:
 <tbody>
 <tr>
 <td>DigitalOcean</td>
-<td><a href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb">Create Droplet</a> → Advanced options → Add initialization scripts</td>
+<td><a href="https://cloud.digitalocean.com/droplets/new?image=ubuntu-24-04-x64&amp;size=s-4vcpu-8gb">Create Droplet</a> → Additional Options → Startup scripts</td>
 <td><code>s-4vcpu-8gb</code> (Basic, Regular)</td>
 <td>$48 / month</td>
 </tr>
@@ -124,7 +129,9 @@ a QR code. The code is for a computer: paste it into the desktop app's start pag
 Change Server…, or open the link). The phone app needs a phone code: once the computer is in, Settings › Taskdesk
 network › Add a phone there (the phone apps answer the computer code with that hint). You are in as the
 server's first person and its admin. The welcome tour connects your model account and walks you through the rest:
-GitHub for your repos, the server browser for sign-ins, passwords, the phone app.</p>
+GitHub for your repos, the server browser for sign-ins, passwords, the phone app. GitHub goes through Taskdesk's GitHub
+App by default; for production, register your own app first and set it in Settings › GitHub
+(<a href="github-app.html">github-app.md</a>).</p>
 <p>A code is good for one device for 30 minutes. Every SSH login shows a fresh one until your first device joined, and
 <code>sudo taskdesk-join</code> makes one any time. Your next devices: Settings › Places › Taskdesk network in the app (C a computer, P a
 phone). Someone else joins as their own person:
@@ -134,8 +141,10 @@ phone). Someone else joins as their own person:
 <h2 id="without-ssh">Without SSH</h2>
 <p>The recommended way: no SSH at all. You watch the install live and join from a page on your side.</p>
 <ol>
-<li>Make a setup token: the desktop app's start page › <strong>Set up a new server</strong> › Make a setup token (also File › Set
-   Up a New Server…), or <a href="https://taskdesk.dev/setup/">taskdesk.dev/setup/</a> › Make a setup token (a page with no
+<li>Make a setup token: the desktop app's welcome tour (Self-hosted › Set one up now: it makes the token by itself and
+   copies the user data for the provider you pick, with that provider's steps; the list is <code>CREATE</code> in
+   <a href="https://github.com/taskdeskdev/taskdesk/blob/master/electron/setupclaim.cjs">electron/setupclaim.cjs</a>), its start page › <strong>Set up a new server</strong> › Make a setup
+   token (also File › Set Up a New Server…), or <a href="https://taskdesk.dev/setup/">taskdesk.dev/setup/</a> › Make a setup token (a page with no
    analytics and a strict content policy). Both make it on your device and print the user data with the token inside:</li>
 </ol>
 <p><code>yaml
@@ -148,6 +157,8 @@ phone). Someone else joins as their own person:
          TASKDESK_CLAIM=tdc1_…
    runcmd:
      - [bash, -c, 'set -a; . /root/.taskdesk-bootstrap.env; set +a; curl -fsSL https://taskdesk.dev/install.sh | bash; rm -f /root/.taskdesk-bootstrap.env']</code></p>
+<p>The desktop app adds its own update channel (<code>TASKDESK_UPDATE_CHANNEL=beta</code> from a beta app), so the server installs
+   and follows the same channel as the app; the website's page leaves it out (stable).</p>
 <p>Where only a shell script fits (any <code>#!</code> field): the bash variant:
    <code>curl -fsSL https://taskdesk.dev/install.sh | TASKDESK_NETWORK=mesh TASKDESK_CLAIM=tdc1_… bash</code> (under
    <code>#!/bin/bash</code>). Without a user data field (Hostinger VPS, Contabo): paste that one line into the provider's browser
@@ -195,6 +206,116 @@ phone). Someone else joins as their own person:
 <li>No certificate (the usual sign of a closed 443/tcp): the install says so in its log and on the page, and Headscale
   keeps trying; open the ports and it goes on.</li>
 </ul>
+<h2 id="create-it-from-the-desktop-app">Create it from the desktop app</h2>
+<p>The desktop app can also create the machine for you, with an API token of your cloud account: start page › <strong>Set up
+a new server</strong> (N) › <strong>Create my server</strong> (C).</p>
+<ol>
+<li>Pick the provider (1–5): Hetzner, DigitalOcean, Vultr, Akamai (Linode), or Hostinger (below).</li>
+<li>Paste an API token. The page says where to make one and which access it needs:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Where</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hetzner</td>
+<td><a href="https://console.hetzner.com/">Console</a> › your project › Security › API tokens</td>
+<td>Read &amp; Write</td>
+</tr>
+<tr>
+<td>DigitalOcean</td>
+<td><a href="https://cloud.digitalocean.com/account/api/tokens">API tokens</a></td>
+<td>Full, or custom: <code>droplet:create</code>, <code>droplet:read</code>, <code>ssh_key:create</code>, <code>ssh_key:read</code>, <code>tag:create</code>, <code>regions:read</code>, <code>sizes:read</code>, <code>image:read</code></td>
+</tr>
+<tr>
+<td>Vultr</td>
+<td><a href="https://my.vultr.com/settings/#settingsapi">Account › API</a></td>
+<td>The API key; allow this computer's IP address under Access Control</td>
+</tr>
+<tr>
+<td>Akamai (Linode)</td>
+<td><a href="https://cloud.linode.com/profile/tokens">API tokens</a></td>
+<td>Linodes: Read/Write</td>
+</tr>
+<tr>
+<td>Hostinger</td>
+<td><a href="https://hpanel.hostinger.com/profile/api">hPanel › Profile › API</a></td>
+<td>The API token</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>The app reads the provider's regions, sizes and prices, and picks the region nearest to this computer's time zone
+   and 4 vCPU / 8 GB (2 vCPU / 4 GB is offered as cheaper and slower). Change both if you like. Your SSH key
+   (<code>~/.ssh/*.pub</code>, ed25519 first) is added when there is one; untick it to leave it out. Taskdesk never needs it.</li>
+<li>The button says the provider's exact monthly price: "Create server for €8.49/month". Only a click on it, or ↵ while
+   it has the focus (Tab), creates the server. It is named <code>taskdesk</code>, runs Ubuntu 24.04 and has the user data with a
+   setup token made on this computer (the cloud-config of "Without SSH" above).</li>
+<li>Then the setup page above takes over: it watches the install, and when the join code is there it asks once
+   ("Join <host>?") and joins this computer.
+   The app knows the server's IPv4 address from the provider, so a report that names another address is refused from
+   the first one on, and the join dialog names the provider and that address.
+   The app remembers the provider and the server's id (never the token) with the server, so the app's menu has
+   <strong>Delete This Server at …</strong>: it opens that server in the provider's console, where you delete it (the app deletes
+   nothing itself).</li>
+</ol>
+<p>The API token stays in the desktop app's own process: it goes only to the provider's API, is kept in memory until
+the server exists (or you go back, or close the window), and is never written to disk, logged, or sent to a Taskdesk
+server or the setup relay. Errors come in plain words: a refused token, a token that may only read, the account's
+server limit, a size sold out in a region, a missing payment method.</p>
+<p>The <strong>setup token</strong> (not the API token) is in the server's user data, so the provider and anyone with access to
+your cloud account can read it there, as with "Without SSH". It only reads the install's progress and the join code
+from the setup relay, and it stops working once the first device joined. This computer keeps it in <code>setup.json</code> and
+<code>create-pending.json</code> (mode 600) until then. At Hostinger it is also in the post-install script in your account: the
+app deletes that script at the server's first report, at the latest 30 minutes after the setup (the only time the app
+keeps the Hostinger token in memory after the create); if it could not, the start notice asks you to delete it in
+hPanel.</p>
+<p><strong>One server per Create.</strong> A server costs money, so one Create never makes two. The app runs one Create at a time:
+the button turns off at the first click, and while it runs a second click, a reload, another Create my server or the
+setup agent's request only shows the running one. Closing the window does not stop it. None of these providers offers
+an idempotency key on its create call, so every Create gets a request id instead. The app keeps it on disk
+(<code>create-pending.json</code> in the app's data folder, mode 600, with the setup token, never the API token) until the server
+is handed to the setup page, and the server carries it (a Hetzner label, a DigitalOcean, Vultr or Akamai tag
+<code>taskdesk-req-…</code>, the name of Hostinger's script; a DigitalOcean token therefore needs <code>tag:create</code>, and the app
+makes the tag before the droplet and stops when it may not).</p>
+<ul>
+<li>Once the provider gave the server's id, the app never creates again for that request: it checks that server. If the
+  provider does not show it (you deleted it, or the token is from another project), Create stays off until you
+  choose <strong>Forget it</strong> (F) and confirm it.</li>
+<li>When the provider's answer gets lost (a timeout, a 5xx), the app looks for the server for two minutes, and no new
+  create starts for five minutes after the call. After that, a Create that still finds nothing creates once more with
+  the same request id and a new setup token. If the provider cannot say, nothing is created.</li>
+<li>An unfinished try at another provider shows at the top of the page, and Create stays off there until you create at
+  that provider again or choose <strong>Forget it</strong> and confirm.</li>
+<li>Every server the app created is listed in <code>created-servers.json</code> (provider, id, console address; mode 600) until
+  this computer joined it or you say you deleted it. Going back from the setup page, a setup that ended, or a crash
+  do not lose it: at start the app says which server waits, and the File menu has one item per server (open its
+  console, or "I deleted it").</li>
+</ul>
+<p><strong>Hostinger</strong> sells a VPS as a plan paid for months ahead, so the app buys nothing there: buy the VPS in hPanel, leave
+it without an operating system, then pick Hostinger here. The app lists the VPS that wait for their setup and sets
+the one you pick up with Ubuntu 24.04 and Taskdesk's script as its post-install script (it runs once after the
+install; its output is <code>/post_install.log</code> on the VPS). The script holds the setup token, so the app deletes it from
+your Hostinger account once the server reported that it started.</p>
+<p><strong>From the setup session:</strong> the setup agent opens this page for the person with the app call <code>openCreateServer</code>
+(<code>POST /api/setup/create-server</code>, <code>{ provider?, size? }</code>, size <code>small</code>, <code>rec</code> or <code>team</code>): the open desktop app shows
+the page with that provider's token step and that size picked ahead; the person still pastes the token and clicks
+Create. With no desktop app window open the call answers 409, and the agent walks the person through "Without SSH"
+instead. The picker also lists <strong>Taskdesk hosting</strong> as "Coming soon" (a server Taskdesk runs for you; not pickable yet).</p>
+<p>Not here: Scaleway (creating a server there needs a project id or the access key besides the secret key, and three
+more calls); use "Without SSH" with its console.</p>
+<p><strong>Sign in instead of a token</strong> (for the maintainers; the code is ready for it in <code>OAUTH</code> of
+<a href="https://github.com/taskdeskdev/taskdesk/blob/master/electron/cloudcreate.cjs">electron/cloudcreate.cjs</a>, the page still asks for a token): DigitalOcean takes a public
+OAuth client (authorization code with PKCE S256, a loopback redirect <code>http://127.0.0.1/…</code> on any port); register it
+once (Dynamic Client Registration at <code>https://cloud.digitalocean.com/v1/oauth/register</code>, keep the
+<code>registration_access_token</code>) and ship its client id as <code>TASKDESK_OAUTH_DIGITALOCEAN_CLIENT_ID</code>. Akamai (Linode): an
+OAuth client made in Cloud Manager (OAuth Apps), public, with the app's callback; Linode documents no PKCE, so a public
+client gets the implicit flow (a 2-hour token, no refresh). Hetzner, Vultr and Hostinger have no OAuth for other apps.</p>
 <h2 id="a-server-you-already-have">A server you already have</h2>
 <p>On a fresh Ubuntu 24.04 machine, over SSH:</p>
 <pre><code class="language-bash">curl -fsSL https://taskdesk.dev/install.sh | sudo bash
@@ -207,7 +328,9 @@ phone). Someone else joins as their own person:
 <p>The network's public name is <code>&lt;the IP with dashes&gt;.sslip.io</code> (a public DNS name for any address, so no domain is
 needed; the certificate comes from Let's Encrypt). With a domain of yours, point an A record at the machine and add
 <code>TASKDESK_MESH_HOST=taskdesk.example.com</code> to the user data's env lines (or to the one-liner:
-<code>… | sudo TASKDESK_MESH_HOST=taskdesk.example.com bash</code>).</p>
+<code>… | sudo TASKDESK_MESH_HOST=taskdesk.example.com bash</code>). Let's Encrypt gives at most 5 certificates per name in 7
+days; after many reinstalls on one IP the install takes <code>&lt;the IP&gt;.nip.io</code> by itself, or name another one, e.g.
+<code>… | sudo TASKDESK_MESH_HOST=203.0.113.7.nip.io bash</code>.</p>
 <h2 id="with-tailscale-instead">With Tailscale instead</h2>
 <p>If you already use Tailscale, the server can live on your tailnet instead: generate an auth key at
 <a href="https://login.tailscale.com/admin/settings/keys">Tailscale › Settings › Keys</a> ("Pre-approved" on, "Reusable" and
@@ -270,7 +393,7 @@ the timer off.</p>
 </ul>
 <p>Every step by hand, with all options: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Server".</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">docs/deploy.md</a> on GitHub. Plain text: <a href="self-host.md">self-host.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">docs/deploy.md</a> on GitHub. Plain text: <a href="self-host.md">self-host.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
