@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your own GitHub App | Taskdesk docs</title>
+<meta name="description" content="How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.">
+<link rel="canonical" href="https://taskdesk.dev/docs/github-app.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Your own GitHub App">
+<meta property="og:description" content="How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.">
+<meta property="og:url" content="https://taskdesk.dev/docs/github-app.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../get-started.html">Get started</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Your own GitHub App</p>
+    <article class="doc-body">
+<h1 id="your-own-github-app">Your own GitHub App</h1>
+<p>Agents reach GitHub through one sign-in: <code>taskdesk github login</code> (Settings › GitHub, the setup checklist, the welcome tour). It is the device flow of a GitHub App: a one-time code you type at github.com/login/device, no password and no secret in Taskdesk. The token goes to <code>gh</code>, git's credential helper and the <code>github</code> connector, and reaches only the repositories you install the app on. It lasts 8 hours; Taskdesk renews it every 30 minutes with its refresh token.</p>
+<p>By default that app is <strong>Taskdesk Agents</strong> (github.com/apps/taskdesk-agents), the app of the Taskdesk team. You can use a GitHub App of your own instead.</p>
+<h2 id="why-your-own-app">Why your own app</h2>
+<p>The owner of a GitHub App sees where it is installed: which accounts and organizations installed it, and on which repositories. With Taskdesk Agents that owner is the Taskdesk team, so the Taskdesk team can see that you installed it and where. An app's owner can also make tokens for its installations with the app's private key and act on those repositories with the app's permissions. Taskdesk does not do that, but you do not have to rely on it.</p>
+<p>This is the same trade-off other self-hosted tools document for their built-in GitHub apps (Coder, for example, ships a default GitHub app for a quick start and recommends your own for production). <strong>For production self-hosting, and for any organization with private code, register your own app.</strong> Taskdesk Agents is fine to try Taskdesk.</p>
+<p>What changes with your own app:</p>
+<ul>
+<li>Nobody but you (the app's owner) sees its installations.</li>
+<li>Bug reports as GitHub issues on Taskdesk's repository need Taskdesk Agents: it is installed there, your app is not, so your token cannot open issues there. Send reports privately to the Taskdesk team instead (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bug-reports.md">bug-reports.md</a>), or open the issue on github.com yourself.</li>
+</ul>
+<h2 id="register-the-app">Register the app</h2>
+<p>On GitHub: <strong>Settings › Developer settings › GitHub Apps › New GitHub App</strong> (for an organization: the organization's Settings › Developer settings › GitHub Apps). GitHub's guide: <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app">Registering a GitHub App</a>.</p>
+<ul>
+<li><strong>GitHub App name:</strong> anything, e.g. "Acme Taskdesk Agents". Its slug (the last part of <code>github.com/apps/&lt;slug&gt;</code>) is what Taskdesk asks for.</li>
+<li><strong>Homepage URL:</strong> your Taskdesk server or your company's site.</li>
+<li><strong>Callback URL:</strong> leave empty. <strong>Expire user authorization tokens:</strong> on (the 8-hour tokens with a refresh token). <strong>Request user authorization (OAuth) during installation:</strong> off.</li>
+<li><strong>Enable Device Flow:</strong> on. This is the only sign-in Taskdesk uses.</li>
+<li><strong>Webhook:</strong> turn off <strong>Active</strong>; Taskdesk needs no webhook.</li>
+<li><strong>Permissions:</strong> the same as Taskdesk Agents.</li>
+<li>Repository permissions: <strong>Contents</strong>, <strong>Pull requests</strong>, <strong>Issues</strong>, <strong>Workflows</strong>, <strong>Actions</strong> and <strong>Commit statuses</strong>: Read and write. <strong>Checks</strong>: Read-only. <strong>Metadata</strong>: Read-only (GitHub sets it).</li>
+<li><strong>Repository creation</strong>: Read and write (agents can create a new repository for you; leave it off if you do not want that).</li>
+<li>Account permissions: <strong>Starring</strong>: Read and write (only for "Star Taskdesk on GitHub"; leave it off if you do not want it).</li>
+<li>No <strong>Administration</strong>: agents cannot change a repository's settings, delete it or add collaborators.</li>
+<li>No webhook events. This list matches what Taskdesk Agents has (checked against <code>gh api /apps/taskdesk-agents</code> on 2026-12-10: actions, checks read, contents, issues, metadata read, pull requests, repository creation, starring, statuses, workflows) and the header of <code>kit/lib/github.mjs</code>.</li>
+<li><strong>Where can this GitHub App be installed:</strong> "Only on this account" for one person or one organization; "Any account" when people sign in with accounts of several organizations.</li>
+<li><strong>Client secret and private key:</strong> none needed. Do not generate them for Taskdesk; the device flow and its token renewal work with the client ID alone.</li>
+</ul>
+<p>After you create it, the app's settings page shows its <strong>Client ID</strong> (<code>Iv23…</code>, or <code>Iv1.…</code> for older apps). That is not the "App ID" number.</p>
+<h2 id="tell-taskdesk">Tell Taskdesk</h2>
+<p>Each person on a server signs in to GitHub with their own account, so each person sets the app (all to the same one, usually):</p>
+<ul>
+<li><strong>Settings › GitHub › Use your own GitHub App:</strong> the app's slug and client ID, then <strong>Use this app</strong>. <strong>Use Taskdesk Agents</strong> goes back.</li>
+<li>Or in a terminal, as that person: <code>taskdesk github app set --slug acme-taskdesk-agents --client-id Iv23…</code> (<code>taskdesk github app</code> shows the app in use, <code>taskdesk github app reset</code> goes back).</li>
+</ul>
+<p>Taskdesk checks both before it saves them: a slug has only lowercase letters, digits and single dashes; a client ID starts with <code>Iv1.</code> or <code>Iv23</code>. The setting lives next to the token, in the person's <code>~/.config/taskdesk/github-app-config.json</code>.</p>
+<p>Then sign in again (Settings › GitHub › Sign in to GitHub, or <code>taskdesk github login</code>), and install your app on the repositories agents may work in: the sign-in prints the install link (<code>github.com/apps/&lt;slug&gt;/installations/new</code>), and Settings › GitHub › Pick repositories opens it.</p>
+<h2 id="when-you-change-the-app">When you change the app</h2>
+<p>A token belongs to the app that issued it. So a change of the app signs you out of GitHub: Taskdesk deletes the saved token (<code>github-app.json</code>) and takes it out of <code>gh</code> when <code>gh</code> holds it, and the page tells you to sign in again. Taskdesk never sends a refresh token to another app's client ID: the token record keeps the client ID it came from, and <code>taskdesk github refresh</code> stops with "the sign-in ended" instead of renewing a token of the other app. Setting the same app again keeps the sign-in.</p>
+<p>Code: <code>kit/lib/github.mjs</code> (sign-in, renewal, <code>setApp</code>), <code>kit/lib/githubapp.mjs</code> (the default app and the checks), <code>server/github.ts</code> and <code>GET</code>/<code>POST /api/github/app</code> (<code>server/routes/setup.ts</code>), <code>web/GithubSettings.tsx</code>. Tests: <code>kit/test/github.test.mjs</code>.</p>
+    </article>
+    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/github-app.md">docs/github-app.md</a> on GitHub. Plain text: <a href="github-app.md">github-app.md</a>.</p>
+  </div>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-row">
+      <nav class="f-links" aria-label="Footer"><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="../stats.html">Live stats</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+    </div>
+    <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+  </div>
+  <div class="wm" aria-hidden="true"><span>Taskdesk</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -28,11 +28,11 @@
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../get-started.html">Setup guide</a>
+      <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
 <main class="dpage">
@@ -101,7 +101,7 @@ taskdesk memory off                                    # stop (nothing deleted)
 <ul>
 <li>settings from an older layout move to <code>~/.config/taskdesk</code> (<code>taskdesk _migrate</code>);</li>
 <li><code>~/.local/bin/taskdesk</code> points to the kit;</li>
-<li><code>taskdesk-gateway@td-&lt;person&gt;</code> is on once the person has a <code>gateway.json</code> (from <code>export-to</code>).</li>
+<li><code>taskdesk-gateway@td-&lt;person&gt;</code> is on once the person has a <code>gateway.json</code> (from <code>export-to</code>). A gateway waits up to 5 minutes for a Tailscale address before it listens; while it runs and waits (a fresh server without Tailscale), the script says it is starting instead of failing.</li>
 </ul>
 <p>On a single-person server the agents run as the service's own user <code>taskdesk</code> and use its gateway. Once <code>/home/taskdesk/.config/taskdesk/gateway.json</code> exists, every deploy runs the same script for that user, so <code>taskdesk-gateway@taskdesk</code> is enabled and comes back after a restart or a reboot.</p>
 <h2 id="the-gateway">The gateway</h2>
@@ -163,7 +163,7 @@ taskdesk memory off                                    # stop (nothing deleted)
 printf %s &quot;$KEY&quot; | taskdesk secret set NAME --stdin
 </code></pre>
     </article>
-    <p class="doc-meta">Updated 2026-12-07. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/server.md">kit/docs/server.md</a> on GitHub. Plain text: <a href="connector-gateway.md">connector-gateway.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/server.md">kit/docs/server.md</a> on GitHub. Plain text: <a href="connector-gateway.md">connector-gateway.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

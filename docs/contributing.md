@@ -54,13 +54,13 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-test TASKD
 
 `env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET` keeps a second instance off the running service's unix sockets (on a server they are in the service's environment). A test instance must never use them; give it socket paths of its own under a fresh tmp dir when you test the sockets.
 
-[CLAUDE.md](https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md) explains the files and the rules of the code base. It is written for coding agents, but it is the best map for people too.
+[CLAUDE.md](https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md) explains how the code base runs and its rules; [.claude/rules/](https://github.com/taskdeskdev/taskdesk/blob/master/.claude/rules) has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.
 
 ## Pull requests
 
 - One topic per pull request. Describe what changes for the person who uses Taskdesk, and how you checked it.
 - Before you push: `pnpm typecheck` and `pnpm test`. CI runs both and a build, plus `pnpm licenses:check` (run it when you change dependencies) and `shellcheck -S warning scripts/*.sh` (when you change a shell script).
-- UI changes: add a screenshot or a short video.
+- UI changes: add a screenshot or a short video. Build with the shared parts and tokens ([docs/design-system.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/design-system.md), the gallery at `#/design`); `pnpm design:check` runs in CI, and the "Design audit" workflow checks every page in a browser.
 - Keyboard first: every new action gets a key, shows it in its tooltip and is listed in the `?` help and the ⌘K palette.
 - No keys, tokens or personal data in code, tests or fixtures.
 - Pull requests are squash-merged.

@@ -30,3 +30,6 @@ iphone | docs/iphone.md | iPhone and iPad app | Join the TestFlight beta, or bui
 android | docs/android.md | Android app | How the native Android app pairs over the Taskdesk network, gets push through FCM or the push relay, and how to build it yourself.
 voice-transcription | docs/voice-transcription.md | Voice transcription | Which speech models turn voice messages and dictation into text on your server, the backup engine, and the check for cut-off transcripts.
 logins | docs/logins.md | Website logins for agents | How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.
+
+# Wave 4 (2026-12-11)
+github-app | docs/github-app.md | Your own GitHub App | How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.

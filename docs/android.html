@@ -28,11 +28,11 @@
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../get-started.html">Setup guide</a>
+      <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
 <main class="dpage">
@@ -90,8 +90,11 @@ as a link). The app then needs neither the Tailscale app nor a VPN.</p>
   before; the join key is used for the first start only and never stored. Pairing counts only once the node is up
   and <code>/api/me</code> answers; a code that failed is not tried again by the scanner (codes work once, for 30 minutes).</li>
 <li><code>MeshNode.kt</code>: one state folder per server (hash of the control URL) in the no-backup files; the node starts when
-  the app comes to the front and stops in the background (<code>ProcessLifecycleOwner</code> in <code>TaskdeskApp</code>). A call from the
-  background (a notification's action, the push token) starts it and it stops again after 30 s without a call.
+  the app comes to the front and stops in the background (<code>ProcessLifecycleOwner</code> in <code>TaskdeskApp</code>), once the requests
+  on their way are done (<code>began</code>/<code>ended</code>). Every request that waits for it waits for one shared start (<code>ensure</code>). A
+  call from the background (a notification's action, the push token) starts it and it stops again after 30 s without
+  a call. Requests wait, go out again and carry an Idempotency-Key by the rule of docs/mesh.md "Requests and the
+  connection" (<code>api/ConnectionRules.kt</code>, <code>SendKeys</code>, <code>Api.sendRaw</code>).
   Disconnect (or connecting to another server) stops it and deletes its keys; the device stays listed under Settings ›
   Places › Taskdesk network until the person removes it there (on the web or in the phone apps).</li>
 <li><code>Api</code> sends every call, <code>/media</code> and the live view's WebSocket to the node's proxy <code>http://127.0.0.1:&lt;port&gt;</code> with
@@ -99,7 +102,8 @@ as a link). The app then needs neither the Tailscale app nor a VPN.</p>
   listener on the server, which checks the token as always. The network security config names 127.0.0.1 for
   cleartext (the base config still allows the tailnet's IPs, which cannot be listed).</li>
 <li>Tests: <code>PairingTest</code> (join codes), <code>MeshNodeTest</code> (a fake node: start once, no key on later starts, another server,
-  forget, only a loopback answer, host names).</li>
+  forget, only a loopback answer, host names, one shared start, a bounded wait, the background stop after a send),
+  <code>ConnectionRulesTest</code> (every case of <code>web/connection.cases.json</code>, the send keys).</li>
 </ul>
 <h2 id="protected-accounts-server-setup">Protected accounts (server setup)</h2>
 <p>Protected accounts (Gmail, Calendar or Microsoft 365 whose sign-in lives only on the phone) sign in with OAuth and PKCE
@@ -109,7 +113,9 @@ in the default browser. Android has fixed redirect schemes, so <code>GET /api/va
   <code>TASKDESK_VAULT_MICROSOFT_ANDROID_REDIRECT</code>); add it to the Entra app as a mobile redirect.</li>
 <li>Google: the reversed id of an iOS-type client (<code>TASKDESK_VAULT_GOOGLE_ANDROID_CLIENT_ID</code>, default the iPhone's
   client; Google's Android client type has no custom-scheme redirect), built into the app with the Gradle property
-  <code>taskdesk.vault.googleClientId</code>. A build without it says so instead of signing in.</li>
+  <code>taskdesk.vault.googleClientId</code>. Each server and build names its own (Taskdesk Cloud and the Play build use the
+  Cloud's client, which is not in the repository: Google's API terms allow no client in open source projects). A build
+  whose client differs from the server's says so instead of signing in.</li>
 </ul>
 <p>The refresh token never leaves the phone; each approval mints one access token for that mode, as on the iPhone.</p>
 <h2 id="the-demo-push-and-privacy">The demo, push and privacy</h2>
@@ -127,7 +133,7 @@ in the default browser. Android has fixed redirect schemes, so <code>GET /api/va
 <li>The app links the privacy policy (pairing screen and the list's ⋮ menu, <code>ui/Privacy.kt</code>), as Play requires.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-09. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/android.md">docs/android.md</a> on GitHub. Plain text: <a href="android.md">android.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/android.md">docs/android.md</a> on GitHub. Plain text: <a href="android.md">android.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

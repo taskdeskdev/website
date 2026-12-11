@@ -28,11 +28,11 @@
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../get-started.html">Setup guide</a>
+      <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
 <main class="dpage">
@@ -75,6 +75,7 @@
 <ul>
 <li><strong>Tailscale only.</strong> The web UI and the API are only on the private network, never on a public address (the public ports, 22, 443, 3478/udp and 41642/udp, belong to the network itself, or to SSH). They go through <code>tailscale serve</code>; a request that starts on the server itself (no forwarded Tailscale login, or one of the server's own addresses) acts as nobody and gets 403, so a local process cannot act as a person. Agents reach Taskdesk only through their own task's MCP endpoint on <code>127.0.0.1</code> with a token per task. Do not use Tailscale Funnel for Taskdesk.</li>
 <li><strong>The Taskdesk network</strong> (<a href="mesh.html">mesh.md</a>, optional) replaces the Tailscale account with the server's own Headscale. Then the server does listen publicly, but only Headscale (control and relay, 443/tcp, 3478/udp); the web UI and the API stay behind the network's node and its <code>tailscale serve</code>, with the same identity rule. People's devices reach only the server, never each other; a join code is one device for 30 minutes, made only by the person's own click or by root.</li>
+<li><strong>Published pages</strong> (optional, on a server with the Taskdesk network): a page an agent showed with <code>widget</code> can be made public by the person's own click (Publish in its full screen; agents cannot publish). Anyone with its link opens it in any browser. They are served by their own unit, <code>taskdesk-pages.service</code> (<code>server/pagesd.ts</code>, set up by <code>scripts/server/pages.sh</code>), on the server's public address on port 8443 with the network's certificate. It serves only <code>/p/&lt;key&gt;/</code> and <code>/p/&lt;key&gt;/v&lt;n&gt;</code> (the key is 128 random bits), sees only the published folder (the rest of <code>/srv/taskdesk</code> and <code>/home</code> are hidden from it), gets no secrets, and sends each page with a sandbox CSP without <code>allow-same-origin</code>, no referrer and noindex. Unpublish (or deleting the task) deletes every version. The web UI and the API stay behind the network as before.</li>
 <li><strong>Incognito tasks</strong> (multiplayer server) run in a box of their own: an empty home, their own uid, no <code>/home</code>, <code>/opt</code>, <code>/var</code>, <code>/run</code>, <code>/usr/local</code>, no localhost and no tailnet, no connectors, no Taskdesk tools, no memory or CLAUDE.md. Deleting the task deletes the box.</li>
 <li><strong>The iPhone listener</strong> binds to the Tailscale address only, needs a bearer token and allows a fixed list of calls (no terminals, commands, accounts or settings).</li>
 <li><strong>A single-user server is not a multi-user boundary.</strong> All agents there share one Unix user. Use the multiplayer setup when more than one person uses the server.</li>
@@ -86,7 +87,7 @@
 <li>Connector keys and logins (on a server) live in the person's connector gateway (<code>taskdesk-gateway@&lt;user&gt;</code>), which runs the connectors; sessions talk to the gateway, not to the keys.</li>
 </ul>
 <h2 id="the-mac-guard">The Mac guard</h2>
-<p>When a server can run commands on your Mac (<code>run_on_mac</code>, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a>, "Mac guard".</p>
+<p>When a server can run commands on your Mac (<code>run_on_mac</code>, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/.claude/rules/mac-guard.md">.claude/rules/mac-guard.md</a>.</p>
 <h2 id="website-logins-and-payment-cards">Website logins and payment cards</h2>
 <p>Taskdesk's own vaults (<a href="passwords.html">passwords.md</a>) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way (<a href="logins.html">logins.md</a>). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (<code>login_fill</code>, <code>login_otp</code>, <code>card_fill</code>), only on the item's own site, and checks the page's address again just before it types.</p>
 <ul>
@@ -123,7 +124,7 @@
 <td>the server, the iPhone app and the Mac channel use your tailnet; Tailscale's coordination server sees the devices, not the traffic. Not with the Taskdesk network (<a href="mesh.html">mesh.md</a>): its coordination and relay run on your server</td>
 </tr>
 <tr>
-<td>Let's Encrypt, sslip.io</td>
+<td>Let's Encrypt, sslip.io (nip.io after Let's Encrypt's limit per name)</td>
 <td>only with the Taskdesk network: the certificate for its public name, and (without a name of your own) the DNS name of the server's address</td>
 </tr>
 <tr>
@@ -170,7 +171,7 @@
 </table>
 <p>The agents themselves reach whatever their task needs: the connectors you set up, websites, package registries, your servers. Claude Code and Codex may send their own usage and error reports to their vendors under their own settings; see their documentation (for Claude Code, <code>DISABLE_TELEMETRY=1</code> or <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code> in your environment turns them off). Sessions on other providers already run with <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code>.</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/security-model.md">docs/security-model.md</a> on GitHub. Plain text: <a href="security-model.md">security-model.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/security-model.md">docs/security-model.md</a> on GitHub. Plain text: <a href="security-model.md">security-model.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

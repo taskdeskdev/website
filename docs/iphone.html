@@ -28,11 +28,11 @@
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Apps</a>
       <a href="../security.html">Security</a>
-      <a href="../get-started.html">Setup guide</a>
+      <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
     <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
-    <a class="btn btn-sm btn-primary" href="../get-started.html">Get started</a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
 <main class="dpage">
@@ -143,8 +143,12 @@ The web UI and the Mac app can notify you too (⌘K → "Notifications in this b
   them the app offers no protected accounts; everything else works.</li>
 <li><strong>Website logins from 1Password</strong> with Face ID approvals: docs/logins.md.</li>
 <li><strong>SMS codes</strong> an agent may fill: a Shortcuts automation on the iPhone, docs/logins.md "SMS codes".</li>
-<li><strong>Share to Taskdesk:</strong> the share sheet of any app (Safari, Photos, Files, Mail) has Taskdesk; it opens New task with
-  the shared text, links and files attached, like the Android app's share target. The share extension
+<li><strong>Share to Taskdesk:</strong> the share sheet of any app (Safari, Photos, Files, Mail) has Taskdesk; it opens "Share to…",
+  like WhatsApp's chat picker: New task right on top, then the task list itself, so any session can take it: the same
+  views (Active with the Bots, Later, Archive, Flows), Mine or Everyone on a shared server, and a search. New task opens
+  with the shared text, links and files attached; a session opens its chat with the files attached and the text in the
+  reply box, so you write your message there (an archived or reminded task comes back when you send). The Android app's
+  share target does the same (the search rule is <code>web/sharetargets.ts</code>). The share extension
   (<code>ios/TaskdeskShare</code>) hands them to the app through an App Group (<code>group.&lt;bundle id&gt;</code>, <code>ios/Taskdesk/ShareInbox.swift</code>),
   which the signed builds (TestFlight, <code>pnpm mobile:install</code> with push) register by themselves; a build without
   entitlements has no share target.</li>
@@ -161,7 +165,7 @@ The web UI and the Mac app can notify you too (⌘K → "Notifications in this b
   the other app.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">docs/iphone.md</a> on GitHub. Plain text: <a href="iphone.md">iphone.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">docs/iphone.md</a> on GitHub. Plain text: <a href="iphone.md">iphone.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
