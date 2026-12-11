@@ -1,5 +1,5 @@
 # Builds the changelog from the GitHub releases of the app repository (taskdeskdev/taskdesk): changelog/index.html
-# (the site's look) and changelog/feed.xml (RSS 2.0). Newest first; versioned releases (v1.2.3, betas marked) get their
+# (the site's look) and changelog/feed.xml (RSS 2.0). Newest first; versioned releases (v1.2.3, marked stable or beta) get their
 # notes, the desktop builds (desktop-v1.2.3) are listed under the release of the same minor version. Rolling tags
 # (desktop, android-preview) are left out.
 #
@@ -439,7 +439,7 @@ def relink(fragment):
 
 
 def entry_html(e):
-    badge = ' <span class="cl-beta">Beta</span>' if e['beta'] else ''
+    badge = ' <span class="cl-beta">Beta</span>' if e['beta'] else ' <span class="cl-beta cl-stable">Stable</span>'
     notes = e['notes'] or '<p>No release notes.</p>'
     builds = ''
     if e.get('builds'):
@@ -505,7 +505,7 @@ def feed(entries):
         return format_datetime(d.astimezone(datetime.timezone.utc), usegmt=True)
     items = []
     for e in entries:
-        t = f'Taskdesk {e["version"]}' + (' (beta)' if e['beta'] else '')
+        t = f'Taskdesk {e["version"]}' + (' (beta)' if e['beta'] else ' (stable)')
         items.append(f'''  <item>
     <title>{html.escape(t)}</title>
     <link>{SITE}/changelog/#{html.escape(e["tag"])}</link>

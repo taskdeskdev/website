@@ -4,6 +4,8 @@
 .cl-entry h2 { margin: 0; display: flex; align-items: center; gap: 10px; }
 .cl-entry h2 a { text-decoration: none; }
 .cl-beta { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 8px; }
+.cl-stable { color: #15803d; border-color: rgb(22 163 74 / .45); }
+@media (prefers-color-scheme: dark) { .cl-stable { color: #4ade80; } }
 .cl-date { margin: 6px 0 16px; color: var(--muted); font-size: var(--fs-small); }
 .dpage .cl-date a { color: var(--muted); }
 .cl h4 { font-size: 16px; margin: 20px 0 6px; }
