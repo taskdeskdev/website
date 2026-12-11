@@ -23,6 +23,7 @@ Let an AI agent install the desktop app from one prompt: [AGENTS-SETUP.md](https
 
 ## More
 
+- [recipes.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/recipes.md): worked examples to copy, starting with a daily GitHub check that costs nothing on quiet days
 - [mesh.md](mesh.html): the Taskdesk network: your devices reach the server with a join code, no VPN app
 - [passwords.md](passwords.html): Taskdesk's own password manager for logins, cards and one-time codes
 - [deploy.md](self-host.html): your own server in one step (cloud-init or one command), with the providers and sizes
@@ -33,12 +34,14 @@ Let an AI agent install the desktop app from one prompt: [AGENTS-SETUP.md](https
 - [android.md](android.html): the Android app (Google Play coming soon, internal test until then): build it, pair it, push
 - [logins.md](logins.html): website logins, payment cards and SMS codes for agents
 - [bots.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md), [whatsapp.md](whatsapp.html), [todos.md](todos.html)
+- [webhooks.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/webhooks.md): incoming webhooks: per-person secret URLs that start a task (or optionally reply to one) from CI, alerts, or forms
 - [channels.md](messengers.html): the assistant's own bot or mailbox in Telegram, Slack, Discord or email, next to WhatsApp: how to connect each one, who may write to it, privacy
 - [inbox.md](inbox.html): the Inbox: Gmail and Slack messages from other people in one list, each conversation with its own agent that sorts it and drafts a reply
 - [memory.md](memory.html): one memory that every model shares: what a note holds, the modes, Claude Code's own memory, the nightly run, sync with your computer
 - [voice-transcription.md](voice-transcription.html): which models turn voice messages and dictation into text, on a server and on a Mac, and the settings for them
 - [github-app.md](github-app.html): your own GitHub App for the agents' GitHub sign-in instead of Taskdesk Agents (recommended for production self-hosting): how to register it, its permissions, what changes
 - [bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/bug-reports.md): report a bug or an idea from any app, as a GitHub issue or privately to the team: what a report holds, what is masked, where it goes
+- [devservers.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/devservers.md): dev servers in `.taskdesk/launch.json`: Taskdesk starts, restarts and stops them, and the preview's Start server button
 - [care.md](care.html): how Taskdesk keeps itself healthy: updates, failures repaired at once, the nightly care run, reports to the Taskdesk project
 
 ## For contributors

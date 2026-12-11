@@ -98,6 +98,7 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-dev TASKDE
 <p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md">CLAUDE.md</a> explains how the code base runs and its rules; <a href="https://github.com/taskdeskdev/taskdesk/blob/master/.claude/rules">.claude/rules/</a> has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.</p>
 <h2 id="pull-requests">Pull requests</h2>
 <ul>
+<li>Before starting on an issue, check its comments and open pull requests first, and leave a short comment saying you take it so nobody else duplicates the work. A claim with no PR after ~3 days is free again.</li>
 <li>One topic per pull request. Describe what changes for the person who uses Taskdesk, and how you checked it.</li>
 <li>Before you push: <code>pnpm typecheck</code> and <code>pnpm test</code>. CI runs both and a build, plus <code>pnpm licenses:check</code> (run it when you change dependencies) and <code>shellcheck -S warning scripts/*.sh</code> (when you change a shell script).</li>
 <li>UI changes: add a screenshot or a short video. Build with the shared parts and tokens (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/design-system.md">docs/design-system.md</a>, the gallery at <code>#/design</code>); <code>pnpm design:check</code> runs in CI, and the "Design audit" workflow checks every page in a browser.</li>
@@ -109,8 +110,10 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-dev TASKDE
 <p>Taskdesk is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the same <a href="https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE">MIT license</a>, as GitHub's terms already say (<a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license">section D.6</a>). You keep the copyright to your work, and you only submit code you have the right to submit. We ask for no contributor license agreement and no sign-off.</p>
 <h2 id="conduct">Conduct</h2>
 <p>Be kind and assume good intent. The <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CODE_OF_CONDUCT.md">Code of Conduct</a> applies everywhere in the project.</p>
+<h2 id="thank-you">Thank you</h2>
+<p>Thank you to everyone who reports a bug, answers a question or sends a pull request: Taskdesk gets better with each one. If Taskdesk is useful to you, a star helps other people find it.</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

@@ -35,7 +35,7 @@ TASKDESK = {
              'server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.',
     'selfhost': 'Yes, that is the only way it runs. There is no hosted Taskdesk service.',
     'source': 'Yes, MIT license.',
-    'reach': 'Web app, desktop apps (macOS, Windows, Linux), iPhone (public beta on TestFlight), Android, and chat on '
+    'reach': 'Web app, desktop apps (macOS, Windows, Linux), iPhone (App Store), Android, and chat on '
              'WhatsApp, Telegram, Slack, Discord or email.',
     'beyond': 'A browser with your saved sign-ins, logins and payment cards from your password manager (approved by '
               'you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.',
