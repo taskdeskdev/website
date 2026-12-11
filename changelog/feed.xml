@@ -6,7 +6,258 @@
   <atom:link href="https://taskdesk.dev/changelog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>What changed in each Taskdesk release, newest first.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 08 Dec 2026 10:36:23 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 10:39:08 GMT</lastBuildDate>
+  <item>
+    <title>Taskdesk 0.4.0 (stable)</title>
+    <link>https://taskdesk.dev/changelog/#v0.4.0</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0</guid>
+    <pubDate>Fri, 11 Dec 2026 10:39:08 GMT</pubDate>
+    <description>&lt;ul&gt;
+&lt;li&gt;Protected Google accounts added with writing can now use Apps Script (read, change and run a script project) and Gmail filters. Add the account again on the phone with writing (Settings › Protected) so Google asks for the new permissions; these tools always ask for an approval with writing, also when they only read. Read-only accounts stay as they are. Running a script still needs every permission the script itself uses. Self-hosted: enable the Apps Script API in your Google Cloud project.&lt;/li&gt;
+&lt;li&gt;Scheduled tasks run at your time, not the server&amp;#x27;s: &amp;quot;Every day 9:00&amp;quot; is 9:00 where you are, also across daylight saving time, and Scheduled&amp;#x27;s &amp;quot;Next&amp;quot; shows that time. A schedule keeps the time zone it was set up in; older ones follow your app&amp;#x27;s time zone. After a Repeat&amp;#x27;s first run, Scheduled shows it as the last run.&lt;/li&gt;
+&lt;li&gt;Your own GitHub App: Settings › GitHub (new) shows your GitHub sign-in and lets you use a GitHub App of your own instead of Taskdesk Agents, with its slug and client ID (device flow, no secret); &lt;code&gt;taskdesk github app set&lt;/code&gt; does the same in a terminal. Recommended when you host Taskdesk yourself: the owner of an app sees where it is installed. Changing the app signs you out of GitHub, so sign in again. How to register one: docs/github-app.md.&lt;/li&gt;
+&lt;li&gt;Reminders an agent offers in words, like &amp;quot;tomorrow 9:00&amp;quot;, now mean 9:00 where you are: the time on the card, the toast, Later and the time the reminder really comes back all agree, also when the server runs in another time zone. The chat&amp;#x27;s &amp;quot;Reminder set for …&amp;quot; row shows the time in your zone too.&lt;/li&gt;
+&lt;li&gt;One version name everywhere: the server, the desktop app, the iPhone and Android all show the Taskdesk version (for example 0.4.0) with a build number that counts up, &amp;quot;0.4.0 (build 195)&amp;quot;. From this release on, every release raises the middle number (0.4.0, 0.5.0, …); a quick fix of a release raises the last one (0.4.1). Settings › Care › Version shows the server&amp;#x27;s and the desktop app&amp;#x27;s; the phone apps&amp;#x27; Settings › Server shows the server&amp;#x27;s and their own.&lt;/li&gt;
+&lt;li&gt;A new beta every night: at 04:00 (Berlin time) the beta channel gets the newest good build by itself, on servers, computers, the desktop app, TestFlight&amp;#x27;s public beta and Google Play&amp;#x27;s open testing, when something changed for you since the last one. Stable still moves twice a week and takes a beta that ran for at least three days.&lt;/li&gt;
+&lt;li&gt;One track for server, desktop app and phone app: switching the channel in Settings › Care moves the server and the desktop app together, and a desktop app that differs takes the server&amp;#x27;s channel by itself. The phone apps (iPhone and Android) warn in Settings › Server when they are not on the server&amp;#x27;s channel and offer to switch the server and the desktop app to theirs, or point to the store, the beta (TestFlight, Google Play) or a request for the internal test.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Stable from v0.4.0-beta.5. iPhone build: 2163. Android: 0.4.0 (223). Desktop app: desktop-v0.4.130.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.4.0-beta.5 (beta)</title>
+    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.5</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.5</guid>
+    <pubDate>Fri, 11 Dec 2026 10:15:57 GMT</pubDate>
+    <description>&lt;ul&gt;
+&lt;li&gt;Tour: Skip on the computer-use permissions screen installs nothing and starts no Cua Driver (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1373&quot;&gt;#1373&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1376&quot;&gt;#1376&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Phone: new preview shows in the chat, visible Preview button, server paths open their preview (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1416&quot;&gt;#1416&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Mac: swap the launchd service safely after an update, and keep the window retrying (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1422&quot;&gt;#1422&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1424&quot;&gt;#1424&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Beta (this build): desktop app &lt;a href=&quot;https://taskdesk.dev/download.html?channel=beta&quot;&gt;https://taskdesk.dev/download.html?channel=beta&lt;/a&gt; (files: &lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-beta&quot;&gt;https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-beta&lt;/a&gt;); iPhone: &lt;a href=&quot;https://testflight.apple.com/join/5MjGPRa6&quot;&gt;https://testflight.apple.com/join/5MjGPRa6&lt;/a&gt; (TestFlight); Android: &lt;a href=&quot;https://play.google.com/apps/testing/dev.taskdesk.mobile&quot;&gt;https://play.google.com/apps/testing/dev.taskdesk.mobile&lt;/a&gt; (open testing).&lt;/li&gt;
+&lt;li&gt;Stable: &lt;a href=&quot;https://taskdesk.dev/download.html&quot;&gt;https://taskdesk.dev/download.html&lt;/a&gt;; iPhone: the App Store; Android: Google Play.&lt;/li&gt;
+&lt;li&gt;Edge (every merge): no download; switch an install in Settings › Care › Channel.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Beta of 0.4.0. iPhone build: 2163. Android: 0.4.0 (223). Desktop app: desktop-v0.4.130.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Downloads&lt;/strong&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.4.0-beta.4 (beta)</title>
+    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.4</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.4</guid>
+    <pubDate>Fri, 11 Dec 2026 02:36:44 GMT</pubDate>
+    <description>&lt;ul&gt;
+&lt;li&gt;Show the mic problem as a visible line in every box with a mic (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1343&quot;&gt;#1343&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1349&quot;&gt;#1349&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Cards: a Markdown link to a Taskdesk page (#/settings/…) opens it in the app (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1352&quot;&gt;#1352&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1354&quot;&gt;#1354&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Desktop app: a failed join keeps the running connection (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1355&quot;&gt;#1355&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Bots: an archived Bot stays findable under Archived on All Bots (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1351&quot;&gt;#1351&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1356&quot;&gt;#1356&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Android: Stop in the chat menu while working, as on the iPhone (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1357&quot;&gt;#1357&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1359&quot;&gt;#1359&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;No model connected: sidebar mark, status line and resume note no longer say usage limit (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1363&quot;&gt;#1363&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Beta (this build): desktop app &lt;a href=&quot;https://taskdesk.dev/download.html?channel=beta&quot;&gt;https://taskdesk.dev/download.html?channel=beta&lt;/a&gt; (files: &lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-beta&quot;&gt;https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-beta&lt;/a&gt;); iPhone: &lt;a href=&quot;https://testflight.apple.com/join/5MjGPRa6&quot;&gt;https://testflight.apple.com/join/5MjGPRa6&lt;/a&gt; (TestFlight); Android: &lt;a href=&quot;https://play.google.com/apps/testing/dev.taskdesk.mobile&quot;&gt;https://play.google.com/apps/testing/dev.taskdesk.mobile&lt;/a&gt; (open testing).&lt;/li&gt;
+&lt;li&gt;Stable: &lt;a href=&quot;https://taskdesk.dev/download.html&quot;&gt;https://taskdesk.dev/download.html&lt;/a&gt;; iPhone: the App Store; Android: Google Play.&lt;/li&gt;
+&lt;li&gt;Edge (every merge): no download; switch an install in Settings › Care › Channel.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Beta of 0.4.0. iPhone build: 2161. Android: 0.4.0 (222). Desktop app: desktop-v0.4.128.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Downloads&lt;/strong&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.4.0-beta.3 (beta)</title>
+    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.3</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.3</guid>
+    <pubDate>Fri, 11 Dec 2026 01:32:09 GMT</pubDate>
+    <description>&lt;h4&gt;Highlights&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Setup and phone apps: the setup&amp;#x27;s join code is for a computer; phones use Add a phone (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1075&quot;&gt;#1075&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1078&quot;&gt;#1078&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Desktop app: network check resolves through the system resolver on macOS (no Local Network alert after a join) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1314&quot;&gt;#1314&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Sign-in code: clicking Confirm code submits it again (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1262&quot;&gt;#1262&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1317&quot;&gt;#1317&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Onboarding: open setup items on top, computer use comes back on a server, TestFlight as a QR code (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1252&quot;&gt;#1252&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Connectors: drop Dropbox and Figma, which refuse Taskdesk&amp;#x27;s sign-in (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1321&quot;&gt;#1321&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Stop during a voice message&amp;#x27;s transcription stops it; the agent does not act on it (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1301&quot;&gt;#1301&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1319&quot;&gt;#1319&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Reload the chat after the app comes back or the network changes; show load errors (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1322&quot;&gt;#1322&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1323&quot;&gt;#1323&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Android: a task started on the phone stays read while its chat is open (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1326&quot;&gt;#1326&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Server install waits out passing Let&amp;#x27;s Encrypt errors before the own node joins (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1329&quot;&gt;#1329&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Share to Taskdesk: pick any session from the app&amp;#x27;s own task list (views, Bots, Mine or Everyone), New task on top (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1312&quot;&gt;#1312&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Onboarding: detect Claude sign-in automatically, show code field only as fallback (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1331&quot;&gt;#1331&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Mesh install: say plainly when 443/tcp is blocked from outside (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1338&quot;&gt;#1338&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Say no model is connected, not a usage limit, when a server has no Claude account (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1339&quot;&gt;#1339&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Beta (this build): desktop app &lt;a href=&quot;https://taskdesk.dev/download.html?channel=beta&quot;&gt;https://taskdesk.dev/download.html?channel=beta&lt;/a&gt; (files: &lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-beta&quot;&gt;https://github.com/taskdeskdev/taskdesk/releases/tag/desktop-beta&lt;/a&gt;); iPhone: &lt;a href=&quot;https://testflight.apple.com/join/5MjGPRa6&quot;&gt;https://testflight.apple.com/join/5MjGPRa6&lt;/a&gt; (TestFlight); Android: &lt;a href=&quot;https://play.google.com/apps/testing/dev.taskdesk.mobile&quot;&gt;https://play.google.com/apps/testing/dev.taskdesk.mobile&lt;/a&gt; (open testing).&lt;/li&gt;
+&lt;li&gt;Stable: &lt;a href=&quot;https://taskdesk.dev/download.html&quot;&gt;https://taskdesk.dev/download.html&lt;/a&gt;; iPhone: the App Store; Android: Google Play.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Beta of 0.4.0. iPhone build: 2161. Android: 0.4.0 (221). Desktop app: desktop-v0.4.127.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Downloads&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.4.0-beta.3&quot;&gt;All 17 changes&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.4.0-beta.2 (beta)</title>
+    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.2</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.2</guid>
+    <pubDate>Fri, 11 Dec 2026 00:06:24 GMT</pubDate>
+    <description>&lt;h4&gt;Highlights&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Voice: Apple Speech detects your language, cloud keys are checked in a dialog (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1087&quot;&gt;#1087&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Server install: a gateway still waiting for Tailscale counts as starting, not broken (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1095&quot;&gt;#1095&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Command palette: sidebar row commands get their own ids (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1101&quot;&gt;#1101&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Create my server: the new server follows the desktop app&amp;#x27;s update channel (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1107&quot;&gt;#1107&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Connector sign-in on a server reached only through its Taskdesk network (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1105&quot;&gt;#1105&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Agents: codes, IDs and links to copy go on their own copy line, also in cards (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1117&quot;&gt;#1117&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Android share sheet: show a shared photo&amp;#x27;s name and thumbnail, not its MediaStore id (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1113&quot;&gt;#1113&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Linux: the app comes back after Join (own restart waiter, normal quit) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1115&quot;&gt;#1115&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Use the welcome tour&amp;#x27;s usage answer as the Developer switch (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1139&quot;&gt;#1139&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Mac tour: no folder prompts before the person asks to look for a password export (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1118&quot;&gt;#1118&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Keep messages sent while no Claude account is usable for the resume (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1145&quot;&gt;#1145&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Agents: a card that needs the person to act lists each step, with the link and the code in the card (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1154&quot;&gt;#1154&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Reply box: a new card lets go of the empty box after a send (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1140&quot;&gt;#1140&lt;/a&gt;) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1150&quot;&gt;#1150&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Keep /tmp between turns of a task on a shared server (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1159&quot;&gt;#1159&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Mac: top bars leave room for the window buttons (sidebar hidden, narrow window) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/1124&quot;&gt;#1124&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Beta of 0.4.0. iPhone build: 2157. Android: 0.4.0 (217). Desktop app: desktop-v0.4.124.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Downloads&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.4.0-beta.2&quot;&gt;All 43 changes&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.4.0-beta.1 (beta)</title>
+    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.1</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.1</guid>
+    <pubDate>Thu, 10 Dec 2026 18:31:55 GMT</pubDate>
+    <description>&lt;h4&gt;Highlights&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Models page: keep the account name visible on rows with long buttons (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/811&quot;&gt;#811&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Usage: per-day tooltip shows a percentage with one person too (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/815&quot;&gt;#815&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Own agent loop: OpenRouter and local models without Claude Code (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/722&quot;&gt;#722&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Import from your computer: connectors, keys, memory and rules to a server (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/640&quot;&gt;#640&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Design audit to 0: segmented controls show on phones again, settings rows wrap instead of overlapping (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/814&quot;&gt;#814&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Promote: a release takes the desktop build of its own commit, never an older app (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/818&quot;&gt;#818&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;GitHub sign-in through Taskdesk&amp;#x27;s own GitHub App, only the repos you pick (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/803&quot;&gt;#803&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Desktop app first start: a calm start screen while the app&amp;#x27;s own service starts (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/817&quot;&gt;#817&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Inbox: Z after Done or snooze goes back to that conversation (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/816&quot;&gt;#816&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Desktop channels: keep the old Taskdesk.dmg link working (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/820&quot;&gt;#820&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;GitHub: one connector on the app login, and two levels in onboarding (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/821&quot;&gt;#821&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Subscriptions as equals: Automatic and the fallback work the same for Claude, ChatGPT and Google (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/822&quot;&gt;#822&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Bring to front when a task needs you: off by default (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/824&quot;&gt;#824&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Phone apps: the web&amp;#x27;s zinc colors, one palette on every platform (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/813&quot;&gt;#813&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Passwords: always reachable, and the setup agent can make the first vault (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/828&quot;&gt;#828&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Beta of 0.4.0. iPhone build: 2150. Android: 0.4.0 (209). Desktop app: desktop-v0.4.110.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Downloads&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.4.0-beta.1&quot;&gt;All 214 changes&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.3.2 (stable)</title>
+    <link>https://taskdesk.dev/changelog/#v0.3.2</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.2</guid>
+    <pubDate>Wed, 09 Dec 2026 15:38:15 GMT</pubDate>
+    <description>&lt;ul&gt;
+&lt;li&gt;Start on the beta right from the download: the beta has its own desktop downloads (Mac, Windows, Linux AppImage), and an app installed from them stays on beta by itself. A server starts on beta with &lt;code&gt;TASKDESK_UPDATE_CHANNEL=beta&lt;/code&gt; on the install command, and keeps it. Switch any time in Settings › Care › Channel, Edge included.&lt;/li&gt;
+&lt;li&gt;The desktop app (Mac, Windows, Linux) has the same update channels as the rest of Taskdesk: on stable (the default) it updates only to the build of a stable release, on beta also to the beta&amp;#x27;s, on edge to every build. It follows the channel in Settings › Care. The download links and the apt/dnf repositories now give the stable build.&lt;/li&gt;
+&lt;li&gt;Welcome tour on a server: the GitHub step no longer hangs on a new account; it signs in without gh&amp;#x27;s interactive questions and shows the device code at once.&lt;/li&gt;
+&lt;li&gt;Codex: no extra chat message that only repeats the card&amp;#x27;s question or the Done summary, and Codex no longer says that Claude Code&amp;#x27;s step tools were missing.&lt;/li&gt;
+&lt;li&gt;Codex signed out: the task says to sign in with ChatGPT again instead of showing raw connection errors and offering a bug report. A retry after a failed turn names the task&amp;#x27;s own engine (not always Claude Code).&lt;/li&gt;
+&lt;li&gt;A restart or update of the Taskdesk service while a task works no longer offers &amp;quot;Report this error to the Taskdesk team&amp;quot;.&lt;/li&gt;
+&lt;li&gt;Without a Claude account, the small helpers (such as sorting and tagging to-dos) use your default provider (e.g. Codex) instead of doing nothing.&lt;/li&gt;
+&lt;li&gt;Setup checklist: &amp;quot;Open passwords&amp;quot; turns Passwords on and opens it, instead of a dead end.&lt;/li&gt;
+&lt;li&gt;The working timer never shows a negative time when a turn starts.&lt;/li&gt;
+&lt;li&gt;Server install: it no longer stops at the very end without a message when Tailscale&amp;#x27;s service is not running.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Stable from v0.3.2-beta.2. iPhone build: 2116. Android: 1.0.182 (182). Desktop app: desktop-v0.3.74.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.3.2-beta.2 (beta)</title>
+    <link>https://taskdesk.dev/changelog/#v0.3.2-beta.2</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.2-beta.2</guid>
+    <pubDate>Wed, 09 Dec 2026 15:35:33 GMT</pubDate>
+    <description>&lt;h4&gt;Highlights&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Review follow-ups for &lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/707&quot;&gt;#707&lt;/a&gt; (compact instructions, console/SSO sign-in, codexBin cache, Codex rewind) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/719&quot;&gt;#719&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Team rules: make a key yourself with a saved login before asking the person (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/676&quot;&gt;#676&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Server: a busy port ends with one line instead of a stack trace (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/748&quot;&gt;#748&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Chrome extension: set Web Store id (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/751&quot;&gt;#751&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Desktop release: ask the website for its deploy while waiting for the repodata (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/754&quot;&gt;#754&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;packaging: the desktop releases ship the Mac app (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/756&quot;&gt;#756&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Android: internal test on Google Play instead of the APK download (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/757&quot;&gt;#757&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Gate: an explicit skip wins over a timeout (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/761&quot;&gt;#761&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Desktop app: the same update channels as the service (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/760&quot;&gt;#760&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Passwords: live one-time codes on the desktop, dots for saved hidden values (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/764&quot;&gt;#764&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Taskdesk network: keep the node through Wi-Fi ↔ mobile data switches (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/762&quot;&gt;#762&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Docs menu opens taskdesk.dev/docs; Discord user agent names taskdeskdev/taskdesk (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/767&quot;&gt;#767&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Phones: usernames in every password list, dots for saved values, live codes (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/765&quot;&gt;#765&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Usage cap per Claude account: switch before the limit (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/571&quot;&gt;#571&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Live view: a tab in an isolated browser context shows its own picture, never another tab&amp;#x27;s video (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/768&quot;&gt;#768&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Beta of 0.3.2. iPhone build: 2116. Android: 1.0.182 (182). Desktop app: desktop-v0.3.74.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.3.2-beta.2&quot;&gt;All 47 changes&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.3.2-beta.1 (beta)</title>
+    <link>https://taskdesk.dev/changelog/#v0.3.2-beta.1</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.2-beta.1</guid>
+    <pubDate>Wed, 09 Dec 2026 01:25:32 GMT</pubDate>
+    <description>&lt;h4&gt;Highlights&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Show the time of every Inbox message, not only the day (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/714&quot;&gt;#714&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Inbox: a message the conversation&amp;#x27;s agent sends shows at once (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/715&quot;&gt;#715&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Inbox: Done also archives the conversation&amp;#x27;s session (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/716&quot;&gt;#716&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Inbox: Done archives the session also when the thread was Done already (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/717&quot;&gt;#717&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Send now: go in at once after a restart and with background work open (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/718&quot;&gt;#718&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Links in messages ask where they open, like link chips (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/720&quot;&gt;#720&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Orchestrator: a plain reply that waits for a decision gets a card (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/721&quot;&gt;#721&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Bars align across panes; app name at the top left (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/723&quot;&gt;#723&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Codex onboarding: device code hint on servers, no doubled message (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/724&quot;&gt;#724&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Release 0.3.1: CHANGELOG and version 0.3.2 (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/725&quot;&gt;#725&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Agents send links instead of showing pages in the server browser; Hand back tells the agent to go on from every client (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/726&quot;&gt;#726&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Sign in to GitHub without gh&amp;#x27;s interactive prompts (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/728&quot;&gt;#728&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Never show a negative working time when a turn starts (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/730&quot;&gt;#730&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Turn Passwords on when someone opens it on a server (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/732&quot;&gt;#732&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Leave out Codex messages that only repeat this turn&amp;#x27;s card (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/734&quot;&gt;#734&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Beta of 0.3.2. iPhone build: 2110. Android: 1.0.176 (176).&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.3.2-beta.1&quot;&gt;All 23 changes&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.3.1 (stable)</title>
+    <link>https://taskdesk.dev/changelog/#v0.3.1</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.1</guid>
+    <pubDate>Tue, 08 Dec 2026 23:54:34 GMT</pubDate>
+    <description>&lt;ul&gt;
+&lt;li&gt;Onboarding text matches the app again: the welcome tour shows the Active and Archive views (and Scheduled instead of Workflows) and words its steps for everyday work or software development; the setup checklist, README, SETUP.md and the setup guides join devices with the Taskdesk network&amp;#x27;s join codes (no Tailscale account), name Taskdesk&amp;#x27;s own vaults first for passwords, link the Linux desktop app and say that Android is an APK until Google Play is live.&lt;/li&gt;
+&lt;li&gt;Web Push: in a browser, Taskdesk now reaches you also when no Taskdesk tab is open (Android Chrome, desktop browsers, iOS 16.4+ home-screen web apps). Once notifications are allowed, the browser subscribes by itself; Settings › Notifications › &amp;quot;With no tab open&amp;quot; shows it, sends a test and turns it off. Same triggers as the phone apps (a question, Done, an error, a usage limit, a due reminder, a to-do); end to end encrypted, a click opens the task.&lt;/li&gt;
+&lt;li&gt;Side chats: a task can hold more chats as tabs above its chat (like Conductor), each its own agent session in the same folder, so the sidebar keeps one row per task. N (or + on the tabs) opens one, ⇧← / ⇧→ move between them, × or E archives one; tell the agent to open side chats and it does (&lt;code&gt;open_side_chat&lt;/code&gt;). The task&amp;#x27;s row shows how many chats it holds and needs you while one of them does. Archive and undo take the side chats along.&lt;/li&gt;
+&lt;li&gt;To-dos: Due opens our own calendar (month view, Today, Tomorrow, Next week, Clear; arrow keys and Enter work) and the time is a list of half hours, instead of the browser&amp;#x27;s own date and time fields. Arrow keys in an open dropdown no longer move the to-do selection.&lt;/li&gt;
+&lt;li&gt;Sidebar: a filter icon (three lines) next to Needs you, Working and Archive. By default the sidebar shows only your tasks in one list. The menu sorts them by group (offered only with two or more groups) or into your own folders (add and remove them in the menu; right-click a task or drag it onto a folder), and switches between your tasks and everyone&amp;#x27;s.&lt;/li&gt;
+&lt;li&gt;To-dos: the first lane is called Todo (was Inbox). Every dropdown shows each choice&amp;#x27;s icon, avatar or group colour, and &amp;quot;+ tag&amp;quot; lists the tags with their colours instead of the browser&amp;#x27;s own list.&lt;/li&gt;
+&lt;li&gt;Release channels edge, beta and stable for the service, the iPhone and the Android app: every merge goes to edge, and a build moves on to the beta (public TestFlight, Play open testing, &lt;code&gt;vX.Y.Z-beta.N&lt;/code&gt; tags) and then to stable only when the maintainers promote it.&lt;/li&gt;
+&lt;li&gt;Your computer or server picks its update channel in Settings › Care › Channel: Stable (releases, the default), Beta (tested builds a few days before a release, and every release too) or Edge (every change as it is merged; the old &amp;quot;trunk&amp;quot;, which still works). Now also on a Mac; no channel ever goes back to an older version.&lt;/li&gt;
+&lt;li&gt;Sidebar: a task without an issue or without a group no longer shows under your first group; it stands in its own &amp;quot;No group&amp;quot; section at the end.&lt;/li&gt;
+&lt;li&gt;Phone apps on the Taskdesk network: switching from Wi-Fi to mobile data (or to another Wi-Fi) no longer leaves the app unable to reach the server until you restart it. The app starts its network node again as soon as the phone&amp;#x27;s network changes, and when a request gets no answer (then a read is tried once more).&lt;/li&gt;
+&lt;li&gt;Care: Taskdesk keeps itself healthy. A scheduled job that fails gets repaired by an agent at once; the nightly retro became the nightly care run, which also updates Taskdesk when it is behind, sweeps the day&amp;#x27;s failures and reports problems in Taskdesk itself as a GitHub issue (masked; on by default, Settings › Care switches it to issue and fix, or off).&lt;/li&gt;
+&lt;li&gt;Scripts that still call &lt;code&gt;claude-kit&lt;/code&gt; or read &lt;code&gt;~/.config/claude-kit&lt;/code&gt; work again: the old command runs &lt;code&gt;taskdesk&lt;/code&gt; and the old folder is a link to &lt;code&gt;~/.config/taskdesk&lt;/code&gt;, until 2027-06-30.&lt;/li&gt;
+&lt;li&gt;A task or Bot whose Antigravity or Codex sign-in expired moves on to the next ready provider (Claude first) by itself, like at a quota limit, instead of stopping with an error.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Stable from v0.3.1-beta.2. iPhone build: 2110. Android: 1.0.176 (176).&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Taskdesk 0.3.1-beta.2 (beta)</title>
+    <link>https://taskdesk.dev/changelog/#v0.3.1-beta.2</link>
+    <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.1-beta.2</guid>
+    <pubDate>Tue, 08 Dec 2026 23:02:03 GMT</pubDate>
+    <description>&lt;h4&gt;Highlights&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Settings: keep the last nightly run on the right; summary in the row tooltip (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/520&quot;&gt;#520&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Chrome bridge: wake a sleeping tab before it is shared (Memory/Energy Saver), show asleep in the tab list (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/521&quot;&gt;#521&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Update channels: stable, beta and edge on every platform (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/517&quot;&gt;#517&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Android: wide screen split view, Chat full width setting, keyboard shortcuts (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/493&quot;&gt;#493&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Changelog and to-dos doc: sidebar filter, Todo lane, dropdown icons (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/519&quot;&gt;#519&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Pin tasks: a Pinned group on top of the sidebar&amp;#x27;s lists (I, ⌘K, hover button) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/512&quot;&gt;#512&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Bots: drawn glyph icons in 8 colors with an inline picker; iPhone Bot row icon fixed (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/515&quot;&gt;#515&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Phone apps: Settings in the web&amp;#x27;s groups (App, AI, Access, Devices) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/508&quot;&gt;#508&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Phone apps: task rows show the title and one coloured status line, like the sidebar; one shared rule (web/rowstatus.ts) with cases for web, iPhone and Android (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/510&quot;&gt;#510&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Android demo: cleaner screens for the store and website shots (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/522&quot;&gt;#522&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Bump actions/setup-node from 7.1.0 to 7.2.0 (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/423&quot;&gt;#423&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Back on Claude after another provider: start a new session, never resume the other engine&amp;#x27;s (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/447&quot;&gt;#447&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Bump the minor-and-patch group across 1 directory with 9 updates (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/424&quot;&gt;#424&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Connector sign-in in the server browser: show the result, not a refused app page (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/526&quot;&gt;#526&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;iPhone app: model picker and rename on a task, share target, Monday 9:00 reminder, privacy link (as on Android) (&lt;a href=&quot;https://github.com/taskdeskdev/taskdesk/issues/528&quot;&gt;#528&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Beta of 0.3.1. iPhone build: 2110. Android: 1.0.176 (176).&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.3.1-beta.2&quot;&gt;All 139 changes&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Taskdesk 0.3.1-beta.1 (beta)</title>
     <link>https://taskdesk.dev/changelog/#v0.3.1-beta.1</link>
@@ -34,7 +285,7 @@
 &lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.3.1-beta.1&quot;&gt;All 198 changes&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.3.0</title>
+    <title>Taskdesk 0.3.0 (stable)</title>
     <link>https://taskdesk.dev/changelog/#v0.3.0</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.0</guid>
     <pubDate>Mon, 07 Dec 2026 10:16:31 GMT</pubDate>
@@ -53,7 +304,7 @@
 &lt;/ul&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.2.0</title>
+    <title>Taskdesk 0.2.0 (stable)</title>
     <link>https://taskdesk.dev/changelog/#v0.2.0</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.2.0</guid>
     <pubDate>Sun, 06 Dec 2026 09:08:29 GMT</pubDate>
@@ -74,7 +325,7 @@
 &lt;/ul&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.1.0</title>
+    <title>Taskdesk 0.1.0 (stable)</title>
     <link>https://taskdesk.dev/changelog/#v0.1.0</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.1.0</guid>
     <pubDate>Thu, 03 Dec 2026 22:50:11 GMT</pubDate>
