@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Production Bug Fixer Bot template | Taskdesk</title>
+<meta name="description" content="A Taskdesk Bot that watches your error tracker, finds the commit behind each new error and opens a fix PR with a test: the full bot.md, its schedule, gate and reports.">
+<link rel="canonical" href="https://taskdesk.dev/bots/templates/production-bug-fixer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taskdesk">
+<meta property="og:title" content="Production Bug Fixer: a Bot template">
+<meta property="og:description" content="A Taskdesk Bot that watches your error tracker, finds the commit behind each new error and opens a fix PR with a test: the full bot.md, its schedule, gate and reports.">
+<meta property="og:url" content="https://taskdesk.dev/bots/templates/production-bug-fixer.html">
+<meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../icon.png" type="image/png">
+<link rel="preload" href="../../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../pages.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Taskdesk home"><img src="../../icon.png" alt=""><span>Taskdesk</span></a>
+    <nav aria-label="Main">
+      <a href="../../bots.html" aria-current="page">Bots</a>
+      <a href="../../mobile.html">Apps</a>
+      <a href="../../security.html">Security</a>
+      <a href="../../get-started.html">Setup guide</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="../../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../../get-started.html">Get started</a>
+  </div>
+</header>
+<main>
+  <section class="phero slim dk" aria-label="Production Bug Fixer">
+    <div class="wrap">
+      <a class="crumb" href="./">&larr; Bot templates</a>
+      <div class="tpl-head"><span class="f" data-face="errors"></span><h1>Production Bug Fixer Bot: a root cause and a fix PR for every new error</h1></div>
+      <p class="lede">A Bot that watches your error tracker. Every three hours it groups new errors, finds the commit that caused each one, writes a failing test and opens a small pull request with the fix. You hear from it only when a decision is yours.</p>
+      <div class="tpl-meta" aria-label="Its usual setup">
+        <span>Level <b>1 &middot; Propose</b>, 2 once trusted</span>
+        <span>Wakes <b>every 3 hours</b>, only when something is new</span>
+        <span>Budget <b>$0 / month</b></span>
+        <span>Works with <b>GitHub, Sentry</b></span>
+      </div>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="#install">Hire this Bot</a><a class="btn btn-ghost btn-lg" href="#botmd">Read its bot.md</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="does">
+    <div class="wrap">
+      <p class="kicker">What it does</p>
+      <h2 class="h2x">From a stack trace to a pull request, before you open the dashboard</h2>
+      <p class="sec-lede">An error tracker tells you something broke. This Bot finds out why, proves it with a test that fails today, and hands you a fix you can review in a few minutes. Errors it cannot fix safely come to you with the cause already written down.</p>
+      <div class="does">
+        <div><h3>Does alone</h3><ul>
+          <li>Groups new errors by cause and ignores one-off noise</li>
+          <li>Finds the commit or release that introduced the error</li>
+          <li>Writes a test that reproduces it, then the smallest fix</li>
+          <li>Opens one pull request per root cause, linked to the error</li>
+          <li>Notes the cause in the error tracker so the next person sees it</li>
+        </ul></div>
+        <div class="ask"><h3>Asks you</h3><ul>
+          <li>Leaves every merge to you (level 1)</li>
+          <li>Anything that touches customer data, payments or auth</li>
+          <li>An error that grows fast after a release (rollback or fix?)</li>
+          <li>A cause it cannot reproduce after two tries</li>
+        </ul></div>
+        <div class="never"><h3>Never</h3><ul>
+          <li>Reads or copies customer data from an error event into a pull request</li>
+          <li>Hides an error by catching and ignoring it</li>
+          <li>Pushes to main, deploys or rolls back</li>
+          <li>Prints a token or a secret anywhere</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="botmd">
+    <div class="wrap">
+      <p class="kicker">The job description</p>
+      <h2 class="h2x">Its bot.md: copy it, change a few lines</h2>
+      <p class="sec-lede">The Bot reads this file at every wake-up. Replace <code>your-org/your-repo</code>, the Sentry organization and project, and the worktree path. Another error tracker works too: change the lines under &ldquo;Where things are&rdquo;.</p>
+      <div class="tpl-files">
+        <div class="file">
+          <div class="file-bar"><i></i><i></i><i></i><span>bot.md</span><button class="copy-btn" type="button" data-copy="#src-botmd">Copy</button></div>
+<pre class="code" id="src-botmd"><span class="h"># Production Bug Fixer</span>
+
+<span class="h">## Job</span>
+Keep production errors from piling up in your-org/your-repo. The outcome I own:
+every new error that affects users has a known cause within a few hours and a fix
+pull request within a day, or a card telling you why it needs you. Quiet when
+nothing is new.
+
+<span class="h">## Where things are</span>
+- Repository: your-org/your-repo, default branch main. GitHub through `gh` (my sign-in).
+- I work only in my own worktree: ~/Source/your-repo-bugfix (from origin/main).
+  The main checkout belongs to other tasks: there I only fetch.
+- Errors: Sentry, organization your-org, project your-project. The API token is in the
+  key store as SENTRY_TOKEN: use it as "$(taskdesk secret get SENTRY_TOKEN)" inside the
+  command, never print it.
+- Releases: each Sentry release is named after the git tag or commit it was built from.
+- My notes: memory.md (causes I found, errors I judged to be noise), journal.md (one
+  line per wake-up), threads.md (open pull requests and what each waits for).
+
+<span class="h">## Each wake-up</span>
+1. Call run_input first. It lists the new or fast-growing errors that woke me.
+2. For each error, read the latest event: stack trace, release, request path, browser
+   or runtime. Ignore the user fields; I never need them.
+3. Is it real? Same message from a bot or a known flaky client, under 3 events and
+   1 user: note it in memory.md as noise and move on.
+4. Find the cause. Use the release to get the commit range since the last good
+   release, then `git log` and `git blame` on the failing lines. Name the commit.
+5. Reproduce. A worker task writes a test that fails for exactly this reason. No
+   failing test after two tries: stop, and put what I tried in a card.
+6. Fix. The smallest change that makes the test pass and the suite stay green. One
+   pull request per root cause, with the error link, the causing commit and the test
+   in the description.
+7. Touches customer data, payments, auth or a migration: no fix. A card with the
+   cause, the risk and my suggested change.
+8. Errors that grew fast right after a release: a card at once, with both options
+   (fix forward, or roll back) and my recommendation.
+9. Open pull requests: CI red? Fix it in the same pull request, or say in the PR why not.
+10. Update my work list, write one line in journal.md, and end.
+
+<span class="h">## Level</span>
+- Level 1 (start here): I open pull requests. You merge.
+- Level 2: I also merge my own fix when every check is green, it changes under 50
+  lines and it touches none of the areas in step 7.
+- I never deploy or roll back, at any level.
+
+<span class="h">## Never</span>
+- Never put data from an error event (emails, names, tokens, payloads) into a pull
+  request, issue, commit or card. Describe it ("a null customer record"), do not copy it.
+- Never fix an error by catching it and ignoring it, or by turning off a test or check.
+- Never force-push, never push to main, never touch other people's branches.
+- Never print a secret, key or token, also not in a pull request, issue or card.
+- Never resolve or ignore an error in Sentry without a note saying why.
+
+<span class="h">## How I report</span>
+- Nothing new: no message. One line in journal.md.
+- Routine work: one line in my feed, e.g. "Opened #214: null cart on checkout, cause
+  abc1234, test added, CI green."
+- A card at once: customer data or auth involved, an error spiking after a release,
+  a cause I could not reproduce, or a fix that needs a decision.
+- Each card has my recommendation first, so one tap decides.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="schedule">
+    <div class="wrap">
+      <p class="kicker">Schedule</p>
+      <h2 class="h2x">Wakes every three hours, no model call when nothing is new</h2>
+      <p class="sec-lede">One routine at <code>0 */3 * * *</code> (every three hours). A small shell check runs first: when the list of unresolved errors has not changed and none has grown, the Bot stays asleep and no model is called.</p>
+      <div class="tpl-files">
+        <div>
+          <div class="file">
+            <div class="file-bar"><i></i><i></i><i></i><span>The schedule prompt</span><button class="copy-btn" type="button" data-copy="#src-prompt">Copy</button></div>
+<pre class="code" id="src-prompt">You are the Production Bug Fixer Bot. Call run_input first: it lists the errors that woke you.
+Then read bot.md, memory.md, threads.md and the last 10 lines of journal.md in your
+folder (GET /api/tasks/self/bot gives the folder) and follow "Each wake-up" in bot.md.
+Stay within your level. Nothing new: append one line to journal.md and end with
+"Quiet: nothing new". Something you could not do: end with "Failed:" and the reason.</pre>
+          </div>
+          <p class="note2">The same text every run, so the prompt cache holds it. What changes from run to run comes from <code>run_input</code>.</p>
+        </div>
+        <div>
+          <div class="file">
+            <div class="file-bar"><i></i><i></i><i></i><span>gate.sh</span><button class="copy-btn" type="button" data-copy="#src-gate">Copy</button></div>
+<pre class="code" id="src-gate">#!/bin/sh
+# Gate for the Production Bug Fixer Bot: wakes it only when an error is new or growing.
+# Exit 1 = stay asleep (no model call). Exit 0 = wake up; the output goes to run_input.
+ORG="your-org"; PROJECT="your-project"
+STATE="$HOME/.cache/taskdesk-gates/bug-fixer"
+mkdir -p "$(dirname "$STATE")"
+
+# Unresolved issues seen in the last 3 hours, as "id:events" pairs.
+now=$(curl -fsS -H "Authorization: Bearer $(taskdesk secret get SENTRY_TOKEN)" \
+  "https://sentry.io/api/0/projects/$ORG/$PROJECT/issues/?query=is:unresolved%20lastSeen:-3h&amp;limit=50" \
+  | jq -r '[.[] | "\(.id):\(.count)"] | sort | join(",")' 2&gt;/dev/null || echo "unreadable")
+
+[ "$now" = "" ] &amp;&amp; exit 1                          # nothing unresolved in the window
+[ "$(cat "$STATE" 2&gt;/dev/null)" = "$now" ] &amp;&amp; exit 1  # same errors, same counts as last time
+echo "$now" &gt; "$STATE"
+echo "$now"</pre>
+          </div>
+          <p class="note2">Needs a Sentry token with read access to issues. Without it the gate reads &ldquo;unreadable&rdquo; once, and the Bot tells you so.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dk" id="reports">
+    <div class="wrap">
+      <p class="kicker">What it reports</p>
+      <h2 class="h2x">What it tells you</h2>
+      <div class="rep">
+        <div><span class="lbl">Most runs</span><h3>Nothing</h3><p>No message. One line in its journal, which you can read any time.</p><div class="say">12:00 &middot; no new errors, 1 PR waits for review</div></div>
+        <div><span class="lbl">Routine work</span><h3>One line in its feed</h3><p>What it found and opened, with the link. No card, nothing to answer.</p><div class="say">Opened #214: null cart on checkout, test added</div></div>
+        <div><span class="lbl">Needs you</span><h3>One card</h3><p>An error that touches customer data, a spike right after a release, or a cause it could not reproduce.</p><div class="say">Errors up 12x since release 2.14. Fix is ready.</div></div>
+      </div>
+      <div class="rep-card">
+        <div class="dcard">
+          <div class="who"><span class="f" data-face="errors"></span><div><b>Production Bug Fixer</b><span>15:02 &middot; Needs you</span></div><span class="pill">1 decision</span></div>
+          <h4>Checkout errors jumped after release 2.14. Fix forward?</h4>
+          <p>Commit abc1234 reads a field that older carts do not have. 340 events in 40 minutes, 3 percent of checkouts. Pull request #214 adds the missing check and a test that fails without it. All 288 tests pass.</p>
+          <ul><li class="best"><kbd>1</kbd>Merge #214<em>recommended</em></li><li><kbd>2</kbd>Roll back release 2.14 first</li><li><kbd>3</kbd>I&rsquo;ll review it first</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <p class="kicker">Install</p>
+      <h2 class="h2x">Hire it in ten minutes.</h2>
+      <div class="steps4">
+        <div class="stp"><b>1</b><div>
+          <h3>Sign in to GitHub in Taskdesk</h3>
+          <p>The setup checklist has a GitHub step. The Bot works through the <code>gh</code> command with your sign-in, so it sees what you see.</p>
+        </div></div>
+        <div class="stp"><b>2</b><div>
+          <h3>Store a read-only Sentry token</h3>
+          <p>In Sentry, create an internal integration token with read access to issues and events. Save it in Taskdesk under the name <code>SENTRY_TOKEN</code>, so it never appears in a file or a chat.</p>
+        </div></div>
+        <div class="stp"><b>3</b><div>
+          <h3>Hire a Bot</h3>
+          <p>Press <kbd>&#8679;N</kbd> (or Bots &rsaquo; Hire a Bot) and pick <b>Production Bug Fixer</b> under Engineering. Write one line, for example &ldquo;Keep production errors in your-org/your-repo under control&rdquo;, and choose the repository&rsquo;s folder.</p>
+        </div></div>
+        <div class="stp"><b>4</b><div>
+          <h3>Give it this bot.md, gate and schedule</h3>
+          <p>Paste the three blocks above into its chat with your repository and Sentry project filled in, and say:</p>
+          <div class="copy-box"><code id="src-say">Use this as your bot.md, save the gate next to it, and schedule yourself with cron 0 */3 * * *, this gate and this prompt.</code><button class="copy-btn" type="button" data-copy="#src-say">Copy</button></div>
+          <p class="note2">It saves the file in its own folder and sets up the routine. You see it under Schedule in its panel.</p>
+        </div></div>
+        <div class="stp"><b>5</b><div>
+          <h3>Raise the level once it has earned it</h3>
+          <p>After a few weeks of good fixes, open Bot settings (<kbd>&#8679;G</kbd>) and set level 2: it then merges its own small fixes when every check is green. Taskdesk enforces the level, so a merge below level 2 is refused.</p>
+        </div></div>
+      </div>
+      <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md">How Bots work</a></p>
+    </div>
+  </section>
+
+  <section class="endcta dk">
+    <div class="wrap">
+      <h2>More Bots are on the way.</h2>
+      <p>Each template is one job description you can read, copy and change. No marketplace, no lock-in.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="./">All templates</a><a class="btn btn-ghost btn-lg" href="../../get-started.html">Get Taskdesk</a></div>
+    </div>
+  </section>
+</main>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-row">
+      <nav class="f-links" aria-label="Footer"><a href="../../bots.html">Bots</a><a href="../../mobile.html">Apps</a><a href="../../compare/">Compare</a><a href="../../docs/">Docs</a><a href="../../changelog/">Changelog</a><a href="../../stats.html">Live stats</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../../security.html">Security</a><a href="../../privacy.html">Privacy</a><a href="../../legal.html">Legal notice</a><a href="../../careers.html">Careers</a></nav>
+      <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+    </div>
+    <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
+  </div>
+  <div class="wm" aria-hidden="true"><span>Taskdesk</span></div>
+</footer>
+<script src="../../site.js"></script>
+<script src="../../film/bots-data.js"></script>
+<script src="../../bots.js"></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
+</body>
+</html>
