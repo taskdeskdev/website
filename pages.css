@@ -42,6 +42,10 @@
 .cw .st em { font-style: normal; color: var(--dk-ink); }
 .cw.awake { background: #1a1816; }
 .cw.awake .f { transform: translateY(-4px); }
+/* The wall's Pause button (bots.js), the same as on the home page's films: under the wall, on the right. */
+.crew-pause { margin: 12px 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--dk-line); background: transparent; color: var(--dk-muted); display: grid; place-items: center; cursor: pointer; transition: color .2s, border-color .2s; }
+.crew-pause:hover { color: var(--dk-ink); border-color: var(--dk-muted); }
+.crew-pause:focus-visible { outline: 2px solid var(--dk-ink); outline-offset: 2px; color: var(--dk-ink); }
 .cw.awake .st { color: var(--go); }
 
 /* Task vs Bot */
