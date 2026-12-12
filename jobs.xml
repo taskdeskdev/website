@@ -12,7 +12,7 @@
     <city><![CDATA[Remote]]></city>
     <country><![CDATA[US]]></country>
     <remotetype><![CDATA[Fully remote, US or worldwide]]></remotetype>
-    <email><![CDATA[jobs@taskdesk.dev]]></email>
+    <email><![CDATA[hiring@taskdesk.dev]]></email>
     <description><![CDATA[You build features and fix bugs across Taskdesk while you study. You pick up issues from the tracker, ship them as pull requests, and see them in the hands of users within days. What you do: Build features in the TypeScript server and the web app; Fix bugs reported by users and write the test that catches them; Help with the desktop app (Electron) and, if you like, the iPhone (Swift) or Android (Kotlin) apps; Improve the docs when you notice something is unclear. What you bring: Enrolled at a university (any country), computer science or a related field; Solid TypeScript or JavaScript; you have built something people use; You build with Claude Code, Codex or similar tools every day; Good written English.]]></description>
     <salary><![CDATA[$22 to $27 an hour]]></salary>
     <jobtype><![CDATA[parttime]]></jobtype>
@@ -26,7 +26,7 @@
     <city><![CDATA[Remote]]></city>
     <country><![CDATA[US]]></country>
     <remotetype><![CDATA[Fully remote, US or worldwide]]></remotetype>
-    <email><![CDATA[jobs@taskdesk.dev]]></email>
+    <email><![CDATA[hiring@taskdesk.dev]]></email>
     <description><![CDATA[You own whole areas of Taskdesk: from the server that runs the agents to the apps people use to answer them. Small team, quick decisions, and your work is public on GitHub. What you do: Design and build features across the server, web app, desktop and phone apps; Make agent runs reliable: sessions, schedules, connectors, logins and approvals; Keep self-hosting simple: installs, updates, backups on any Linux server; Review pull requests from the community and help contributors get them merged. What you bring: 3+ years building and shipping production software; Strong TypeScript and Node.js; comfortable on Linux servers; You build with Claude Code, Codex or similar tools every day; You care about security, because agents act with real accounts; Good written English.]]></description>
     <salary><![CDATA[$76,000 to $98,000 a year, depending on experience]]></salary>
     <jobtype><![CDATA[fulltime]]></jobtype>
@@ -40,7 +40,7 @@
     <city><![CDATA[Remote]]></city>
     <country><![CDATA[US]]></country>
     <remotetype><![CDATA[Fully remote, US or worldwide]]></remotetype>
-    <email><![CDATA[jobs@taskdesk.dev]]></email>
+    <email><![CDATA[hiring@taskdesk.dev]]></email>
     <description><![CDATA[You make Taskdesk easy to start with and pleasant to contribute to. You write, you build small examples, and you are around where developers ask questions. What you do: Answer issues and discussions on GitHub and help contributors land their first pull request; Write and improve docs, install guides and examples; Turn real setups into short tutorials and recipes; Bring what users ask for back to the team, with clear issues. What you bring: You have written docs, tutorials or talks that developers liked; You can read and write TypeScript and run a Linux server; You build with Claude Code, Codex or similar tools every day; Very good written English.]]></description>
     <salary><![CDATA[$38 to $54 an hour]]></salary>
     <jobtype><![CDATA[parttime]]></jobtype>

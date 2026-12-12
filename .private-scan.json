@@ -15,6 +15,7 @@
   ],
   "allow": [
     "jobs@taskdesk.dev",
+    "hiring@taskdesk.dev",
     "security@linedesk.ai",
     "privacy@taskdesk.dev",
     "legal@taskdesk.dev",
