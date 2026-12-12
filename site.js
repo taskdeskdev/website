@@ -247,7 +247,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       windows: { logo: 'windows', label: 'Download for Windows', short: 'Download', href: R + 'TaskdeskSetup.exe', desktop: true },
       // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
       linux: { logo: 'linux', label: 'Download for Linux', short: 'Download', href: R + 'Taskdesk-x86_64.AppImage', desktop: true },
-      iphone: { logo: 'apple', label: 'Get the iPhone beta', short: 'Get the app', href: 'https://testflight.apple.com/join/5MjGPRa6' },
+      // iPhone: the App Store on stable, the public TestFlight on beta.
+      iphone: CH === 'beta' ? { logo: 'apple', label: 'Get the iPhone beta', short: 'Get the beta', href: 'https://testflight.apple.com/join/5MjGPRa6' }
+        : { logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
       // Android: no public download until Google Play is live (testers go on the Play internal track).
       android: { logo: 'android', label: 'Android app coming soon' }
     };
