@@ -73,15 +73,35 @@
 
   // Phones (portrait, narrow) get the vertical cut of the film and of its two animations.
   const phone = matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
-  if (phone) document.querySelectorAll('[data-anim-v]').forEach(f => { f.dataset.anim = f.dataset.animV; f.classList.add('v'); });
+  if (phone) document.querySelectorAll('[data-anim-v]').forEach(f => { f.dataset.anim = f.dataset.animV; f.dataset.still = f.dataset.stillV || ''; f.classList.add('v'); });
 
   // The film's animations run in frames, only while they are on screen (they loop by themselves).
+  // They loop for good, so each has a Pause button (WCAG 2.2.2: moving content longer than 5 s can be paused). With
+  // reduced motion they start paused on their still (data-still: the moment that shows how it ends, in s); Play goes on.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+  const frameOf = f => f.querySelector('iframe');
+  const showPaused = f => { const b = f.querySelector('.anim-pause'); b.innerHTML = f.paused ? PLAY : PAUSE; b.setAttribute('aria-label', (f.paused ? 'Play' : 'Pause') + ' the animation'); };
   const io = new IntersectionObserver(es => es.forEach(e => {
     const f = e.target;
-    if (e.isIntersecting && !f.firstChild) { const i = document.createElement('iframe'); i.src = f.dataset.anim; i.title = f.dataset.title || 'Animation'; i.tabIndex = -1; f.append(i); }
-    else if (!e.isIntersecting && f.firstChild) f.firstChild.remove();
+    if (e.isIntersecting && !frameOf(f)) {
+      const i = document.createElement('iframe');
+      i.src = f.paused && f.dataset.still ? f.dataset.anim + (f.dataset.anim.includes('?') ? '&' : '?') + 't=' + f.dataset.still : f.dataset.anim;
+      i.title = f.dataset.title || 'Animation'; i.tabIndex = -1;
+      i.addEventListener('tdpause', ev => { f.paused = ev.detail; showPaused(f); });
+      i.addEventListener('load', () => { if (f.paused) i.contentWindow.setPaused?.(true); });
+      f.prepend(i);
+    }
+    else if (!e.isIntersecting && frameOf(f)) frameOf(f).remove();
   }), { rootMargin: '200px 0px' });
-  document.querySelectorAll('[data-anim]').forEach(f => io.observe(f));
+  document.querySelectorAll('[data-anim]').forEach(f => {
+    f.paused = still;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'anim-pause';
+    b.addEventListener('click', () => { f.paused = !f.paused; showPaused(f); frameOf(f)?.contentWindow?.setPaused?.(f.paused); });
+    f.append(b); showPaused(f);
+    io.observe(f);
+  });
 
   // The Bot crew: the ring heads from the film.
   const crew = document.getElementById('crew');
