@@ -5,7 +5,7 @@ import datetime, html, json, pathlib
 
 SITE = 'https://taskdesk.dev'
 REPO = 'https://github.com/taskdeskdev/taskdesk'
-APPLY = 'jobs@taskdesk.dev'
+APPLY = 'hiring@taskdesk.dev'
 POSTED = '2026-12-09'
 VALID = '2027-03-31'
 root = pathlib.Path(__file__).resolve().parent.parent
