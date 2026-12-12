@@ -53,3 +53,4 @@ body.beta { --line: #f1dfb8; }
 .dl-foot svg { width: 16px; height: 16px; fill: currentColor; vertical-align: -3px; margin-right: 6px; }
 @media (max-width: 560px) { .dl-rows { grid-template-columns: 1fr; } .dl-title { flex-direction: column; gap: 14px; } .dl-title h1 { text-align: center; } }
 .dl-row.soon { opacity: .6; cursor: default; } .dl-row.soon:hover { background: var(--bg); border-color: var(--ch-line); }
+.dl-store { width: 14px; height: 14px; fill: currentColor; vertical-align: -2px; margin-right: 5px; }
